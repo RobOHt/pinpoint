@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 from pinpoint.data.fine import FINE_DIR, load_case  # noqa: E402
 from pinpoint.evals.report import build_evals  # noqa: E402
 from pinpoint.export import WEB_DATA, case_bundle, write_json  # noqa: E402
+from pinpoint.judge import support_checks  # noqa: E402
 from pinpoint.verify import verify_chart  # noqa: E402
 
 FEATURED = "EP22169483"
@@ -95,11 +96,14 @@ def main() -> None:
         bundle = case_bundle(case, charts, checks)
         if bundle is None:
             continue
-        # deterministic checks are recomputed with the current verifier; support results come from the run
+        # deterministic checks are recomputed with the current verifier, and support results are rebuilt from
+        # the judge verdicts stored with the run, so message wording stays current without new model calls
+        judged = {"rejected": versions["rejected"]["judge"], "granted": versions["granted"]["judge"]}
+        if oc:
+            judged["granted_overclaim"] = oc["judge"]
         for key, chart in charts.items():
             els = bundle["claims"]["rejected" if key == "rejected" else "granted"]["elements"]
-            support = [c for c in checks[key] if c["check"] == "support"]
-            bundle["checks"][key] = verify_chart(chart, bundle["document"], els) + support
+            bundle["checks"][key] = verify_chart(chart, bundle["document"], els) + support_checks(chart, judged[key])
         bundle["final"] = final
         amended = bundle["claims"]["granted"]["examiner"]["amended_elements"]
         flagged = [el for el, v in final["granted"]["verdicts"].items() if v != "disclosed" and not el.endswith("[pre]")]

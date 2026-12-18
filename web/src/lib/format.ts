@@ -34,7 +34,7 @@ export const CHECK_PROVES: Record<CheckKind, string> = {
   locator: "The cited paragraph is where the quote is.",
   anchor: "The highlighted span is exactly the quote.",
   rollup: "The claim level read follows from the element verdicts.",
-  duplicate: "No citation repeats within a row or across elements.",
+  duplicate: "No citation repeats within a row, and no quote carries three or more elements.",
   support: "The cited passage discloses every part of the element.",
 };
 

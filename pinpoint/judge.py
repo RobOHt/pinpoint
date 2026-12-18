@@ -65,6 +65,15 @@ def judge(model: TextModel, claim_text: str, rows: list[dict], construction: str
     return result, usage, problems
 
 
+def _phrase(text: str) -> str:
+    """The judge's note on what is missing, made to sit inside a sentence: no trailing punctuation, and a
+    lower case first letter unless the word is an acronym or a name (its second letter is upper case)."""
+    t = (text or "").strip().rstrip(".;:, ")
+    if len(t) > 1 and t[0].isupper() and not t[1].isupper() and not t[1].isdigit():
+        t = t[0].lower() + t[1:]
+    return t
+
+
 def support_checks(chart: dict, verdicts: dict[str, dict], start_id: int = 1) -> list[dict]:
     """Turn judge verdicts into pinpoint.check/1 results for the check "support"."""
     out = []
@@ -75,7 +84,7 @@ def support_checks(chart: dict, verdicts: dict[str, dict], start_id: int = 1) ->
         if j is None:
             continue
         w, v = row["verdict"], j["verdict"]
-        missing = j.get("missing") or ""
+        missing = _phrase(j.get("missing") or "")
         evidence = row["citations"][0]["quote"][:90] if row["citations"] else ""
         if w == v or (w != "disclosed" and v != "disclosed" and RANK[v] <= RANK[w]):
             status, certainty, issue, fix = "pass", None, "", ""
@@ -86,7 +95,8 @@ def support_checks(chart: dict, verdicts: dict[str, dict], start_id: int = 1) ->
                 fix = "Mark the element not disclosed, or cite a passage that discloses the missing part."
             else:
                 status, certainty = "warn", "Review"
-                issue = f"The cited passage only suggests {missing or 'part of the element'}."
+                issue = (f"Part of the element is only implied by the cited passage, {missing}." if missing
+                         else "Part of the element is only implied by the cited passage.")
                 fix = "Downgrade the element to suggested, or cite an express disclosure."
         else:
             status, certainty = "warn", "Review"

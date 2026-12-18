@@ -32,15 +32,31 @@ const VIEWPORTS = [
   { name: "mobile", viewport: { width: 390, height: 844 }, isMobile: true },
 ];
 
+// The featured case, and the first element its overclaimed chart rewrote, from the data the site is built with.
+async function featuredCase() {
+  try {
+    const index = JSON.parse(await readFile(path.join(root, "public", "data", "index.json"), "utf8"));
+    const id = (index.cases.find((c) => c.featured) ?? index.cases[0]).id;
+    const bundle = JSON.parse(await readFile(path.join(root, "public", "data", "cases", `${id}.json`), "utf8"));
+    const over = bundle.charts?.granted_overclaim;
+    const el = over?.generator?.overclaimed?.[0] ?? over?.rows?.[0]?.element ?? "1[a]";
+    return { id, el };
+  } catch {
+    return { id: "EP14002581", el: "1[a]" };
+  }
+}
+const FEATURED = await featuredCase();
+const CASE = encodeURIComponent(FEATURED.id);
+
 /** Each shot: a hash route, an optional interaction, and whether to capture the full page. */
 const SHOTS = [
   { name: "overview", hash: "#/" },
-  { name: "charts-rejected", hash: "#/charts/EP14002581/rejected" },
-  { name: "charts-granted", hash: "#/charts/EP14002581/granted" },
-  { name: "charts-overclaim", hash: "#/charts/EP14002581/overclaim" },
+  { name: "charts-rejected", hash: `#/charts/${CASE}/rejected` },
+  { name: "charts-granted", hash: `#/charts/${CASE}/granted` },
+  { name: "charts-overclaim", hash: `#/charts/${CASE}/overclaim` },
   {
     name: "charts-panel",
-    hash: "#/charts/EP14002581/rejected",
+    hash: `#/charts/${CASE}/rejected`,
     full: false,
     act: async (page) => {
       await page.locator("button.pinpoint").nth(1).click();
@@ -51,7 +67,7 @@ const SHOTS = [
   {
     // The support check's parts for an overclaimed element, opened from the address.
     name: "charts-support",
-    hash: "#/charts/EP14002581/overclaim?el=1%5Ba%5D&c=0",
+    hash: `#/charts/${CASE}/overclaim?el=${encodeURIComponent(FEATURED.el)}&c=0`,
     full: false,
     act: async (page) => {
       await page.locator("dialog.panel[open]").waitFor();
@@ -60,7 +76,7 @@ const SHOTS = [
   },
   {
     name: "charts-picker",
-    hash: "#/charts/EP14002581/rejected",
+    hash: `#/charts/${CASE}/rejected`,
     full: false,
     act: async (page) => {
       await page.locator(".combo__input").click();
@@ -71,7 +87,7 @@ const SHOTS = [
   {
     // The case list narrowed to the cases the pipeline got wrong.
     name: "charts-picker-wrong",
-    hash: "#/charts/EP14002581/rejected",
+    hash: `#/charts/${CASE}/rejected`,
     full: false,
     act: async (page) => {
       await page.locator(".picker__filter select").selectOption("wrong");

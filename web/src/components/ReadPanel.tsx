@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { Chart, CheckResult, Element, Read, Status, Verdict } from "../verify/types.ts";
 import { plural, readLabel, worstStatus } from "../lib/format.ts";
 import type { ChartKey, FinalRead } from "../lib/schema.ts";
@@ -99,6 +100,7 @@ export function ReadPanel({
   examinerAgreement,
   onSelectElement,
 }: ReadPanelProps) {
+  const uid = useId();
   const after = checkedRead(final, verdicts, elements);
   const lowered = loweredElements(verdicts, elements);
   const flagged = flaggedElements(verdicts, elements);
@@ -175,23 +177,32 @@ export function ReadPanel({
             <dd>
               {flagged.length > 0 ? (
                 <>
-                  <ul className="elchips" aria-label="Elements not disclosed after the support check">
-                    {flagged.map((id) => (
-                      <li key={id}>
-                        <button
-                          type="button"
-                          className={`elchip${amended.has(id) && chartKey !== "rejected" ? " elchip--amended" : ""}`}
-                          onClick={onSelectElement ? () => onSelectElement(id) : undefined}
-                          aria-label={`${id}${amended.has(id) && chartKey !== "rejected" ? ", carries the amendment" : ""}. Show its row in the chart`}
-                        >
-                          <span className="mono">{id}</span>
-                          {amended.has(id) && chartKey !== "rejected" && <span className="elchip__tag">Amended</span>}
-                        </button>
-                      </li>
-                    ))}
+                  <ul className="elchips" aria-label="Elements not fully disclosed after the support check">
+                    {flagged.map((id) => {
+                      const carries = amended.has(id) && chartKey !== "rejected";
+                      return (
+                        <li key={id}>
+                          <button
+                            type="button"
+                            className={`elchip${carries ? " elchip--amended" : ""}`}
+                            onClick={onSelectElement ? () => onSelectElement(id) : undefined}
+                            aria-describedby={carries ? `${uid}-carries` : `${uid}-show`}
+                          >
+                            <span className="mono">{id}</span>
+                            {carries && <span className="elchip__tag">Amended</span>}
+                          </button>
+                        </li>
+                      );
+                    })}
                   </ul>
+                  <span id={`${uid}-show`} hidden>
+                    Shows its row in the chart.
+                  </span>
+                  <span id={`${uid}-carries`} hidden>
+                    Carries the amendment. Shows its row in the chart.
+                  </span>
                   <p className="facts__note">
-                    {flagged.length === 1 ? "This element is" : `These ${plural(flagged.length, "element")} are`} not disclosed after the
+                    {flagged.length === 1 ? "This element is" : `These ${plural(flagged.length, "element")} are`} not fully disclosed after the
                     support check.
                     {showAmendment && <> {amendmentSentence(flagged, amendedList)}</>}
                     {chartKey === "rejected" && <> The examiner found every feature of this claim in {label}.</>}

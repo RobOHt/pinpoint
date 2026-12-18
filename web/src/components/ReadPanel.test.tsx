@@ -94,11 +94,16 @@ describe("ReadPanel", () => {
 
   it("names the flagged elements, marks the one that carries the amendment, and the gap", async () => {
     const { onSelectElement } = setup();
-    const flagged = screen.getByRole("list", { name: "Elements not disclosed after the support check" });
+    const flagged = screen.getByRole("list", { name: "Elements not fully disclosed after the support check" });
     const chips = within(flagged).getAllByRole("button");
-    expect(chips.map((b) => b.textContent)).toEqual(["1[a]", "1[e]Amended"]);
-    expect(chips[1]).toHaveAccessibleName("1[e], carries the amendment. Show its row in the chart");
-    expect(screen.getByText(/These 2 elements are not disclosed after the support check\. 1\[e\] carries the amendment\./)).toBeInTheDocument();
+    expect(chips.map((b) => b.querySelector(".mono")?.textContent)).toEqual(["1[a]", "1[e]"]);
+    expect(chips[0].querySelector(".elchip__tag")).toBeNull();
+    expect(chips[1].querySelector(".elchip__tag")).toHaveTextContent("Amended");
+    // the accessible name is the visible text; what the button does is its description
+    expect(chips[1]).toHaveAccessibleName(/^1\[e\]\s?Amended$/);
+    expect(chips[1]).toHaveAccessibleDescription("Carries the amendment. Shows its row in the chart.");
+    expect(chips[0]).toHaveAccessibleDescription("Shows its row in the chart.");
+    expect(screen.getByText(/These 2 elements are not fully disclosed after the support check\. 1\[e\] carries the amendment\./)).toBeInTheDocument();
     expect(screen.getByText("Gap found in the amended element")).toBeInTheDocument();
     await userEvent.click(chips[0]);
     expect(onSelectElement).toHaveBeenCalledWith("1[a]");

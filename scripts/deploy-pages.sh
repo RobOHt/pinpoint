@@ -58,7 +58,9 @@ fi
 echo "==> Building the site in web/"
 (
   cd web
-  if [ -f package-lock.json ]; then
+  if [ -d node_modules ]; then
+    echo "node_modules present, skipping install (delete it for a clean install)"
+  elif [ -f package-lock.json ]; then
     npm ci --no-audit --no-fund
   else
     npm install --no-audit --no-fund

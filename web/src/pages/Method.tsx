@@ -9,7 +9,7 @@ const FAILS_WHEN: Record<string, string> = {
   locator: "The quote is in another paragraph (the fix names it) or nowhere in the document.",
   anchor: "The highlighted span is other text, such as a sentence that only starts with the quote's first words.",
   rollup: "The claim level read does not follow from the verdicts, a disclosed row has no citation, or a row that is not disclosed does not say what is missing.",
-  duplicate: "A citation repeats within a row, or one quote is reused for two elements. This is a warning for review.",
+  duplicate: "A citation repeats within a row, or one quote carries three or more elements. Citing one sentence for two elements is normal, so that passes. This is a warning for review.",
   support: "The judge finds a part of the element that the cited passage does not disclose, and names it.",
 };
 

@@ -322,7 +322,7 @@ def headline() -> list[dict]:
     op = _load(RES / "operating_points.json")
     if op and op.get("rules"):
         strict, lenient = op["rules"][0], op["rules"][-1]
-        out.append({"label": "The price, elements the examiner accepted that get flagged",
+        out.append({"label": "Elements the examiner accepted, flagged for review",
                     "value": pct(strict["examiner_accepted_flagged"]),
                     "detail": f"at the strict setting; {pct(lenient['examiner_accepted_flagged'])} when the chart and the judge "
                               f"must both find a part absent, which still finds {pct(lenient['gap_found'])} of the gaps"})

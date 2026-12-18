@@ -48,8 +48,9 @@ export default function Charts() {
 
   const bundle = useResource(caseId ? paths.case(caseId) : null, () => loadCase(caseId!));
   const loaded = bundle.status === "ready" && bundle.data.id === caseId ? bundle.data : null;
-  // The overclaimed chart exists for most cases; the index says so before the case file loads.
-  const hasOverclaim = loaded ? !!loaded.charts?.granted_overclaim : !!entry?.has_overclaim;
+  // The overclaimed chart exists for most cases. The option and its note show until the index or the case file says
+  // there is none, so the toolbar does not grow under the reader once the data arrives.
+  const hasOverclaim = loaded ? !!loaded.charts?.granted_overclaim : entry ? entry.has_overclaim !== false : true;
   const chartKey: ChartKey = requested === "granted_overclaim" && loaded && !loaded.charts?.granted_overclaim ? "granted" : requested;
 
   // A link to the overclaimed chart of a case that has none shows the granted chart, and says so in the address.
@@ -134,6 +135,7 @@ export default function Charts() {
           showExaminer={showExaminer}
           query={route.query}
           entry={cases.find((c) => c.id === bundle.data.id)}
+          run={typeof index.data?.run === "string" ? index.data.run : undefined}
         />
       )}
     </Page>
@@ -190,12 +192,15 @@ function CaseView({
   showExaminer,
   query,
   entry,
+  run,
 }: {
   bundle: CaseBundle;
   chartKey: ChartKey;
   showExaminer: boolean;
   query: URLSearchParams;
   entry?: IndexEntry;
+  /** The pipeline run the charts come from (index.json). */
+  run?: string;
 }) {
   const claim = claimOf(chartKey);
   const claimData = bundle.claims[claim];
@@ -386,6 +391,12 @@ function CaseView({
               <dd>
                 <OutcomeMarks outcome={results} long />
               </dd>
+            </div>
+          )}
+          {run && (
+            <div>
+              <dt>Run</dt>
+              <dd className="mono">{run}</dd>
             </div>
           )}
         </dl>
