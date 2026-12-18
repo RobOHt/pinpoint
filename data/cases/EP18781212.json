@@ -1,0 +1,2575 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP18781212",
+ "title": "METHOD FOR DETERMINING REFERENCE FOR UNAUTHORIZED COMMUNICATION DETECTION, SYSTEM FOR DETERMINING REFERENCE FOR UNAUTHORIZED COMMUNICATION DETECTION, AND PROGRAM",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20150113638A1",
+  "cited_as": "US 2015/113638 A1",
+  "title": "ELECTRONIC SYSTEM FOR DETECTING AND PREVENTING COMPROMISE OF VEHICLE ELECTRICAL AND CONTROL SYSTEMS",
+  "url": "https://patents.google.com/patent/US20150113638A1/en"
+ },
+ "document": {
+  "pub": "US20150113638A1",
+  "title": "ELECTRONIC SYSTEM FOR DETECTING AND PREVENTING COMPROMISE OF VEHICLE ELECTRICAL AND CONTROL SYSTEMS",
+  "source_url": "https://patents.google.com/patent/US20150113638A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "This application claims the benefit of U.S. Provisional Application No. 61/894,651, filed on Oct. 23, 2013, the contents of which are incorporated herein by reference in their entirety."
+   },
+   {
+    "n": 2,
+    "text": "The present system and method relate to detecting threats or attacks on an automobile network. Specifically, a method for detecting and stopping cyber-attacks occurring on a Controller Area Network (CAN), thereby increasing the safety and integrity of the automotive network."
+   },
+   {
+    "n": 3,
+    "text": "Modern automobiles have moved from mere mechanical devices to systems composed of a number of electronic components, including upwards of 50 electronic control units (ECUs) networked together. The overall safety of the vehicle relies on near real-time communication between the various ECUs that are connected to the automobile network. While communicating with each other, ECUs are responsible for detecting crashes, detecting skids, performing anti-locking of the brakes, automatic parking, etc."
+   },
+   {
+    "n": 4,
+    "text": "Typically, ECUs are networked together on one or more buses based on the CAN standard. The ECUs communicate with one another by sending CAN messages. The CAN messages are broadcast to all components on the bus and each component decides whether it is intended for them. However, there is no source identifier or authentication built into the CAN messages. Because of these two facts, it is easy for components to both sniff the CAN network as well as masquerade as other ECUs and send CAN messages. It is also possible for the ECUs to be attacked, remotely and with both short-term and long-term physical access, in order for malicious code to be run on them. Once an ECU has malicious code running on it, the ECU can send messages on the CAN network and cause the automobile to behave abnormally, in some cases putting the driver in physical harm. Depending on the electronics in the automobile, it is possible for malicious code to make many changes to the operation of the car, such as causing it to brake, turn the steering wheel, change the readout of the speedometer, kill the engine, etc."
+   },
+   {
+    "n": 5,
+    "text": "We provide a method for detecting threats or attacks on an automobile network, the automobile network connected to a plurality of electronic components and an attack monitoring unit including a processor, the method including: monitoring, by the processor of the attack monitoring unit, data messages transmitted on the automobile network; determining, by the processor of the attack monitoring unit, whether at least one data message among the data messages transmitted on the automobile network is a threat to one or more of the plurality of electronic components on the automobile network; and when it is determined, by the processor, that the at least one data message is a threat, performing at least one action based on the threat."
+   },
+   {
+    "n": 6,
+    "text": "We provide a non-transitory computer-readable storage medium, storing instructions which when executed by a computer processor perform a method for detecting threats or attacks on an automobile network, the automobile network connected to a plurality of electronic components and an attack monitoring unit including a processor, the method including: monitoring data messages transmitted on the automobile network; determining whether at least one data message among the data messages transmitted on the automobile network is a threat to one or more of the plurality of electronic components on the automobile network; and when it is determined that the at least one data message is a threat, performing at least one action based on the threat."
+   },
+   {
+    "n": 7,
+    "text": "We provide an attack monitoring apparatus for detecting threats or attacks on an automobile network of an automobile, the automobile network connected to a plurality of electronic components, the attack monitoring apparatus including: a processor; a memory; a communication interface configured to send and receive data messages, wherein the processor is configured to monitor data messages transmitted on the automobile network, wherein the processor is configured to determine whether at least one data message among the data messages transmitted on the automobile network is a threat to one or more of the plurality of electronic components on the automobile network, and wherein when it is determined by the processor that the at least one data message is a threat, at least one action is performed based on the threat."
+   },
+   {
+    "n": 8,
+    "text": "These and other exemplary features and advantages of particular embodiments of the method, system, and non-transitory computer readable medium for detecting threats or attacks on an automobile network will now be described by way of exemplary embodiments to which they are not limited."
+   },
+   {
+    "n": 16,
+    "text": "Further areas of applicability of the present disclosure will become apparent from the detailed description provided hereinafter. It should be understood that the detailed description of exemplary embodiments are intended for illustration purposes only and are, therefore, not intended to necessarily limit the scope of the disclosure."
+   },
+   {
+    "n": 17,
+    "text": "This description provides exemplary embodiments only, and is not intended to limit the scope, applicability or configuration of the invention. Rather, the ensuing description of the embodiments will provide those skilled in the art with an enabling description for implementing embodiments of the disclosed methods and systems. Various changes may be made in the function and arrangement of elements without departing from the spirit and scope of the invention as set forth in the appended claims. Thus, various embodiments may omit, substitute, or add various procedures or components as appropriate. For instance, it should be appreciated that in alternative embodiments, the methods may be performed in an order different than that described, and that various steps may be added, omitted or combined. Also, features described with respect to certain embodiments may be combined in various other embodiments. Different aspects and elements of the embodiments may be combined in a similar manner."
+   },
+   {
+    "n": 18,
+    "text": "The method, system, and non-transitory computer-readable medium for detecting threats or attacks on an automobile network will now be described by reference to the accompanying drawings in which like elements are described with like figure numbers. It should be noted that the claimed invention is not limited to these particular embodiments but rather fully encompasses variations and modifications which may occur to those skilled in the art."
+   },
+   {
+    "n": 19,
+    "text": "The present disclosure provides a method, apparatus, and non-transitory computer-readable medium that can detect malicious attacks on the CAN of the automobile and take action when the attacks are detected, for example alerting the driver, stopping the car in a safe manner, etc. The method, apparatus, and non-transitory computer-readable medium can help keep the passengers of the vehicles safe even if a malicious actor is trying to attack their vehicle and cause them harm."
+   },
+   {
+    "n": 20,
+    "text": "CAN messages contain an identification data (ID) portion and a data portion. The CAN ID signifies the type of data to expect and also acts as a priority field. The data is typically 0 to 8 bytes in length, but can have a length of any amount of bytes. The data and CAN IDs are typically proprietary and will vary depending on the make, model, and year of the vehicle."
+   },
+   {
+    "n": 21,
+    "text": "FIG. 1 shows an exemplary embodiment of a system architecture that may be employed in detecting threats or attacks on an automobile network. In FIG. 1, the automobile network is the CAN BUS 102, which is connected to a plurality of electronic components. In FIG. 1, electronic components that can be connected to the CAN BUS 102 include: a steering ECU 104, an engine ECU 106, an On-Board Diagnostic (OBD-II) port 108, telematics 110, a WiFi system 112, an infotainment system 114, additional ECUs 116a-116n, a tire pressure monitoring ECU 120, and an OBD-II unit 122. The components connected to the CAN BUS 102 in FIG. 1 are exemplary, and only some of these components may be connected to the CAN BUS 102 or different electronic components can be connected to the CAN BUS 102."
+   },
+   {
+    "n": 22,
+    "text": "In FIG. 1, an attack monitoring/defense unit 118 (hereinafter “attack monitoring unit”) is also connected to the CAN BUS 102. The attack monitoring unit 118 is the device that monitors the CAN messages and determines if they are abnormal or malicious. For example, the attack monitoring unit 118 will automatically monitor, alert, and potentially stop malicious attacks directed at various ECUs in the vehicle. The attack monitoring unit 118 may be placed directly on the CAN BUS 102 as a separate device. For example, the attack monitoring unit 118 can be wired directly into one or many of the automotive CAN networks in the vehicle. In this scenario, the attack monitoring unit 118 would act as an independent ECU. The attack monitoring unit 118 can also be part of an existing ECU. For example, code for monitoring attacks can be added to any existing ECU. The attack monitoring unit 118 can also be a removable device inserted (e.g., plugged) into the ODB-II port 108. ODB-II ports have been mandated in vehicles since 1996, and provide access to at least one CAN BUS on an automobile."
+   },
+   {
+    "n": 23,
+    "text": "The attack monitoring unit 118 may be preloaded with certain functionality, learn baseline behavior and alert on detected anomalies, or have a combination of these two features. The attack monitoring unit 118 can detect attacks and alert the driver if something anomalous occurs, or completely restrict functionality of the automobile depending on the current state of the automobile and configuration of the attack monitoring unit 118 and/or the automobile."
+   },
+   {
+    "n": 24,
+    "text": "As shown in FIG. 2, the attack monitoring unit 118 includes a processor 202 and a memory 204. The attack monitoring unit 118 can also include a communication interface 208 configured to send and/or receive data messages. In an exemplary embodiment, the processor 202 is configured to monitor data messages (for example data messages 402, 404) transmitted on the automobile network 102. In an exemplary embodiment, the processor is configured to determine whether at least one data message (e.g., data message 402) among the data messages (e.g., data messages 402, 404) transmitted on the automobile network 102 is a threat to one or more of the plurality of electronic components (e.g., the steering ECU 104, the engine ECU 106, the OBD-II port 108, the telematics 110, the WiFi system 112, the infotainment system 114, the tire pressure monitoring ECU 120, the OBD-II unit 122, the additional ECUs 116a-116n, etc.) on the automobile network 102. In an exemplary embodiment, when it is determined by the processor 202 of the attack monitoring unit 118 that the at least one data message (e.g., data message 402) is a threat, at least one action is performed based on the threat. The at least one action can be, for example, alerting the driver to the anomaly/attack or performing an action with the vehicle. For example, the driver can be alerted by an audible alert, a message appearing on the instrument cluster, flashing lights, etc. The action performed by the vehicle can be any physical action, for example, applying the brakes and immobilizing the vehicle, killing the engine, disabling all communications on the CAN network, etc. In an exemplary embodiment, the components and/or software of the attack monitoring unit can be divided between two or more devices. The architecture of the attack monitoring unit 118 will be discussed in further detail later below."
+   },
+   {
+    "n": 25,
+    "text": "The attack monitoring unit 118 can detect abnormal and malicious CAN traffic on the CAN BUS 102 in a number of different ways. One way the attack monitoring device 118 can detect abnormal and malicious CAN traffic on the CAN BUS 102 is by static pattern matching. In an exemplary embodiment, a set of rules can be built-in or loaded onto the attack monitoring device 118 which would detect attacks based on a particular pattern in the CAN traffic along with the environmental conditions at that time. In an exemplary embodiment, the set of rules can be stored in the memory 204 or another memory of the attack monitoring unit 118. Examples of patterns include: a particular CAN ID seen during a particular environmental condition, i.e. a message with CAN ID: 231 seen when the automobile is not in park; a particular byte of a CAN message taking a particular value, i.e. a message with CAN ID: 123 has a fourth byte greater than 0×80 when the car is driving faster than 20 mph; a particular sequence of CAN traffic, i.e. a message with CAN ID: 223 seen before a message with CAN ID: 211; and a particular message is seen at a rate that exceeds a prescribed limit, i.e. a message with CAN ID: 072 is seen more than 10 times per second."
+   },
+   {
+    "n": 26,
+    "text": "FIG. 4 shows an example of static pattern matching used by the attack monitoring unit 118 to detect threats or attacks. FIG. 4 shows CAN messages 402 and 404 being transmitted from one or more electronic components, such as the steering ECU 104 and the engine ECU 106, for example. Any number of messages can be sent by any kind/type of ECU or other device on the CAN BUS 102. The CAN messages 402 and 404 are received in the memory 204 of the attack monitoring unit 118. The memory 204 stores threat identification data. For example, the memory stores at least one CAN ID (for example CAN IDs 406, 408, and 410) that is a CAN ID associated with a threat. The attack monitoring unit 118 can then compare the received CAN messages 402 and 404 with the stored CAN IDs 406, 408, and 410 to determine if there is a match between one of the CAN IDs of the received messages and the stored CAN IDs. If there is a match, it is determined that the matching CAN ID in the received message is associated with an abnormal or malicious message. For example, in FIG. 4, because CAN ID: 231 in CAN message 402 matches with CAN ID 406 (CAN ID: 231) stored in the memory 204, it is determined that CAN message 402 is malicious or abnormal based upon the CAN ID: 231 being previously registered and identified as being associated with an abnormal or malicious message."
+   },
+   {
+    "n": 27,
+    "text": "Another way the attack monitoring device 118 can detect abnormal and/or malicious CAN traffic on the CAN BUS 102 is by dynamic pattern matching. In dynamic pattern matching, a baseline of behavior will be established for the vehicle by the attack monitoring unit 118. Any traffic falling outside of this baseline will be detected, and identified as abnormal or malicious. Examples of traffic falling outside of the baseline include, for example: a particular CAN ID is seen that has never been observed, i.e. a message with CAN ID: 119 is seen for the first time; the data for a particular message has values never before observed, i.e. a message with CAN ID: 111 has a third byte with value 0xff when normally the byte value is always 0x00; the rate at which a particular message is seen changes, i.e. a message with CAN ID: 112 is seen 40 times in a second when normally it is seen only two times per second."
+   },
+   {
+    "n": 28,
+    "text": "FIG. 5 shows an exemplary method that can include dynamic pattern matching. In step 500, the attack monitoring unit 118 starts a message learning process. In step 502, messages that are transmitted on the CAN BUS 102 are read by the attack monitoring unit 118. In step 504, the attack monitoring unit 118 analyzes the traffic that is on the CAN BUS 102 by monitoring and identifying the frequency of the CAN messages, the CAN IDs associated with the CAN messages, and the data contained in the CAN messages. In step 506, the attack monitoring unit 118 constructs a model of normal traffic based on the read messages. In step 508, the attack monitoring unit 118 stores the constructed model of normal traffic. The constructed model of normal traffic can be stored, for example, in the memory 204 or another memory. In step 510, messages transmitted on the CAN BUS 102 are compared to the constructed model of normal traffic. Based on the comparison, abnormal or malicious messages can be identified, and remedial action can be taken."
+   },
+   {
+    "n": 29,
+    "text": "FIG. 6 shows an exemplary method for detecting threats or attacks on an automobile network (e.g., CAN BUS 102). Step 600 includes monitoring, by the processor 202 of the attack monitoring unit 118, data messages (e.g., data messages 402, 404) transmitted on the automobile network 102. Step 602 includes determining, by the processor 202 of the attack monitoring unit 118, whether at least one data message (e.g., message 402) among the data messages (e.g., data messages 402, 404) transmitted on the automobile network 102 is a threat to one or more of the plurality of electronic components on the automobile network 102."
+   },
+   {
+    "n": 30,
+    "text": "In step 604, when it is determined by the processor 202, that the at least one data message (e.g., data message 402) is a threat, performing at least one action based on the threat. In an exemplary embodiment, the at least one action that is performed is notifying the driver of the automobile of the threat. In an exemplary embodiment, the driver of the automobile can be notified of a threat by an audible alert that is produced or display of a warning indication on a dash of the automobile."
+   },
+   {
+    "n": 31,
+    "text": "In an exemplary embodiment, the monitoring step 600 can include establishing a baseline of data message activity, and the determining step 602 can include comparing the at least one data message (for example, message 402) transmitted on the automobile network 102 to the baseline of data message activity."
+   },
+   {
+    "n": 32,
+    "text": "In an exemplary embodiment, at least one threat identification data (e.g., CAN IDs 406, 408, 410) is stored in a memory (e.g., memory 204). The at least one threat identification data (e.g., CAN IDs 406, 408, 410) can be identification data (i.e., an ID) contained in a data message that is associated with a threat."
+   },
+   {
+    "n": 33,
+    "text": "In an exemplary embodiment, during the determining step 602, identification data contained in the at least one data message transmitted on the automobile network 102 (e.g., data message 402) is compared to the at least one threat identification data that is stored (e.g., CAN IDs 406, 408, 410), and when the processor 202 determines that the identification data of the at least one data message 402 matches one of the at least one threat identification data (e.g., data messages 406, 408, 410) that is stored, it is determined that the at least one data message 402 is a threat."
+   },
+   {
+    "n": 34,
+    "text": "In an exemplary embodiment, in the determining step 602, an operation state of an automobile containing the automobile network 102 is also used to determine whether at least one data message (e.g., data message 402) among the data messages transmitted (e.g., data messages 402, 404) on the automobile network 102 is a threat to one or more of the plurality of electronic components on the automobile network 102."
+   },
+   {
+    "n": 35,
+    "text": "In an exemplary embodiment, when it is determined, by the processor 202, that the at least one data message is not a threat (e.g., data message 404), a transmission frequency of the at least one data message (e.g., data message 404) is compared to a frequency threshold. In an exemplary embodiment, when it is determined, by the processor 202, that the transmission frequency of the at least one data message (e.g., data message 404) exceeds the frequency threshold, the at least one data message (e.g., data message 404) is identified as a threat."
+   },
+   {
+    "n": 36,
+    "text": "FIG. 3 shows an exemplary method for detecting threats or attacks on an automobile network 102. In step 300, one or more banned CAN IDs are determined or provided. For example, a list of known malicious CAN IDs can be obtained. The banned IDs can be CAN IDs that are never observed, CAN IDs that have previously been identified as malicious, abnormal, etc. In step 302, the banned CAN IDs are stored in a memory. For example memory 204 or another memory. Alternatively, the banned CAN IDs can be pre-stored on the memory. In step 304, a message learning process is started by the attack monitoring unit 118. For example, the message learning process can include measuring the frequency of transmission of certain messages, tracking which kinds of messages are transmitted, etc. In step 306, a baseline of vehicle message behavior on the CAN BUS 102 is determined, and a model of the vehicle message behavior is constructed based on the message learning process. In an exemplary embodiment, the attack monitoring unit 118 can determine the baseline of the behavior and/or construct the model of the message behavior. In step 308, the baseline and the model are stored, for example in the memory 204 or another memory."
+   },
+   {
+    "n": 37,
+    "text": "In step 310, a CAN message filtering mode is selected. For example, a banned ID filtering mode can be selected. In the banned ID filtering mode, messages that are transmitted on the CAN BUS 102 are compared with the banned IDs that are stored in the memory. For example, in FIG. 4, CAN IDs 406, 408, and 410 can be banned IDs. Also, a message learning process mode can be selected as the filtering mode. In the message learning process mode, messages that are transmitted on the CAN BUS 102 are compared to the baseline of vehicle message behavior and/or the constructed model of vehicle behavior that were determined in step 306. The banned ID mode and/or the message learning process mode can be selected in step 310."
+   },
+   {
+    "n": 38,
+    "text": "In step 312, the attack monitoring unit 118 is started, and detection begins. In step 314, the attack monitoring unit 118 listens to messages transmitted on the CAN BUS 102. In step 316, the attack monitoring unit 118 determines whether a CAN message is malicious or not based on the selected filtering mode. If it is determined that the message is not malicious, in step 318, the transmission frequency of the CAN message on the CAN BUS 102 is compared with a frequency threshold that is stored and predetermined. If the frequency threshold is exceeded, the CAN message is determined to be abnormal or malicious, and in step 322 various actions can be taken based on the detected abnormal or malicious message. For example, in step 322, a warning can be generated that is displayed to the driver, the CAN message can be rejected (i.e., the message will be prevented from being transmitted further or the message will be made ineffective), or other appropriate action may be taken (e.g., the car can be slowed down, shut off, vehicle components can be operated in a certain way, etc.). If the frequency threshold is not exceeded, the CAN message is not determined to be abnormal or malicious, and the method proceeds back to step 314. In an exemplary embodiment, frequency thresholds are only determined by the attack monitoring unit 118 if this function is enabled."
+   },
+   {
+    "n": 39,
+    "text": "In step 316, if the attack monitoring unit 118 determines that a CAN message is malicious or abnormal, in step 320, it is determined whether or not the automobile is in an incorrect state (e.g., a state that it should not be in based on the circumstances, a state that it should not be in relative to the CAN message that is under scrutiny, etc.). If it is determined in step 320 that the automobile is in the incorrect state, the method proceeds to step 322. If it is determined in step 320 that the automobile is in the correct state, the method proceeds back to step 314."
+   },
+   {
+    "n": 40,
+    "text": "Turning now to FIG. 2, illustrated is the attack monitoring unit 118 in which embodiments of the present disclosure, or portions thereof, may be implemented as computer-readable code compiled on the attack monitoring unit 118, thus making it a specific purpose computer. For example, the attack monitoring unit 118 of FIG. 1 may be implemented as shown in FIG. 2 using hardware, software, firmware, non-transitory computer readable media having instructions stored thereon, or a combination thereof, and may be implemented in one or more computer systems or other processing systems. Hardware, software, or any combination thereof may embody modules and components used to implement the exemplary methods of FIGS. 3, 5, and 6."
+   },
+   {
+    "n": 41,
+    "text": "If programmable logic is used, such logic may execute on a commercially available processing platform or a special purpose device. A person having ordinary skill in the art may appreciate that embodiments of the disclosed subject matter can be practiced with various computer system configurations, including multi-core multiprocessor systems, minicomputers, computers linked or clustered with distributed functions, as well as pervasive or miniature computers that may be embedded into virtually any device. For instance, at least one processor device and a memory may be used to implement the above described embodiments."
+   },
+   {
+    "n": 42,
+    "text": "A processor device as discussed herein may be a single processor, a plurality of processors, or combinations thereof. Processor devices may have one or more processor “cores.” The terms “computer program medium,” “non-transitory computer readable medium,” and “computer usable medium” as discussed herein are used to generally refer to tangible media such as a removable storage unit 218, and a hard disk installed in hard disk drive 212."
+   },
+   {
+    "n": 43,
+    "text": "Various embodiments of the present disclosure are described in terms of the attack monitoring unit 118. After reading this description, it will become apparent to a person skilled in the relevant art how to implement the present disclosure using other computer systems and/or computer architectures. Although operations may be described as a sequential process, some of the operations may in fact be performed in parallel, concurrently, and/or in a distributed environment, and with program code stored locally or remotely for access by single or multi-processor machines. In addition, in some embodiments the order of operations may be rearranged without departing from the spirit of the disclosed subject matter."
+   },
+   {
+    "n": 44,
+    "text": "Processor device 202 may be a special purpose or a general purpose processor device. The processor device 202 may be connected to a communication infrastructure 206, such as a bus, message queue, network, multi-core message-passing scheme, etc. The attack monitoring unit 118 may also include a main memory 204 (e.g., random access memory, read-only memory, etc.), and may also include a secondary memory 210. The secondary memory 210 may include the hard disk drive 212 and a removable storage drive 214, such as a floppy disk drive, a magnetic tape drive, an optical disk drive, a flash memory, etc."
+   },
+   {
+    "n": 45,
+    "text": "The removable storage drive 214 may read from and/or write to the removable storage unit 218 in a well-known manner. The removable storage unit 218 may include a removable storage media that may be read by and written to by the removable storage drive 214. In one embodiment, the removable storage unit 218 may be non-transitory computer readable recording media."
+   },
+   {
+    "n": 46,
+    "text": "In some embodiments, the secondary memory 210 may include alternative means for allowing computer programs or other instructions to be loaded into the attack monitoring unit 118, for example, the removable storage unit 218 and an interface 216. Examples of such means may include a program cartridge and cartridge interface (e.g., as found in video game systems), a removable memory chip (e.g., EEPROM, PROM, etc.) and associated socket, and other removable storage units 218 and interfaces 220 as will be apparent to persons having skill in the relevant art."
+   },
+   {
+    "n": 47,
+    "text": "The attack monitoring unit 118 may also include a communications interface 208. The communications interface 208 may be configured to allow software and data to be transferred between the attack monitoring unit 118 and external devices. Exemplary communications interfaces 208 may include a modem, a network interface (e.g., an Ethernet card), a communications port, a PCMCIA slot and card, etc. Software and data transferred via the communications interface 208 may be in the form of signals, which may be electronic, electromagnetic, optical, or other signals as will be apparent to persons having skill in the relevant art. The signals may travel via a communications path 222, which may be configured to carry the signals and may be implemented using wire, cable, fiber optics, a phone line, a cellular phone link, a radio frequency link, etc."
+   },
+   {
+    "n": 48,
+    "text": "Computer program medium and computer usable medium may refer to memories, such as the main memory 204 and secondary memory 210, which may be memory semiconductors (e.g., DRAMs, etc.). These computer program products may be means for providing software to the attack monitoring unit 118. Computer programs (e.g., computer control logic) may be stored in the main memory 204 and/or the secondary memory 210. Computer programs may also be received via the communications interface 208. Such computer programs, when executed, may enable a computer system, such as the attack monitoring unit 118, to implement the present methods as discussed herein. In particular, the computer programs, when executed, may enable processor device 202 to implement the method illustrated by FIGS. 3, 5, and 6 or a similar method, as discussed herein. Accordingly, such computer programs may represent controllers of the attack monitoring unit 118. Where the present disclosure is implemented using software, the software may be stored in a computer program product or non-transitory computer readable medium and loaded into the attack monitoring unit 118 using the removable storage drive 214, interface 216, hard disk drive 212, or communications interface 208."
+   },
+   {
+    "n": 49,
+    "text": "The attack monitoring unit 118 has been described above as functioning on a CAN BUS of an automobile, however the attack monitoring unit 118 can also be used on other vehicles (e.g., earth movers, trucks, bull dozers, construction equipment, industrial machines, snowmobiles, ATVs, boats, etc.) in a similar manner."
+   },
+   {
+    "n": 50,
+    "text": "While various exemplary embodiments of the disclosed system and method have been described above, it should be understood that they have been presented for purposes of example only, not limitations. It is not exhaustive and does not limit the disclosure to the precise form disclosed. Modifications and variations are possible in light of the above teachings or may be acquired from practicing of the disclosure, without departing from the breadth or scope."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. An unauthorized communication detection reference deciding method used in unauthorized communication detection in an onboard network system including a network and one or more electronic control units connected to the network, that is executed by an information processing system including a memory, the reference message deciding method comprising:\na communication pattern identifying step of identifying, from information relating to an attack message on the onboard network system, a communication pattern indicating features of the attack message;\na communication pattern determining step of determining whether or not a message sent out onto the network matches a communication pattern identified in the communication pattern identifying step; and\na reference message deciding step of deciding a reference message used as a reference in determining whether or not the message sent out onto the network is an attack message, using determination results of the communication pattern determining step.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An unauthorized communication detection reference deciding method used in unauthorized communication detection in an onboard network system including a network and one or more electronic control units connected to the network, that is executed by an information processing system including a memory, the reference message deciding method comprising",
+     "start": 3,
+     "end": 351,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a communication pattern identifying step of identifying, from information relating to an attack message on the onboard network system, a communication pattern indicating features of the attack message",
+     "start": 353,
+     "end": 553,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a communication pattern determining step of determining whether or not a message sent out onto the network matches a communication pattern identified in the communication pattern identifying step",
+     "start": 555,
+     "end": 750,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a reference message deciding step of deciding a reference message used as a reference in determining whether or not the message sent out onto the network is an attack message, using determination results of the communication pattern determining step",
+     "start": 756,
+     "end": 1005,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       21,
+       22
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [
+       27,
+       31,
+       32
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       31
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       30
+      ],
+      "quotes": [],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. An unauthorized communication detection reference deciding method used in unauthorized communication detection in an onboard network system including a network and one or more electronic control units connected to the network, that is executed by an information processing system including a memory, the reference message deciding method comprising:\na communication pattern identifying step of identifying, from information relating to an attack message on the onboard network system, a communication pattern indicating features of the attack message;\na communication pattern determining step of determining whether or not a candidate reference message matches a communication pattern identified in the communication pattern identifying step; and\na reference message deciding step of deciding a reference message used as a reference in determining whether or not a message sent out onto the network is an attack message,\nusing determination results of the communication pattern determining step.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An unauthorized communication detection reference deciding method used in unauthorized communication detection in an onboard network system including a network and one or more electronic control units connected to the network, that is executed by an information processing system including a memory, the reference message deciding method comprising",
+     "start": 3,
+     "end": 351,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a communication pattern identifying step of identifying, from information relating to an attack message on the onboard network system, a communication pattern indicating features of the attack message",
+     "start": 353,
+     "end": 553,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a communication pattern determining step of determining whether or not a candidate reference message matches a communication pattern identified in the communication pattern identifying step",
+     "start": 555,
+     "end": 744,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a reference message deciding step of deciding a reference message used as a reference in determining whether or not a message sent out onto the network is an attack message",
+     "start": 750,
+     "end": 922,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "using determination results of the communication pattern determining step",
+     "start": 924,
+     "end": 997,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[b]": {
+     "status": "changed",
+     "added_words": [
+      "candidate",
+      "reference"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[b]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       21,
+       22
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[a]": {
+      "paragraphs": [
+       27,
+       31,
+       32
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     },
+     "1[c]": {
+      "paragraphs": [
+       30
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[c]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP18781212",
+   "claim": "rejected",
+   "reference": "US20150113638A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0710182,
+    "latency_ms": 19757,
+    "input_tokens": 12132,
+    "output_tokens": 2533,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[c] is not fully disclosed: D1 never decides a reference message using the results of the pattern-matching determination.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 5,
+       "quote": "We provide a method for detecting threats or attacks on an automobile network, the automobile network connected to a plurality of electronic components and an attack monitoring unit including a processor, the method including:",
+       "start": 0,
+       "end": 226
+      },
+      {
+       "paragraph": 24,
+       "quote": "As shown in FIG. 2, the attack monitoring unit 118 includes a processor 202 and a memory 204.",
+       "start": 0,
+       "end": 93
+      }
+     ],
+     "analysis": "D1 describes a method for detecting attacks on an automobile CAN network, whose ECUs are the electronic components, and the method is run by a unit with a processor and memory. This is the same kind of unauthorized-communication detection method in an onboard network.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "In an exemplary embodiment, a set of rules can be built-in or loaded onto the attack monitoring device 118 which would detect attacks based on a particular pattern in the CAN traffic along with the environmental conditions at that time.",
+       "start": 264,
+       "end": 500
+      },
+      {
+       "paragraph": 36,
+       "quote": "The banned IDs can be CAN IDs that are never observed, CAN IDs that have previously been identified as malicious, abnormal, etc.",
+       "start": 228,
+       "end": 356
+      }
+     ],
+     "analysis": "D1 derives attack patterns, such as CAN IDs previously identified as malicious, from known attack information, and these patterns indicate features of attack messages. This corresponds to identifying a communication pattern from information relating to an attack message.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "The attack monitoring unit 118 can then compare the received CAN messages 402 and 404 with the stored CAN IDs 406, 408, and 410 to determine if there is a match between one of the CAN IDs of the received messages and the stored CAN IDs.",
+       "start": 656,
+       "end": 892
+      }
+     ],
+     "analysis": "Messages on the CAN bus are compared with the stored threat patterns (CAN IDs) to determine whether there is a match. This is determining whether a message sent onto the network matches the identified pattern.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 38,
+       "quote": "If it is determined that the message is not malicious, in step 318, the transmission frequency of the CAN message on the CAN BUS 102 is compared with a frequency threshold that is stored and predetermined.",
+       "start": 309,
+       "end": 514
+      },
+      {
+       "paragraph": 28,
+       "quote": "In step 510, messages transmitted on the CAN BUS 102 are compared to the constructed model of normal traffic.",
+       "start": 814,
+       "end": 923
+      }
+     ],
+     "analysis": "D1 uses stored references (banned IDs, a baseline model of normal traffic, a frequency threshold) to decide whether a message is an attack, and the pattern-match result routes a message to further checks. However, D1 does not decide a reference message from the pattern-matching results. The banned IDs and baseline are established beforehand, independent of the match outcome.",
+     "missing": "Deciding a reference message using the results of the pattern-matching determination"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP18781212",
+   "claim": "granted",
+   "reference": "US20150113638A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0753692,
+    "latency_ms": 21432,
+    "input_tokens": 12176,
+    "output_tokens": 2938,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1's attack monitoring unit stores banned CAN IDs identified as malicious and compares bus messages against them, but D1 does not use pattern-match results on a candidate reference message to decide the reference, so elements 1[b] and 1[d] are not disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 5,
+       "quote": "We provide a method for detecting threats or attacks on an automobile network, the automobile network connected to a plurality of electronic components and an attack monitoring unit including a processor, the method including:",
+       "start": 0,
+       "end": 226
+      },
+      {
+       "paragraph": 24,
+       "quote": "As shown in FIG. 2, the attack monitoring unit 118 includes a processor 202 and a memory 204.",
+       "start": 0,
+       "end": 93
+      }
+     ],
+     "analysis": "D1 describes a method for detecting attacks on an automobile CAN network with connected ECUs, run by a unit that has a processor and a memory. That is the same kind of onboard-network unauthorized-communication detection method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "For example, the memory stores at least one CAN ID (for example CAN IDs 406, 408, and 410) that is a CAN ID associated with a threat.",
+       "start": 522,
+       "end": 655
+      },
+      {
+       "paragraph": 36,
+       "quote": "The banned IDs can be CAN IDs that are never observed, CAN IDs that have previously been identified as malicious, abnormal, etc.",
+       "start": 228,
+       "end": 356
+      }
+     ],
+     "analysis": "CAN IDs previously identified as malicious are patterns that characterize attack messages. This reads on identifying a communication pattern indicating features of the attack message.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "The attack monitoring unit 118 can then compare the received CAN messages 402 and 404 with the stored CAN IDs 406, 408, and 410 to determine if there is a match between one of the CAN IDs of the received messages and the stored CAN IDs.",
+       "start": 656,
+       "end": 892
+      }
+     ],
+     "analysis": "D1 determines whether a message matches a stored attack pattern. The message tested is a received bus message, not a candidate reference message, so reading it as a candidate reference requires an assumption D1 does not state.",
+     "missing": "Matching of a candidate reference message against the identified attack pattern"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "In step 300, one or more banned CAN IDs are determined or provided.",
+       "start": 96,
+       "end": 163
+      },
+      {
+       "paragraph": 37,
+       "quote": "In the banned ID filtering mode, messages that are transmitted on the CAN BUS 102 are compared with the banned IDs that are stored in the memory.",
+       "start": 112,
+       "end": 257
+      }
+     ],
+     "analysis": "The banned CAN IDs are determined and stored as the reference against which bus messages are compared to decide whether they are attack messages. This reads on deciding a reference message used in determining whether a message is an attack message.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "In step 306, a baseline of vehicle message behavior on the CAN BUS 102 is determined, and a model of the vehicle message behavior is constructed based on the message learning process.",
+       "start": 778,
+       "end": 961
+      }
+     ],
+     "analysis": "D1 builds the banned list and the baseline from prior identification and from a learning process. Nothing describes using the result of matching a candidate against an attack pattern to decide the reference.",
+     "missing": "Deciding the reference message using the pattern-match determination results"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP18781212",
+   "claim": "granted",
+   "reference": "US20150113638A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0753692,
+    "latency_ms": 21432,
+    "input_tokens": 12176,
+    "output_tokens": 2938,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[b]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 5,
+       "quote": "We provide a method for detecting threats or attacks on an automobile network, the automobile network connected to a plurality of electronic components and an attack monitoring unit including a processor, the method including:",
+       "start": 0,
+       "end": 226
+      },
+      {
+       "paragraph": 24,
+       "quote": "As shown in FIG. 2, the attack monitoring unit 118 includes a processor 202 and a memory 204.",
+       "start": 0,
+       "end": 93
+      }
+     ],
+     "analysis": "D1 describes a method for detecting attacks on an automobile CAN network with connected ECUs, run by a unit that has a processor and a memory. That is the same kind of onboard-network unauthorized-communication detection method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "For example, the memory stores at least one CAN ID (for example CAN IDs 406, 408, and 410) that is a CAN ID associated with a threat.",
+       "start": 522,
+       "end": 655
+      },
+      {
+       "paragraph": 36,
+       "quote": "The banned IDs can be CAN IDs that are never observed, CAN IDs that have previously been identified as malicious, abnormal, etc.",
+       "start": 228,
+       "end": 356
+      }
+     ],
+     "analysis": "CAN IDs previously identified as malicious are patterns that characterize attack messages. This reads on identifying a communication pattern indicating features of the attack message.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "FIG. 5 shows an exemplary method that can include dynamic pattern matching.",
+       "start": 0,
+       "end": 75
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "In step 300, one or more banned CAN IDs are determined or provided.",
+       "start": 96,
+       "end": 163
+      },
+      {
+       "paragraph": 37,
+       "quote": "In the banned ID filtering mode, messages that are transmitted on the CAN BUS 102 are compared with the banned IDs that are stored in the memory.",
+       "start": 112,
+       "end": 257
+      }
+     ],
+     "analysis": "The banned CAN IDs are determined and stored as the reference against which bus messages are compared to decide whether they are attack messages. This reads on deciding a reference message used in determining whether a message is an attack message.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "In step 306, a baseline of vehicle message behavior on the CAN BUS 102 is determined, and a model of the vehicle message behavior is constructed based on the message learning process.",
+       "start": 778,
+       "end": 961
+      }
+     ],
+     "analysis": "D1 builds the banned list and the baseline from prior identification and from a learning process. Nothing describes using the result of matching a candidate against an attack pattern to decide the reference.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      226
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      93
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an exemplary embodiment, a set of rules can be built-in or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      264,
+      500
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      228,
+      356
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The attack monitoring unit 118 can then compare the received CAN messages...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      656,
+      892
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If it is determined that the message is not malicious, in step...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      309,
+      514
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 510, messages transmitted on the CAN BUS 102 are compared...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      814,
+      923
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an exemplary embodiment, a set of rules can be built-in or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The attack monitoring unit 118 can then compare the received CAN messages...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If it is determined that the message is not malicious, in step...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 510, messages transmitted on the CAN BUS 102 are compared...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      226
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      93
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an exemplary embodiment, a set of rules can be built-in or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      264,
+      500
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      228,
+      356
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The attack monitoring unit 118 can then compare the received CAN messages...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      656,
+      892
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If it is determined that the message is not malicious, in step...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      309,
+      514
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 510, messages transmitted on the CAN BUS 102 are compared...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      814,
+      923
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile network, the automob",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "Method used in unauthorized communication detection in an onboard network system including a network and one or more ECUs connected to the network",
+       "found": true,
+       "quote": "A method for detecting threats or attacks on an automobile network, the automobile network connected to a plurality of electronic components",
+       "grounded": true
+      },
+      {
+       "part": "Executed by an information processing system including a memory",
+       "found": true,
+       "quote": "the attack monitoring unit 118 includes a processor 202 and a memory 204",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an exemplary embodiment, a set of rules can be built-in or loaded onto the attack monit",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "Identifying step: identifying a communication pattern from information relating to an attack message",
+       "found": true,
+       "quote": "CAN IDs that have previously been identified as malicious",
+       "grounded": true
+      },
+      {
+       "part": "The pattern indicates features of the attack message",
+       "found": true,
+       "quote": "detect attacks based on a particular pattern in the CAN traffic along with the environmental conditions at that time",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The attack monitoring unit 118 can then compare the received CAN messages 402 and 404 with",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "Determining whether a message sent onto the network matches a communication pattern",
+       "found": true,
+       "quote": "compare the received CAN messages 402 and 404 with the stored CAN IDs 406, 408, and 410 to determine if there is a match",
+       "grounded": true
+      },
+      {
+       "part": "The pattern is one identified in the identifying step",
+       "found": true,
+       "quote": "CAN ID: 231 being previously registered and identified as being associated with an abnormal or malicious message",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If it is determined that the message is not malicious, in step 318, the transmission frequ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Deciding the reference message using the pattern-match determination results",
+     "parts": [
+      {
+       "part": "Deciding a reference message used as a reference in determining whether a message on the network is an attack message",
+       "found": true,
+       "quote": "constructs a model of normal traffic based on the read messages",
+       "grounded": true
+      },
+      {
+       "part": "The deciding uses the determination results of the pattern matching step",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      226
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      93
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the memory stores at least one CAN ID (for example...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      522,
+      655
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      228,
+      356
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The attack monitoring unit 118 can then compare the received CAN messages...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      656,
+      892
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 300, one or more banned CAN IDs are determined or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      96,
+      163
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the banned ID filtering mode, messages that are transmitted on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      112,
+      257
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 306, a baseline of vehicle message behavior on the CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      778,
+      961
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the memory stores at least one CAN ID (for example...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The attack monitoring unit 118 can then compare the received CAN messages...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 300, one or more banned CAN IDs are determined or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the banned ID filtering mode, messages that are transmitted on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 306, a baseline of vehicle message behavior on the CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      226
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      93
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the memory stores at least one CAN ID (for example...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      522,
+      655
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      228,
+      356
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The attack monitoring unit 118 can then compare the received CAN messages...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      656,
+      892
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 300, one or more banned CAN IDs are determined or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      96,
+      163
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the banned ID filtering mode, messages that are transmitted on the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      112,
+      257
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 306, a baseline of vehicle message behavior on the CAN...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      778,
+      961
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 1,
+     "not_disclosed": 1
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose reference message deciding method; the cited paragraphs describe only monitoring and threat determination, with no deciding of a reference.",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile network, the automob",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "reference message deciding method; the cited paragraphs describe only monitoring and threat determination, with no deciding of a reference",
+     "parts": [
+      {
+       "part": "method used in unauthorized communication detection (attack detection)",
+       "found": true,
+       "quote": "a method for detecting threats or attacks on an automobile network",
+       "grounded": true
+      },
+      {
+       "part": "onboard network system with a network and one or more ECUs connected to it",
+       "found": true,
+       "quote": "the automobile network connected to a plurality of electronic components",
+       "grounded": true
+      },
+      {
+       "part": "executed by an information processing system including a memory",
+       "found": true,
+       "quote": "the attack monitoring unit 118 includes a processor 202 and a memory 204",
+       "grounded": true
+      },
+      {
+       "part": "method is a reference (message) deciding method",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the memory stores at least one CAN ID (for example CAN IDs 406, 408, and 410)",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "identifying, from information relating to an attack message, a communication pattern",
+       "found": true,
+       "quote": "a list of known malicious CAN IDs can be obtained",
+       "grounded": true
+      },
+      {
+       "part": "the communication pattern indicates features of the attack message",
+       "found": true,
+       "quote": "CAN IDs that have previously been identified as malicious, abnormal",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The attack monitoring unit 118 can then compare the received CAN messages 402 and 404 with",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "candidate reference message; D1 matches received bus messages, not candidates for use as a reference",
+     "parts": [
+      {
+       "part": "determining whether a message matches an identified communication pattern",
+       "found": true,
+       "quote": "compare the received CAN messages 402 and 404 with the stored CAN IDs 406, 408, and 410 to determine if there is a match",
+       "grounded": true
+      },
+      {
+       "part": "the message being checked is a candidate reference message",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 300, one or more banned CAN IDs are determined or provided.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "deciding a reference message/data used as a reference",
+       "found": true,
+       "quote": "a baseline of vehicle message behavior on the CAN BUS 102 is determined, and a model of the vehicle message behavior is constructed",
+       "grounded": true
+      },
+      {
+       "part": "reference is used in determining whether a message sent onto the network is an attack",
+       "found": true,
+       "quote": "messages that are transmitted on the CAN BUS 102 are compared with the banned IDs that are stored in the memory",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 306, a baseline of vehicle message behavior on the CAN BUS 102 is determined, and ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "use of pattern-match determination results to decide the reference",
+     "parts": [
+      {
+       "part": "deciding the reference using the results of the communication pattern determining step",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      226
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      93
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the memory stores at least one CAN ID (for example...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      522,
+      655
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      228,
+      356
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 5 shows an exemplary method that can include dynamic pattern matching.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      75
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 300, one or more banned CAN IDs are determined or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      96,
+      163
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the banned ID filtering mode, messages that are transmitted on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      112,
+      257
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 306, a baseline of vehicle message behavior on the CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      778,
+      961
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the memory stores at least one CAN ID (for example...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 5 shows an exemplary method that can include dynamic pattern matching.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 300, one or more banned CAN IDs are determined or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the banned ID filtering mode, messages that are transmitted on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 306, a baseline of vehicle message behavior on the CAN...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      226
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As shown in FIG. 2, the attack monitoring unit 118 includes a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      93
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the memory stores at least one CAN ID (for example...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      522,
+      655
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The banned IDs can be CAN IDs that are never observed, CAN...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      228,
+      356
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 5 shows an exemplary method that can include dynamic pattern matching.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      75
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 300, one or more banned CAN IDs are determined or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      96,
+      163
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the banned ID filtering mode, messages that are transmitted on the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      112,
+      257
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 306, a baseline of vehicle message behavior on the CAN...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      778,
+      961
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose deciding a reference message (the cited paragraphs describe only threat monitoring and detection).",
+    "evidence": "We provide a method for detecting threats or attacks on an automobile network, the automob",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "deciding a reference message (the cited paragraphs describe only threat monitoring and detection)",
+     "parts": [
+      {
+       "part": "method used in unauthorized communication detection",
+       "found": true,
+       "quote": "a method for detecting threats or attacks on an automobile network",
+       "grounded": true
+      },
+      {
+       "part": "onboard network system with a network and one or more ECUs connected to it",
+       "found": true,
+       "quote": "the automobile network connected to a plurality of electronic components",
+       "grounded": true
+      },
+      {
+       "part": "executed by an information processing system including a memory",
+       "found": true,
+       "quote": "the attack monitoring unit 118 includes a processor 202 and a memory 204",
+       "grounded": true
+      },
+      {
+       "part": "the method is a reference (message) deciding method",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the memory stores at least one CAN ID (for example CAN IDs 406, 408, and 410)",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "identifying a communication pattern from information relating to an attack message",
+       "found": true,
+       "quote": "CAN IDs that have previously been identified as malicious, abnormal, etc.",
+       "grounded": true
+      },
+      {
+       "part": "the pattern indicates features of the attack message",
+       "found": true,
+       "quote": "the memory stores at least one CAN ID (for example CAN IDs 406, 408, and 410) that is a CAN ID associated with a threat",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose matching a candidate reference message against the identified attack pattern (the cited paragraph only compares transmitted messages with a normal-traffic model).",
+    "evidence": "FIG. 5 shows an exemplary method that can include dynamic pattern matching.",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "matching a candidate reference message against the identified attack pattern (the cited paragraph only compares transmitted messages with a normal-traffic model)",
+     "parts": [
+      {
+       "part": "determining whether a candidate reference message matches a communication pattern",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "the pattern is the one identified in the pattern identifying step",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 300, one or more banned CAN IDs are determined or provided.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "deciding a reference message",
+       "found": true,
+       "quote": "the baseline and the model are stored, for example in the memory 204 or another memory.",
+       "grounded": true
+      },
+      {
+       "part": "the reference is used in determining whether a message sent onto the network is an attack message",
+       "found": true,
+       "quote": "messages that are transmitted on the CAN BUS 102 are compared with the banned IDs that are stored in the memory.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose use of pattern-determination results in deciding the reference message.",
+    "evidence": "In step 306, a baseline of vehicle message behavior on the CAN BUS 102 is determined, and ",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "use of pattern-determination results in deciding the reference message",
+     "parts": [
+      {
+       "part": "using the determination results of the communication pattern determining step",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "not_disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "suggested",
+    "1[c]": "disclosed",
+    "1[d]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "not_disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

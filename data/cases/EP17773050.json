@@ -1,0 +1,4116 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP17773050",
+ "title": "CONFIGURATION INFORMATION PUSH METHOD AND DEVICE",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20150358217A1",
+  "cited_as": "US 2015/358217 A1",
+  "title": "Web Polling Method, Device and System",
+  "url": "https://patents.google.com/patent/US20150358217A1/en"
+ },
+ "document": {
+  "pub": "US20150358217A1",
+  "title": "Web Polling Method, Device and System",
+  "source_url": "https://patents.google.com/patent/US20150358217A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present invention relates to the field of communication, and in particular, to a web polling method, device and system."
+   },
+   {
+    "n": 2,
+    "text": "Web polling means that in the Internet, a client periodically accesses a service terminal through an HTTP (Hypertext Transfer Protocol) way to obtain new data."
+   },
+   {
+    "n": 3,
+    "text": "Since HTTP is stateless in essence, interaction between the client and the service terminal must be performed in a request/response mode. The commonest architecture of current websites is that a front end uses a web server such as Nginx and a rear end uses a DB (DataBase) server such as MySQL. When the user initiates a user file request, the Nginx server accesses the MySQL server, obtains corresponding data and presents them to the user."
+   },
+   {
+    "n": 4,
+    "text": "FIG. 1 shows a flow chart of conventional web polling according to the existing art. Referring to FIG. 1, to obtain the newest data, the client constantly queries (requests) to the server at a certain time interval. At the service terminal, the Nginx server transfers the request to the MySQL server, the MySQL server returns a response, and then the Nginx server returns the response to the client."
+   },
+   {
+    "n": 5,
+    "text": "In the web polling, the client usually intends to quicken the polling frequency to obtain the newest data as quickly as possible, i.e., the time interval between requests will be shortened. However, at the service terminal, the Nginx server and the MySQL server usually belong to different physical servers. When the client quickens the frequency of polling the Nginx server, the Nginx server also quickens the frequency of polling the MySQL server. Since the anti-pressure capability of the MySQL server is usually not as good as the Nginx server, the MySQL server will exhibit high load and thereby causes a shortcoming to the overall performance of the system."
+   },
+   {
+    "n": 6,
+    "text": "Noticeably, the Nginx server and the MySQL server are only used here for exemplary illustration. The servers used in the implementation procedure are not limited to the Nginx server and the MySQL server."
+   },
+   {
+    "n": 7,
+    "text": "In view of the above problems, the present invention is proposed to provide a web polling method, device and system, which can overcome the above problem or at least partially solve the above problem."
+   },
+   {
+    "n": 8,
+    "text": "According to an aspect of the present invention, there is provided a web polling system, comprising at least one client, a web server, and a database server, wherein"
+   },
+   {
+    "n": 9,
+    "text": "the client is configured to transmit a Web polling request;"
+   },
+   {
+    "n": 10,
+    "text": "the database server is configured to push data increased locally to the web server in real time; and"
+   },
+   {
+    "n": 11,
+    "text": "the web server is configured to store the data pushed by the database server, to query in the data stored by the web server itself upon receiving the Web polling request sent by the client, and to return the found data to the client."
+   },
+   {
+    "n": 12,
+    "text": "Optionally, the database server is further configured to:"
+   },
+   {
+    "n": 13,
+    "text": "add an identification ID field for data stored locally as a primary key;"
+   },
+   {
+    "n": 14,
+    "text": "when the ID fields stored locally increase, push the increased ID fields and corresponding data to the web server."
+   },
+   {
+    "n": 15,
+    "text": "Optionally, the web server is further configured to store the data pushed by the database server in a local shared memory."
+   },
+   {
+    "n": 16,
+    "text": "Optionally, the web server is further configured to:"
+   },
+   {
+    "n": 17,
+    "text": "compare ID fields received by the client with ID fields stored locally, and judge whether the ID fields stored locally increase;"
+   },
+   {
+    "n": 18,
+    "text": "if a judgment result is yes, return data corresponding to the increased ID fields to the client;"
+   },
+   {
+    "n": 19,
+    "text": "if the judgment result is no, return to the comparison operation."
+   },
+   {
+    "n": 20,
+    "text": "Optionally, the web server is further configured to:"
+   },
+   {
+    "n": 21,
+    "text": "keep time for connection of the client with the web server itself;"
+   },
+   {
+    "n": 22,
+    "text": "if the kept time period exceeds a preset time period, disconnect the connection with the client."
+   },
+   {
+    "n": 23,
+    "text": "According to another aspect of the present invention, there is provided a database server, comprising:"
+   },
+   {
+    "n": 24,
+    "text": "an obtaining module configured to obtain data increased locally in real time;"
+   },
+   {
+    "n": 25,
+    "text": "a pushing module configured to push the data obtained in real time to a web server."
+   },
+   {
+    "n": 26,
+    "text": "Optionally, the pushing module is further configured to:"
+   },
+   {
+    "n": 27,
+    "text": "add an identification ID field for data stored locally as a primary key;"
+   },
+   {
+    "n": 28,
+    "text": "when the ID fields stored locally increase, push the increased ID fields and corresponding data to the web server."
+   },
+   {
+    "n": 29,
+    "text": "According to a further aspect of the present invention, there is provided a web server, comprising:"
+   },
+   {
+    "n": 30,
+    "text": "a storage module configured to store data pushed by the database server;"
+   },
+   {
+    "n": 31,
+    "text": "a receiving module configured to receive a web polling request sent by the client;"
+   },
+   {
+    "n": 32,
+    "text": "a query module configured to query in the data stored by the storage module and return the found data to the client."
+   },
+   {
+    "n": 33,
+    "text": "Optionally, the storage module is further configured to store the data pushed by the database server in a local shared memory."
+   },
+   {
+    "n": 34,
+    "text": "Optionally, the query module is further configured to:"
+   },
+   {
+    "n": 35,
+    "text": "compare ID fields received by the client with ID fields locally stored by the web server, and judge whether the locally-stored ID fields increase;"
+   },
+   {
+    "n": 36,
+    "text": "if a judgment result is yes, return data corresponding to the increased ID fields to the client;"
+   },
+   {
+    "n": 37,
+    "text": "if the judgment result is no, return to the comparison operation."
+   },
+   {
+    "n": 38,
+    "text": "According to a further aspect of the present invention, there is provided a web polling method, comprising:"
+   },
+   {
+    "n": 39,
+    "text": "receiving a web polling request sent by the client;"
+   },
+   {
+    "n": 40,
+    "text": "querying in the data stored by the web server according to the web polling request and returning the found data to the client;"
+   },
+   {
+    "n": 41,
+    "text": "wherein the database server pushes data increased in itself to the web server in real time, and stores the increased data in the web server."
+   },
+   {
+    "n": 42,
+    "text": "Optionally, the step of the database server pushing the data increased in itself to the web server in real time comprises:"
+   },
+   {
+    "n": 43,
+    "text": "the database server adds an identification ID field for data stored by itself as a primary key;"
+   },
+   {
+    "n": 44,
+    "text": "when the ID fields stored by the database server increase, the database server pushes the increased ID fields and corresponding data to the web server."
+   },
+   {
+    "n": 45,
+    "text": "Optionally, the method further comprises the web server storing the data pushed by the database server in a local shared memory."
+   },
+   {
+    "n": 46,
+    "text": "Optionally, the querying in the data stored by the web server and returning the found data to the client, comprising:"
+   },
+   {
+    "n": 47,
+    "text": "comparing ID fields received by the client with ID fields stored by the web server, and judging whether the ID fields stored by the web server increase;"
+   },
+   {
+    "n": 48,
+    "text": "if a judgment result is yes, return data corresponding to the increased ID fields to the client;"
+   },
+   {
+    "n": 49,
+    "text": "if the judgment result is no, return to the comparison operation."
+   },
+   {
+    "n": 50,
+    "text": "Optionally, the method further comprises:"
+   },
+   {
+    "n": 51,
+    "text": "keeping time for connection of the web server with the client;"
+   },
+   {
+    "n": 52,
+    "text": "if the kept time period exceeds a preset time period, disconnecting the connection of the web server with the client."
+   },
+   {
+    "n": 53,
+    "text": "In the embodiment of the present invention, the current Web polling manner is changed, a foreground server no longer turns to the background server for polling to obtain data, and instead, the database server as the background server pushes data to the web server as the foreground server in real time. When the client needs to query for data, the web server only needs to poll in the data stored by itself and does not need to turn to the background server for polling, which substantially reduces the cost. Even if the polling frequency is quickened, overload will not be caused to the background server, thus the hardware shortcoming is solved, requirements for the background server are lowered, and hardware cost is saved. In addition, with the polling cost being lowered, the polling frequency can be quickened, so the client can obtain relevant data by quicker polling so as to achieve a quasi-real-time effect, thus improving the client's experience."
+   },
+   {
+    "n": 54,
+    "text": "The above description only generalizes technical solutions of the present invention. The present invention may be implemented according to the content of the description in order to make technical means of the present invention more apparent. Specific embodiments of the present invention are exemplified to make the above and other objects, features and advantages of the present invention more apparent."
+   },
+   {
+    "n": 64,
+    "text": "The algorithm and display provided herein are not intrinsically related to any specific computer, virtual system or other devices. Various general systems may also be used together with a teaching based on this. According to the above depictions, structures required for constructing such type of systems are obvious. Besides, the present application is not with respect to any specific programming language. It shall be understood that various programming languages may be used to implement the content of the present invention described here, and the above depictions for specific language are intended to reveal preferred embodiments of the present invention."
+   },
+   {
+    "n": 65,
+    "text": "As known from the depictions in the existing art, the biggest drawback of the conventional web polling lies in that it will cause abrupt increase of the load of the rear-end database server. To solve this technical problem, an embodiment of the present invention provides a new web polling system. FIG. 2 illustrates a schematic structural diagram of a web polling system according to an embodiment of the present invention. Referring to FIG. 2, the web polling system at least comprises a client 210, a web server 220 (as a front-end server of a service terminal) and a database server 230 (as a rear-end server of the service terminal). Now specific depictions will be presented with respect to components of the Web polling system and the function of each component."
+   },
+   {
+    "n": 66,
+    "text": "First, the client 210 is introduced. In the system, the client 210 is configured to send a Web polling request. The number of the clients 210 can be determined according actual situations. In the polling state, usually, there is at least one client 210, or for example, there can be two, three, four or more. In FIG. 2, the number of clients 210 is three, which is only used to illustrate that the number of clients is at least one and not to limit the actual number of the clients."
+   },
+   {
+    "n": 67,
+    "text": "Secondly, the database server 220 is introduced. Referring to FIG. 2, the database server 220 is coupled to the web server 230. The database server 220 serves as a background server and is configured to push data added locally to the web server 230 in real time to ensure that the data in the web server 230 is the newest, thus achieving real-time updating of the data to provide the newest data to the user, and improving the user's feeding and experience."
+   },
+   {
+    "n": 68,
+    "text": "Then, the web server 230 is introduced. Referring to FIG. 2, one end of the web server is coupled to the client 210, and the other end of the web server is coupled to the database server 220. As a foreground server of the service terminal, the web server 230 stores the data pushed by the database server 220. Furthermore, upon receiving the Web polling request sent by the client 210, the web server 230 queries in the data stored by the web server 230 itself, and returns the found data to the client 210."
+   },
+   {
+    "n": 69,
+    "text": "In an embodiment of the present invention, the current Web polling manner is changed, the foreground server no longer turns to the background server for polling to obtain data, and instead, the database server as the background server pushes data to the web server as the foreground server in real time. When the client needs to query for data, the web server only needs to poll in the data stored by itself and does not need to turn to the background server for polling, which substantially reduces the cost. Even if the polling frequency is quickened, overload will not be caused to the background server, thus the hardware shortcoming is solved, requirements for the background server are lowered, and hardware cost is saved. In addition, with the polling cost being lowered, the polling frequency can be quickened, so the client can obtain relevant data by quicker polling so as to achieve a quasi-real-time effect, thus improving the client's experience."
+   },
+   {
+    "n": 70,
+    "text": "To ensure real-time performance of data pushing, the database server 220, during the pushing, adds an identification ID field for data stored locally as a primary key. Each data has a corresponding ID field. When the ID fields stored locally increase, the increase of the data stored locally is noticed. At this time, the increased ID fields and corresponding data are pushed to the web server 230. Here, many kinds of ID fields can be employed, for example, set a key for each data and use the key as the ID field. Again for example, ID fields are set for local data in turn in order of natural numbers; if four data are original stored, their ID fields are 0-3 respectively; if the ID field 4 occurs, the data must be a newly-added data. Again for example, ID fields can be set for local data with English letters A-Z, as long as information serving as the ID field can play an identifying role."
+   },
+   {
+    "n": 71,
+    "text": "Furthermore, noticeably, when the database server 220 finds that new data are stored by itself, a trigger in the database server 220 itself or an observer mode in a logical layer code can be used to initiatively notify the web server 230 to facilitate the web server 230 to get prepared for data reception."
+   },
+   {
+    "n": 72,
+    "text": "During storage of data, the web server 230 preferably stores the data pushed by the database server in a local shared memory. Since the shared memory has a character of sharing by a plurality of processes, all processes in the web server 230 can query for or invoke the data stored in the shared content, which improves the data polling efficiency."
+   },
+   {
+    "n": 73,
+    "text": "In an embodiment of the present invention, after the web server 230 receives the Web polling request sent from the client 210, it compares ID fields previously received by the client 210 with ID fields locally stored by the web server 230 currently, and judges whether the ID fields locally stored by the web server 230 increase. If a judgment result is yes, data corresponding to the increased ID fields are returned to the client 210, and if the judgment result is no, return to the comparison operation."
+   },
+   {
+    "n": 74,
+    "text": "During implementation, it is noticeable that after the service terminal sends the increased data to the client 210, the service terminal will disconnect with the client 210 to improve system security. In this example, the web server 230 is connected with the client 210 on behalf of the service terminal, so after the web server 230 sends data to the client 210, the web server 230 disconnects with the client 210."
+   },
+   {
+    "n": 75,
+    "text": "If the web server 230 does not send new data to the client 210, it remains connected with the client 210. However, considering service stability, if long-term connection is always executed, the stability is easily affected. Hence, the web server 230 can keep time for connection of the client 210 with the web server 230 itself, if the kept time period exceeds a predetermined time period, disconnects the connection with the client 210."
+   },
+   {
+    "n": 76,
+    "text": "After the disconnection, the client 210 may initiate a Web polling request again, and the flow goes round and round to ensure real-time obtainment of data."
+   },
+   {
+    "n": 77,
+    "text": "The preceding text introduces the whole Web polling system. Now specific depictions will be presented for the architecture of the database server and the web server therein."
+   },
+   {
+    "n": 78,
+    "text": "Based on the same inventive idea, an embodiment of the present invention further provides a database server 220. The database server 220 can initiatively push the increased data to the web server 230. FIG. 3 illustrates a schematic structural diagram of a database server according to an embodiment of the present invention. Referring to FIG. 3, the database server 220 at least comprises an obtaining module 221 and a pushing module 222, wherein structures and functions of the modules are presented as follows:"
+   },
+   {
+    "n": 79,
+    "text": "An obtaining module 221 configured to obtain data increased locally in real time;"
+   },
+   {
+    "n": 80,
+    "text": "A pushing module 222 coupled to the obtaining module 221 and configured to push the data obtained in real time to the web server."
+   },
+   {
+    "n": 81,
+    "text": "Wherein the pushing module 222 can select the following preferred pushing manner: adding an ID field for the data stored locally as a primary key. Subsequently, since the ID fields have a self-increased capability, only the ID fields need to be monitored. When the ID fields stored locally increase, the increased ID fields and corresponding data are pushed to the web server 230."
+   },
+   {
+    "n": 82,
+    "text": "Based on the same inventive idea, an embodiment of the present invention further provides a web server 230. FIG. 4 illustrates a schematic structural diagram of a web server according to an embodiment of the present invention. Referring to FIG. 4, the web server 230 at least comprises a storage module 231, a receiving module 232 and a query module 233. Specific analysis is hereby performed for functions, structures and connectional relationship of each module."
+   },
+   {
+    "n": 83,
+    "text": "A storage module 231 configured to store data pushed by the database server 220;"
+   },
+   {
+    "n": 84,
+    "text": "A receiving module 232 configured to receive a Web polling request sent by the client 210;"
+   },
+   {
+    "n": 85,
+    "text": "A query module 233 configured to query in the data stored by the storage module 231 and return the found data to the client 210."
+   },
+   {
+    "n": 86,
+    "text": "To facilitate all processes to invoke the newly increased data, preferably, the storage module 231 chooses to store the data pushed by the database server 220 in a local shared memory."
+   },
+   {
+    "n": 87,
+    "text": "In a preferred embodiment, the query module 233 can judge whether the ID fields stored locally increase, by comparing ID fields received by the client 210 with ID fields locally stored by the web server. If the judgment result is yes, the query module 233 return data corresponding to the increased ID fields to the client 210. If the judgment result is no, the query module 233 returns to the comparison operation to continue to compare ID fields received by the client 210 with ID fields locally stored by the web server."
+   },
+   {
+    "n": 88,
+    "text": "Based on the same inventive idea, an embodiment of the present invention further provides a Web polling method. FIG. 5 illustrates a flow chart of a web polling method according to an embodiment of the present invention. Referring to FIG. 5, the Web polling method comprises step S502 to step S506."
+   },
+   {
+    "n": 89,
+    "text": "Step S502: the database server pushing data increased in itself to the web server in real time, and storing the increased data in the web server."
+   },
+   {
+    "n": 90,
+    "text": "Step S504: receiving a Web polling request sent by the client."
+   },
+   {
+    "n": 91,
+    "text": "Step S506: querying in the data stored by the web server according to the Web polling request and returning the found data to the client."
+   },
+   {
+    "n": 92,
+    "text": "In the embodiment of the present invention, the current Web polling manner is changed, a foreground server no longer turns to the background server for polling to obtain data, and instead, the database server as the background server pushes data to the web server as the foreground server in real time. When the client needs to query for data, polling only needs to be done in the data stored by the web server itself, and the web server does not need to turn to the background server for polling, which substantially reduces the cost. Even if the polling frequency is quickened, overload will not be caused to the background server, thus the hardware shortcoming is solved, requirements for the background server are lowered, and hardware cost is saved. In addition, with the polling cost being lowered, the polling frequency can be quickened, so the client can obtain relevant data by quicker polling so as to achieve a quasi-real-time effect, thus improving the client's experience."
+   },
+   {
+    "n": 93,
+    "text": "As mentioned in step S502, the database server pushes the data increased in itself to the web server in real time. To ensure real-time performance of data pushing, an identification ID field is added for data stored locally as a primary key. Each data has a corresponding ID field. When the ID fields stored locally increase, the increase of the data stored locally is noticed. At this time, the increased ID fields and corresponding data are pushed to the web server. Here, many kinds of ID fields can be employed, for example, set a key for each data and use the key as the ID field. Again for example, ID fields are set for local data in turn in order of natural numbers; if four data are original stored, their ID fields are 0-3 respectively; if the ID field 4 occurs, the data must be a newly-added data. Again for example, ID fields can be set for local data with English letters A-Z, as long as information serving as the ID field can play an identifying role."
+   },
+   {
+    "n": 94,
+    "text": "Furthermore, noticeably, when the database server finds that new data are stored by itself, a trigger in the database server itself or an observer mode in a logical layer code can be used to initiatively notify the web server increase of the data stored locally the web server to get prepared for data reception."
+   },
+   {
+    "n": 95,
+    "text": "When data are stored in the web server, the data pushed by the database server are preferably stored in a shared memory of the web server. Since the shared memory has a character of sharing by a plurality of processes, all processes in the web server can query for or invoke the data stored in the shared content, which improves the data polling efficiency."
+   },
+   {
+    "n": 96,
+    "text": "After the web server receives the Web polling request sent from the client, it queries in the data stored by the web server, compares ID fields received by the client with ID fields locally stored by the web server, and judges whether the ID fields locally stored by the web server increase. If the judgment result is yes, data corresponding to the increased ID fields are returned to the client, and if the judgment result is no, return to the comparison operation."
+   },
+   {
+    "n": 97,
+    "text": "During implementation, it is noticeable that after the service terminal sends the increased data to the client, the service terminal will disconnect with the client to improve system security. In this example, the web server is connected with the client on behalf of the service terminal, so after the web server sends data to the client, the web server disconnects with the client."
+   },
+   {
+    "n": 98,
+    "text": "If the web server does not send new data to the client, it remains connected with the client. However, considering service stability, if long-term connection is always executed, the stability is easily affected. Hence, the web server can keep time for connection of the client with the web server itself, if the kept time period exceeds a predetermined time period, disconnects the connection with the client."
+   },
+   {
+    "n": 99,
+    "text": "To more clearly describe the effects achieved by the Web polling method employed by the embodiment of the present invention and form a contrast with the existing art, a specific application environment identical with FIG. 1 is hereby provided for illustration purpose."
+   },
+   {
+    "n": 100,
+    "text": "FIG. 6 illustrates an exemplary diagram of a web polling method according to an embodiment of the present invention. Since the application environment is identical with FIG. 1, it will not be detailed here. Noticeably, the Nginx server and the MySQL server are only used here for exemplary illustration. The servers used in the implementation procedure of the embodiments of the present invention are not limited to the Nginx server and the MySQL server, i.e., not limited to specific types of database servers and web servers."
+   },
+   {
+    "n": 101,
+    "text": "Specifically, in this example, assume that data are stored in the MySQL server, one self-increased ID field is used as a primary key."
+   },
+   {
+    "n": 102,
+    "text": "After the client sends a request, a long-term connection is kept with the service terminal by using a KeepAlive form provided in the HTTP1.1, and meanwhile the newest ID field received by the current user is queried for subsequent use."
+   },
+   {
+    "n": 103,
+    "text": "In the example, the Nginx server does not initiatively query the MySQL server any longer, and instead the MySQL server initiatively pushes the ID field of the new data to the Nginx server. A specific practice is as follows: when new data is stored on the MySQL server, a trigger of the MySQL server itself or an observer mode in a logical layer code can be used to initiatively notify the front-end Nginx server."
+   },
+   {
+    "n": 104,
+    "text": "The front-end Nginx server stores the corresponding new data ID field in the Nginx shared memory so that all Nginx processes can used it. Furthermore, Nginx server polling does not need to poll the remote MySQL server any more, and only needs to poll the local shared memory. Since the overhead for polling the local shared memory is lower, the polling frequency can be quickened so as to achieve a quasi-real-time effect, thus improving the client's experience. Meanwhile, since the requests to the rear-end MySQL server are reduced, hardware cost can be saved."
+   },
+   {
+    "n": 105,
+    "text": "When the client polls the Nginx server, the Nginx server can compare the newest ID received by the user with the newest ID of the system stored in the shared memory. As the ID is self-increased, it is very easy to judge whether the client has a new message (namely, whether there is new data to be sent to the client to update the client's data). Once it is determined that there is a new message, the new message is fed back to the client and the connection is terminated immediately. Subsequently, the client will re-send a Web polling request."
+   },
+   {
+    "n": 106,
+    "text": "On the contrary, if there is not a new message, the service terminal will keep the connection. However, for the sake of service stability, the long-term connection will not last permanently. A length of time is usually set, once the connection time period reaches the preset length of time, the server terminal will initiatively disconnect. Then, the client will re-initiate a Web polling request, and establish a connection, and the flow goes round and round."
+   },
+   {
+    "n": 107,
+    "text": "A crucial technical point lies in that local polling is achieved on the basis of the Nginx shared memory to replace traditional remote polling, thereby substantively improving the client's experience and reducing hardware cost."
+   },
+   {
+    "n": 108,
+    "text": "As can be seen from the above, on the basis of ensuring the method used by the client being compatible with the conventional Web polling solution, embodiments of the present invention effectively lower the load of the rear-end database server, thus making it not be a shortcoming of the overall performance of the system any longer."
+   },
+   {
+    "n": 109,
+    "text": "The following advantageous effects can be achieved by employing the web polling method, device and system provided by the embodiments of the present invention:"
+   },
+   {
+    "n": 110,
+    "text": "In the embodiments of the present invention, the current Web polling manner is changed, a foreground server no longer turns to the background server for polling to obtain data, and instead, the database server as the background server pushes data to the web server as the foreground server in real time. When the client needs to query for data, the web server only needs to poll in the data stored by itself and does not need to turn to the background server for polling, which substantially reduces the cost. Even if the polling frequency is quickened, overload will not be caused to the background server, thus the hardware shortcoming is solved, requirements for the background server are lowered, and hardware cost is saved. In addition, with the polling cost being lowered, the polling frequency can be quickened, so the client can obtain relevant data by quicker polling so as to achieve a quasi-real-time effect. thus improving the client's experience."
+   },
+   {
+    "n": 111,
+    "text": "The description as provided here describes a lot of specific details. However, it is appreciated that embodiments of the present invention may be implemented in the absence of these specific details. Some embodiments do not specify detail known methods, structures and technologies to make the description apparent."
+   },
+   {
+    "n": 112,
+    "text": "Similarly, it should be appreciated that in order to simplify the present disclosure and help understand one or more aspects of the present invention, in the above depictions of exemplary embodiments of the present application, features of the present application are sometimes grouped together to an individual embodiment, figure or depiction thereof. However, the disclosed method should not be interpreted as the following intention: the present application claims more features than the features explicitly recited in each claim. More exactly, as reflected by the following claim set, aspects of the invention are less than all features of an individual embodiment disclosed previously. Therefore, the claim set conforming to a specific implementation mode is thereby explicitly incorporated into this specific implementation mode, wherein each claim itself serves as an individual embodiment of the present application."
+   },
+   {
+    "n": 113,
+    "text": "Those skilled in the art may appreciate that modules in the apparatus in the embodiment may be changed adaptively and they are set in one or more apparatuses different from the present embodiment. Modules or units or assemblies in the embodiment may be combined into one module or unit or assembly, and besides, they may be divided into a plurality of submodules, subunits or subassemblies. Except that at least some of such features and/or processes or units are mutually repellent, all features disclosed in the specification (including the accompanying claims, abstract and figures) and all processes or units of any method or apparatus disclosed in this way may be combined by employing any combination. Unless otherwise stated expressly, each feature disclosed in the specification (including the accompanying claims, abstract and figures) may be replaced with an alternative feature providing identical, equivalent or similar objective."
+   },
+   {
+    "n": 114,
+    "text": "In addition, those skilled in the art can understand that even though some embodiments described here include some features other than other features included in other embodiments, combination of features of different embodiments means being within the scope of the present application and forming different embodiments. For example, in the appended claim set, any one of the claimed embodiments may be used in an arbitrary combination manner."
+   },
+   {
+    "n": 115,
+    "text": "Embodiments regarding parts in the present invention may be implemented in hardware, or implemented by software modules running on one or more processors, or implemented in their combinations. Those skilled in the art should understand that a microprocessor or digital signal processor (DSP) may be used in practice to implement some or all functions of some or all parts of the apparatus according to embodiments of the present invention. The present invention may also be implemented as an apparatus or device program (e.g., computer program and computer program product) for executing part or all of the method described here. Such programs implementing the present invention may be stored in a computer-readable medium, or may be in a form having one or more signals. Such signals can be obtained by downloading from the Internet, or provided on a carrier signal or provided in any other forms."
+   },
+   {
+    "n": 116,
+    "text": "For example, FIG. 7 illustrates a server for implementing the Web polling method of the present invention according to an embodiment of the present invention. The user terminal conventionally comprises a processor 710 and a computer program product or computer-readable medium in the form of a memory 720. The memory 720 may be a flash memory, EEPROM (Electrically Erasable Programmable Read-Only Memory), EPROM, hard disk or ROM-like electronic memory. The memory 720 has a storage space 730 for a program code 731 for executing any step of the above method. For example, the storage space 730 for the program code may comprise program codes 731 respectively for implementing steps of the above method. These program codes may be read from one or more computer program products or written into the one or more computer program products. These computer program products comprise program code carriers such as hard disk, compact disk (CD), memory card or floppy disk. Such computer program products are usually portable or fixed memory units as shown in FIG. 8. The memory unit may have a storage section, a storage space or the like arranged in a similar way to the memory 720 in the user terminal of FIG. 7. The program code may for example be compressed in a suitable form. Usually, the memory unit includes a computer-readable code 731′, namely, a code readable by a processor for example similar to 710. When these codes are run by the server, the server is caused to execute steps of the method described above."
+   },
+   {
+    "n": 117,
+    "text": "Reference herein to “one embodiment”, “an embodiment”, or to “one or more embodiments” means that a particular feature, structure, or characteristic described in connection with the embodiments is included in at least one embodiment of the invention. Further, it is noted that instances of the phrase “in one embodiment” herein are not necessarily all referring to the same embodiment."
+   },
+   {
+    "n": 118,
+    "text": "The description as provided here describes a lot of specific details. However, it is appreciated that embodiments of the present invention may be implemented in the absence of these specific details. Some embodiments do not specify detail known methods, structures and technologies to make the description apparent."
+   },
+   {
+    "n": 119,
+    "text": "It should be noted that the above embodiment illustrate the present invention but are not intended to limit the present invention, and those skilled in the art may design alternative embodiments without departing from the scope of the appended claims. In claims, any reference signs placed in parentheses should not be construed as limiting the claims. The word “comprising” does not exclude the presence of elements or steps not listed in a claim. The word “a” or “an” preceding an element does not exclude the presence of a plurality of such elements. The present invention may be implemented by virtue of hardware including several different elements and by virtue of a properly-programmed computer. In the apparatus claims enumerating several units, several of these units can be embodied by one and the same item of hardware. The usage of the words first, second and third, et cetera, does not indicate any ordering. These words are to be interpreted as names."
+   },
+   {
+    "n": 120,
+    "text": "In addition, it should be noted that the language used in the specification has been principally selected for readability and instructional purposes, and may not have been selected to delineate or circumscribe the inventive subject matter. Therefore, those having ordinary skill in the art appreciate that many modifications and variations without departing from the scope and spirit of the appended claims are obvious. The disclosure of the present invention is intended to be illustrative, but not limiting, of the scope of the invention, which is set forth in the claims."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A configuration information push method, comprising:\nobtaining a polling request sent by a client, wherein the polling request comprises configuration information of configuration items;\ndetermining whether the configuration information of the configuration items in the polling request is respectively consistent with current configuration information of corresponding local configuration items;\nkeeping a short connection to the client within preset polling duration if a determining result is yes; and\npushing, if, in the duration of the short connection, current configuration information of at least one target configuration item in the local configuration items is inconsistent with configuration information of a corresponding configuration item in the polling request, the current configuration information of the target configuration item to the client, so that the client updates a configuration of the target configuration item to the current configuration information.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A configuration information push method, comprising",
+     "start": 3,
+     "end": 54,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "obtaining a polling request sent by a client, wherein the polling request comprises configuration information of configuration items",
+     "start": 56,
+     "end": 188,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining whether the configuration information of the configuration items in the polling request is respectively consistent with current configuration information of corresponding local configuration items",
+     "start": 190,
+     "end": 398,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "keeping a short connection to the client within preset polling duration if a determining result is yes",
+     "start": 400,
+     "end": 502,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "pushing, if, in the duration of the short connection, current configuration information of at least one target configuration item in the local configuration items is inconsistent with configuration information of a corresponding configuration item in the polling request, the current configuration information of the target configuration item to the client, so that the client updates a configuration of the target configuration item to the current configuration information",
+     "start": 508,
+     "end": 982,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       75
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[d]": {
+      "paragraphs": [
+       73,
+       75
+      ],
+      "quotes": [],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A configuration information push method performed by a server, comprising:\nestablishing a short connection with a client;\nobtaining a polling request sent by the client, wherein the polling request comprises configuration information of configuration items;\ndetermining whether the configuration information of the configuration items in the polling request is respectively consistent with current configuration information of corresponding local configuration items;\nif the configuration information of the configuration items in the polling request is respectively consistent with current configuration information of corresponding local configuration items:\nkeeping the short connection to the client within a preset polling duration; and\npushing, if, in the duration of the short connection, current configuration information of a target configuration item in the local configuration items is inconsistent with configuration information of a corresponding configuration item in the polling request, the target configuration item to the client;\nreceiving a configuration information request from the client; and\nsending, from the server to the client, the current configuration information of the target configuration item.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A configuration information push method performed by a server, comprising",
+     "start": 3,
+     "end": 76,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "establishing a short connection with a client",
+     "start": 78,
+     "end": 123,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "obtaining a polling request sent by the client, wherein the polling request comprises configuration information of configuration items",
+     "start": 125,
+     "end": 259,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "determining whether the configuration information of the configuration items in the polling request is respectively consistent with current configuration information of corresponding local configuration items",
+     "start": 261,
+     "end": 469,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "if the configuration information of the configuration items in the polling request is respectively consistent with current configuration information of corresponding local configuration items",
+     "start": 471,
+     "end": 662,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "keeping the short connection to the client within a preset polling duration",
+     "start": 664,
+     "end": 739,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "pushing, if, in the duration of the short connection, current configuration information of a target configuration item in the local configuration items is inconsistent with configuration information of a corresponding configuration item in the polling request, the target configuration item to the client",
+     "start": 745,
+     "end": 1049,
+     "part": "body"
+    },
+    {
+     "id": "1[g]",
+     "label": "g",
+     "text": "receiving a configuration information request from the client",
+     "start": 1051,
+     "end": 1112,
+     "part": "body"
+    },
+    {
+     "id": "1[h]",
+     "label": "h",
+     "text": "sending, from the server to the client, the current configuration information of the target configuration item",
+     "start": 1118,
+     "end": 1228,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "new",
+     "added_words": [
+      "client",
+      "connect",
+      "establish",
+      "short"
+     ]
+    },
+    "1[h]": {
+     "status": "changed",
+     "added_words": [
+      "send",
+      "server"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]",
+     "1[h]"
+    ],
+    "elements": {
+     "1[b]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     },
+     "1[c]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     },
+     "1[d]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     },
+     "1[e]": {
+      "paragraphs": [
+       75
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[c]"
+     },
+     "1[f]": {
+      "paragraphs": [
+       73,
+       75
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[d]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17773050",
+   "claim": "rejected",
+   "reference": "US20150358217A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.075037,
+    "latency_ms": 19744,
+    "input_tokens": 12691,
+    "output_tokens": 2706,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[a] is only suggested: D1 never states that the polling request itself carries the client's configuration information, although the other elements are disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 38,
+       "quote": "there is provided a web polling method, comprising:",
+       "start": 56,
+       "end": 107
+      },
+      {
+       "paragraph": 93,
+       "quote": "the increased ID fields and corresponding data are pushed to the web server.",
+       "start": 392,
+       "end": 468
+      }
+     ],
+     "analysis": "D1 describes a web polling method in which updated data is pushed and returned to clients. That is the same kind of method as a configuration information push method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 39,
+       "quote": "receiving a web polling request sent by the client;",
+       "start": 0,
+       "end": 51
+      },
+      {
+       "paragraph": 96,
+       "quote": "compares ID fields received by the client with ID fields locally stored by the web server",
+       "start": 125,
+       "end": 214
+      }
+     ],
+     "analysis": "D1 receives a polling request from the client and compares the client's ID fields, which can be read as the configuration information of data items. D1 does not clearly say that these ID fields are carried in the request itself.",
+     "missing": "explicit statement that the polling request comprises the client's configuration information (ID fields) of items"
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 105,
+       "quote": "the Nginx server can compare the newest ID received by the user with the newest ID of the system stored in the shared memory.",
+       "start": 40,
+       "end": 165
+      },
+      {
+       "paragraph": 73,
+       "quote": "judges whether the ID fields locally stored by the web server 230 increase.",
+       "start": 254,
+       "end": 329
+      }
+     ],
+     "analysis": "The web server compares the client's ID with the locally stored ID to judge whether they are consistent or whether new data exists. This maps to determining consistency between the request information and the current local information.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 106,
+       "quote": "On the contrary, if there is not a new message, the service terminal will keep the connection.",
+       "start": 0,
+       "end": 94
+      },
+      {
+       "paragraph": 106,
+       "quote": "A length of time is usually set, once the connection time period reaches the preset length of time, the server terminal will initiatively disconnect.",
+       "start": 191,
+       "end": 340
+      }
+     ],
+     "analysis": "When no new data exists (the client's information is consistent with the local information), the server keeps the connection. It disconnects once a preset length of time is reached, which is a time-limited (short) connection within a preset polling duration.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 73,
+       "quote": "If a judgment result is yes, data corresponding to the increased ID fields are returned to the client 210, and if the judgment result is no, return to the comparison operation.",
+       "start": 330,
+       "end": 506
+      },
+      {
+       "paragraph": 105,
+       "quote": "Once it is determined that there is a new message, the new message is fed back to the client and the connection is terminated immediately.",
+       "start": 347,
+       "end": 485
+      }
+     ],
+     "analysis": "While the connection is kept, the server repeats the comparison. When the local data differs because the ID has increased, it returns the new data to the client to update the client's data. This maps to pushing the current information of the inconsistent item.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17773050",
+   "claim": "granted",
+   "reference": "US20150358217A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0861208,
+    "latency_ms": 25040,
+    "input_tokens": 12970,
+    "output_tokens": 3700,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1's web server receives a polling request, compares the client's ID with its locally stored IDs, holds the connection for a preset time, and returns data for any increased ID, so every non-preamble element is disclosed under the broadest reasonable interpretation.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 88,
+       "quote": "Based on the same inventive idea, an embodiment of the present invention further provides a Web polling method.",
+       "start": 0,
+       "end": 111
+      },
+      {
+       "paragraph": 91,
+       "quote": "Step S506: querying in the data stored by the web server according to the Web polling request and returning the found data to the client.",
+       "start": 0,
+       "end": 137
+      }
+     ],
+     "analysis": "D1 describes a server-side polling method in which the web server returns updated data to the client, which is a push of data (configuration information) performed by a server.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 75,
+       "quote": "Hence, the web server 230 can keep time for connection of the client 210 with the web server 230 itself, if the kept time period exceeds a predetermined time period, disconnects the connection with the client 210.",
+       "start": 224,
+       "end": 437
+      },
+      {
+       "paragraph": 74,
+       "quote": "so after the web server 230 sends data to the client 210, the web server 230 disconnects with the client 210.",
+       "start": 305,
+       "end": 414
+      }
+     ],
+     "analysis": "The web server connects to the client and ends that connection after sending data or after a time limit, which is a connection of limited duration, i.e. a short connection under the broadest reading.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 84,
+       "quote": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+       "start": 0,
+       "end": 90
+      },
+      {
+       "paragraph": 105,
+       "quote": "When the client polls the Nginx server, the Nginx server can compare the newest ID received by the user with the newest ID of the system stored in the shared memory.",
+       "start": 0,
+       "end": 165
+      }
+     ],
+     "analysis": "The server receives the client's polling request, and the client's newest ID (the client's held data identifier, read as configuration information of items) is available to the server for comparison.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 96,
+       "quote": "compares ID fields received by the client with ID fields locally stored by the web server, and judges whether the ID fields locally stored by the web server increase.",
+       "start": 125,
+       "end": 291
+      }
+     ],
+     "analysis": "Comparing the client's ID fields with the locally stored ID fields to judge whether they differ is determining whether the client's information is consistent with the current local information.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 106,
+       "quote": "On the contrary, if there is not a new message, the service terminal will keep the connection.",
+       "start": 0,
+       "end": 94
+      },
+      {
+       "paragraph": 73,
+       "quote": "if the judgment result is no, return to the comparison operation.",
+       "start": 441,
+       "end": 506
+      }
+     ],
+     "analysis": "When the comparison finds no increase, meaning the client's IDs match the local ones, the server enters the branch where it keeps the connection and continues comparing.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 106,
+       "quote": "A length of time is usually set, once the connection time period reaches the preset length of time, the server terminal will initiatively disconnect.",
+       "start": 191,
+       "end": 340
+      }
+     ],
+     "analysis": "The connection is held for a preset length of time and then dropped, matching keeping the short connection within a preset polling duration.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 73,
+       "quote": "If a judgment result is yes, data corresponding to the increased ID fields are returned to the client 210, and if the judgment result is no, return to the comparison operation.",
+       "start": 330,
+       "end": 506
+      }
+     ],
+     "analysis": "While the connection is held, the server keeps comparing, and once the local ID has increased (is inconsistent with the client's) it returns the data for the new item to the client.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 84,
+       "quote": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+       "start": 0,
+       "end": 90
+      },
+      {
+       "paragraph": 68,
+       "quote": "Furthermore, upon receiving the Web polling request sent by the client 210, the web server 230 queries in the data stored by the web server 230 itself, and returns the found data to the client 210.",
+       "start": 310,
+       "end": 507
+      }
+     ],
+     "analysis": "The client's web polling request is a request to the server for the current data (configuration information), and the server receives it before returning the data.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 87,
+       "quote": "If the judgment result is yes, the query module 233 return data corresponding to the increased ID fields to the client 210.",
+       "start": 204,
+       "end": 327
+      }
+     ],
+     "analysis": "The server sends the current data for the changed (increased) ID, i.e. the target item, from the server to the client.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17773050",
+   "claim": "granted",
+   "reference": "US20150358217A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0861208,
+    "latency_ms": 25040,
+    "input_tokens": 12970,
+    "output_tokens": 3700,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]",
+     "1[h]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 88,
+       "quote": "Based on the same inventive idea, an embodiment of the present invention further provides a Web polling method.",
+       "start": 0,
+       "end": 111
+      },
+      {
+       "paragraph": 91,
+       "quote": "Step S506: querying in the data stored by the web server according to the Web polling request and returning the found data to the client.",
+       "start": 0,
+       "end": 137
+      }
+     ],
+     "analysis": "D1 describes a server-side polling method in which the web server returns updated data to the client, which is a push of data (configuration information) performed by a server.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 106,
+       "quote": "Then, the client will re-initiate a Web polling request, and establish a connection, and the flow goes round and round.",
+       "start": 341,
+       "end": 460
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 84,
+       "quote": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+       "start": 0,
+       "end": 90
+      },
+      {
+       "paragraph": 105,
+       "quote": "When the client polls the Nginx server, the Nginx server can compare the newest ID received by the user with the newest ID of the system stored in the shared memory.",
+       "start": 0,
+       "end": 165
+      }
+     ],
+     "analysis": "The server receives the client's polling request, and the client's newest ID (the client's held data identifier, read as configuration information of items) is available to the server for comparison.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 96,
+       "quote": "compares ID fields received by the client with ID fields locally stored by the web server, and judges whether the ID fields locally stored by the web server increase.",
+       "start": 125,
+       "end": 291
+      }
+     ],
+     "analysis": "Comparing the client's ID fields with the locally stored ID fields to judge whether they differ is determining whether the client's information is consistent with the current local information.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 106,
+       "quote": "On the contrary, if there is not a new message, the service terminal will keep the connection.",
+       "start": 0,
+       "end": 94
+      },
+      {
+       "paragraph": 73,
+       "quote": "if the judgment result is no, return to the comparison operation.",
+       "start": 441,
+       "end": 506
+      }
+     ],
+     "analysis": "When the comparison finds no increase, meaning the client's IDs match the local ones, the server enters the branch where it keeps the connection and continues comparing.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 106,
+       "quote": "A length of time is usually set, once the connection time period reaches the preset length of time, the server terminal will initiatively disconnect.",
+       "start": 191,
+       "end": 340
+      }
+     ],
+     "analysis": "The connection is held for a preset length of time and then dropped, matching keeping the short connection within a preset polling duration.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 73,
+       "quote": "If a judgment result is yes, data corresponding to the increased ID fields are returned to the client 210, and if the judgment result is no, return to the comparison operation.",
+       "start": 330,
+       "end": 506
+      }
+     ],
+     "analysis": "While the connection is held, the server keeps comparing, and once the local ID has increased (is inconsistent with the client's) it returns the data for the new item to the client.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 84,
+       "quote": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+       "start": 0,
+       "end": 90
+      },
+      {
+       "paragraph": 68,
+       "quote": "Furthermore, upon receiving the Web polling request sent by the client 210, the web server 230 queries in the data stored by the web server 230 itself, and returns the found data to the client 210.",
+       "start": 310,
+       "end": 507
+      }
+     ],
+     "analysis": "The client's web polling request is a request to the server for the current data (configuration information), and the server receives it before returning the data.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 98,
+       "quote": "If the web server does not send new data to the client, it remains connected with the client.",
+       "start": 0,
+       "end": 93
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "there is provided a web polling method, comprising:",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      56,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the increased ID fields and corresponding data are pushed to the web...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      392,
+      468
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "receiving a web polling request sent by the client;",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      51
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      125,
+      214
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Nginx server can compare the newest ID received by the user...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      40,
+      165
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "judges whether the ID fields locally stored by the web server 230...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      254,
+      329
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      94
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      191,
+      340
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      330,
+      506
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Once it is determined that there is a new message, the new...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      347,
+      485
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "there is provided a web polling method, comprising:",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the increased ID fields and corresponding data are pushed to the web...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      93
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "receiving a web polling request sent by the client;",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      39
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      96
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Nginx server can compare the newest ID received by the user...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      105
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "judges whether the ID fields locally stored by the web server 230...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      106
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      106
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Once it is determined that there is a new message, the new...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      105
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "there is provided a web polling method, comprising:",
+    "fix": "",
+    "details": {
+     "anchor": [
+      56,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the increased ID fields and corresponding data are pushed to the web...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      392,
+      468
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "receiving a web polling request sent by the client;",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      51
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      125,
+      214
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Nginx server can compare the newest ID received by the user...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      40,
+      165
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "judges whether the ID fields locally stored by the web server 230...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      254,
+      329
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      94
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      191,
+      340
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      330,
+      506
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Once it is determined that there is a new message, the new...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      347,
+      485
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 4,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 10
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests configuration information (D1 pushes generic data).",
+    "evidence": "there is provided a web polling method, comprising:",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "configuration information (D1 pushes generic data)",
+     "parts": [
+      {
+       "part": "a push method",
+       "found": true,
+       "quote": "the database server pushes the data increased in itself to the web server in real time",
+       "grounded": true
+      },
+      {
+       "part": "the pushed information is configuration information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "receiving a web polling request sent by the client;",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "configuration information / configuration items (D1 has generic data and ID fields)",
+     "parts": [
+      {
+       "part": "obtaining a polling request sent by a client",
+       "found": true,
+       "quote": "After the web server receives the Web polling request sent from the client",
+       "grounded": true
+      },
+      {
+       "part": "the request comprises information on items (ID fields) that the client holds",
+       "found": true,
+       "quote": "compares ID fields received by the client with ID fields locally stored by the web server",
+       "grounded": true
+      },
+      {
+       "part": "the information is configuration information of configuration items",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests configuration information / configuration items (D1 compares IDs of generic data).",
+    "evidence": "the Nginx server can compare the newest ID received by the user with the newest ID of the ",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "configuration information / configuration items (D1 compares IDs of generic data)",
+     "parts": [
+      {
+       "part": "determining whether the information in the polling request is consistent with the current local information",
+       "found": true,
+       "quote": "it compares ID fields previously received by the client 210 with ID fields locally stored by the web server 230 currently",
+       "grounded": true
+      },
+      {
+       "part": "the comparison is made respectively for each item",
+       "found": true,
+       "quote": "compare the newest ID received by the user with the newest ID of the system stored in the shared memory",
+       "grounded": true
+      },
+      {
+       "part": "the compared information is configuration information of local configuration items",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service terminal will keep the connect",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "keeping the connection to the client when the determining result is yes (nothing new, so consistent)",
+       "found": true,
+       "quote": "if there is not a new message, the service terminal will keep the connection",
+       "grounded": true
+      },
+      {
+       "part": "the connection is a short connection limited to a preset duration",
+       "found": true,
+       "quote": "once the connection time period reaches the preset length of time, the server terminal will initiatively disconnect",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests configuration item / configuration information (D1 updates generic data).",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID fields are returned to",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "configuration item / configuration information (D1 updates generic data)",
+     "parts": [
+      {
+       "part": "during the connection, detecting that current local information differs from that in the polling request",
+       "found": true,
+       "quote": "judges whether the ID fields locally stored by the web server 230 increase. If a judgment result is yes",
+       "grounded": true
+      },
+      {
+       "part": "the comparison keeps running while the connection is held",
+       "found": true,
+       "quote": "if the judgment result is no, return to the comparison operation",
+       "grounded": true
+      },
+      {
+       "part": "pushing the current information of the changed item to the client so the client updates",
+       "found": true,
+       "quote": "whether there is new data to be sent to the client to update the client's data",
+       "grounded": true
+      },
+      {
+       "part": "the changed item is a target configuration item with configuration information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 9,
+     "rows": 9
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Based on the same inventive idea, an embodiment of the present invention...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      111
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Step S506: querying in the data stored by the web server according...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      137
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Hence, the web server 230 can keep time for connection of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      224,
+      437
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "so after the web server 230 sends data to the client 210,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      305,
+      414
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      90
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the client polls the Nginx server, the Nginx server can compare...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      165
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      125,
+      291
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      94
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if the judgment result is no, return to the comparison operation.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      441,
+      506
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      191,
+      340
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      330,
+      506
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      90
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Furthermore, upon receiving the Web polling request sent by the client 210,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      310,
+      507
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the judgment result is yes, the query module 233 return data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      204,
+      327
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Based on the same inventive idea, an embodiment of the present invention...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      88
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Step S506: querying in the data stored by the web server according...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      91
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Hence, the web server 230 can keep time for connection of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      75
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "so after the web server 230 sends data to the client 210,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      74
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      84
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the client polls the Nginx server, the Nginx server can compare...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      105
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      96
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      106
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if the judgment result is no, return to the comparison operation.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      106
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      84
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Furthermore, upon receiving the Web polling request sent by the client 210,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      68
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the judgment result is yes, the query module 233 return data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Based on the same inventive idea, an embodiment of the present invention...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      111
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Step S506: querying in the data stored by the web server according...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      137
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Hence, the web server 230 can keep time for connection of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      224,
+      437
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "so after the web server 230 sends data to the client 210,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      305,
+      414
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      90
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the client polls the Nginx server, the Nginx server can compare...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      165
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      125,
+      291
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      94
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if the judgment result is no, return to the comparison operation.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      441,
+      506
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      191,
+      340
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      330,
+      506
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      90
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Furthermore, upon receiving the Web polling request sent by the client 210,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      310,
+      507
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the judgment result is yes, the query module 233 return data...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      204,
+      327
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 9,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 14
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Based on the same inventive idea, an embodiment of the present invention further provides ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "method performed by a server",
+       "found": true,
+       "quote": "querying in the data stored by the web server according to the Web polling request and returning the found data to the client",
+       "grounded": true
+      },
+      {
+       "part": "configuration information push (sending data to the client)",
+       "found": true,
+       "quote": "returning the found data to the client",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Hence, the web server 230 can keep time for connection of the client 210 with the web serv",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "establishing a connection with a client",
+       "found": true,
+       "quote": "the web server 230 is connected with the client 210 on behalf of the service terminal",
+       "grounded": true
+      },
+      {
+       "part": "the connection is short (disconnected after data is sent or a time period elapses)",
+       "found": true,
+       "quote": "after the web server 230 sends data to the client 210, the web server 230 disconnects with the client 210",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "server obtains a polling request sent by the client",
+       "found": true,
+       "quote": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+       "grounded": true
+      },
+      {
+       "part": "polling request comprises configuration information of configuration items (ID received by the client)",
+       "found": true,
+       "quote": "the Nginx server can compare the newest ID received by the user with the newest ID of the system stored in the shared memory",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored by the web server,",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining whether information in the request is consistent with the current local information",
+       "found": true,
+       "quote": "compares ID fields received by the client with ID fields locally stored by the web server, and judges whether the ID fields locally stored by the web server increase",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service terminal will keep the connect",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "condition that the request information is consistent with the local information (no change)",
+       "found": true,
+       "quote": "if the judgment result is no, return to the comparison operation.",
+       "grounded": true
+      },
+      {
+       "part": "conditional branch following that determination",
+       "found": true,
+       "quote": "if there is not a new message, the service terminal will keep the connection.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period reaches the preset length",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "keeping the connection to the client",
+       "found": true,
+       "quote": "if there is not a new message, the service terminal will keep the connection.",
+       "grounded": true
+      },
+      {
+       "part": "within a preset duration",
+       "found": true,
+       "quote": "once the connection time period reaches the preset length of time, the server terminal will initiatively disconnect.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID fields are returned to",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "detecting during the connection that the local item is inconsistent with the item in the polling request",
+       "found": true,
+       "quote": "judges whether the ID fields locally stored by the web server 230 increase",
+       "grounded": true
+      },
+      {
+       "part": "pushing the target item to the client",
+       "found": true,
+       "quote": "data corresponding to the increased ID fields are returned to the client 210",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "receiving a request for configuration information from the client",
+       "found": true,
+       "quote": "upon receiving the Web polling request sent by the client 210, the web server 230 queries in the data stored by the web server 230 itself",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the judgment result is yes, the query module 233 return data corresponding to the incre",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "sending from the server to the client the current information of the target item",
+       "found": true,
+       "quote": "the query module 233 return data corresponding to the increased ID fields to the client 210.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 9,
+     "rows": 9
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Based on the same inventive idea, an embodiment of the present invention...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      111
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Step S506: querying in the data stored by the web server according...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      137
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Then, the client will re-initiate a Web polling request, and establish a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      341,
+      460
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      90
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the client polls the Nginx server, the Nginx server can compare...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      165
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      125,
+      291
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      94
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if the judgment result is no, return to the comparison operation.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      441,
+      506
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      191,
+      340
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      330,
+      506
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      90
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Furthermore, upon receiving the Web polling request sent by the client 210,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      310,
+      507
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the web server does not send new data to the client,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      93
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Based on the same inventive idea, an embodiment of the present invention...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      88
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Step S506: querying in the data stored by the web server according...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      91
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Then, the client will re-initiate a Web polling request, and establish a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      106
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      84
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the client polls the Nginx server, the Nginx server can compare...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      105
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      96
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      106
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if the judgment result is no, return to the comparison operation.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      106
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      84
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Furthermore, upon receiving the Web polling request sent by the client 210,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      68
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the web server does not send new data to the client,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      98
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Based on the same inventive idea, an embodiment of the present invention...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      111
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Step S506: querying in the data stored by the web server according...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      137
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Then, the client will re-initiate a Web polling request, and establish a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      341,
+      460
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      90
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the client polls the Nginx server, the Nginx server can compare...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      165
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      125,
+      291
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      94
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if the judgment result is no, return to the comparison operation.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      441,
+      506
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      191,
+      340
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      330,
+      506
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      90
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Furthermore, upon receiving the Web polling request sent by the client 210,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      310,
+      507
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the web server does not send new data to the client,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      93
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 9,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 13
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests configuration information is not mentioned; only generic 'data'.",
+    "evidence": "Based on the same inventive idea, an embodiment of the present invention further provides ",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "configuration information is not mentioned; only generic 'data'",
+     "parts": [
+      {
+       "part": "method performed by a server",
+       "found": true,
+       "quote": "the web server and returning the found data to the client",
+       "grounded": false
+      },
+      {
+       "part": "push method (sending data to the client)",
+       "found": true,
+       "quote": "querying in the data stored by the web server according to the Web polling request and returning the found data to the client",
+       "grounded": true
+      },
+      {
+       "part": "the pushed information is configuration information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Then, the client will re-initiate a Web polling request, and establish a connection, and t",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "establishing a connection with a client",
+       "found": true,
+       "quote": "the client will re-initiate a Web polling request, and establish a connection",
+       "grounded": true
+      },
+      {
+       "part": "connection is short (disconnected after a preset time)",
+       "found": true,
+       "quote": "once the connection time period reaches the preset length of time, the server terminal will initiatively disconnect",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "server obtains polling request sent by client",
+       "found": true,
+       "quote": "receive a Web polling request sent by the client 210",
+       "grounded": true
+      },
+      {
+       "part": "request comprises information (ID) of items",
+       "found": true,
+       "quote": "the Nginx server can compare the newest ID received by the user with the newest ID of the system stored in the shared memory",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "compares ID fields received by the client with ID fields locally stored by the web server,",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "comparing information in the request with local information",
+       "found": true,
+       "quote": "compares ID fields received by the client with ID fields locally stored by the web server",
+       "grounded": true
+      },
+      {
+       "part": "judging consistency",
+       "found": true,
+       "quote": "judges whether the ID fields locally stored by the web server increase",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "On the contrary, if there is not a new message, the service terminal will keep the connect",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "case where request information is consistent with local information (no new data)",
+       "found": true,
+       "quote": "if the judgment result is no, return to the comparison operation",
+       "grounded": true
+      },
+      {
+       "part": "no new message",
+       "found": true,
+       "quote": "if there is not a new message, the service terminal will keep the connection",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A length of time is usually set, once the connection time period reaches the preset length",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "keeping the connection to the client",
+       "found": true,
+       "quote": "if there is not a new message, the service terminal will keep the connection",
+       "grounded": true
+      },
+      {
+       "part": "within a preset duration",
+       "found": true,
+       "quote": "A length of time is usually set, once the connection time period reaches the preset length of time, the server terminal will initiatively disconnect",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If a judgment result is yes, data corresponding to the increased ID fields are returned to",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "detecting during the connection that local information differs from the request's information",
+       "found": true,
+       "quote": "judges whether the ID fields locally stored by the web server 230 increase",
+       "grounded": true
+      },
+      {
+       "part": "pushing the changed item to the client",
+       "found": true,
+       "quote": "data corresponding to the increased ID fields are returned to the client 210",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A receiving module 232 configured to receive a Web polling request sent by the client 210;",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "receiving a request from the client",
+       "found": true,
+       "quote": "upon receiving the Web polling request sent by the client 210",
+       "grounded": true
+      },
+      {
+       "part": "request is for configuration information",
+       "found": true,
+       "quote": "the web server 230 queries in the data stored by the web server 230 itself, and returns the found data to the client 210",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests actual sending of the target item's current information; the paragraph only describes the no-new-data case and disconnection.",
+    "evidence": "If the web server does not send new data to the client, it remains connected with the clie",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "actual sending of the target item's current information; the paragraph only describes the no-new-data case and disconnection",
+     "parts": [
+      {
+       "part": "server sending data to the client",
+       "found": true,
+       "quote": "If the web server does not send new data to the client",
+       "grounded": true
+      },
+      {
+       "part": "sending the current configuration information of the target configuration item",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "suggested",
+    "1[b]": "suggested",
+    "1[c]": "disclosed",
+    "1[d]": "suggested"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "disclosed",
+    "1[g]": "disclosed",
+    "1[h]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "disclosed",
+    "1[g]": "disclosed",
+    "1[h]": "suggested"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": false,
+  "gap_in_amended_element": false
+ }
+}

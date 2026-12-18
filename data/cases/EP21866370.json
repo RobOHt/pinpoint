@@ -1,0 +1,4513 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP21866370",
+ "title": "ENCRYPTION COMMUNICATION SYSTEM, KEY EXCHANGE NODE, APPLICATION EXECUTION ENVIRONMENT, CONTROL METHOD, AND PROGRAM",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20180054306A1",
+  "cited_as": "US 2018/054306 A1",
+  "title": "COMMUNICATION DEVICE, COMMUNICATION SYSTEM, AND COMMUNICATION METHOD",
+  "url": "https://patents.google.com/patent/US20180054306A1/en"
+ },
+ "document": {
+  "pub": "US20180054306A1",
+  "title": "COMMUNICATION DEVICE, COMMUNICATION SYSTEM, AND COMMUNICATION METHOD",
+  "source_url": "https://patents.google.com/patent/US20180054306A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "This application is based upon and claims the benefit of priority from Japanese Patent Application No. 2016-160603, filed on Aug. 18, 2016; the entire contents of which are incorporated herein by reference."
+   },
+   {
+    "n": 2,
+    "text": "Embodiments described herein relate generally to a communication device, a communication system, and a communication method."
+   },
+   {
+    "n": 3,
+    "text": "In the art, there has been known quantum key distribution (QKD) where a shared key for encrypted data communication is securely shared by using single photons continuously transmitted between a transmission node and a reception node which are connected through an optical fiber."
+   },
+   {
+    "n": 4,
+    "text": "In a quantum key distribution system (quantum cryptographic communication system), a generation speed of the shared key depends on a distance between sites, a quality of the optical fiber, and the like. The generation speed is in a range of several kbps to several hundred kbps. The generation speed of the shared key changes according to an external environment and disturbance of the optical fiber, installation environments of the transmission node and the reception node, and the like. Furthermore, in a case where there is an attack suspected as wiretapping, there is a possibility that the generation speed of the shared key may be sharply decreased or the generation may be stopped."
+   },
+   {
+    "n": 5,
+    "text": "In the quantum key distribution technique in the art, in a case where an encryption process is performed by using one time pad (OTP), advanced encryption standard (AES), or the like where exchange of shared keys is frequently performed, there is a risk that the key used for the encryption process may be depleted."
+   },
+   {
+    "n": 18,
+    "text": "According to an embodiment, a communication device communicates with another device, and includes a receiver, an allocator, one or more first communication units, an encryption processor, one or more second communication units, and a controller. The receiver is configured to receive a shared key shared with the other device. The allocator is configured to allocate the shared key to a transmission key or a reception key. The one or more first communication units are configured to receive data from an application. The encryption processor is configured to encrypt the data by using the transmission key and decrypt the data encrypted by the other device by using the reception key. The one or more second communication units are configured to communicate with the other device by using the encrypted data. The controller is configured to control at least one of allocation of the shared key, first traffic of the first communication unit, and second traffic of the second communication unit, by using state information indicating a state of the communication device."
+   },
+   {
+    "n": 19,
+    "text": "Embodiments of communication devices, communication systems, and communication methods will be described in detail with reference to the attached drawings."
+   },
+   {
+    "n": 20,
+    "text": "FIG. 1 is a diagram illustrating an example of a device configuration of a communication system 100 according to an embodiment. The communication system 100 according to the embodiment is configured to include a communication device 10a, a communication device 10b, a generation device 20a, and a generation device 20b. The communication device 10a and the generation device 20a are installed at a site A. The communication device 10b and the generation device 20b are installed at a site B. The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data."
+   },
+   {
+    "n": 21,
+    "text": "In the description of the embodiment, a case where the communication device 10a encrypts data and the communication device 10b decrypts encrypted data will be described as an example. In addition, the communication device 10b may encrypt the data, and the communication device 10a may decrypt the encrypted data."
+   },
+   {
+    "n": 22,
+    "text": "The communication device 10a encrypts the data by using a shared key generated by the generation device 20a and transmits the encrypted data to the communication device 10b. A communication method for the encrypted data may be a wired or wireless method, or a combination of wired and wireless methods may be used. The communication method for the encrypted data is, for example, Ethernet (registered trademark). The communication device 10b decrypts the encrypted data by using a shared key generated by the generation device 20b."
+   },
+   {
+    "n": 23,
+    "text": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution."
+   },
+   {
+    "n": 24,
+    "text": "Hereinafter, in a case where the communication device 10a and the communication device 10b are not distinguished from each other, it is simply referred to as a communication device 10. Similarly, in a case where the generation device 20a and the generation device 20b are not distinguished from each other, it is simply referred to as generation device 20."
+   },
+   {
+    "n": 25,
+    "text": "Next, an example of a shared key generation method by using quantum key distribution will be described."
+   },
+   {
+    "n": 26,
+    "text": "FIG. 2 is a diagram for explaining the example of the shared key generation method according to the embodiment. The generation device 20a and the generation device 20b according to the embodiment are connected by a quantum communication path 101 and a classical communication path 102."
+   },
+   {
+    "n": 27,
+    "text": "The quantum communication path 101 transmits a sequence of photons configured with single photons indicating 0 or 1. The quantum communication path 101 is, for example, an optical fiber link."
+   },
+   {
+    "n": 28,
+    "text": "The classical communication path 102 transmits data. The data transmitted through the classical communication path 102 is control data for a key distillation process (a shifting process, an error correction process, and a confidentiality enhancement process) executed by, for example, the generation devices 20a and 20b. The classical communication path 102 may be a wired or wireless path or may be realized by combining the wired and wireless paths. The classical communication path 102 is, for example, Ethernet (registered trademark)."
+   },
+   {
+    "n": 29,
+    "text": "The generation devices 20a and 20b generate the shared keys shared with each ether by quantum key distribution. The shared key is a random number represented by a sequence of digital data indicating 0 or 1. Specifically, the generation device 20a generates a single photon by pulses of the laser and transmits a sequence of photons configured with the single photons to the generation device 20b through the quantum communication path 101. The generation device 20a and the generation device 20b generate the shared keys from the sequence of photons by executing the key distillation process."
+   },
+   {
+    "n": 30,
+    "text": "For example, a BB 84 protocol is used for transmission and reception of the sequence of photons on the quantum communication path 101. In a case where the BB 84 protocol is used, if a sequence of photons on the quantum communication path 101 is wiretapped, a quantum state (photon polarization direction) of the photon is changed according to the principle of quantum mechanics. This increases a quantum bit error rate (QBER) detected at the reception side. Therefore, in a case where the sequence of photons on the quantum communication path 101 is wiretapped, the generation device 20a and the generation device 20b can detect, from the abnormality of the quantum bit error rate, that the sequence of photons on the quantum communication path 101 is wiretapped. Accordingly, the generation devices 20a and 20b can safely generate the shared keys from the sequence of photons."
+   },
+   {
+    "n": 31,
+    "text": "Next, an example of the functional configuration of the communication device 10 according to the embodiment will be described."
+   },
+   {
+    "n": 32,
+    "text": "FIG. 3 is a diagram illustrating an example of a functional configuration of the communication device 10 according to the embodiment. In the description of FIG. 3, a case where the communication device 10a transmits the encrypted data to the communication device 10b and the communication device 10b decrypts the encrypted data will be described as an example. In addition, the communication device 10b may transmit the encrypted data to the communication device 10a, and the communication device 10a may decrypt the encrypted data."
+   },
+   {
+    "n": 33,
+    "text": "The communication device 10a according to the embodiment is configured to include a receiver 11a, an allocator 12a, a storage 13a, an OS 14a, an application module 15a, a virtual IF (interface) 16a (first communication unit), an encryption processor 17a, a real IF 18a (second communication unit), and a controller 19a. The application module 15a, the virtual IF 16a, the encryption processor 17a, and the real IF 18a are not limited to one, but there may be plural ones."
+   },
+   {
+    "n": 34,
+    "text": "The storage 13a stores a reception key 131a and a transmission key 132a. The reception key 131a is used for decrypting the encrypted data. The transmission key 132a is used for encrypting data. The storage 13a may be provided outside the communication device 10a and not inside the communication device 10a."
+   },
+   {
+    "n": 35,
+    "text": "If the receiver 11a receives the shared key from the generation device 20a, the receiver 11a inputs the shared key to the allocator 12a."
+   },
+   {
+    "n": 36,
+    "text": "If the allocator 12a receives the shared key from the receiver 11a, the allocator 12a allocates the shared key to the reception key 131a or the transmission key 132a."
+   },
+   {
+    "n": 37,
+    "text": "In a case where both the encrypted data transmission from the communication device 10a to the communication device 10b and the encrypted data transmission from the communication device 10b to the communication device 10a are performed (in the case of performing encrypted data communication with full duplex), the shared key allocated to the reception key 131a by the allocator 12a may be allocated to the transmission key 132b in the allocator 12b of the communication device 10b. On the contrary, the shared key allocated to the transmission key 132a by the allocator 12a is allocated to the reception key 131b in the allocator 12b of the communication device 10b."
+   },
+   {
+    "n": 38,
+    "text": "In a case where there are a plurality of application modules 15a, the allocator 12a may further allocate the reception key 131a and the transmission key 132a to each application module 15a."
+   },
+   {
+    "n": 39,
+    "text": "In addition, in a case where there are a plurality of the virtual IFs 16a and there are a plurality of the real IFs 18a, the allocator 12a may further allocate the reception key 131a and the transmission key 132a to each communication path in the communication device 10 determined by a combination of the virtual IFs 16a and the real IFs 18a."
+   },
+   {
+    "n": 40,
+    "text": "In addition, the allocation process for the shared key by the allocator 12a may not be performed. For example, in a case where the cryptosystem is AES, the same shared key is used for the encryption process and the decryption process, so that the allocation process for the reception key 131a and the transmission key 132a is unnecessary. In a case where block ciphers such as AES are used, although security on information theory is not satisfied, substantial communication security can be maintained very high by sufficiently increasing an update frequency of the shared key."
+   },
+   {
+    "n": 41,
+    "text": "In addition, for example, in a case where there is only one application module 15a, the allocation process for each application module 15a is unnecessary. Therefore, for example, in a case where there is one application module 15a and the cryptosystem is AES, the allocator 12a may not be necessary."
+   },
+   {
+    "n": 42,
+    "text": "The OS 14a is basic software for controlling operations on the hardware of the communication device 10a. The OS 14a provides, for example, a network interface function by using the virtual IF 16a, a communication function by using the real IF 18a, and the like."
+   },
+   {
+    "n": 43,
+    "text": "The application module 15a is an arbitrary application that operates on the communication device 10a."
+   },
+   {
+    "n": 44,
+    "text": "The virtual IF 16a (first communication unit) is a virtual interface used by the application module 15a. The virtual IF 16a is not directly connected to the communication function (real IF 18a) provided by the OS 14a. Namely, in the virtual IF 16a, there is no hardware such as a communication card which the virtual IF directly corresponds to. Instead, the virtual IF 16a is associated with another functional block (the encryption processor 17a in the example of FIG. 3). If the virtual IF 16a receives data (plain text) from the application module 15a, the virtual IF 16a inputs the data to the encryption processor 17a."
+   },
+   {
+    "n": 45,
+    "text": "The application module 15a uses an encryption process (in the case of transmitting encrypted data to the communication device 10b) by the encryption processor 17a and a decryption process (in the case of receiving the encrypted data from the communication device 10b) through the virtual IF 16a. At this time, since the application module 15a is only communicating through the virtual IF 16a, it is not concerned about whether or not the data are encrypted and what cryptosystem is performed. Therefore, even if the application module 15a is a general application not equipped with an encryption function, cryptographic communication can be performed. Namely, by using the functional configuration of the communication device 10a illustrated in FIG. 3, it possible to facilitate encryption corresponding and transplanting of an existing application."
+   },
+   {
+    "n": 46,
+    "text": "In addition, there may be a plurality of the application modules 15a and a plurality of the virtual IFs 16a. In a case where there are a plurality of the application modules 15a and a plurality of the virtual IFs 16a, for example, each application module 15a may perform cryptographic communication through the dedicated virtual IF 16a. At this time, for example, a plurality of the encryption processors 17a may also be included, and the encryption processors 17a that perform the encryption process using different cryptosystems may be connected to respective combinations of the application modules 15a and the virtual IFs 16a."
+   },
+   {
+    "n": 47,
+    "text": "The encryption processor 17a encrypts the data by using the transmission key 132a and inputs the encrypted data to the real IF 18a. The encrypted data are decrypted by the encryption processor 17b of the communication device 10b using the reception key 131b."
+   },
+   {
+    "n": 48,
+    "text": "In the example of FIG. 3, the encryption processor 17a is illustrated so as to be a software function on the OS 14a. However, the encryption processor 17a may be realized in other methods. For example, the encryption processor 17a may be realized as a function of the OS 14a or may be realized as a function of a driver operating on the OS 14a. In addition, for example, the encryption processor 17a may be realized by dedicated hardware."
+   },
+   {
+    "n": 49,
+    "text": "The cryptosystem used in the encryption processor 17a may be any cryptosystem that uses the shared key generated by the generation device 20a. The cryptosystem used in the encryption processor 17a is, for example, OTP, AES, or the like."
+   },
+   {
+    "n": 50,
+    "text": "Since the shared key shared by the generation device 20a and the generation device 20b is assured not to be wiretapped, the security is very high. Therefore, by performing cryptographic communication by using the shared key, high security communication can be realized."
+   },
+   {
+    "n": 51,
+    "text": "For example, in the case of performing encrypted data communication by using OTP, information theory assures that encrypted data cannot be deciphered by a wiretapper having any knowledge. The OTP is a method where encryption and decryption are performed by using a shared key having the same length as that of the data which are to be transmitted and received and a shared key once used is discarded without further use. A shared key used as a transmission key in one communication device is used as a decryption key in the other communication device."
+   },
+   {
+    "n": 52,
+    "text": "The real IF 18a (second communication unit) is a communication function provided by the OS 14a. The real IF 18a directly corresponds to hardware such as a communication card. If the real IF 18a receives the encrypted data from the encryption processor 17a, the real IF 18a transmits the encrypted data to the communication device 10b."
+   },
+   {
+    "n": 53,
+    "text": "The controller 19a controls at least one of the allocation of the shared key, the first traffic of the virtual IF 16a (first communication unit), and the second traffic of the real IF 18a (second communication unit) by using the state information indicating the state of the communication device 10a. In addition, the controller transmits and receives a control signal to/from the controller 19b of the communication device 10b. The control signal includes, for example, information for identifying the control performed by the controller 19a. Accordingly, for example, the controller 19b of the communication device 10b can perform control similar to the control performed by the controller 19a. The details of the operations of the controller 19a will be described later with reference to FIG. 4."
+   },
+   {
+    "n": 54,
+    "text": "On the other hand, the communication device 10b according to the embodiment is configured to include a receiver 11b, an allocator 12b, a storage 13b, an OS 14b, an application module 15b, a virtual IF 16b (first communication unit), an encryption processor 17b, a real IF 18b, and a controller 19b. The configuration of the communication device 10b is the same as that of the communication device 10a."
+   },
+   {
+    "n": 55,
+    "text": "Hereinafter, in a case where the communication devices 10a and 10b are not distinguished from each other, it is simply referred to as the communication device 10 (the receiver 11, the allocator 12, the storage 13, the OS 14, the application module 15, the virtual IF 16, the encryption processor 17, the real IF 18 and the controller 19)."
+   },
+   {
+    "n": 56,
+    "text": "In the description of the communication device 10b, the decryption process for the encrypted data transmitted from the communication device 10a will be described. The description of the receiver 11b, the allocator 12b, the storage 13b, and the OS 14b is the same as the description of the receiver 11a, the allocator 12a, the storage 13a, and the OS 14a, and thus, the description thereof will be omitted."
+   },
+   {
+    "n": 57,
+    "text": "If the real IF 18b receives the encrypted data from the communication device 10a, the real IF 18b inputs the encrypted data to the encryption processor 17b."
+   },
+   {
+    "n": 58,
+    "text": "If the encryption processor 17b receives the encrypted data from the real IF 18b, the encryption processor 17b decrypts the encrypted data by using the reception key 131b corresponding to the transmission key 132b used for encryption of the encrypted data. Then, the encryption processor 17b inputs the decrypted data (plaintext) to the virtual IF 16b."
+   },
+   {
+    "n": 59,
+    "text": "If the virtual IF 16b receives the decrypted data from the encryption processor 17b, the virtual IF 16b inputs the decrypted data to the application module 15b."
+   },
+   {
+    "n": 60,
+    "text": "If the application module 15b receives the decrypted data from the virtual IF 16b, the application module 15b performs a predetermined process by using the decrypted data."
+   },
+   {
+    "n": 61,
+    "text": "Next, the operations of the controller 19 will be described in detail."
+   },
+   {
+    "n": 62,
+    "text": "FIG. 4 is a diagram illustrating an example of a functional configuration of the controller 19 according to the embodiment. The controller 19 according to the embodiment is configured to include an acquirer 191, a calculator 192, a determiner 193, an allocation controller 194, and a traffic controller 195."
+   },
+   {
+    "n": 63,
+    "text": "The acquirer 191 acquires state information indicating the state of the communication device 10 from at least one of the one or more functional blocks of the communication device 10 and the generation device 20."
+   },
+   {
+    "n": 64,
+    "text": "FIG. 5 is a diagram for explaining an example of the state information according to the embodiment. The example in FIG. 5 illustrates a case where the communication device 10a acquires the state information from the receiver 11a, the storage 13a, the virtual IF 15a, and the real IF 18a and from the generation device 20a."
+   },
+   {
+    "n": 65,
+    "text": "The state information acquired from the receiver 11a is, for example, a speed of reception of a shared key from the generation device 20a (generation speed of the shared key by the generation device 20a)."
+   },
+   {
+    "n": 66,
+    "text": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored. In a case where there are a plurality of application modules 15a and the reception keys 131a and the transmission keys 132a are allocated to respective application modules 15a, the amount of the reception keys 131a stored and the amount of the transmission keys 132a stored are acquired in the respective application modules 15a."
+   },
+   {
+    "n": 67,
+    "text": "The state information acquired from the virtual IF 16a is, for example, a communication speed of the virtual IF 16a, first statistical information of the virtual IF 16a, and a link state of the virtual IF 16a."
+   },
+   {
+    "n": 68,
+    "text": "The first statistical information includes at least one of the number of packets input from the virtual IF 16a to the encryption processor 17a, an amount of data input from the virtual IF 16a to the encryption processor 17a, the number of packets received from the encryption processor 17a by the virtual IF 16a, an amount of data received from the encryption processor 17a by the virtual IF 16a, and a first error of the virtual IF 16a."
+   },
+   {
+    "n": 69,
+    "text": "The link state of the virtual IF 16a indicates whether or not the virtual IF 16a is currently being used. The link states are, for example, a link-up state and a link-down state. The link-up state indicates that the virtual IF 16a is valid. The link-down state indicates that the virtual IF 16a is invalid. The link state of the virtual IF 16a may be acquired in a form included in the first statistical information."
+   },
+   {
+    "n": 70,
+    "text": "The first error is, for example, an error code associated with a type of error. For example, the error of a case where data are input from the application module 15a to the encryption processor 17a through the virtual IF 16a but the transmission key 132a for encryption does not exist in the storage 13a (namely, a case where the transmission key is depleted), or the like can be specified and counted by a predetermined error code."
+   },
+   {
+    "n": 71,
+    "text": "The state information acquired from the real IF 18a is, for example, a communication speed (link up speed) of the real IF 18a, second statistical information of the real IF 18a, and a link state of the real IF 18a."
+   },
+   {
+    "n": 72,
+    "text": "The second statistical information includes at least one of the number of packets transmitted from the real IF 18a to the other device such as the communication device 10b, an amount of data transmitted from the real IF 18a to the other device such as the communication device 10b, the number of packets received from other devices such as the communication device 10b by the real IF 18a, an amount of data received from other devices such as the communication device 10b by the real IF 18a, and a second error of the real IF 18a."
+   },
+   {
+    "n": 73,
+    "text": "The link state of the real IF 18a indicates whether or not the real IF 18a is currently being used. The link states are, for example, a link-up state and a link-down state. The link-up state indicates that the real IF 18a is valid. The link-down state indicates that the real IF 18a is invalid. The link state of the real IF 18a may be acquired in a form included in the second statistical information."
+   },
+   {
+    "n": 74,
+    "text": "The second error is, for example, an error code associated with a type of error. For example, the error of a case where the encrypted data are input to the real IF 18a but the transmission process cannot follow up so that the encrypted data are discarded (namely, the case of packet dropping) or the like can be specified by a predetermined error code."
+   },
+   {
+    "n": 75,
+    "text": "Hereinafter, in a case where the virtual IF 16 and the real IF 18 are not distinguished from each other, it is simply referred to as an interface. In a case where the first statistical information and the second statistical information are not distinguished from each other, it is simply referred to as statistical information."
+   },
+   {
+    "n": 76,
+    "text": "FIG. 6 is a diagram illustrating an example of statistical information according to the embodiment. In the example of FIG. 6, the statistical information includes the number of transmitted packets (TX packets), an amount of transmission data (TX bytes), the number of received packets (RX packets), an amount of reception data (RX bytes), and the like."
+   },
+   {
+    "n": 77,
+    "text": "The state information acquired from the generation device 20a is, for example, a generation speed (bps) of a shared key per unit time, a count rate (bps) of photons, and a quantum bit error rate (QBER). The count rate of photons and the quantum bit error rate (QBER) influence the generation speed of the shared key."
+   },
+   {
+    "n": 78,
+    "text": "Returning to FIG. 4, the calculator 192 calculates information which is to be determined by the determiner 193 by using the state information which has been acquired by the acquirer 191."
+   },
+   {
+    "n": 79,
+    "text": "The calculator 192 calculates a transmission key depletion time until the transmission key(s) 132 are depleted and a reception key depletion time until the reception key(s) 131 are depleted from a speed of reception of the shared key, the amount of the reception key(s) 131 stored, the amount of the transmission key(s) 132 stored, a first communication speed of the virtual IF 16, and a second communication speed of the real IF 18."
+   },
+   {
+    "n": 80,
+    "text": "The calculator 192 calculates the transmission key depletion time by, for example, the amount of the transmission key(s) 132 stored/(communication speed−key generation speed). The key generation speed is, for example, a speed of reception of a shared key."
+   },
+   {
+    "n": 81,
+    "text": "The communication speed is the slower speed between the first communication speed of the virtual IF 16 and the second communication speed of the real IF 18. For example, in a case where there are a plurality of the virtual IFs 16 and there are a plurality of the real IFs 18, the communication speed is determined for each combination of the virtual IFs 16 and the real IFs 18. In this case, the transmission key depletion time is calculated for each communication path in the communication device 10 determined by each combination of the virtual IFs 16 and the real IFs 18."
+   },
+   {
+    "n": 82,
+    "text": "Similarly, the calculator 192 calculates the reception key depletion time by, for example, the amount of the reception key(s) 131 stored/(communication speed−key generation speed)."
+   },
+   {
+    "n": 83,
+    "text": "If the determiner 193 receives the state information from the acquirer 191, the determiner 193 determines whether or not there is a risk of depletion of the reception key 131 or the transmission key 132 (or whether or not the reception key or the transmission key has been depleted) by using the state information and the information calculated from the state information by the calculator 192. In a case where there is a risk of depletion, the allocation controller 194 controls allocation of the shared key by using the allocator 12, and the traffic controller 195 controls traffic of at least one of the virtual IF 16 and the real IF 18."
+   },
+   {
+    "n": 84,
+    "text": "In a case where there is a risk of depletion of the reception key 131 or the transmission key 132, either the allocation control of the shared key by the allocator 12 or the traffic control of the traffic controller 195 may be performed, or both may be performed."
+   },
+   {
+    "n": 85,
+    "text": "FIG. 7 is a diagram for explaining an example of the allocation control method according to the embodiment. The example of FIG. 7 illustrates a case where the controller 19a (the allocation controller 194 of the communication device 10a) controls the allocation of the shared key by the allocator 12a."
+   },
+   {
+    "n": 86,
+    "text": "FIG. 8 is a diagram for explaining an example of the traffic control method according to the embodiment. Traffic control imposes an upper limit on the communicable bandwidth and speed with respect to a certain interface. In the example of FIG. 8, the controller 19a (the traffic controller 195 of the communication device 10a) controls the first traffic of the virtual IF 16a and the second traffic of the real IF 18a. However, any one thereof may be controlled."
+   },
+   {
+    "n": 87,
+    "text": "As a tool for performing the traffic control, for example, tc of linux (registered trademark) commands or the like can be used. The traffic controller 195 can control the traffic of the interface by executing the tc command on the interface to be controlled as traffic."
+   },
+   {
+    "n": 88,
+    "text": "In the description of FIGS. 7 and 8, the operations of the controller 19a have been described on the site A side. However, the same control may be performed in both the site A and the site B under the control of the controller 19a on the site A side by notifying the site B side of the control signal indicating the control result. With respect to the allocation of the shared key, since the same allocation needs to be performed on the site A and the site B, the control results are synchronized. On the other hand, with respect to the traffic control, for example, one of the sites (for example, the communication device 10a side) may perform traffic control, and the other site may not perform the same traffic control as that of the one of the sites. For example, the controller 19b of the communication device 10b may perform the above-described traffic control independently from the controller 19a of the communication device 10a at the site A."
+   },
+   {
+    "n": 89,
+    "text": "Returning to FIG. 4, the determiner 193 can estimate the future communication speed of the application module 15 and the ratio of the amount of the transmission data and the amount of the reception data from the values of the number of bytes and the number of packets of the transmission data at an interface, the values of the number of bytes and the number of packets of the reception data, and the ratio thereof. As a simple method, there is assuming that the current speed of the transmission data and reception data will be continuously maintained in the future, assuming that the current ratio of the amount of the transmission data and the amount of the reception data will be continuously maintained in the future, or assuming that the current ratio of the communication amount of each application will be continuously maintained in the future."
+   },
+   {
+    "n": 90,
+    "text": "The determiner 193 can estimate a possibility of occurrence of key depletion in the corresponding interface in the future by referring to, for example, the number of errors generated in a certain interface, the number of bytes and the number of packets of transmission data or reception data, and time variation thereof. As a simple method, there is estimating that there is a possibility that key depletion may occur in a case where a change (communication speed) of the number of bytes and the number of packets of transmission data or reception data increases at the interface where key depletion occurred in the past."
+   },
+   {
+    "n": 91,
+    "text": "In addition, the determination method by the determiner 193 and the control method by the allocation controller 194 and the traffic controller 195 may not be fixed. For example, different determination and control may be performed according to the time zone, the day of the week, the month, or the like."
+   },
+   {
+    "n": 92,
+    "text": "Specifically, the determiner 193 determines, for example, the link state included in the statistical information. In the case of the link-down state, the allocation controller 194 inputs a stop request to the allocator 12 to stop allocating the reception key 131 and the transmission key to the application module 15 that is to use the interface."
+   },
+   {
+    "n": 93,
+    "text": "In addition, for example, the determiner 193 determines whether or not the number of bytes (the number of packets) of the transmission data included in the statistical information is larger than the number of bytes (the number of packets) of the reception data included in the statistical information. In a case where the number of bytes (number of packets) of the transmission data included in the statistical information is larger than the number of bytes (the number of packets) of the reception data included in the statistical information, in the interface, in comparison with the reception key 131, there is a high possibility that the transmission key 132 is depleted."
+   },
+   {
+    "n": 94,
+    "text": "Therefore, in a case where the number of bytes (the number of packets) of the transmission data included in the statistical information is larger than the number of bytes (the number of packets) of the reception data included in the statistical information, for example, the allocation controller 194 inputs, to the allocator 12, a priority request for prioritizing the allocation of the transmission key 132 to the application module 15 that is to use the interface. A degree of prioritization of allocation is determined according to the ratio of the number of transmission data (number of packets) and the number of bytes (number of packets) of reception data."
+   },
+   {
+    "n": 95,
+    "text": "In a case where the number of bytes (the number of packets) of the transmission data included in the statistical information is larger than the number of bytes (the number of packets) of the reception data included in the statistical information, the traffic controller 195 may restrict the traffic of the transmission side of the interface. In addition, both of the shared key allocation control by the allocation controller 194 and the traffic control by the traffic controller 195 may be performed."
+   },
+   {
+    "n": 96,
+    "text": "In addition, for example, the determiner 193 determines whether or not communication failure has occurred by determining whether or not the number of errors included in the statistical information is equal to or larger than a threshold value (third threshold value). The number of errors may be the number of one specific type of error (for example, packet drop or the like) or may be the number of different types of errors included in the statistical information (sum of occurrences of a plurality of different types of errors). In a case where the number of errors is equal to or larger than the threshold value, the allocation controller 194 inputs a stop request to the allocator 12 to stop allocating the shared key to the application module 15 which is to use the interface."
+   },
+   {
+    "n": 97,
+    "text": "In addition, for example, the determiner 193 determines whether or not there is a risk that the reception key 131 or the transmission key 132 which is to be used by the application module 15 using the corresponding interface is depleted (or whether or not the reception key 131 or the transmission key 132 has been depleted) by referring to the number of depletion errors (reception key depletion errors and transmission key depletion errors) included in the statistical information. The allocation controller 194 allocates a shared key to the one of the reception key 131 and the transmission key 132 that has a higher risk of depletion. In addition, the traffic controller 195 restrict the traffic of the interface of the key that has a higher risk of depletion between the reception key 131 and the transmission key 132. In addition, both of the allocation control by the allocation controller 194 and the traffic control by the traffic controller 195 may be performed."
+   },
+   {
+    "n": 98,
+    "text": "In addition, for example, the determiner 193 determines a change in the amount of the reception key(s) 131 (transmission key(s) 132) stored. In a case where the number of reception keys 1 (transmission key 132) is continuously increased, the allocation controller 194 restricts the allocation of the reception key 131 (transmission key 132) by the allocator 12. On the other hand, in a case where the number of reception keys 131 (transmission key 132) is continuously decreased, the allocation controller 194 prioritizes the allocation of the reception key 131 (transmission key 132) by the allocator 12."
+   },
+   {
+    "n": 99,
+    "text": "In addition, for example, the determiner 193 determines a change in the generation speed of the shared key per unit time. In a case where the generation speed of the shared key per unit time is continuously increased, the allocation controller 194 increases a frequency of allocation process of the reception key 131 (transmission key 132) by the allocator 12. On the other hand, in a case where the generation speed of the shared key per unit time is continuously decreased, the allocation controller 194 reduces the frequency of allocation process of the reception key 131 (transmission key 132) by the allocator 12."
+   },
+   {
+    "n": 100,
+    "text": "In addition, for example, the determiner 193 determines which of the above-described reception key depletion time and the above-described transmission key depletion time is shorter. In a case where the reception key depletion time is shorter than the transmission key depletion time, the allocation controller 194 inputs, to the allocator 12, a priority request for prioritizing the allocation of the reception key 131. On the other hand, in a case where the transmission key depletion time is shorter than the reception key depletion time, the allocation controller 194 inputs, to the allocator 12, a priority request for prioritizing the allocation of the transmission key 132."
+   },
+   {
+    "n": 101,
+    "text": "In addition, for example, the determiner 193 determines whether or not the transmission key depletion time is equal to or smaller than a threshold value (first threshold value). In a case where the transmission key depletion time is equal to or smaller than the threshold value, the traffic controller 195 restricts at least one of the first traffic on the transmission side of the virtual IF 16 and the second traffic on the transmission side of the real IF 18 so that the transmission key depletion time becomes longer."
+   },
+   {
+    "n": 102,
+    "text": "In addition, for example, the determiner 193 determines whether or not the reception key depletion time is equal to or smaller than a threshold value (second threshold value). In a case where the reception key depletion time is equal to or smaller than the threshold value, the traffic controller 195 restricts at least one of the first traffic on the reception side of the virtual IF 16 and the second traffic on the reception side of the real IF 18 so that the reception key depletion time becomes longer."
+   },
+   {
+    "n": 103,
+    "text": "The restriction of the first traffic and the restriction of the second traffic may be performed for each application module 15. Namely, the traffic controller 195 restricts the first traffic and the second traffic by restricting the amount of data transmitted and received by the application module 15 for each application module 15."
+   },
+   {
+    "n": 104,
+    "text": "In addition, the restriction of the first traffic and the restriction of the second traffic may be performed for each interface. Namely, in a case where there are a plurality of the virtual IFs 16, the traffic controller 195 restricts the first traffic for each virtual IF 16. Similarly, in a case where there are a plurality of the real IFs 18, the traffic controller 195 restricts the second traffic for each real IF 18."
+   },
+   {
+    "n": 105,
+    "text": "In addition, for example, the determiner 193 determines whether or not there is an interface where the amount of transmission data and the amount of reception data are small and communication is hardly performed by referring to the statistical information. In a case where there is an interface where communication is hardly performed, the allocation controller 194 inputs, to the allocator 12, a stop request for stopping the allocation of the reception key 131 and the transmission key 132 to the application module 15 which is to use the corresponding interface."
+   },
+   {
+    "n": 106,
+    "text": "In addition, for example, in a case where there are a plurality of the application modules 15 and there are a plurality of the virtual IFs 16, the determiner 193 inputs, to the allocator 12, a priority request for prioritizing the allocation of the reception key 131 and the transmission key 132 to the application module 15 (virtual IF 16) of which communication amount is equal to or larger than the threshold value by referring to the statistical information acquired from each virtual IF 16. On the other hand, the determiner 193 inputs, to the allocator 12, a stop request for not allocating the reception key 131 and the transmission key 132 to the application module 15 (virtual IF 16) of which communication amount is smaller than the threshold value."
+   },
+   {
+    "n": 107,
+    "text": "In addition, as a result of the traffic control by the above-described traffic controller 195, there is a possibility that cryptographic communication is delayed and a portion of cryptographic communication data is lost. It is assumed that these are handled by combining retransmission control, error correction (FEC: Forward Error Correction) functions, and the like by a higher communication protocol or the like. For example, in the application module 15, the robustness of data communication is maintained by performing flow control and retransmission control based on TCP/IP, or the like."
+   },
+   {
+    "n": 108,
+    "text": "In a case where the allocator 12 has received the above-described stop request from the controller 19, before the stop request is received, the reception key 131 (transmission key 132) which has been already allocated to the allocation stop target (the application module 15 or the like) may be maintained as it is."
+   },
+   {
+    "n": 109,
+    "text": "Next, the communication method according to the embodiment will be described."
+   },
+   {
+    "n": 110,
+    "text": "FIG. 9 is a flowchart illustrating an example of the allocation control method according to the embodiment. In the example of FIG. 9, for simplifying the description, a case where there are one application module 15, one virtual IF 16, and one real IF 18 will be described. Namely, a case where there is one communication path in the communication device 10a and the reception key 131 and the transmission key 132 are not allocated to each application module 15 will be described."
+   },
+   {
+    "n": 111,
+    "text": "First, the acquirer 191 acquires the above-described state information from one or more functional blocks of the communication device 10 and the generation device 20 (step S1)."
+   },
+   {
+    "n": 112,
+    "text": "Next, the calculator 192 calculates the above-described transmission key depletion time from the state information acquired in the process of step S1 (step S2)."
+   },
+   {
+    "n": 113,
+    "text": "Next, the calculator 192 calculates the above-described reception key depletion time from the state information acquired in the process of step S1 (step S3)."
+   },
+   {
+    "n": 114,
+    "text": "Next, the determiner 193 determines whether or not the transmission key depletion time is larger than the reception key depletion time (step S4). In a case where the transmission key depletion time is larger than the reception key depletion time (Yes in step S4), the allocation controller 194 prioritizes the allocation of the shared key tc the reception key 131 (step S5). In a case where the transmission key depletion time is not larger than the reception key depletion time (No in step S4), the allocation controller 194 prioritizes the allocation of the shared key to the transmission key 132 (step S6)."
+   },
+   {
+    "n": 115,
+    "text": "FIG. 10 is a flowchart illustrating an example of the traffic control method according to the embodiment. In the example of FIG. 10, for simplifying the description, a case where there are one application module 15, one virtual IF 16, and one real IF 18 will be described. Namely, a case where there is one communication path in the communication device 10a and the reception key 131 and the transmission key 132 are not allocated to each application module 15 will be described."
+   },
+   {
+    "n": 116,
+    "text": "The description of steps S11 to S13 is the same as the description of steps S1 to S3 in FIG. 9, and thus, the description thereof will be omitted."
+   },
+   {
+    "n": 117,
+    "text": "Next, the determiner 193 determines whether or not the transmission key depletion time is equal to or smaller than the first threshold value (step S14)."
+   },
+   {
+    "n": 118,
+    "text": "In a case where the transmission key depletion time is equal to or smaller than the first threshold value (Yes in step S14), the traffic controller 195 restricts at least one of the first traffic on the transmission side of the virtual IF 16 and the second traffic on the transmission side of the real IF 18 so that the transmission key depletion time becomes longer (step S15). In a case where the transmission key depletion time is not equal to or smaller than the first threshold value (No in step S14), the process proceeds to step S16."
+   },
+   {
+    "n": 119,
+    "text": "In a case where the reception key depletion time is equal to or smaller than the second threshold value (Yes in step S16), the traffic controller 195 restricts at least one of the first traffic on the reception side of the virtual IF 16 and the second traffic on the reception side of the real IF 18 so that the reception key depletion time becomes longer (step S17). In a case where the reception key depletion time is not equal to or smaller than the second threshold value (No in step S16), the process is ended."
+   },
+   {
+    "n": 120,
+    "text": "Finally, an example of a hardware configuration of the communication system 100 according to the embodiment will be described."
+   },
+   {
+    "n": 121,
+    "text": "FIG. 11 is a diagram illustrating an example of a hardware configuration of the communication device 10 according to the embodiment. The communication device 10 according to the embodiment is configured to include a control device 201, a main storage device 202, an auxiliary storage device 203, a display device 204, an input device 205, a communication IF 206, and a connection IF 207. The control device 201, the main storage device 202, the auxiliary storage device 203, the display device 204, the input device 205, the communication IF 206, and the connection IF 207 are connected via a bus 210."
+   },
+   {
+    "n": 122,
+    "text": "The control device 201 executes a program read from the auxiliary storage device 203 to the main storage device 202. The main storage device 202 is a memory such as a ROM (Read Only Memory) and a RAM (Random Access Memory). The auxiliary storage device 203 is a memory card, an HDD (Hard Disk Drive), or the like."
+   },
+   {
+    "n": 123,
+    "text": "The display device 204 displays information. The display device 204 is, for example, a liquid crystal display. The input device 205 receives an input of information. The input device 205 is, for example, a keyboard, a mouse, or the like. In addition, the display device 204 and the input device 205 may be a liquid crystal touch panel or the like that also serves as a display function and an input function."
+   },
+   {
+    "n": 124,
+    "text": "The communication IF 206 performs encrypted data communication with another communication device 10. The connection IF 207 is connected to the generation device 20. For example, the connection IF 207 receives the shared key from the generation device 20."
+   },
+   {
+    "n": 125,
+    "text": "The program executed by the communication device 10 according to the embodiment is stored in a computer-readable storage medium such as a CD-ROM, a memory card, a CD-R, and a digital versatile disk (DVD) in a file in an installable format or an executable format to be provided as a computer program product."
+   },
+   {
+    "n": 126,
+    "text": "In addition, the program executed by the communication device 10 according to the embodiment may be configured to be stored on a computer connected to a network such as the Internet so as to be provided by being downloaded via the network. In addition, the program executed by the communication device 10 according to the embodiment may be configured to be provided. via the network such as the Internet without downloading."
+   },
+   {
+    "n": 127,
+    "text": "In addition, the program executed by the communication device 10 according to the embodiment may be configured to be provided by being incorporated into a ROM or the like in advance."
+   },
+   {
+    "n": 128,
+    "text": "The program executed by the communication device 10 according to the embodiment has a module configuration including functions realizable by a program among the functional configurations of the communication device 10 according to the above embodiment."
+   },
+   {
+    "n": 129,
+    "text": "The functions realized by the program are loaded into the main storage device 202 by the control device 201 reading and executing the program from the storage medium such as the auxiliary storage device 203. Namely, the functions realized by the program are generated on the main storage device 202."
+   },
+   {
+    "n": 130,
+    "text": "Some or all of the functions of the communication device 10 according to the embodiment may be realized by hardware such as an integrated circuit (IC)."
+   },
+   {
+    "n": 131,
+    "text": "FIG. 12 is a diagram illustrating an example of a hardware configuration of the generation device 20 according to the embodiment. The generation device 20 according to the embodiment is configured to include a control device 301, a main storage device 302, an auxiliary storage device 303, an optical processing device 304, a communication IF 305, and a connection IF 306. The control device 301, the main storage device 302, the auxiliary storage device 303, the optical processing device 304, the communication IF 305, and the connection IF 306 are connected via a bus 310."
+   },
+   {
+    "n": 132,
+    "text": "The description of the control device 301, the main storage device 302, and the auxiliary storage device 303 is the same as the description of the control device 201, the main storage device 202 and the auxiliary storage device 203, and thus, the description thereof will be omitted (refer to FIG. 11)."
+   },
+   {
+    "n": 133,
+    "text": "The optical processing device 304 transmits or receives the above-described single photons through the above-described quantum communication path 101. The communication IF 305 communicates with another generation device 20 through the above-described classical communication path 102. The connection IF 306 is connected to the communication device 10. The connection IF 306, for example, transmits the shared key to the communication device 10."
+   },
+   {
+    "n": 134,
+    "text": "The program executed by the generation device 20 according to the embodiment is stored in a computer-readable storage medium such as a CD-ROM, a memory card, a CD-R, and a DVD in a file in an installable format or an executable format to be provided as a computer program product."
+   },
+   {
+    "n": 135,
+    "text": "In addition, the program executed by the generation device 20 according to the embodiment may be configured to be stored on a computer connected to a network such as the Internet so as to be provided by being downloaded via the network. In addition, the program executed by the generation device 20 according to the embodiment may be configured to be provided via the network such as the Internet without downloading."
+   },
+   {
+    "n": 136,
+    "text": "In addition, the program executed by the generation device 20 according to the embodiment may be configured to be provided by being incorporated into a ROM or the like in advance."
+   },
+   {
+    "n": 137,
+    "text": "The program executed by the generation device 20 according to the embodiment has a module configuration including functions realizable by a program among the functional configurations of the generation device 20 according to the above embodiment."
+   },
+   {
+    "n": 138,
+    "text": "The functions realized by the program are loaded into the main storage device 302 by the control device 301 reading and executing the program from the storage medium such as the auxiliary storage device 303. Namely, the functions realized by the program are generated on the main storage device 302."
+   },
+   {
+    "n": 139,
+    "text": "Some or all of the functions of the generation device 20 according to the embodiment may be realized by hardware such as an IC."
+   },
+   {
+    "n": 140,
+    "text": "As described above, in the communication device 10 according to the embodiment, the receiver 11 receives the shared key shared with other devices. The allocator 12 allocates the shared key to the transmission key 132 or the reception key 131. One or more virtual IFs 16 (first communication units) receive data from one or more application modules 15. The encryption processor 17 encrypts the data by using the transmission key 132 and decrypts the data encrypted by the other device by using the reception key 131. One or more real IFs 18 (second communication units) communicate with other devices according to the encrypted data. The controller 19 controls at least one of the allocation of the shared key, the first traffic of the virtual IF 16, and the second traffic of the real IF 18 by using the state information indicating the state of the communication device 10."
+   },
+   {
+    "n": 141,
+    "text": "Accordingly, according to the communication device 10 according to the embodiment, it is possible to prevent the keys (the reception key 131 and the transmission key 132) used for the encryption process from being depleted."
+   },
+   {
+    "n": 142,
+    "text": "While certain embodiments have been described, these embodiments have been presented by way of example only, and are not intended to limit the scope of the inventions. Indeed, the novel embodiments described herein may be embodied in a variety of other forms; furthermore, various omissions, substitutions and changes in the form of the embodiments described herein may be made without departing from the spirit of the inventions. The accompanying claims and their equivalents are intended to cover such forms or modifications as would fall within the scope and spirit of the inventions."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A cryptography communication system comprising:\nan application execution environment in which an application program that transmits and receives data via a network operates;\nan encryption/decryption execution environment that encrypts transmission data of the application program and decrypts encrypted reception data of the application program while consuming an encryption key for each predetermined processing unit; and\na key exchange node that generates the encryption key, shares the generated encryption key with a communication counterpart, and accumulates an encryption key shared with the communication counterpart, wherein\nthe key exchange node comprises a key accumulation amount monitoring function unit that monitors an accumulation amount of the encryption key, and\nthe application execution environment comprises a key accumulation amount notification function unit that notifies a user of the application program or the application program of an accumulation amount of the encryption key acquired by the key accumulation amount monitoring function unit.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A cryptography communication system comprising",
+     "start": 3,
+     "end": 49,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "an application execution environment in which an application program that transmits and receives data via a network operates",
+     "start": 51,
+     "end": 175,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "an encryption/decryption execution environment that encrypts transmission data of the application program and decrypts encrypted reception data of the application program while consuming an encryption key for each predetermined processing unit",
+     "start": 177,
+     "end": 420,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a key exchange node that generates the encryption key, shares the generated encryption key with a communication counterpart, and accumulates an encryption key shared with the communication counterpart, wherein",
+     "start": 426,
+     "end": 635,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "the key exchange node comprises a key accumulation amount monitoring function unit that monitors an accumulation amount of the encryption key",
+     "start": 636,
+     "end": 777,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "the application execution environment comprises a key accumulation amount notification function unit that notifies a user of the application program or the application program of an accumulation amount of the encryption key acquired by the key accumulation amount monitoring function unit",
+     "start": 783,
+     "end": 1071,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       20
+      ],
+      "quotes": [],
+      "figures": [
+       "1",
+       "3",
+       "5",
+       "7",
+       "8"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [
+       32,
+       33,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49
+      ],
+      "quotes": [],
+      "figures": [
+       "3"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       32,
+       33,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49
+      ],
+      "quotes": [],
+      "figures": [
+       "3"
+      ]
+     },
+     "1[c]": {
+      "paragraphs": [
+       32,
+       33,
+       34,
+       35,
+       36,
+       53,
+       54,
+       55,
+       56
+      ],
+      "quotes": [],
+      "figures": [
+       "3"
+      ]
+     },
+     "1[d]": {
+      "paragraphs": [
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119
+      ],
+      "quotes": [],
+      "figures": [
+       "9",
+       "10"
+      ]
+     },
+     "1[e]": {
+      "paragraphs": [
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119
+      ],
+      "quotes": [],
+      "figures": [
+       "9",
+       "10"
+      ]
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A cryptography communication system comprising:\nan application execution environment in which application programs that transmit and receive data via a network operates;\nan encryption/decryption execution environment that encrypts transmission data of the application programs and decrypts encrypted reception data of the application programs while consuming an encryption key for each predetermined processing unit; and\na key exchange node that generates the encryption key, shares the generated encryption key with a communication counterpart, and accumulates an encryption key shared with the communication counterpart, wherein\nthe key exchange node comprises a key accumulation amount monitoring function unit that monitors an accumulation amount of the encryption key, and\nthe application execution environment comprises\na key accumulation amount notification function unit that notifies a user of the application programs or the application programs of an accumulation amount of the encryption key acquired by the key accumulation amount monitoring function unit, and\na band control function unit that controls communication bands available for transmission data of the application programs based on priorities set for each communication of the application programs and the accumulation amount of the encryption key acquired by the key accumulation amount monitoring function unit.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A cryptography communication system comprising",
+     "start": 3,
+     "end": 49,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "an application execution environment in which application programs that transmit and receive data via a network operates",
+     "start": 51,
+     "end": 171,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "an encryption/decryption execution environment that encrypts transmission data of the application programs and decrypts encrypted reception data of the application programs while consuming an encryption key for each predetermined processing unit",
+     "start": 173,
+     "end": 418,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a key exchange node that generates the encryption key, shares the generated encryption key with a communication counterpart, and accumulates an encryption key shared with the communication counterpart, wherein",
+     "start": 424,
+     "end": 633,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "the key exchange node comprises a key accumulation amount monitoring function unit that monitors an accumulation amount of the encryption key",
+     "start": 634,
+     "end": 775,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "the application execution environment comprises",
+     "start": 781,
+     "end": 828,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "a key accumulation amount notification function unit that notifies a user of the application programs or the application programs of an accumulation amount of the encryption key acquired by the key accumulation amount monitoring function unit",
+     "start": 829,
+     "end": 1071,
+     "part": "body"
+    },
+    {
+     "id": "1[g]",
+     "label": "g",
+     "text": "a band control function unit that controls communication bands available for transmission data of the application programs based on priorities set for each communication of the application programs and the accumulation amount of the encryption key acquired by the key accumulation amount monitoring function unit",
+     "start": 1077,
+     "end": 1389,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[g]": {
+     "status": "changed",
+     "added_words": [
+      "available",
+      "band",
+      "based",
+      "communicat",
+      "control",
+      "data",
+      "prioriti",
+      "set",
+      "transmiss"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[g]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       20
+      ],
+      "quotes": [],
+      "figures": [
+       "1",
+       "3",
+       "5",
+       "7",
+       "8"
+      ],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[a]": {
+      "paragraphs": [
+       32,
+       33,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49
+      ],
+      "quotes": [],
+      "figures": [
+       "3"
+      ],
+      "from_rejected_element": "1[a]"
+     },
+     "1[b]": {
+      "paragraphs": [
+       32,
+       33,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49
+      ],
+      "quotes": [],
+      "figures": [
+       "3"
+      ],
+      "from_rejected_element": "1[b]"
+     },
+     "1[c]": {
+      "paragraphs": [
+       32,
+       33,
+       34,
+       35,
+       36,
+       53,
+       54,
+       55,
+       56
+      ],
+      "quotes": [],
+      "figures": [
+       "3"
+      ],
+      "from_rejected_element": "1[c]"
+     },
+     "1[d]": {
+      "paragraphs": [
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119
+      ],
+      "quotes": [],
+      "figures": [
+       "9",
+       "10"
+      ],
+      "from_rejected_element": "1[d]"
+     },
+     "1[f]": {
+      "paragraphs": [
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119
+      ],
+      "quotes": [],
+      "figures": [
+       "9",
+       "10"
+      ],
+      "from_rejected_element": "1[e]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP21866370",
+   "claim": "rejected",
+   "reference": "US20180054306A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1022776,
+    "latency_ms": 20467,
+    "input_tokens": 18281,
+    "output_tokens": 3138,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[e] is missing: D1 never notifies a user or the application of the key accumulation amount.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 20,
+       "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+       "start": 492,
+       "end": 644
+      }
+     ],
+     "analysis": "D1 describes a communication system that exchanges encrypted data using quantum-generated shared keys, which is a cryptography communication system.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 43,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "start": 0,
+       "end": 101
+      },
+      {
+       "paragraph": 45,
+       "quote": "The application module 15a uses an encryption process (in the case of transmitting encrypted data to the communication device 10b) by the encryption processor 17a and a decryption process (in the case of receiving the encrypted data from the communication device 10b) through the virtual IF 16a.",
+       "start": 0,
+       "end": 295
+      }
+     ],
+     "analysis": "The application module operating on the communication device (OS plus virtual IF) is the application execution environment, and it transmits and receives data to and from the other device over the network.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 140,
+       "quote": "The encryption processor 17 encrypts the data by using the transmission key 132 and decrypts the data encrypted by the other device by using the reception key 131.",
+       "start": 352,
+       "end": 515
+      },
+      {
+       "paragraph": 51,
+       "quote": "The OTP is a method where encryption and decryption are performed by using a shared key having the same length as that of the data which are to be transmitted and received and a shared key once used is discarded without further use.",
+       "start": 188,
+       "end": 420
+      }
+     ],
+     "analysis": "The encryption processor encrypts the application's data and decrypts received encrypted data. With OTP, each key is used up for data of the same length, so the key is consumed per unit of data (a predetermined processing unit).",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 23,
+       "quote": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution.",
+       "start": 0,
+       "end": 128
+      },
+      {
+       "paragraph": 34,
+       "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+       "start": 0,
+       "end": 72
+      }
+     ],
+     "analysis": "The generation devices, together with the receiver and storage of the communication device, generate the key, share it with the counterpart and accumulate the shared keys. This reads as the key exchange node.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+       "start": 0,
+       "end": 170
+      },
+      {
+       "paragraph": 63,
+       "quote": "The acquirer 191 acquires state information indicating the state of the communication device 10 from at least one of the one or more functional blocks of the communication device 10 and the generation device 20.",
+       "start": 0,
+       "end": 211
+      }
+     ],
+     "analysis": "The acquirer of the controller acquires the amount of stored keys, and the determiner and calculator use it to track depletion. This is a unit that monitors the key accumulation amount.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+       "start": 0,
+       "end": 170
+      },
+      {
+       "paragraph": 70,
+       "quote": "the error of a case where data are input from the application module 15a to the encryption processor 17a through the virtual IF 16a but the transmission key 132a for encryption does not exist in the storage 13a",
+       "start": 93,
+       "end": 303
+      }
+     ],
+     "analysis": "D1 uses the key amount internally in the controller to control key allocation and traffic. It never notifies the application or a user of the amount, and the application is described as unconcerned with the encryption. The depletion error in [0070] is counted in the interface statistics, not reported to the application or user.",
+     "missing": "notification of the key accumulation amount to the application program or its user"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP21866370",
+   "claim": "granted",
+   "reference": "US20180054306A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.110525,
+    "latency_ms": 31947,
+    "input_tokens": 18524,
+    "output_tokens": 3863,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[f] (notifying the application programs or a user of the key accumulation amount) is not disclosed, and element 1[g] (band control based on per-communication priorities plus key amount) is only suggested.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 20,
+       "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+       "start": 492,
+       "end": 644
+      }
+     ],
+     "analysis": "D1's communication system exchanges encrypted data between sites using shared keys, which is a cryptography communication system.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 43,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "start": 0,
+       "end": 101
+      },
+      {
+       "paragraph": 45,
+       "quote": "The application module 15a uses an encryption process (in the case of transmitting encrypted data to the communication device 10b) by the encryption processor 17a and a decryption process (in the case of receiving the encrypted data from the communication device 10b) through the virtual IF 16a.",
+       "start": 0,
+       "end": 295
+      }
+     ],
+     "analysis": "The communication device 10a, on which the application module runs, is the application execution environment. The application module transmits and receives data to and from the communication device 10b.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "The encryption processor 17a encrypts the data by using the transmission key 132a and inputs the encrypted data to the real IF 18a.",
+       "start": 0,
+       "end": 131
+      },
+      {
+       "paragraph": 58,
+       "quote": "the encryption processor 17b decrypts the encrypted data by using the reception key 131b corresponding to the transmission key 132b used for encryption of the encrypted data.",
+       "start": 82,
+       "end": 256
+      },
+      {
+       "paragraph": 51,
+       "quote": "The OTP is a method where encryption and decryption are performed by using a shared key having the same length as that of the data which are to be transmitted and received and a shared key once used is discarded without further use.",
+       "start": 188,
+       "end": 420
+      }
+     ],
+     "analysis": "The encryption processor encrypts transmission data and decrypts reception data using keys. With OTP, a key is used up in proportion to the data processed and then discarded, which is consumption of the key per unit of data.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 23,
+       "quote": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution.",
+       "start": 0,
+       "end": 128
+      },
+      {
+       "paragraph": 34,
+       "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+       "start": 0,
+       "end": 72
+      }
+     ],
+     "analysis": "The generation device, together with the storage that holds the received shared keys, is the key exchange node. It generates keys, shares them with the counterpart by QKD, and accumulates them.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+       "start": 0,
+       "end": 170
+      },
+      {
+       "paragraph": 98,
+       "quote": "the determiner 193 determines a change in the amount of the reception key(s) 131 (transmission key(s) 132) stored.",
+       "start": 26,
+       "end": 140
+      }
+     ],
+     "analysis": "The acquirer and determiner acquire and track the amount of keys stored. This is a function unit that monitors the key accumulation amount.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 43,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "start": 0,
+       "end": 101
+      },
+      {
+       "paragraph": 53,
+       "quote": "The controller 19a controls at least one of the allocation of the shared key, the first traffic of the virtual IF 16a (first communication unit), and the second traffic of the real IF 18a (second communication unit)",
+       "start": 0,
+       "end": 215
+      }
+     ],
+     "analysis": "The communication device hosting the application also contains the controller with traffic control functions. This is the structure in which the sub-units of 1[f] and 1[g] are to be found.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+       "start": 0,
+       "end": 170
+      },
+      {
+       "paragraph": 45,
+       "quote": "since the application module 15a is only communicating through the virtual IF 16a, it is not concerned about whether or not the data are encrypted and what cryptosystem is performed.",
+       "start": 310,
+       "end": 492
+      }
+     ],
+     "analysis": "D1 passes the key amount only to its internal controller. It states that the application is not concerned with the encryption, and nothing tells the application or a user the key accumulation amount.",
+     "missing": "notification of the key accumulation amount to the application programs or a user"
+    },
+    {
+     "element": "1[g]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 86,
+       "quote": "Traffic control imposes an upper limit on the communicable bandwidth and speed with respect to a certain interface.",
+       "start": 105,
+       "end": 220
+      },
+      {
+       "paragraph": 103,
+       "quote": "Namely, the traffic controller 195 restricts the first traffic and the second traffic by restricting the amount of data transmitted and received by the application module 15 for each application module 15.",
+       "start": 128,
+       "end": 333
+      }
+     ],
+     "analysis": "D1's traffic controller limits bandwidth per application based on key depletion time computed from the stored key amount. D1's priorities govern key allocation, not bandwidth limits, and are not set per communication of the applications.",
+     "missing": "band control based on priorities set for each application communication"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP21866370",
+   "claim": "granted",
+   "reference": "US20180054306A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.110525,
+    "latency_ms": 31947,
+    "input_tokens": 18524,
+    "output_tokens": 3863,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[g]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 20,
+       "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+       "start": 492,
+       "end": 644
+      }
+     ],
+     "analysis": "D1's communication system exchanges encrypted data between sites using shared keys, which is a cryptography communication system.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 43,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "start": 0,
+       "end": 101
+      },
+      {
+       "paragraph": 45,
+       "quote": "The application module 15a uses an encryption process (in the case of transmitting encrypted data to the communication device 10b) by the encryption processor 17a and a decryption process (in the case of receiving the encrypted data from the communication device 10b) through the virtual IF 16a.",
+       "start": 0,
+       "end": 295
+      }
+     ],
+     "analysis": "The communication device 10a, on which the application module runs, is the application execution environment. The application module transmits and receives data to and from the communication device 10b.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "The encryption processor 17a encrypts the data by using the transmission key 132a and inputs the encrypted data to the real IF 18a.",
+       "start": 0,
+       "end": 131
+      },
+      {
+       "paragraph": 58,
+       "quote": "the encryption processor 17b decrypts the encrypted data by using the reception key 131b corresponding to the transmission key 132b used for encryption of the encrypted data.",
+       "start": 82,
+       "end": 256
+      },
+      {
+       "paragraph": 51,
+       "quote": "The OTP is a method where encryption and decryption are performed by using a shared key having the same length as that of the data which are to be transmitted and received and a shared key once used is discarded without further use.",
+       "start": 188,
+       "end": 420
+      }
+     ],
+     "analysis": "The encryption processor encrypts transmission data and decrypts reception data using keys. With OTP, a key is used up in proportion to the data processed and then discarded, which is consumption of the key per unit of data.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 23,
+       "quote": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution.",
+       "start": 0,
+       "end": 128
+      },
+      {
+       "paragraph": 34,
+       "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+       "start": 0,
+       "end": 72
+      }
+     ],
+     "analysis": "The generation device, together with the storage that holds the received shared keys, is the key exchange node. It generates keys, shares them with the counterpart by QKD, and accumulates them.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+       "start": 0,
+       "end": 170
+      },
+      {
+       "paragraph": 98,
+       "quote": "the determiner 193 determines a change in the amount of the reception key(s) 131 (transmission key(s) 132) stored.",
+       "start": 26,
+       "end": 140
+      }
+     ],
+     "analysis": "The acquirer and determiner acquire and track the amount of keys stored. This is a function unit that monitors the key accumulation amount.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 43,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "start": 0,
+       "end": 101
+      },
+      {
+       "paragraph": 53,
+       "quote": "The controller 19a controls at least one of the allocation of the shared key, the first traffic of the virtual IF 16a (first communication unit), and the second traffic of the real IF 18a (second communication unit)",
+       "start": 0,
+       "end": 215
+      }
+     ],
+     "analysis": "The communication device hosting the application also contains the controller with traffic control functions. This is the structure in which the sub-units of 1[f] and 1[g] are to be found.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+       "start": 0,
+       "end": 170
+      },
+      {
+       "paragraph": 45,
+       "quote": "since the application module 15a is only communicating through the virtual IF 16a, it is not concerned about whether or not the data are encrypted and what cryptosystem is performed.",
+       "start": 310,
+       "end": 492
+      }
+     ],
+     "analysis": "D1 passes the key amount only to its internal controller. It states that the application is not concerned with the encryption, and nothing tells the application or a user the key accumulation amount.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 18,
+       "quote": "The one or more first communication units are configured to receive data from an application.",
+       "start": 424,
+       "end": 517
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      492,
+      644
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      101
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      295
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17 encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      352,
+      515
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      188,
+      420
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      128
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      72
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      170
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The acquirer 191 acquires state information indicating the state of the communication...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      211
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      170
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the error of a case where data are input from the application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      93,
+      303
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      20
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      43
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17 encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      140
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      51
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The acquirer 191 acquires state information indicating the state of the communication...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      63
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the error of a case where data are input from the application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      70
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      492,
+      644
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      101
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      295
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17 encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      352,
+      515
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      188,
+      420
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      128
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      72
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      170
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The acquirer 191 acquires state information indicating the state of the communication...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      211
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      170
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the error of a case where data are input from the application...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      93,
+      303
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 1
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 11
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that communicates bet",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A cryptography communication system",
+       "found": true,
+       "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the communication ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "application execution environment",
+       "found": true,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "grounded": true
+      },
+      {
+       "part": "application program transmits and receives data via a network",
+       "found": true,
+       "quote": "in the case of transmitting encrypted data to the communication device 10b) by the encryption processor 17a and a decryption process (in the case of receiving the encrypted data from the communication device 10b)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17 encrypts the data by using the transmission key 132 and decryp",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "encryption/decryption environment encrypts transmission data and decrypts encrypted reception data of the application",
+       "found": true,
+       "quote": "The encryption processor 17 encrypts the data by using the transmission key 132 and decrypts the data encrypted by the other device by using the reception key 131.",
+       "grounded": true
+      },
+      {
+       "part": "consuming an encryption key for each predetermined processing unit",
+       "found": true,
+       "quote": "a shared key having the same length as that of the data which are to be transmitted and received and a shared key once used is discarded without further use",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys shared with e",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "key exchange node generates the encryption key",
+       "found": true,
+       "quote": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution.",
+       "grounded": true
+      },
+      {
+       "part": "shares the generated key with a communication counterpart",
+       "found": true,
+       "quote": "generate shared keys shared with each other by quantum key distribution",
+       "grounded": true
+      },
+      {
+       "part": "accumulates the shared key",
+       "found": true,
+       "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the amount of the rec",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "key accumulation amount monitoring function unit in the key exchange node",
+       "found": true,
+       "quote": "The acquirer 191 acquires state information indicating the state of the communication device 10 from at least one of the one or more functional blocks of the communication device 10 and the generation device 20.",
+       "grounded": true
+      },
+      {
+       "part": "monitors an accumulation amount of the encryption key",
+       "found": true,
+       "quote": "the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the amount of the rec",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "notification unit in the application environment; notifying the user or application of the key amount",
+     "parts": [
+      {
+       "part": "key accumulation amount notification function unit in the application execution environment",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "notifies a user of the application or the application program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "notifies the accumulation amount acquired by the monitoring unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 8,
+     "rows": 8
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      492,
+      644
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      101
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      295
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17a encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      131
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the encryption processor 17b decrypts the encrypted data by using the reception...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      82,
+      256
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      188,
+      420
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      128
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      72
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      170
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the determiner 193 determines a change in the amount of the reception...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      26,
+      140
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      101
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 19a controls at least one of the allocation of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      215
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      170
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "since the application module 15a is only communicating through the virtual IF...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      310,
+      492
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-15",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Traffic control imposes an upper limit on the communicable bandwidth and speed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      105,
+      220
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-16",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Namely, the traffic controller 195 restricts the first traffic and the second...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      128,
+      333
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      20
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      43
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17a encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the encryption processor 17b decrypts the encrypted data by using the reception...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      58
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      51
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the determiner 193 determines a change in the amount of the reception...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      98
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      43
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 19a controls at least one of the allocation of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "since the application module 15a is only communicating through the virtual IF...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-15",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Traffic control imposes an upper limit on the communicable bandwidth and speed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      86
+     ]
+    }
+   },
+   {
+    "id": "L-16",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Namely, the traffic controller 195 restricts the first traffic and the second...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      103
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      492,
+      644
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      101
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      295
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17a encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      131
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the encryption processor 17b decrypts the encrypted data by using the reception...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      82,
+      256
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      188,
+      420
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      128
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      72
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      170
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the determiner 193 determines a change in the amount of the reception...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      26,
+      140
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      101
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 19a controls at least one of the allocation of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      215
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      170
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "since the application module 15a is only communicating through the virtual IF...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      310,
+      492
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-15",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Traffic control imposes an upper limit on the communicable bandwidth and speed...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      105,
+      220
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-16",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Namely, the traffic controller 195 restricts the first traffic and the second...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      128,
+      333
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 6,
+     "suggested": 1,
+     "not_disclosed": 1
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 16
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that communicates bet",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A cryptography communication system",
+       "found": true,
+       "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the communication ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "application execution environment in which application programs operate",
+       "found": true,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "grounded": true
+      },
+      {
+       "part": "application programs transmit and receive data via a network",
+       "found": true,
+       "quote": "in the case of transmitting encrypted data to the communication device 10b",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17a encrypts the data by using the transmission key 132a and inpu",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "encrypts transmission data of the application programs",
+       "found": true,
+       "quote": "The encryption processor 17a encrypts the data by using the transmission key 132a",
+       "grounded": true
+      },
+      {
+       "part": "decrypts encrypted reception data",
+       "found": true,
+       "quote": "the encryption processor 17b decrypts the encrypted data by using the reception key 131b",
+       "grounded": true
+      },
+      {
+       "part": "consuming an encryption key for each predetermined processing unit",
+       "found": true,
+       "quote": "a shared key once used is discarded without further use",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys shared with e",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "key exchange node generates the encryption key",
+       "found": true,
+       "quote": "generate shared keys shared with each other by quantum key distribution",
+       "grounded": true
+      },
+      {
+       "part": "shares the key with a communication counterpart",
+       "found": true,
+       "quote": "generate shared keys shared with each other by quantum key distribution",
+       "grounded": true
+      },
+      {
+       "part": "accumulates the shared key",
+       "found": true,
+       "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the amount of the rec",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "key accumulation amount monitoring function unit",
+       "found": true,
+       "quote": "the determiner 193 determines a change in the amount of the reception key(s) 131 (transmission key(s) 132) stored",
+       "grounded": true
+      },
+      {
+       "part": "monitors an accumulation amount of the encryption key",
+       "found": true,
+       "quote": "the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the communication ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "application execution environment comprises (the units that follow)",
+       "found": true,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the amount of the rec",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "notification of key amount to user or application programs",
+     "parts": [
+      {
+       "part": "key accumulation amount notification function unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "notifies a user or the application programs of the accumulation amount",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "amount acquired by the monitoring unit",
+       "found": true,
+       "quote": "the amount of the reception keys 131a stored and the amount of the transmission keys 132a stored are acquired",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Traffic control imposes an upper limit on the communicable bandwidth and speed with respec",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "priorities per communication; basing band control on key accumulation amount",
+     "parts": [
+      {
+       "part": "band control function unit controlling communication bands available for transmission data of the applications",
+       "found": true,
+       "quote": "Traffic control imposes an upper limit on the communicable bandwidth and speed with respect to a certain interface.",
+       "grounded": true
+      },
+      {
+       "part": "based on priorities set for each communication of the application programs",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "based on the accumulation amount of the encryption key",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 8,
+     "rows": 8
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      492,
+      644
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      101
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      295
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17a encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      131
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the encryption processor 17b decrypts the encrypted data by using the reception...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      82,
+      256
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      188,
+      420
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      128
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      72
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      170
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the determiner 193 determines a change in the amount of the reception...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      26,
+      140
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      101
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 19a controls at least one of the allocation of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      215
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      170
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "since the application module 15a is only communicating through the virtual IF...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      310,
+      492
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-15",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The one or more first communication units are configured to receive data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      424,
+      517
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      20
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      43
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17a encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the encryption processor 17b decrypts the encrypted data by using the reception...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      58
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      51
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the determiner 193 determines a change in the amount of the reception...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      98
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      43
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 19a controls at least one of the allocation of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "since the application module 15a is only communicating through the virtual IF...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-15",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The one or more first communication units are configured to receive data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      18
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      492,
+      644
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      101
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a uses an encryption process (in the case of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      295
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17a encrypts the data by using the transmission key...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      131
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the encryption processor 17b decrypts the encrypted data by using the reception...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      82,
+      256
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The OTP is a method where encryption and decryption are performed by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      188,
+      420
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      128
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      72
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      170
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the determiner 193 determines a change in the amount of the reception...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      26,
+      140
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      101
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 19a controls at least one of the allocation of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      215
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The state information acquired from the storage 13a is, for example, the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      170
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "since the application module 15a is only communicating through the virtual IF...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      310,
+      492
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-15",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The one or more first communication units are configured to receive data...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      424,
+      517
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 8,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 15
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication system 100 according to the embodiment is a system that communicates bet",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A cryptography communication system",
+       "found": true,
+       "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application module 15a is an arbitrary application that operates on the communication ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "application execution environment in which application programs operate",
+       "found": true,
+       "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+       "grounded": true
+      },
+      {
+       "part": "application programs transmit and receive data via a network",
+       "found": true,
+       "quote": "in the case of transmitting encrypted data to the communication device 10b) ... (in the case of receiving the encrypted data from the communication device 10b)",
+       "grounded": false
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption processor 17a encrypts the data by using the transmission key 132a and inpu",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "encryption/decryption execution environment encrypting transmission data of the applications",
+       "found": true,
+       "quote": "The encryption processor 17a encrypts the data by using the transmission key 132a and inputs the encrypted data to the real IF 18a.",
+       "grounded": true
+      },
+      {
+       "part": "decrypts encrypted reception data",
+       "found": true,
+       "quote": "the encryption processor 17b decrypts the encrypted data by using the reception key 131b",
+       "grounded": true
+      },
+      {
+       "part": "while consuming an encryption key for each predetermined processing unit",
+       "found": true,
+       "quote": "a shared key once used is discarded without further use",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The generation device 20a and the generation device 20b generate shared keys shared with e",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "key exchange node generates the encryption key",
+       "found": true,
+       "quote": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution.",
+       "grounded": true
+      },
+      {
+       "part": "shares the generated key with a communication counterpart",
+       "found": true,
+       "quote": "generate shared keys shared with each other by quantum key distribution",
+       "grounded": true
+      },
+      {
+       "part": "accumulates the shared key",
+       "found": true,
+       "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Monitoring unit being within the key exchange node is not described; the paragraphs place it in the communication device's controller/storage.",
+    "evidence": "The state information acquired from the storage 13a is, for example, the amount of the rec",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Monitoring unit being within the key exchange node is not described; the paragraphs place it in the communication device's controller/storage",
+     "parts": [
+      {
+       "part": "key accumulation amount monitoring function unit",
+       "found": true,
+       "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+       "grounded": true
+      },
+      {
+       "part": "monitors an accumulation amount of the encryption key",
+       "found": true,
+       "quote": "the determiner 193 determines a change in the amount of the reception key(s) 131 (transmission key(s) 132) stored.",
+       "grounded": true
+      },
+      {
+       "part": "unit is part of the key exchange node",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "not_disclosed",
+    "1[g]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "suggested",
+    "1[e]": "disclosed",
+    "1[f]": "disclosed",
+    "1[g]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

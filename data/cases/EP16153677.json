@@ -1,0 +1,3051 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP16153677",
+ "title": "MAPPING DATA PRIORITY TO CHANNEL QUALITY IN UPLINK CARRIER AGGREGATION",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20150003336A1",
+  "cited_as": "US 2015/003336 A1",
+  "title": "Systems and Methods to Enhance Radio Link Performance in a Multi-Carrier Environment",
+  "url": "https://patents.google.com/patent/US20150003336A1/en"
+ },
+ "document": {
+  "pub": "US20150003336A1",
+  "title": "Systems and Methods to Enhance Radio Link Performance in a Multi-Carrier Environment",
+  "source_url": "https://patents.google.com/patent/US20150003336A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "Long-term evolution (“LTE”) is a wireless communication standard used for high-speed data for mobile devices and data terminals. LTE-Advanced is a major enhancement to the LTE standard. Within the LTE-Advanced standard, carrier aggregation is used to increase the bandwidth, and thereby increase the bitrates. Carrier aggregation has been introduced in the 3rd Generation Partnership Project (“3GPP”) Release 10 (LTE-Advanced standard) to provide wider than 20 MHz transmission bandwidth to a single device (e.g., user equipment or “UE”) while maintaining the backward compatibility with legacy UEs."
+   },
+   {
+    "n": 2,
+    "text": "Under the current standards, each aggregated carrier is referred to as a component carrier, and each component carrier can have a bandwidth of 1.4, 3, 5, 10, 15 or 20 MHz and a maximum of five component carriers can be aggregated. As illustrated in FIG. 1, five component carriers may each have a bandwidth of 20 MHz to combine for a total bandwidth of 100 MHz. With carrier aggregation features enabled, the LTE-Advanced standard may meet peak downlink (“DL”) throughput requirement, or 1 Gbps."
+   },
+   {
+    "n": 9,
+    "text": "Described herein are systems and methods to enhance radio link performance in a multi-carrier environment. A method may comprise sending, by an upper level layer of a device (e.g., a wireless device or user equipment (“UE”)), user data in a packet for transmission, wherein the packet includes an indication of a level of priority of the packet, such as a high priority or a low priority. Furthermore, a high priority packet may be one of a retransmitted packet, a user data packet including an acknowledgment of packet receipt (e.g., TCP-ACK), a packet including robust header compression (“ROHC”) feedback, or a packet including real-time transport protocol (“RTP”) control protocol (“RTCP”) feedback. The method may also include receiving, by the media access control (“MAC”) layer of the device, the packet for transmission including the indication of the level of priority provided by the upper level layer, and identifying, by the MAC layer, a reliability of each of a plurality of component carriers. The method may further include selecting, by the MAC layer, one of the component carriers on which to transmit the packet, wherein the selecting is based on the level of priority of the packet and the reliability of the one of the component carriers."
+   },
+   {
+    "n": 10,
+    "text": "Further described herein is a device comprising a non-transitory memory having a program stored thereon, and a processor executing the program, wherein the execution of the program causes the processor to perform operations comprising sending, by an upper level layer of the device, user data in a packet for transmission, wherein the packet includes an indication of a level of priority of the packet, receiving, by a MAC layer of the device, the packet for transmission including the indication of the level of priority provided by the upper level layer, identifying, by the MAC layer, a reliability of each of a plurality of component carriers, and selecting, by the MAC layer, one of the component carriers on which to transmit the packet, wherein the selecting is based on the level of priority of the packet and the reliability of the one of the component carriers."
+   },
+   {
+    "n": 11,
+    "text": "Further described herein is a non-transitory computer readable storage medium with an executable program stored thereon, wherein the program instructs a processor to perform operations comprising sending, by an upper level layer of a wireless device, user data in a packet for transmission, wherein the packet includes an indication of a level of priority of the packet, receiving, by a media access control (“MAC”) layer of the wireless device, the packet for transmission including the indication of the level of priority provided by the upper level layer, identifying, by the MAC layer, a reliability of each of a plurality of component carriers, and selecting, by the MAC layer, one of the component carriers on which to transmit the packet, wherein the selecting is based on the level of priority of the packet and the reliability of the one of the component carriers."
+   },
+   {
+    "n": 12,
+    "text": "The exemplary embodiments may be further understood with reference to the following description and the appended drawings, wherein like elements are referred to with the same reference numerals. The exemplary embodiments show systems and methods to enhance radio link performance in a multi-carrier environment. More specifically, the exemplary embodiments described herein may allow for an upper level layer of the radio traffic stack to influence carrier selection and thus, optimize end-to-end application performance."
+   },
+   {
+    "n": 13,
+    "text": "The exemplary embodiments are described with reference to the LTE-Advanced carrier aggregation scheme that has certain characteristics. For example, in frequency-division duplexing (“FDD”), the characteristics include that the number of aggregated carriers may be different in DL and uplink (“UL”), typically, the number of UL component carriers is equal to or lower than the number of DL component carriers. In addition, the individual component carriers may also be of different bandwidths. Alternatively, when time division duplexing (“TDD”) is used, the number of component carriers and the bandwidth of each component carrier are the same for DL and UL. However, those skilled in the art will understand that the exemplary embodiments may be applied to any carrier aggregation scheme including those having different characteristics from the LTE-Advanced scheme."
+   },
+   {
+    "n": 14,
+    "text": "When carrier aggregation is used, there may be a number of serving cells for each of the component carriers. The coverage of the serving cells may differ due to both component carrier frequencies and power planning, which is useful for heterogeneous network planning. A radio resource control (“RRC”) connection is handled by one cell, namely the primary serving cell (“PCell”), served by the primary component carrier (“PCC”) for uplink (“UL”) and downlink (“DL”). It is also on the DL PCC that the UE receives non-access stratum (“NAS”) information, such as security parameters. In idle mode, the UE listens to system information on the DL PCC. The UL PCC is used to send the physical uplink control channel (“PUCCH”)."
+   },
+   {
+    "n": 15,
+    "text": "The other component carriers maybe referred to as secondary component carriers (“SCC”) for UL and DL, serving the secondary serving cells (“SCells”). The SCCs are added and removed as required, while the PCC is changed at handover. Those skilled in the art will understand that the PCell and SCells are logical constructs allowing for the addition of SCells as needed. The PCell is the main cell that is used for all RRC signaling and control procedures. In carrier aggregation, the SCell is considered an augmentation to the PCell, wherein SCell activation and deactivation is achieved quickly by MAC signaling. The functionality of conventional carrier aggregation is implemented at the MAC layer and below in the user plane. Accordingly, the packet data convergence protocol (“PDCP”) layer and the radio link control (“RLC”) layer do not have any influence on which carrier particular RLC and PDCP protocol data units (“PDUs”) should be sent. It is noted that the terms packet and PDU may be used interchangeably throughout the descriptions herein."
+   },
+   {
+    "n": 16,
+    "text": "FIG. 2 shows the protocols for the LTE standard along with the main changes due to carrier aggregation. Specifically, the introduction of carrier aggregation mainly influences the MAC and the physical layer protocol. However, some new RRC messages are also introduced. For instance, while the PDCP and RLC may be treated as before carrier aggregation, information such as new RRC messages are now needed to handle the SCC, and the MAC layer must be able to handle scheduling on a number of component carriers. Changes on the physical layer are, for example, that signaling information about scheduling on component carriers as well as a hybrid automatic repeat request (“HARQ”) ACK/NACK per component carrier must be carried."
+   },
+   {
+    "n": 17,
+    "text": "A scheduler makes scheduling decisions in both the uplink and downlink transmissions and selects an appropriate carrier and a transport block size. Specifically, the scheduler determines which UEs should be granted resources in the uplink based on information such as channel quality measurements, scheduling requests and buffer status reports. In the downlink, the UE will receive a PDCCH resource allocation. Once a scheduling decision has been made, the scheduler informs the MAC about the scheduling decision by sending an uplink grant to inform the UE MAC about the UL scheduling decision. Furthermore, the scheduler uses an implementation specific mechanism to inform evolved Node B (“eNodeB”) MAC about the DL scheduling decision."
+   },
+   {
+    "n": 18,
+    "text": "FIG. 3 shows a partial view of a network stack 300 that may be implemented on a wireless device. The exemplary layers that are illustrated include the physical layer PHY 310, the MAC layer 320, and the RLC layer 330. Those skilled in the art will understand that the network stack may include additional layers above the RLC layer 330 such as a PDCP layer, RRC layer, application layer, etc. All the layers above the MAC layer 320 may be singularly or collectively referred to as upper level layer(s). Different wireless devices may implement different types of network stacks and different network stacks may have different combinations of the layers described herein or additional layers not mentioned here."
+   },
+   {
+    "n": 19,
+    "text": "Those skilled in the art will also understand that the network stack 300 may be implemented on the wireless device as a combination of hardware and software. For example, the wireless device may include hardware components such as processors, non-transitory storage mediums (e.g., RAM, flash drives, etc.), transceivers, antennas, etc. The non-transitory storage medium may store multiple software components such as an operating system (“OS”), applications, etc., that are executed by the processor(s) to operate and control the wireless device. One or more of the software components may be executed by the processor to implement the network stack 300. It should be noted that the wireless device may include any device that is configured to send and/or receive wireless signals, including, for example, those devices generally referred to as user equipment (“UE”) (e.g., mobile phones, smart phones, tablets, laptops, etc.) as well as network devices (e.g., base stations, eNodeB, etc.)"
+   },
+   {
+    "n": 20,
+    "text": "FIG. 3 further shows an example of carrier aggregation being performed using the exemplary network stack 300. As soon as the MAC layer 320 learns about the scheduling grant, the MAC layer 320 queries the RLC layer 330 to obtain RLC PDUs and formats MAC PDUs by adding an appropriate MAC header. The MAC layer 320 then sends the user data to a lower layer for HARQ processing and to the PHY layer 310 for transmission. It may be noted that while the RLC layer 330 sends its PDUs to the MAC layer 320 upon receiving a request from the MAC layer 320, the mapping of the RLC PDUs to its appropriate carrier is not influenced by the RLC/PDCP layers in conventional carrier aggregation. To support carrier aggregation, a further downlink scheduler (“DL-SCH”) is simply added at the MAC layer 320 and the RRC is modified to support re-configuration of the SCC. The MAC layer 320 (e.g., multiplexing UE) function is responsible to decide on which carrier the user data (e.g., MAC PDU) should be sent over which carrier. Accordingly, in conventional carrier aggregation, it is possible that high priority RLC PDUs are sent over a carrier having poor radio link conditions."
+   },
+   {
+    "n": 21,
+    "text": "According to the systems and methods described herein, the exemplary embodiments may allow for the RLC layer 330, or any of the other upper level layers (e.g., the PDCP layer), to influence a MAC carrier selection algorithm to optimize end-to-end application performance. More specifically, the upper level layers may categorize data belonging to each logical channel based on an assigned priority level (e.g., a high priority, a low priority, etc.). For instance, the RLC/PDCP may categorize certain traffic as belonging to a given logical channel as high priority. This traffic may include, but is not limited to, retransmitted RLC PDUs, user data containing TCP-ACK, PDUs containing ROHC feedback, PDUs containing RTCP feedback, any other urgent application layer signaling (e.g., video i-frames, etc.), etc. Those skilled in the art will understand that traffic may be categorized as high priority, low priority, or any intermediate level(s) of priority based on any factors decided by the system designers."
+   },
+   {
+    "n": 22,
+    "text": "The exemplary systems and methods described herein allow for the MAC carrier selection algorithm to transmit high priority RLC data over more reliable carriers. For instance, the MAC layer 320 may maintain a quality level of each individual carrier to categorize the carrier as high priority or low priority. Examples of metrics that may be employed by the MAC layer 320 may include, but are not limited to, channel quality metrics from UL signals as sounding reference signals (“SRSs”), UE feedback as channel state information (“CSI”) and reference signal received power/reference signal received quality (“RSRP/RSRQ”). Additional metric examples include block error ratio (“BLER”) estimation from acknowledgement (“ACK”) and non-acknowledgement (“NACK”) transmissions in UL, MAC/RLC layer retransmission and segmentation patterns of each individual carrier, etc. From these examples, it should be clear that any reliability metric may be selected to monitor carrier reliability. It is noted that the UE may also evaluate the quality of an uplink carrier by measuring DL metrics. Accordingly, the UE may utilize this information to prioritize uplink transmissions over different carriers."
+   },
+   {
+    "n": 23,
+    "text": "As noted above, while an exemplary embodiment may implement two levels of priority (e.g., high and low), those skilled in the art will understand that any number of incremental priority levels may be utilized by these systems and methods for the upper level layers to categorizing data belonging to a logical channel. In one example, retransmitted PDUs may be assigned the highest level of priority by the RLC/PDCP layer such that retransmitted PDUs are transmitted over the most reliable carrier. Whereas application layer signaling may be assigned the next highest level of priority such that this data may be transmitted over the most reliable carrier or a carrier that is a level below the most reliable."
+   },
+   {
+    "n": 24,
+    "text": "Thus, as can be seen from the above description, the MAC layer 320 may maintain an ongoing measure of the reliability of each carrier. The RLC/PDCP layer, or any other upper level layer, may assign a priority level to each PDU. When the MAC layer 320 learns of any scheduling grant, the MAC layer 320 may query the RLC layer 330 to request the RLC PDUs. Upon receiving the request, the RLC layer 330 may send the PDUs to the MAC layer 320 for transmission, or more properly, to be further prepared by the MAC layer 320 for transmission. However each RLC PDU may include the priority level assigned by one of the upper level layers. The MAC layer 320 may use the assigned priority level to select the appropriate carrier for the PDU. This selection may be based on the assigned priority level and the reliability measure of each carrier that is maintained by the MAC layer 320. In this manner, the upper level layers (e.g., RLC/PDCP layers) may have an effect on the carrier that is selected for individual PDUs."
+   },
+   {
+    "n": 25,
+    "text": "FIG. 4 shows an exemplary method 400 to enhance radio link performance in a multi-carrier environment. The operations performed by the method 400 will be described in reference to the exemplary network stack 300 implemented by a wireless device and its components described above with reference to FIG. 3."
+   },
+   {
+    "n": 26,
+    "text": "In step 410, an upper level layer of a wireless device may format a packet for transmission. For instance, the upper level layer may be the RLC layer 330 or the PDCP layer. The upper level layer may include an indication of a level of priority of the packet, such as high priority or low priority. For example, packets that are retransmitted packets, user data packets including a TCP-ACK, packets including ROHC feedback, or packets including RTCP feedback may be identified as high priority packets. According to one embodiment indicating a priority level in the packet, a user may maintain implementation specific metadata associated with each packet. This metadata may contain information about each packet's priority, etc. It is noted that the priority information may not be transmitted over the air, hence it is not necessary to modify the headers of any PDCP/RLC/MAC layers PDU in order to classify the packet(s) as high priority or low priority. In addition, it is also possible to maintain separate queues for high or low priority PDUs."
+   },
+   {
+    "n": 27,
+    "text": "In step 420, the MAC layer 320 may request a packet from the RLC layer 330 for transmission. The MAC layer 320 may receive the packet including the indication of the level of priority provided by the upper level layer. In this case, the MAC layer 320 may also indicate to the RLC layer 330 that the MAC layer 320 is looking for higher priority PDUs from the RLC layer 330. Accordingly, the RLC layer 330 may first send all high priority PDUs to the MAC layer 320 prior to sending any lower priority PDUs."
+   },
+   {
+    "n": 28,
+    "text": "In step 430, the MAC layer 320 may identify a reliability of each of a plurality of component carriers. As noted above, the MAC layer 320 may utilize any number of metrics to identify the reliability of each of the component carriers. For instance, these metrics may include channel quality metrics from UL signals as sounding reference signals (“SRSs”), UE feedback as channel state information (“CSI”) and reference signal received power/reference signal received quality (“RSRP/RSRQ”). It should also be noted that the monitoring of the carriers may be an ongoing process as the performance of individual carriers may change over time. It should further be noted that the reliability of the individual carriers is typically a relative measure against the other available carriers. Thus, a UE in a first location may have a carrier that is assigned to low priority traffic that has better absolute reliability than a carrier for a UE in a second location assigned to high priority traffic because all the carrier of the first UE are absolutely better than the carriers available to the second UE. It is also possible that the UE may identify the reliability of the uplink carrier by measuring the channel quality of downlink carriers. In this case, the UE may decide to map higher priority packets to better quality carriers without requiring eNodeB support."
+   },
+   {
+    "n": 29,
+    "text": "In step 440, the MAC layer 320 may select one of the component carriers having a reliability corresponding to the priority of the packet. For example, a high reliability carrier may be selected when the packet is indicated as a high priority packet."
+   },
+   {
+    "n": 30,
+    "text": "In step 450, the MAC layer 320 may format the packet for transmission by adding the MAC layer header and passing the packet to the PHY layer 310, which will transmit the packet over the selected component carrier, as shown by the example component carrier in FIG. 3. Accordingly, the transmission of the packet over the component carrier selected in step 440 ensures that each of the retransmitted packets, such as high priority RLC PDUs, are transmitted over the most reliable carrier and the method 400 provides the upper level layers with a say over which carriers are used for a particular packet or groups of packets."
+   },
+   {
+    "n": 31,
+    "text": "In addition to the basic transmission functionality described above, the combination of carrier aggregation and upper level layer influence on carrier selection may include other forms of improved packet transmission. For example, the MAC layer 320 may decide to send the same user data simultaneously over the multiple carriers. Accordingly, the receiver HARQ entity may then combine multiple HARQ PDUs containing redundant information to decode the original transmitted data. According to a first embodiment, the same HARQ PDU may be sent on both carriers. The transmitting UE may benefit from the repetition of the packet. This embodiment may create the same gain as HARQ chase combining. The two packets (e.g., HARQ PDUs) may then be encoded in the same manner at the physical layer. Thus, not only may the packets contain the same bit information, the transmission packets may also be similar."
+   },
+   {
+    "n": 32,
+    "text": "According to a further embodiment of HARQ PDU encoding, two HARQ PDUs may be created out of the same information bit. Specifically, a first HARQ PDU may correspond to retransmission 0 (e.g., using redundancy version 0) and a second HARQ PDU may correspond to a retransmission 1 (e.g., using redundancy version 1). As the first HARQ PDU may use more systematic bits, the first HARQ PDU may go to the best carrier (e.g., the carrier having the higher channel quality). Conversely, the second HARQ PDU of retransmission 1 may go to the carrier having the worst quality. The receiving UE may then combine both PDUs to create the same gain as incremental redundancy. By utilizing the multiple HARQ PDUs described above, reliability and latency may be improved at the receiving UE. For example, a typical HARQ is designed such that the number of retransmissions needed for successful decoding is around 1.1, assuming a target BLER of 10%. The multiple HARQ PDUs allow the UE to successfully decode the packet in 1 subframe (1 ms)."
+   },
+   {
+    "n": 33,
+    "text": "In the case where a base station (e.g., evolved Node B (“eNB”)) is sending the same information on both carriers, the eNB may inform the receiving UE that the UE may combine both HARQ PDUs. The eNB may provide this information via the PDCCH by including a bit of information or a flag to indicate to the UE that the UE is to combine the HARQ PDUs across the two carriers. The UE may then understand that the same HARQ process is used across the two carriers. The redundancy version in PDCCH of each carrier may be used by the UE to optimally combine the two physical layer blocks, such as, for instance, in an incremental redundancy manner, in a chase combining manner, etc."
+   },
+   {
+    "n": 34,
+    "text": "It is noted that while exemplary embodiments described herein operate using downlink transmission (e.g., “downlinking” user data), those skilled in the art will understand that the exemplary systems and methods are also applicable during uplink transmission (e.g., “uplinking” user data). Accordingly, an exemplary wireless device for sending user data in a packet for transmission may be, for instance, the UE uplinking the user data to a wireless network or a base station (e.g., eNB) downlinking the user data to the UE."
+   },
+   {
+    "n": 35,
+    "text": "In another exemplary use case, the carrier aggregation scheme described herein may be implemented in the context of a small cell where the small cell implements one carrier and the macro cell implements another carrier. FIGS. 5A-5D show four different possible small cell configurations 501-504. Each of the small cell configurations 501-504 include a serving gateway (S-GW) 540, a macro evolved Node B (“MeNB”) 520, and a source evolved Node B (“SeNB”) 530. In the exemplary configurations 501-504, the macro and small cells are transmitting PDUs to a UE 510."
+   },
+   {
+    "n": 36,
+    "text": "The differences between the configurations 501-504 illustrated in FIGS. 5A-5D is the number and type of layers that implemented into small cell 530. Accordingly, the exemplary systems and methods described herein may be applied to each of the architectures illustrated in FIGS. 5A-5D in order to implement dual connectivity solutions. Each of the nodes, MeNB 520 and the SeNB 530, may include a plurality of layers, such as a physical layer (PHY 521/531), a media access control layer (MAC 522/532), a radio link control layer (RLC 523/533), and a packet data convergence protocol layer (PDCP 524/534). Furthermore, each of the eNBs may use X2 links for coordination if MAC/RLC entities are not implemented on the same cell."
+   },
+   {
+    "n": 37,
+    "text": "FIG. 5A shows a configuration 501 where the SeNB 530 only includes the physical layer 531. In this case, the MAC layer 522 of the MeNB 520 will control the flow of packets to and from the physical layers 521 and 531 of the MeNB 520 and the SeNB 530, respectively. That is, the MAC layer 522 of the MeNB 520 will receive packets from the upper level layers (e.g., RLC layer 523 and PDCP 524) of the MeNB 520 and select the carrier that is either corresponding to the physical layer 521 of the MeNB 520 or the physical layer 531 of the SeNB 530 and forward the PDU to the appropriate physical layer 521/531. The selection of the carrier is done in the same manner as was generally described above with reference to FIG. 3."
+   },
+   {
+    "n": 38,
+    "text": "FIG. 5B shows a configuration 502 when the SeNB 530 includes both the physical layer 531 and the MAC layer 532. In this configuration 502, the PDCP layer 524 and RLC later 523 of the MeNB 520 may generate the PDUs for transmission. However, both the MAC layer 522 of the MeNB 520 and the MAC layer 532 of the SeNB 530 may query the RLC layer 523 for PDUs for transmission. Because both MAC layers 522/523 may query the RLC layer 523, the X2 interface links may be utilized between the MeNB 520 and the SeNB 530 to coordinate the querying of the RLC layer 523. Again, each of the MAC layers 522/532 may select the appropriate carrier in accordance with the exemplary method 300 described in FIG. 3 for those PDUs received from the RLC layer 523."
+   },
+   {
+    "n": 39,
+    "text": "FIG. 5C shows a configuration 503 where the SeNB 530 includes the physical layer 531, the MAC layer 532 and an RLC layer 533. In this case, either of the RLC layers 523/533 may receive PDUs from the PDCP layer 524 of the MeNB 520. Similar to the configuration 502 of FIG. 5B, since the MAC and RLC layers are distributed between the MeNB 520 and SeNB 530, the X2 interface links need to be used to coordinate how the PDCP layer 524 PDUs are sent to the different RLC layers 523/533."
+   },
+   {
+    "n": 40,
+    "text": "FIG. 5D shows a configuration 504 where the SeNB 530 includes the physical layer 531, the MAC layer 532, the RLC layer 533 and a PDCP layer 534. In this case, either of the PDCP layers 524/534 may receive PDUs from upper level layers for transmission. Similar to the configuration 503 of FIG. 5C, since the MAC, RLC and PDCP layers are distributed between the MeNB 520 and SeNB 530, the X2 interface links need to be used to coordinate how the upper level layer PDUs are sent to the different PDCP layers 524/534."
+   },
+   {
+    "n": 41,
+    "text": "FIG. 6 shows an exemplary system 600 for providing creating several subflows within a flow a data for an enhanced base station (e.g., eNodeB) and a device (e.g., UE). It may be noted that exemplary system 600 may be implemented within both the UE and the eNodeB. As illustrated in FIG. 6, the plurality of subflows may include information such as a priority setting (e.g., high, medium, low), a delay budget (e.g., derived from a QoS class identifier (“QCI”) table), and holding time, wherein an initial holding time may be set to equal the delay budget associated with the flow. Accordingly, the holding time may be decremented depending upon how long a packet is stored in a buffer."
+   },
+   {
+    "n": 42,
+    "text": "The exemplary system 600 may include a flow classifier 610, a tagger/subflow classifier 620, a modified MAC layer 630 and a physical layer 640. IP packets may be received at the flow classifier 610 and traverse 3GPP logical channels to the tagger/subflow classifier 620. At the tagger/subflow classifier 620, the eNodeB may tag DL packets and the UE may tag UL packets. The tagging may be based on a categorized priority level designated for each packet. For instance, the UE and eNodeB may utilize a set of rules for categorizing DL/UL packets into various priority groups. High priority classification may include packets such as retransmitted RLC PDUs, RLC status update, ROHC feedback, etc. Medium priority classification may include packets such as user data containing TCP-ACK, RTCP feedback, video I-frame, etc. Low priority classification may include packets such as user data containing new data."
+   },
+   {
+    "n": 43,
+    "text": "After tagging, the IP packets may traverse tagged logical channels to the modified MAC layer 630 for mapping MAC PDUs to individual carriers at the physical layer 640. The MAC layer 630 may utilize per-flow delay budget to aggregate multiple packets into one MAC PDU. In addition, when the holding time of a packet approaches the delay budget available for scheduling, the urgency for sending packet may increase."
+   },
+   {
+    "n": 44,
+    "text": "If the holding time of packets reaches a first predetermined threshold (e.g., 25% of the delay budget), then the MAC layer 630 may start sending MAC frames with retransmitted RLC PDUs on a carrier having better channel quality. IF the holding time of packets reaches a further threshold (e.g., 50% of the delay budget), then the MAC layer 630 may start sending MAC frames over the carrier with better channel quality and sending redundant frames on other carrier. The eNodeB MAC may send the same PDU across the two carriers in order for the UE to combine the information sent. The MAC layer 630 may identify carrier quality based on channel quality metrics defined by the 3GPP specifications. Furthermore, when the packet delay exceeds the delay budget, the MAC layer 630 may discard the packet. The expecting receiver may also discard the packet if the packet is not receiving in a timely manner."
+   },
+   {
+    "n": 45,
+    "text": "It will be apparent to those skilled in the art that various modifications may be made in the present invention, without departing from the spirit or scope of the invention. Thus, it is intended that the present invention cover the modifications and variations of this invention provided they come within the scope of the appended claims and their equivalents."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A mobile communication terminal device comprising:\na data analysis circuit configured to identify a first uplink data and a second uplink data, wherein the first uplink data has a higher transmission priority than the second uplink data;\na channel evaluation circuit configured to evaluate a plurality of candidate uplink channels to generate a plurality of uplink channel quality measures, where each of the plurality of uplink channel quality measures is associated with one of the plurality of candidate uplink channels;\na channel selection circuit configured to perform a comparison between one or more of the plurality of uplink channel quality measures to select a first uplink channel from the plurality of candidate uplink channels; and\na transmitter configured to transmit the first uplink data using the first uplink channel, and to transmit the second uplink data using a second uplink channel of the plurality of candidate uplink channels.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A mobile communication terminal device comprising",
+     "start": 3,
+     "end": 52,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a data analysis circuit configured to identify a first uplink data and a second uplink data, wherein the first uplink data has a higher transmission priority than the second uplink data",
+     "start": 54,
+     "end": 239,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a channel evaluation circuit configured to evaluate a plurality of candidate uplink channels to generate a plurality of uplink channel quality measures, where each of the plurality of uplink channel quality measures is associated with one of the plurality of candidate uplink channels",
+     "start": 241,
+     "end": 525,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a channel selection circuit configured to perform a comparison between one or more of the plurality of uplink channel quality measures to select a first uplink channel from the plurality of candidate uplink channels",
+     "start": 527,
+     "end": 742,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "a transmitter configured to transmit the first uplink data using the first uplink channel, and to transmit the second uplink data using a second uplink channel of the plurality of candidate uplink channels",
+     "start": 748,
+     "end": 953,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       26,
+       27
+      ],
+      "quotes": [
+       "categorizes data traffic with a transmission priority level and sends higher priority packets before any lower priority packets"
+      ],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       28
+      ],
+      "quotes": [
+       "utilizes a number of metrics to identify the reliability of each of the component carriers"
+      ],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       28
+      ],
+      "quotes": [
+       "the reliability of the individual carriers is a relative measure against the other available carriers"
+      ],
+      "figures": []
+     },
+     "1[d]": {
+      "paragraphs": [
+       28
+      ],
+      "quotes": [
+       "the UE selects component carriers having reliability corresponding to the priority of the packets"
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A mobile communication terminal device comprising:\na data analysis circuit configured to identify a first uplink data and a second uplink data, wherein the first uplink data has a higher transmission priority than the second uplink data;\na channel evaluation circuit configured to evaluate a plurality of candidate carrier channels for uplink transmission to generate a plurality of uplink channel quality measures, the plurality of uplink channel quality measures comprising at least power headroom, where each of the plurality of uplink channel quality measures is associated with one of the plurality of candidate carrier channels for uplink transmission;\na channel selection circuit configured to perform a comparison between one or more of the plurality of uplink channel quality measures to select a first uplink channel from the plurality of candidate carrier channels for uplink transmission; and\na transmitter configured to transmit the first uplink data using the first uplink channel, and to transmit the second uplink data using a second uplink channel of the plurality of candidate carrier channels for uplink transmission.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A mobile communication terminal device comprising",
+     "start": 3,
+     "end": 52,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a data analysis circuit configured to identify a first uplink data and a second uplink data, wherein the first uplink data has a higher transmission priority than the second uplink data",
+     "start": 54,
+     "end": 239,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a channel evaluation circuit configured to evaluate a plurality of candidate carrier channels for uplink transmission to generate a plurality of uplink channel quality measures, the plurality of uplink channel quality measures comprising at least power headroom, where each of the plurality of uplink channel quality measures is associated with one of the plurality of candidate carrier channels for uplink transmission",
+     "start": 241,
+     "end": 660,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a channel selection circuit configured to perform a comparison between one or more of the plurality of uplink channel quality measures to select a first uplink channel from the plurality of candidate carrier channels for uplink transmission",
+     "start": 662,
+     "end": 902,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "a transmitter configured to transmit the first uplink data using the first uplink channel, and to transmit the second uplink data using a second uplink channel of the plurality of candidate carrier channels for uplink transmission",
+     "start": 908,
+     "end": 1138,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[b]": {
+     "status": "changed",
+     "added_words": [
+      "carrier",
+      "compris",
+      "headroom",
+      "power",
+      "transmiss"
+     ]
+    },
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "carrier",
+      "transmiss"
+     ]
+    },
+    "1[d]": {
+     "status": "changed",
+     "added_words": [
+      "carrier",
+      "transmiss"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[b]",
+     "1[c]",
+     "1[d]"
+    ],
+    "elements": {
+     "1[a]": {
+      "paragraphs": [
+       26,
+       27
+      ],
+      "quotes": [
+       "categorizes data traffic with a transmission priority level and sends higher priority packets before any lower priority packets"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP16153677",
+   "claim": "rejected",
+   "reference": "US20150003336A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0761021,
+    "latency_ms": 19738,
+    "input_tokens": 12594,
+    "output_tokens": 2852,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1 discloses every element of claim 1: a UE that tags uplink packets by priority, evaluates carrier quality, selects the best carrier for high-priority data and sends lower-priority data on another carrier.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "an exemplary wireless device for sending user data in a packet for transmission may be, for instance, the UE uplinking the user data to a wireless network",
+       "start": 302,
+       "end": 456
+      }
+     ],
+     "analysis": "D1's wireless device, a UE such as a mobile phone, that uplinks user data is a mobile communication terminal device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 42,
+       "quote": "At the tagger/subflow classifier 620, the eNodeB may tag DL packets and the UE may tag UL packets.",
+       "start": 271,
+       "end": 369
+      },
+      {
+       "paragraph": 21,
+       "quote": "the upper level layers may categorize data belonging to each logical channel based on an assigned priority level (e.g., a high priority, a low priority, etc.)",
+       "start": 291,
+       "end": 449
+      }
+     ],
+     "analysis": "The UE's tagger/classifier, implemented as processor-executed stack components, identifies uplink packets and assigns high or low priority, so a first uplink packet has a higher priority than a second.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "the MAC layer 320 may identify a reliability of each of a plurality of component carriers.",
+       "start": 13,
+       "end": 103
+      },
+      {
+       "paragraph": 22,
+       "quote": "It is noted that the UE may also evaluate the quality of an uplink carrier by measuring DL metrics.",
+       "start": 982,
+       "end": 1081
+      }
+     ],
+     "analysis": "The MAC layer evaluates each of the plural component carriers (candidate channels) and obtains a reliability or quality level per carrier, including for uplink carriers.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "the reliability of the individual carriers is typically a relative measure against the other available carriers.",
+       "start": 671,
+       "end": 783
+      },
+      {
+       "paragraph": 28,
+       "quote": "the UE may decide to map higher priority packets to better quality carriers without requiring eNodeB support.",
+       "start": 1251,
+       "end": 1360
+      },
+      {
+       "paragraph": 29,
+       "quote": "the MAC layer 320 may select one of the component carriers having a reliability corresponding to the priority of the packet.",
+       "start": 13,
+       "end": 137
+      }
+     ],
+     "analysis": "The UE's MAC layer judges carrier reliability relative to the other carriers and selects a better or the most reliable carrier for high-priority data. That selection necessarily compares the quality measures.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "passing the packet to the PHY layer 310, which will transmit the packet over the selected component carrier",
+       "start": 105,
+       "end": 212
+      },
+      {
+       "paragraph": 28,
+       "quote": "a UE in a first location may have a carrier that is assigned to low priority traffic",
+       "start": 790,
+       "end": 874
+      }
+     ],
+     "analysis": "The PHY layer transmits the high-priority packet on the selected carrier, and low-priority traffic is assigned to a different carrier, which is the second uplink channel among the candidate carriers.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP16153677",
+   "claim": "granted",
+   "reference": "US20150003336A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.07443050000000001,
+    "latency_ms": 18965,
+    "input_tokens": 12701,
+    "output_tokens": 2626,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses a UE that prioritises uplink data and selects carriers by comparing carrier reliability, but element 1[b] is not fully disclosed because D1 never names power headroom as an uplink channel quality measure.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 19,
+       "quote": "the wireless device may include hardware components such as processors, non-transitory storage mediums (e.g., RAM, flash drives, etc.), transceivers, antennas, etc.",
+       "start": 171,
+       "end": 335
+      },
+      {
+       "paragraph": 34,
+       "quote": "the UE uplinking the user data to a wireless network",
+       "start": 404,
+       "end": 456
+      }
+     ],
+     "analysis": "D1 describes a wireless device such as a UE (mobile phone, smart phone) that uplinks user data, which is a mobile communication terminal device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 24,
+       "quote": "The RLC/PDCP layer, or any other upper level layer, may assign a priority level to each PDU.",
+       "start": 135,
+       "end": 227
+      },
+      {
+       "paragraph": 27,
+       "quote": "The MAC layer 320 may receive the packet including the indication of the level of priority provided by the upper level layer.",
+       "start": 93,
+       "end": 218
+      },
+      {
+       "paragraph": 34,
+       "quote": "the UE uplinking the user data to a wireless network",
+       "start": 404,
+       "end": 456
+      }
+     ],
+     "analysis": "The MAC layer in the UE receives packets carrying high or low priority indications, so it identifies higher- and lower-priority uplink data. The processor and network stack implementing this function correspond to the claimed data analysis circuit.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "In step 430, the MAC layer 320 may identify a reliability of each of a plurality of component carriers.",
+       "start": 0,
+       "end": 103
+      },
+      {
+       "paragraph": 22,
+       "quote": "It is noted that the UE may also evaluate the quality of an uplink carrier by measuring DL metrics.",
+       "start": 982,
+       "end": 1081
+      },
+      {
+       "paragraph": 22,
+       "quote": "From these examples, it should be clear that any reliability metric may be selected to monitor carrier reliability.",
+       "start": 866,
+       "end": 981
+      }
+     ],
+     "analysis": "The MAC layer evaluates each of several component carriers, including uplink carriers, and obtains a per-carrier quality or reliability measure from metrics such as SRS, CSI, RSRP/RSRQ and BLER. D1 never names power headroom, and the generic 'any reliability metric' language does not disclose it.",
+     "missing": "power headroom as an uplink channel quality measure"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "the reliability of the individual carriers is typically a relative measure against the other available carriers.",
+       "start": 671,
+       "end": 783
+      },
+      {
+       "paragraph": 29,
+       "quote": "the MAC layer 320 may select one of the component carriers having a reliability corresponding to the priority of the packet.",
+       "start": 13,
+       "end": 137
+      }
+     ],
+     "analysis": "The MAC layer selects a carrier from the plurality of component carriers using carrier reliability that is relative to the other carriers, which is a comparison of the quality measures. This is done for uplink as well as downlink.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "For example, a high reliability carrier may be selected when the packet is indicated as a high priority packet.",
+       "start": 138,
+       "end": 249
+      },
+      {
+       "paragraph": 23,
+       "quote": "Whereas application layer signaling may be assigned the next highest level of priority such that this data may be transmitted over the most reliable carrier or a carrier that is a level below the most reliable.",
+       "start": 498,
+       "end": 708
+      }
+     ],
+     "analysis": "Higher-priority data is sent on the more reliable carrier, and lower-priority data is sent on a different carrier a level below it. The device's transceivers and PHY layer perform the transmission, and D1 applies this to uplink.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP16153677",
+   "claim": "granted",
+   "reference": "US20150003336A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.07443050000000001,
+    "latency_ms": 18965,
+    "input_tokens": 12701,
+    "output_tokens": 2626,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[b]",
+     "1[c]",
+     "1[d]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 19,
+       "quote": "the wireless device may include hardware components such as processors, non-transitory storage mediums (e.g., RAM, flash drives, etc.), transceivers, antennas, etc.",
+       "start": 171,
+       "end": 335
+      },
+      {
+       "paragraph": 34,
+       "quote": "the UE uplinking the user data to a wireless network",
+       "start": 404,
+       "end": 456
+      }
+     ],
+     "analysis": "D1 describes a wireless device such as a UE (mobile phone, smart phone) that uplinks user data, which is a mobile communication terminal device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 24,
+       "quote": "The RLC/PDCP layer, or any other upper level layer, may assign a priority level to each PDU.",
+       "start": 135,
+       "end": 227
+      },
+      {
+       "paragraph": 27,
+       "quote": "The MAC layer 320 may receive the packet including the indication of the level of priority provided by the upper level layer.",
+       "start": 93,
+       "end": 218
+      },
+      {
+       "paragraph": 34,
+       "quote": "the UE uplinking the user data to a wireless network",
+       "start": 404,
+       "end": 456
+      }
+     ],
+     "analysis": "The MAC layer in the UE receives packets carrying high or low priority indications, so it identifies higher- and lower-priority uplink data. The processor and network stack implementing this function correspond to the claimed data analysis circuit.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "It is also possible that the UE may identify the reliability of the uplink carrier by measuring the channel quality of downlink carriers.",
+       "start": 1099,
+       "end": 1236
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "It is also possible that the UE may identify the reliability of the uplink carrier by measuring the channel quality of downlink carriers.",
+       "start": 1099,
+       "end": 1236
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "It is noted that while exemplary embodiments described herein operate using downlink transmission (e.g., “downlinking” user data), those skilled in the art will understand that the exemplary systems and methods are also applicable during uplink transmission (e.g., “uplinking” user data).",
+       "start": 0,
+       "end": 288
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "an exemplary wireless device for sending user data in a packet for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      302,
+      456
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At the tagger/subflow classifier 620, the eNodeB may tag DL packets and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      271,
+      369
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the upper level layers may categorize data belonging to each logical channel...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      291,
+      449
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may identify a reliability of each of a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      13,
+      103
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that the UE may also evaluate the quality of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      982,
+      1081
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reliability of the individual carriers is typically a relative measure against...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      671,
+      783
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE may decide to map higher priority packets to better quality...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1251,
+      1360
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may select one of the component carriers having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      13,
+      137
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "passing the packet to the PHY layer 310, which will transmit the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      105,
+      212
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a UE in a first location may have a carrier that is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      790,
+      874
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "an exemplary wireless device for sending user data in a packet for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At the tagger/subflow classifier 620, the eNodeB may tag DL packets and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      42
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the upper level layers may categorize data belonging to each logical channel...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may identify a reliability of each of a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that the UE may also evaluate the quality of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reliability of the individual carriers is typically a relative measure against...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE may decide to map higher priority packets to better quality...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may select one of the component carriers having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "passing the packet to the PHY layer 310, which will transmit the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a UE in a first location may have a carrier that is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "an exemplary wireless device for sending user data in a packet for...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      302,
+      456
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At the tagger/subflow classifier 620, the eNodeB may tag DL packets and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      271,
+      369
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the upper level layers may categorize data belonging to each logical channel...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      291,
+      449
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may identify a reliability of each of a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      13,
+      103
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that the UE may also evaluate the quality of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      982,
+      1081
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reliability of the individual carriers is typically a relative measure against...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      671,
+      783
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE may decide to map higher priority packets to better quality...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1251,
+      1360
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may select one of the component carriers having...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      13,
+      137
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "passing the packet to the PHY layer 310, which will transmit the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      105,
+      212
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a UE in a first location may have a carrier that is...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      790,
+      874
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 10
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "an exemplary wireless device for sending user data in a packet for transmission may be, fo",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "mobile communication terminal device",
+       "found": true,
+       "quote": "an exemplary wireless device for sending user data in a packet for transmission may be, for instance, the UE uplinking the user data to a wireless network",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At the tagger/subflow classifier 620, the eNodeB may tag DL packets and the UE may tag UL ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "data analysis circuit identifying first and second uplink data",
+       "found": true,
+       "quote": "the eNodeB may tag DL packets and the UE may tag UL packets. The tagging may be based on a categorized priority level designated for each packet.",
+       "grounded": true
+      },
+      {
+       "part": "first uplink data has higher transmission priority than second uplink data",
+       "found": true,
+       "quote": "High priority classification may include packets such as retransmitted RLC PDUs, RLC status update, ROHC feedback, etc.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may identify a reliability of each of a plurality of component carriers.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "channel evaluation circuit evaluating a plurality of candidate uplink channels",
+       "found": true,
+       "quote": "the MAC layer 320 may identify a reliability of each of a plurality of component carriers.",
+       "grounded": true
+      },
+      {
+       "part": "generating a plurality of uplink channel quality measures",
+       "found": true,
+       "quote": "channel quality metrics from UL signals as sounding reference signals (“SRSs”), UE feedback as channel state information (“CSI”)",
+       "grounded": true
+      },
+      {
+       "part": "each measure associated with one of the candidate uplink channels",
+       "found": true,
+       "quote": "the MAC layer 320 may maintain a quality level of each individual carrier",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reliability of the individual carriers is typically a relative measure against the oth",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "channel selection circuit performing a comparison between quality measures",
+       "found": true,
+       "quote": "the reliability of the individual carriers is typically a relative measure against the other available carriers.",
+       "grounded": true
+      },
+      {
+       "part": "selecting a first uplink channel from the candidate uplink channels",
+       "found": true,
+       "quote": "the MAC layer 320 may select one of the component carriers having a reliability corresponding to the priority of the packet.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "passing the packet to the PHY layer 310, which will transmit the packet over the selected ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "transmitter transmitting the first uplink data using the first uplink channel",
+       "found": true,
+       "quote": "passing the packet to the PHY layer 310, which will transmit the packet over the selected component carrier",
+       "grounded": true
+      },
+      {
+       "part": "transmitting the second uplink data using a second uplink channel of the candidate uplink channels",
+       "found": true,
+       "quote": "the UE may decide to map higher priority packets to better quality carriers",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the wireless device may include hardware components such as processors, non-transitory storage...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      335
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      404,
+      456
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The RLC/PDCP layer, or any other upper level layer, may assign a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      135,
+      227
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The MAC layer 320 may receive the packet including the indication of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      93,
+      218
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      404,
+      456
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 430, the MAC layer 320 may identify a reliability of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      103
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that the UE may also evaluate the quality of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      982,
+      1081
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From these examples, it should be clear that any reliability metric may...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      866,
+      981
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reliability of the individual carriers is typically a relative measure against...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      671,
+      783
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may select one of the component carriers having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      13,
+      137
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, a high reliability carrier may be selected when the packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      138,
+      249
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Whereas application layer signaling may be assigned the next highest level of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      498,
+      708
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the wireless device may include hardware components such as processors, non-transitory storage...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      19
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The RLC/PDCP layer, or any other upper level layer, may assign a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The MAC layer 320 may receive the packet including the indication of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      27
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 430, the MAC layer 320 may identify a reliability of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that the UE may also evaluate the quality of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From these examples, it should be clear that any reliability metric may...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reliability of the individual carriers is typically a relative measure against...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may select one of the component carriers having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, a high reliability carrier may be selected when the packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Whereas application layer signaling may be assigned the next highest level of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the wireless device may include hardware components such as processors, non-transitory storage...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      335
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "anchor": [
+      404,
+      456
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The RLC/PDCP layer, or any other upper level layer, may assign a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      135,
+      227
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The MAC layer 320 may receive the packet including the indication of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      93,
+      218
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "anchor": [
+      404,
+      456
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 430, the MAC layer 320 may identify a reliability of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      103
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that the UE may also evaluate the quality of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      982,
+      1081
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From these examples, it should be clear that any reliability metric may...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      866,
+      981
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reliability of the individual carriers is typically a relative measure against...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      671,
+      783
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the MAC layer 320 may select one of the component carriers having...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      13,
+      137
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, a high reliability carrier may be selected when the packet...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      138,
+      249
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Whereas application layer signaling may be assigned the next highest level of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      498,
+      708
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 4,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 12
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the wireless device may include hardware components such as processors, non-transitory sto",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A mobile communication terminal device",
+       "found": true,
+       "quote": "those devices generally referred to as user equipment (“UE”) (e.g., mobile phones, smart phones, tablets, laptops, etc.)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The RLC/PDCP layer, or any other upper level layer, may assign a priority level to each PD",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "data analysis circuit (processor/MAC layer implemented in hardware)",
+       "found": true,
+       "quote": "the wireless device may include hardware components such as processors",
+       "grounded": false
+      },
+      {
+       "part": "identify a first uplink data and a second uplink data",
+       "found": true,
+       "quote": "the UE uplinking the user data to a wireless network",
+       "grounded": true
+      },
+      {
+       "part": "first uplink data has a higher transmission priority than the second uplink data",
+       "found": true,
+       "quote": "The RLC/PDCP layer, or any other upper level layer, may assign a priority level to each PDU.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step 430, the MAC layer 320 may identify a reliability of each of a plurality of compon",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "power headroom as an uplink channel quality measure",
+     "parts": [
+      {
+       "part": "channel evaluation circuit evaluating a plurality of candidate carrier channels for uplink transmission",
+       "found": true,
+       "quote": "the MAC layer 320 may identify a reliability of each of a plurality of component carriers",
+       "grounded": true
+      },
+      {
+       "part": "generate a plurality of uplink channel quality measures, each associated with one candidate carrier",
+       "found": true,
+       "quote": "channel quality metrics from UL signals as sounding reference signals (“SRSs”), UE feedback as channel state information (“CSI”)",
+       "grounded": true
+      },
+      {
+       "part": "quality measures comprising at least power headroom",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reliability of the individual carriers is typically a relative measure against the oth",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "channel selection circuit performing a comparison between one or more of the uplink channel quality measures",
+       "found": true,
+       "quote": "the reliability of the individual carriers is typically a relative measure against the other available carriers",
+       "grounded": true
+      },
+      {
+       "part": "to select a first uplink channel from the plurality of candidate carrier channels",
+       "found": true,
+       "quote": "the MAC layer 320 may select one of the component carriers having a reliability corresponding to the priority of the packet.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, a high reliability carrier may be selected when the packet is indicated as a ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "transmitter transmitting the first uplink data using the first uplink channel",
+       "found": true,
+       "quote": "retransmitted PDUs are transmitted over the most reliable carrier",
+       "grounded": true
+      },
+      {
+       "part": "transmitting the second uplink data using a second uplink channel of the plurality of candidate carriers",
+       "found": true,
+       "quote": "this data may be transmitted over the most reliable carrier or a carrier that is a level below the most reliable",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the wireless device may include hardware components such as processors, non-transitory storage...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      335
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      404,
+      456
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The RLC/PDCP layer, or any other upper level layer, may assign a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      135,
+      227
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The MAC layer 320 may receive the packet including the indication of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      93,
+      218
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      404,
+      456
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is also possible that the UE may identify the reliability of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1099,
+      1236
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is also possible that the UE may identify the reliability of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1099,
+      1236
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that while exemplary embodiments described herein operate using downlink...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      288
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the wireless device may include hardware components such as processors, non-transitory storage...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      19
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The RLC/PDCP layer, or any other upper level layer, may assign a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The MAC layer 320 may receive the packet including the indication of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      27
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is also possible that the UE may identify the reliability of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is also possible that the UE may identify the reliability of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that while exemplary embodiments described herein operate using downlink...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the wireless device may include hardware components such as processors, non-transitory storage...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      335
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "anchor": [
+      404,
+      456
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The RLC/PDCP layer, or any other upper level layer, may assign a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      135,
+      227
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The MAC layer 320 may receive the packet including the indication of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      93,
+      218
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the UE uplinking the user data to a wireless network",
+    "fix": "",
+    "details": {
+     "anchor": [
+      404,
+      456
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is also possible that the UE may identify the reliability of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1099,
+      1236
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is also possible that the UE may identify the reliability of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1099,
+      1236
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is noted that while exemplary embodiments described herein operate using downlink...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      288
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the wireless device may include hardware components such as processors, non-transitory sto",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A mobile communication terminal device",
+       "found": true,
+       "quote": "user equipment (“UE”) (e.g., mobile phones, smart phones, tablets, laptops, etc.)",
+       "grounded": true
+      },
+      {
+       "part": "comprising hardware components (processor, transceiver, etc.)",
+       "found": true,
+       "quote": "the wireless device may include hardware components such as processors, non-transitory storage mediums (e.g., RAM, flash drives, etc.), transceivers, antennas",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The RLC/PDCP layer, or any other upper level layer, may assign a priority level to each PD",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "data analysis circuit (processor/MAC layer implemented in hardware) configured to identify first and second uplink data",
+       "found": true,
+       "quote": "the RLC layer 330 may first send all high priority PDUs to the MAC layer 320 prior to sending any lower priority PDUs.",
+       "grounded": true
+      },
+      {
+       "part": "uplink data",
+       "found": true,
+       "quote": "the UE uplinking the user data to a wireless network or a base station",
+       "grounded": true
+      },
+      {
+       "part": "first uplink data has higher transmission priority than second uplink data",
+       "found": true,
+       "quote": "The RLC/PDCP layer, or any other upper level layer, may assign a priority level to each PDU.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose power headroom as an uplink channel quality measure.",
+    "evidence": "It is also possible that the UE may identify the reliability of the uplink carrier by meas",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "power headroom as an uplink channel quality measure",
+     "parts": [
+      {
+       "part": "channel evaluation circuit evaluating a plurality of candidate carrier channels for uplink transmission",
+       "found": true,
+       "quote": "the MAC layer 320 may identify a reliability of each of a plurality of component carriers.",
+       "grounded": true
+      },
+      {
+       "part": "generating a plurality of uplink channel quality measures, each associated with one candidate carrier",
+       "found": true,
+       "quote": "these metrics may include channel quality metrics from UL signals as sounding reference signals (“SRSs”)",
+       "grounded": true
+      },
+      {
+       "part": "the quality measures comprising at least power headroom",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It is also possible that the UE may identify the reliability of the uplink carrier by meas",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "channel selection circuit configured to perform a comparison between one or more of the uplink channel quality measures",
+       "found": true,
+       "quote": "the reliability of the individual carriers is typically a relative measure against the other available carriers.",
+       "grounded": true
+      },
+      {
+       "part": "to select a first uplink channel from the plurality of candidate carrier channels",
+       "found": true,
+       "quote": "the UE may decide to map higher priority packets to better quality carriers without requiring eNodeB support.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose transmitter transmitting first data on first channel and second data on a second candidate carrier; cited paragraph only says the methods apply to uplink.",
+    "evidence": "It is noted that while exemplary embodiments described herein operate using downlink trans",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "transmitter transmitting first data on first channel and second data on a second candidate carrier; cited paragraph only says the methods apply to uplink",
+     "parts": [
+      {
+       "part": "transmitter configured to transmit first uplink data using the first uplink channel",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "transmit second uplink data using a second uplink channel of the candidate carrier channels",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": true,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

@@ -1,0 +1,2313 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP17802392",
+ "title": "VIDEO SPLITTING DEVICE AND MONITORING METHOD",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20110273563A1",
+  "cited_as": "US 2011/273563 A1",
+  "title": "VIDEO ANALYTICS WITH BURST-LIKE TRANSMISSION OF VIDEO DATA",
+  "url": "https://patents.google.com/patent/US20110273563A1/en"
+ },
+ "document": {
+  "pub": "US20110273563A1",
+  "title": "VIDEO ANALYTICS WITH BURST-LIKE TRANSMISSION OF VIDEO DATA",
+  "source_url": "https://patents.google.com/patent/US20110273563A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The instant invention relates generally to video analytics, and more particularly to video analytics performed on data-frame-groups of video data that are transmitted via an Internet Protocol (IP) network between a video acquisition end and a centralized video analytics location."
+   },
+   {
+    "n": 2,
+    "text": "Modern security and surveillance systems have come to rely very heavily on the use of video surveillance cameras for the monitoring of remote locations, entry/exit points of buildings and other restricted areas, high-value assets, etc. The majority of surveillance video cameras that are in use today are analog. Analog video surveillance systems run coaxial cable from closed circuit television (CCTV) cameras to centrally located videotape recorders or hard drives. Increasingly, the resultant video footage is compressed on a digital video recorder (DVR) to save storage space. The use of digital video systems (DVS) is also increasing; in DVS, the analog video is digitized, compressed and packetized in IP, and then streamed to a server."
+   },
+   {
+    "n": 3,
+    "text": "More recently, IP-networked digital video systems have been implemented. In this type of system the surveillance video is encoded directly on a digital camera, in H.264 or another suitable standard for video compression, and is sent over Ethernet at a lower bit rate. This transition from analog to digital video is bringing about long-awaited benefits to security and surveillance systems, largely because digital compression allows more video data to be transmitted and stored. Of course, a predictable result of capturing larger amounts of video data is that more personnel are required to review the video that is provided from the video surveillance cameras. Advantageously, storing the video can reduce the amount of video data that is to be reviewed, since the motion vectors and detectors that are used in compression can be used to eliminate those frames with no significant activity. However, since motion vectors and detectors offer no information as to what is occurring, someone still must physically screen the captured video to determine suspicious activity."
+   },
+   {
+    "n": 4,
+    "text": "Another disadvantage of network-based video surveillance and centralized video monitoring solutions is that the network may become overloaded due to the large amount of video data that is involved. This problem is particularly severe when the traffic has to pass over a wide area network, where a service provider typically is charging for the transit of data. In such systems, video data are transmitted constantly to a central location or server for processing and storage. Of course, a significant amount of video that is recorded today does not contain any relevant or actionable data. For instance, a surveillance camera may record video for hours before a person of interest walks into the field of view, or before a suspicious car drives into a monitored parking lot late at night, etc. As a result, there has been a push to develop methods that significantly increase the effectiveness of monitoring security and surveillance video."
+   },
+   {
+    "n": 5,
+    "text": "The market is currently seeing a migration toward IP-based hardware edge devices with built-in video analytics, such as IP cameras and encoders, including passive infrared (PIR) based motion detection, analytics on a box, etc. Video analytics electronically recognizes the significant features within a series of frames and allows the system to issue alerts when specific types of events occur, thereby speeding real-time security response. Automatically searching the captured video for specific content also relieves personnel from tedious hours of reviewing the video, and decreases the number of personnel that is required to screen the video. Furthermore, when ‘smart’ cameras and encoders process images at the edge, they record or transmit only important events, for example only when someone enters a predefined area that is under surveillance, such as a perimeter along a fence. Accordingly, deploying an edge device is one approach that can be used to reduce the strain on the network in terms of system requirements and bandwidth."
+   },
+   {
+    "n": 6,
+    "text": "Unfortunately, deploying ‘smart’ cameras and encoders or analytics on DVR at the edge carries a significantly higher cost premium compared to deploying a similar number of basic digital or analog cameras. Furthermore, since the analytics within the cameras is designed into the cameras, there is a tradeoff between flexibility and cost, with higher cost solutions providing more flexibility. In essence, to support changing functionality requires a new camera or a significantly higher cost initial camera or local DVR."
+   },
+   {
+    "n": 7,
+    "text": "It would be advantageous to provide a method and system that overcomes at least some of the above-mentioned limitations."
+   },
+   {
+    "n": 8,
+    "text": "In accordance with an aspect of the invention there is provided a method comprising: capturing video data using a video source disposed at an acquisition end, the video data comprising a plurality of individual frames of video data that are captured during a first period of time, the individual frames of video data being captured consecutively at a known frame rate; forming a first data-frame-group comprising at least two individual frames of video data selected from the plurality of individual frames of video data, the first data-frame-group comprising relatively fewer individual frames of video data than the plurality of individual frames of video data; transmitting the first data-frame-group from the acquisition end to a remotely located server via an IP network; forming a second data-frame-group comprising at least two other individual frames of video data selected from the plurality of individual frames of video data, the second data-frame-group and the first data-frame-group in combination comprising fewer individual frames of video data than the plurality of individual frames of video data; and, transmitting the second data-frame-group from the acquisition end to a remotely located server via an IP network."
+   },
+   {
+    "n": 9,
+    "text": "In accordance with an aspect of the invention there is provided a method comprising: capturing a plurality of individual frames of video data using a video source disposed at an acquisition end; forming a plurality of data-frame-groups, each data-frame-group being associated with a different time period of a plurality of consecutive and non-overlapping time periods, such that a data-frame-group that is associated with a specific time period comprises individual frames of video data that are captured during that specific time period, and such that each data-frame-group comprises relatively fewer individual frames of video data than are captured during the specific time period associated therewith; and, transmitting the plurality of data-frame-groups from the acquisition end to a remotely located server via an IP network, the transmission of successive data-frame-groups being separated temporally by an interval of time greater than an interval of time between capturing of a last frame included within a first data-frame-group and a first frame of a temporally adjacent subsequent data-frame-group."
+   },
+   {
+    "n": 24,
+    "text": "The following description is presented to enable a person skilled in the art to make and use the invention, and is provided in the context of a particular application and its requirements. Various modifications to the disclosed embodiments will be readily apparent to those skilled in the art, and the general principles defined herein may be applied to other embodiments and applications without departing from the scope of the invention. Thus, the present invention is not intended to be limited to the embodiments disclosed, but is to be accorded the widest scope consistent with the principles and features disclosed herein."
+   },
+   {
+    "n": 25,
+    "text": "Referring to FIG. 1, shown is a schematic block diagram of a video monitoring system with video analytics processing at a centralized location. The video monitoring system 100 includes a video source 102 disposed at an acquisition end. In particular, the video source 102 is a network IP camera, such as for instance an AXIS 211M Network Camera or a similar device. Alternatively, the video source 102 is a basic IP camera that does not support on-board video analytics processing, or it is simply an analog device. Video data that are captured using the video source 102 are transmitted to a server 108 via gateway 104 and IP network 106, such as for instance the Internet of the World Wide Web. Optionally, the video source 102 connects to the IP network without a gateway 104. Optionally, the video source 102 is a mobile device, such as for instance a camera embedded in a smart phone or laptop computer. Optionally, server 108 is replaced by a server farm, which comprises a plurality of inter-communicating servers."
+   },
+   {
+    "n": 26,
+    "text": "Referring still to FIG. 1, a video storage device 110 is provided at the acquisition end via a router 116, the video storage device 110 for retrievably storing the captured video data. By way of a specific and non-limiting example, the video storage device 110 is one of a digital video recorder (DVR), a network video recorder (NVR), and a storage device in a box with a searchable file structure. In general, the captured video data is compressed prior to being stored in the video storage device 110."
+   },
+   {
+    "n": 27,
+    "text": "A workstation 112, including a not illustrated processing device, a display device and an input device, is also provided in communication with server 108 for supporting end-user control and video review functions. Alternatively, the server 108 and the workstation 112 are combined."
+   },
+   {
+    "n": 28,
+    "text": "Optionally, a computer 114 is provided in communication with the IP network 106 for supporting remote access to the captured video data. For instance, a user uses a web browser application that is in execution on computer 114 for monitoring portions of the video data that are captured by the video source 102."
+   },
+   {
+    "n": 29,
+    "text": "During use the video source 102 is deployed at the acquisition end for monitoring a known field of view (FOV). For example, the video source 102 monitors one of a parking lot, an entry/exit point of a building, and a stack of shipping containers. The video source 102 captures video data of the FOV at a known frame rate, such as for instance between about 5 FPS and about 30 FPS, and performs on-board compression of the captured video data using a suitable compression standard such as for instance MPEG-4 or H.264. Alternatively, a separate video encoder is used to digitize and compress the captured video data when the video source 102 is an analogue device. As is described below in greater detail, the captured video data is transmitted from the acquisition end to the centrally located server 108 via IP network 106. Video analytics processing of the captured video data is performed subsequently using the server 108. Optionally, the server 108 acts as a video analytics broker and assigns video analytics processing tasks to one or more not illustrated video analytics resources."
+   },
+   {
+    "n": 30,
+    "text": "FIG. 2 shows a video monitoring system 200 in which similar reference numerals are used to indicate similar parts as in FIG. 1, but with this arrangement the video source 102 is replaced by a plurality of co-located video sources 102a-c, which connect to IP network 106 via router 116. Each of the plurality of co-located video sources 102a-c is disposed at the acquisition end for monitoring a known field of view (FOV). For example, a first video source 102a monitors a parking lot, a second video source 102b monitors an entry/exit point of a building, and a third video source 102c monitors a stack of shipping containers. Each one of the video sources 102a-c captures video data at a known frame rate, such as for instance between about 5 FPS and about 30 FPS, and performs on-board compression of the captured video data using a suitable compression standard such as for instance MPEG-4 or H.264. Alternatively, a separate video encoder is used to digitize and compress the captured video data when the video sources 102a-c are analogue devices. As is described below in greater detail, the captured video data is transmitted from the acquisition end to the centrally located server 108 via IP network 106. Video analytics processing of the captured video data is performed subsequently using the server 108. Optionally, the server 108 acts as a video analytics broker and assigns video analytics processing tasks to one or more not illustrated video analytics resources."
+   },
+   {
+    "n": 31,
+    "text": "FIG. 3 shows a video monitoring system 300 in which similar reference numerals are used to indicate similar parts as in FIG. 1 and FIG. 2. The system 300 includes a plurality of computers 122, including computers 122a-d, in communication with the server 108 via IP network 106. For instance, the plurality of computers 122 comprises personal computers that are connected to the IP network 106. By way of a specific and non-limiting example, the computers 122a-d are assets that are owned by a client associated with the video sources 102a-c. The server 108 coordinates “cycle stealing” among the computers 122a-d. At any given time, it is likely that at least some of the computers 122a-d are inactive and are therefore available for being used to process frames of captured video data according to a predetermined video analytics process. Furthermore, video monitoring systems are of particular importance outside of normal working hours, at which times there is a high likelihood that at least some of the computers 122a-d will be available for performing video analytics functions. Optionally, the computers 122a-d process the frames of captured video data using a basic video analytics process, and the server 108 is used to perform higher-level video analytics processing when the basic video analytics flags a potential actionable event. Further optionally the server 108 performs video analytics processing whenever none of the computers 122a-d are determined to be currently available."
+   },
+   {
+    "n": 32,
+    "text": "Referring now to FIGS. 1-3, during use the captured video data are provided from the acquisition end to the centralized server 108 via the IP network 106. Video analytics processing of the captured video data is then performed under the control of centralized server 108. Since the server 108 is disposed at a central location, it is a relatively straightforward matter to add additional processing capacity and/or different video analytics engines as demand increases or changes. On the other hand, the bandwidth of the IP network 106 is finite and may not be expanded easily. Due to the limited bandwidth of the IP network 106, attempting simply to stream the captured video data from the acquisition end to the server 108 is likely to result in the bandwidth of the IP network 106 being exceeded. Of course, reducing the resolution of the video data being transmitted via the IP network 106 results in less network traffic, but this is achieved at the cost of providing less information to the server 108. Such an approach is wasteful of the capabilities of high-resolution video cameras."
+   },
+   {
+    "n": 33,
+    "text": "In accordance with at least one embodiment of the instant invention, a method of transmitting video data from the acquisition end to the server 108 via IP network 106 comprises transmitting “data-frame-groups.” A data-frame-group is a plurality of individual frames of video data that is transmitted together via the network 106. More particularly, data-frame-groups are transmitted in a “burst-like mode,” meaning that the time between transmitting two successive data-frame-groups is long compared to the time that is required to transmit a data-frame-group, and that other video data is not transmitted during the time between transmitting two successive data-frame-groups. The frames of video data within a data-frame-group may be either consecutively captured frames of video data or non-consecutively captured frames of video data. When video compression such as H.264 is performed on the captured video data, the data-frame-group may include I-frames, P-frames, B-frames or a combination of two or more of the different types of frames."
+   },
+   {
+    "n": 34,
+    "text": "Several different methods for defining and transmitting data-frame-groups are described below. The selection of a particular method depends on a number of factors, such as for instance the nature of the video monitoring that is being conducted, the nature of the video analytics processing that is to be performed on the captured video data, and the nature of the content of the video data, etc."
+   },
+   {
+    "n": 35,
+    "text": "Referring now to FIG. 4, shown is a simplified block diagram illustrating a method according to an embodiment of the instant invention, in which data-frame-groups are transmitted at approximately uniform time intervals. By way of a specific and non-limiting example, individual frames of video data, shown generally at 400, are captured at a frame rate of 5 FPS. Data-frame-groups 402a-b, each comprising five consecutively captured frames of video data, are transmitted to the server 108 via the IP network 106 at a rate of one data-frame-group per minute. In particular, the data-frame-group 402a is transmitted to the server 108 after the fifth frame of video data in the illustrated sequence is captured and encoded. During the remainder of the one-minute time period that is indicated in FIG. 4, the video data are captured and stored in video storage device 110, but they are not transmitted automatically to the server 108. The process is then repeated, with the data-frame-group 402b being transmitted to the server 108 at the beginning of the next one-minute time period. In this example, a single data-frame-group contains approximately one second of full frame-rate video, resulting in a reduction of network traffic compared to streaming the video data to the server in a continuous fashion. The actual reduction that is achieved depends on several parameters, including the number of frames that are included in each data-frame-group, the time interval between transmitting successive data-frame-groups, the content of the video data itself, and the video data compression scheme that is used."
+   },
+   {
+    "n": 36,
+    "text": "Of course the video data that is stored in video storage device 110 may, at a later time, be accessed and retrieved to undergo additional video analytics processing, or to be reviewed by a human operator. For instance, if video analytics processing of data-frame-group 402b detects an actionable event, then some or all of the video data that was stored subsequent to transmitting data-frame-group 402a may be retrieved from video storage device 110 and transmitted to the server 108 via the IP network 106. By way of a specific and non-limiting example, video analytics processing is used to determine that an asset is removed from a storage location during the time interval between transmission of data-frame-group 402a and transmission of data-frame-group 402b. The server 108 transmits a message to the acquisition end, requesting at least a portion of the 59 seconds of video data that was stored during the time between transmission of data-frame-group 402a and transmission of data-frame-group 402b. The at least a portion of the 59 seconds of video data is then subjected to additional video analytics processing, or is subjected to review by a human operator, to determine additional information relevant to the removal of the asset from the storage location."
+   },
+   {
+    "n": 37,
+    "text": "The method shown in FIG. 4 is particularly useful when the video source performs video compression, using a suitable standard such as for instance H.264. In particular, depending on the amount of movement that is occurring in the FOV and the number of data frames that are included in a data-frame-group, the data-frame-group may contain a single I-frame and several P-frames and/or B-frames. The I-frame, or intra frame, is a self-contained frame that can be decoded independently without any reference to other images, but requires the greatest amount of data to encode. On the other hand, P-frames and B-frames make reference to parts of other images and require less data to encode compared to an I-frame. Typically, network cameras and video encoders use the H.264 baseline profile, in which only I-frames and P-frames are used. As will be evident to one of skill in the art, the size of a particular data-frame-group (in bytes) depends on the content of the five frames of video data that are contained therein. For instance, an increasing amount of motion in the video data results in a larger-sized data-frame-group. In addition, at least the first frame of each data-frame-group should be an I-frame, since all subsequent P-frames in the same data-frame-group must make reference to a preceding I-frame."
+   },
+   {
+    "n": 38,
+    "text": "Optionally, when a plurality of co-located video sources are provided, the transmission of data-frame-groups from different ones of the plurality of video sources are offset in time. For instance, the offset is selected such that transmission of a first data-frame-group is completed before transmission of a next data-frame-group begins."
+   },
+   {
+    "n": 39,
+    "text": "In an optional implementation, the data-frame-groups are transmitted only when an I-frame is required. By way of a specific and non-limiting example, the video data is captured at a frame rate of 5 FPS, and the I-frame interval is 10 seconds. Thus, every 10 seconds a data-frame group is transmitted including an I-frame and a predetermined number of P-frames. For instance, one I-frame and four P-frames provides one second of full frame-rate video every ten seconds."
+   },
+   {
+    "n": 40,
+    "text": "Referring now to FIG. 5, shown is a simplified block diagram illustrating a method according to another embodiment of the instant invention, in which data-frame-groups are also transmitted at approximately uniform time intervals. By way of a specific and non-limiting example, individual frames of video data, shown generally at 500, are captured at a frame rate of 5 FPS. One frame of video data is collected every twelve seconds to be included in data-frame-group 502, the approximate collection times being indicated adjacent to the dotted lines in FIG. 5. The data-frame-group 502, comprising five non-consecutively captured frames of video data, is transmitted to the server 108 via the IP network 106 one time per minute. Those frames of video data that are not included in the data-frame-group 502 are captured and stored in video storage device 110, but they are not transmitted automatically to the server 108. Of course the stored video data may, at a later time, be accessed and retrieved in order to undergo additional video analytics processing, or to be reviewed by a human operator."
+   },
+   {
+    "n": 41,
+    "text": "As with the method described supra with reference to FIG. 4, the size of a particular data-frame-group depends on the video content of the frames of video data contained therein. Unlike the method described with reference to FIG. 4, the five frames of video data are not captured uninterruptedly. Thus, the five frames of video data include one frame captured at 0 seconds, one frame captured at 12 seconds, one frame captured at 24 seconds, etc. Accordingly, each one of the individual frames of video data in data-frame-group 502 is an I-frame, which is capable of being independently decoded without any reference to other images. This is because the intermediate frames of video data, between any two successive frames in the data-frame-group 502, are not transmitted to the server 108. Without the intermediate frames of video data, there is insufficient information about motion vectors to relate the pixels in one frame to the pixels in another frame that was captured several seconds earlier. Of course, transmitting five I-frames requires more bandwidth than transmitting one I-frame and four P-frames. On the other hand the method described with reference to FIG. 5 is suitable for detecting events that are more transitory in nature, such as for instance an unauthorized person walking past a video source, since the time interval between the frames that are transmitted to the server 108 is only twelve seconds compared to nearly one minute for the first scheme. Optionally, one I-frame and 4 P-frames are transmitted even though the frames are 12 seconds apart."
+   },
+   {
+    "n": 42,
+    "text": "Optionally, when a plurality of co-located video sources are provided, the transmission of data-frame-groups from different ones of the plurality of video sources may be offset in time. For instance, the offset is selected such that transmission of a data-frame-group from a first video source is completed before transmission of a data-frame-group from a second video source begins. Alternatively, a single data-frame-group is formed from the video data from each of several video sources."
+   },
+   {
+    "n": 43,
+    "text": "Referring now to FIG. 6, shown is a simplified block diagram illustrating a method according to another embodiment of the instant invention, in which data-frame-groups are transmitted at non-uniform time intervals. By way of a specific and non-limiting example, the video data is captured at a frame rate of 5 FPS. One frame of video data is collected every twelve seconds to be included in a next data-frame-group 602a-b. Each data-frame-group 602a-b is transmitted to the server 108 via IP network 106 when the size of the data-frame-group reaches a predetermined threshold value. For instance, a data-frame-group is transmitted once a size of 5 MB is exceeded. In the instant example, the frames of video data are not captured consecutively. For instance, one frame is captured at 0 seconds, another frame is captured at 6 seconds, and another frame is captured at 12 seconds, etc. The number of frames of video data in each data-frame-group depends on the video data content etc., and different data-frame-groups may contain different numbers of frames of video data. In the instant example, data-frame-group 602a contains three frames of video data totaling 5 MB whilst data-frame-group 602b contains four frames of video data also totaling 5 MB. The data-frame-groups 602a and 602b are transmitted twenty-four seconds and 72 seconds, respectively, after the first video frame is captured at t=0 seconds. Accordingly, the time interval spacing between transmitting successive data-frame-groups is dependent on the video data content."
+   },
+   {
+    "n": 44,
+    "text": "As discussed supra with reference to FIG. 4 and FIG. 5, those frames of video data that are not included in the data-frame-group 602a or 602b are captured and stored in video storage device 110, but they are not transmitted automatically to the server 108. Of course the stored video data may, at a later time, be accessed and retrieved in order to undergo additional video analytics processing, or to be reviewed by a human operator."
+   },
+   {
+    "n": 45,
+    "text": "As discussed supra with reference to FIG. 5, each one of the individual frames of video data in data-frame-group 602a or 602b is an I-frame, which is capable of being independently decoded without any reference to other images. This is because the intermediate frames of video data, between any two successive frames in the data-frame-group 602a or 602b, are not transmitted to the server 108. Without the intermediate frames of video data, there is insufficient information about motion vectors to relate the pixels in one frame to the pixels in another frame that was captured several seconds earlier. Of course, transmitting five I-frames requires more bandwidth than transmitting one I-frame and four P-frames. On the other hand the method described with reference to FIG. 6 is suitable for detecting events that are more transitory in nature, such as for instance an unauthorized person walking past a video source, since the time interval between the frames that are transmitted to the server 108 is only twelve seconds compared to nearly one minute for the first scheme."
+   },
+   {
+    "n": 46,
+    "text": "Referring now to FIGS. 7a and 7b, shown are simplified block diagrams illustrating a method according to another embodiment of the instant invention, in which data-frame-groups are transmitted at approximately uniform time intervals but the number of frames may vary from one data-frame-group to the next. By way of a specific and non-limiting example, the video data is captured at a frame rate of 5 FPS, and one time every minute a data-frame-group is transmitted including as many frames of video data as can be accommodated with a predetermined amount of data, such as for instance 5 MB. Referring to FIG. 7a, the frames of video data are captured consecutively. In this case, 5 MB of the captured video data is “streamed” to server 108 via network 106, after which the “streaming” is stopped. In this example, three frames of video data are transmitted in the data-frame-group 702a, and approximately one minute later another four frames of video data are transmitted in the data-frame-group 702b. Alternatively, as shown in FIG. 7b, the frames of video data are captured non-consecutively. In this example, the data-frame-group 702c comprises three non-consecutive frames of video data collected at 0 seconds, 12 seconds and 24 seconds, having a total transmission data size of 5 MB. The data-frame-group 702c is transmitted to the server 108 at the end of the one-minute period indicated in FIG. 7b. Similarly, the data-frame-group 702d comprises two non-consecutive frames of video data captured at 60 seconds and at 72 seconds. The data-frame-group 702d also has a total transmission data size of 5 MB, and is transmitted at the end of a second one-minute interval. Optionally, a process selects individual frames of video data that are spaced at more uniform intervals between the transmissions of the successive data-frame-groups. Thus, referring still to FIG. 7b, optionally the data-frame-group 702c includes three frames of video data collected at 0 seconds, twenty seconds and forty seconds, and the data-frame-group 702d includes two frames of video data collected at 60 seconds and 90 seconds. According to the methods described with reference to FIG. 7a or 7b, the amount of video data in any particular video source is capped in order to avoid exceeding the available bandwidth of the IP network 106. Optionally, the predetermined amount of data is varied depending on current network traffic levels. Thus, each data-frame-group may be increased to 10 MB in size if more bandwidth becomes available, or it may be reduced to 2 MB if less bandwidth is available. Optionally, different video sources are permitted different amounts of data. For instance, a video source that is monitoring a main entry to a building is permitted 10 MB for each data-frame-group, whereas a video source that is monitoring an inside stairwell is permitted only 2 MB for each data-frame-group."
+   },
+   {
+    "n": 47,
+    "text": "Referring now to FIG. 8, shown is a simplified flow diagram for carrying out the methods that are described with reference to FIGS. 4, 5, 7a and 7b. In particular, FIG. 8 relates to those methods in which the data-frame-groups are transmitted when predetermined “send criteria” are satisfied. In the specific and non-limiting examples that are discussed with reference to FIGS. 4, 5, 7a and 7b, the predetermined send criteria are satisfied at the end of each one of the uniform time intervals."
+   },
+   {
+    "n": 48,
+    "text": "Referring still to FIG. 8, at 800 video data is captured using a video source disposed at an acquisition end. The captured video data is encoded and retrievably stored in a video storage device at 802. At 804 it is determined whether the captured video data, e.g. a most recent video data frame, is to be added to the data-frame-group. For instance, with reference to FIG. 4 the video data frame is added if it is one of the first five frames of video data that is captured after transmission of the previous data-frame-group. Alternatively, with reference to FIG. 5, the video data frame is added if it is captured at 0 seconds, 12 seconds, 24 seconds, etc. If it is determined that the video data frame is to be added to the data-frame-group, then at 806 the data-frame-group is updated to include the most recent video data frame. It is then determined at 808 whether the data-frame-group is complete. For instance, with reference to FIGS. 4 and 5, the data-frame-group is considered to be complete after the fifth video data frame is added. When it is determined at 808 that the data-frame-group is complete, or when it is determined at 804 that the most recent video data frame is not to be added to the data-frame-group, then a decision is made at 810 whether or not the “send criteria” has been satisfied. For instance, it is determined whether a predetermined time interval, such as for example one minute, has elapsed since the previous data-frame-group was transmitted to the central server 108. If the “send criteria” are satisfied, then at 812 the data-frame-group is transmitted to the central server 108. On the other hand, if it is determined that the “send criteria” are not satisfied, then the method returns to 800 and new video data is captured."
+   },
+   {
+    "n": 49,
+    "text": "Referring now to FIG. 9, shown is a simplified flow diagram for carrying out the method that is described with reference to FIG. 6. FIG. 9 relates to those methods in which the criteria for sending a data-frame-group are based on a current property of the data-frame-group. For instance, in the specific and non-limiting example that is discussed with reference to FIG. 6 the data-frame-group is transmitted to the server 108 when the data-frame-group reaches a predetermined maximum size. Optionally, the “send criteria” are satisfied when a predetermined number of video data frames have been added to the data-frame-group, etc."
+   },
+   {
+    "n": 50,
+    "text": "Referring still to FIG. 9, video data is captured at 900 using a video source disposed at an acquisition end. The captured video data is encoded and retrievably stored in a video storage device at 902. At 904 it is determined whether the captured video data, e.g. a most recent video data frame, is to be added to the data-frame-group. For instance, with reference to FIG. 6 the video data frame is added if it is captured at 0 seconds, 12 seconds, 24 seconds, etc. If it is determined that the video data frame is to be added to the data-frame-group, then at 906 the data-frame-group is updated to include the most recent video data frame. It is then determined at 908 whether or not the “send criteria” have been satisfied. For instance, it is determined whether the data-frame-group exceeds a predetermined maximum size, such as for example 5 MB. If the “send criteria” are satisfied, then at 910 the data-frame-group is transmitted to the central server 108. On the other hand, if it is determined that the “send criteria” are not satisfied the method returns to 900 and new video data is captured."
+   },
+   {
+    "n": 51,
+    "text": "Referring now to FIGS. 8 and 9, after the data-frame-group is transmitted to the central server 108 via IP network 106, video analytics processing is performed on the video data of the data-frame-group for detecting actionable events. Different actionable events may be defined based on the type of asset that is being monitored within the FOV of a particular video source, and based upon the nature of unauthorized or suspicious activity that is anticipated. By way of a few specific and non-limiting examples, actionable events include: an unknown car entering a monitored parking lot; a visitor approaching a monitored building entry/exit point; and, removal of a monitored shipping container from the FOV of the video source. Typically, changes such as movement of foliage, weather conditions, street traffic, animal movements, etc. are ignored, as the video analytics process learns what is extraneous background motion."
+   },
+   {
+    "n": 52,
+    "text": "In response to detecting the actionable event the server optionally transmits a signal to the video source requesting initiation of fuller frame-rate transmission of captured video data via the IP network 106. In addition to requesting fuller frame rate transmission of video data, server 108 optionally provides an alarm signal to the client via one of the IP network 106, a not illustrated telephone system or a not illustrated pager service, etc. The client optionally accesses and reviews the fuller frame-rate video data or another video stream from the video source using optional computer 114 or using a suitable mobile device, etc. Optionally, the server 108 requests transmission of stored video data from the acquisition end, the stored video data having been captured during a period of time between transmission of a current data-frame-group and transmission of a previous data-frame-group."
+   },
+   {
+    "n": 53,
+    "text": "Referring now to FIG. 10, shown is a simplified flow diagram of a method according to an embodiment of the instant invention. At 1000 video data is captured using a video source disposed at an acquisition end. The video data comprises a plurality of individual frames of video data that are captured during a first period of time. In particular, the individual frames of video data are captured consecutively at a known frame rate. At 1002 a data-frame-group is formed comprising at least two individual frames of video data selected from the plurality of individual frames of video data. The data-frame-group comprises relatively fewer individual frames of video data than the plurality of individual frames of video data. At 1004 the data-frame-group is transmitted from the acquisition end to a remotely located server via an IP network."
+   },
+   {
+    "n": 54,
+    "text": "Referring now to FIG. 11, shown is a simplified flow diagram of a method according to an embodiment of the instant invention. At 1100 video data is captured using a video source disposed at an acquisition end. The video data comprises a first plurality of individual frames of video data that are captured consecutively during a first period of time and a second plurality of individual frames of video data that are captured consecutively during a second period of time. In particular, the individual frames of video data are captured at a known frame rate. At 1102 a first data-frame-group is formed, comprising at least two individual frames of video data selected from the first plurality of individual frames of video data. The first data-frame-group comprises relatively fewer individual frames of video data than the first plurality of individual frames of video data. At 1104 the first data-frame-group is transmitted, at a first time, from the acquisition end to a remotely located server via an IP network. At 1106 a second data-frame-group is formed, comprising at least two individual frames of video data selected from the second plurality of individual frames of video data. The second data-frame-group comprising relatively fewer individual frames of video data than the second plurality of individual frames of video data. At 1108 the second data-frame-group is transmitted, at a second time that is separated from the first time by an interval of time, from the acquisition end to the remotely located server via the IP network."
+   },
+   {
+    "n": 55,
+    "text": "Referring now to FIG. 12, shown is a simplified flow diagram of a method according to an embodiment of the instant invention. At 1200 a plurality of individual frames of video data is captured using a video source disposed at an acquisition end. At 1202 a plurality of data-frame-groups is formed, each data-frame-group being associated with a different time period of a plurality of consecutive and non-overlapping time periods, such that a data-frame-group that is associated with a specific time period comprises individual frames of video data that are captured during that specific time period. In particular, each data-frame-group comprises relatively fewer individual frames of video data than are captured during the specific time period associated therewith. At 1204 the plurality of data-frame-groups is transmitted from the acquisition end to a remotely located server via an IP network. In particular, the transmission of successive data-frame-groups is separated temporally by an interval of time."
+   },
+   {
+    "n": 56,
+    "text": "The systems that are shown in FIGS. 1 to 3 may employ any number of co-located video sources, as determined by the needs of a particular client and as dictated by the nature of the assets that are being monitored. As the number of video sources increases, additional routers and gateways may be added as required in order to support transmission of video data that are captured by the video sources. In addition, a plurality of different clients may provide captured video data to a same server 108 via IP network 106. For instance, each client of the plurality of clients is a subscriber to a video analytics service that is hosted on the server 108. The server 108 optionally performs different video analytics processing for different clients."
+   },
+   {
+    "n": 57,
+    "text": "Optionally, the captured video data are provided to an encoder to be compressed instead of performing the compression on-board a video camera. Further optionally, the video sources comprise analog devices. For instance, the video sources comprise an analog camera and the video data captured by the analog camera is digitized prior to being transmitted via the IP network or stored at the acquisition end."
+   },
+   {
+    "n": 58,
+    "text": "The systems that are described with reference to FIGS. 1-3 include local storage of video data at the acquisition end for supporting the functions of storing and providing historical data when an actionable event is detected. Optionally, the video storage device is integrated within one or more video capture devices. For example, a video camera with flash memory set up as a loop recorder provides video data and video storage in a single device."
+   },
+   {
+    "n": 59,
+    "text": "In alternative embodiments of the above, the video data that is other than transmitted is not stored locally. In further alternative embodiments, the video data from each of a plurality of co-located video sources is grouped together into a single data-frame-group for transmission instead of being grouped into separate data-frame-groups."
+   },
+   {
+    "n": 60,
+    "text": "Numerous other embodiments may be envisaged without departing from the scope of the invention."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A moving image splitting device connected to cameras of a camera group that captures moving images and connected to an information processor through a network, the moving image splitting device comprising\na processor, wherein\nthe processor requests the camera to send a moving image and acquires a captured moving image from the camera,\nthe processor repeats detecting an I frame from the acquired moving image, creating split data with a sequence allocated in order of captured time in a GOP unit including an I frame, and accumulating the created split data on a storage device,\nin response to a request for split data from the information processor, the processor extracts split data from the storage device with reference to the sequence allocated to the split data, and\nthe processor transfers the extracted split data to the information processor.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A moving image splitting device connected to cameras of a camera group that captures moving images and connected to an information processor through a network, the moving image splitting device comprising",
+     "start": 3,
+     "end": 207,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a processor, wherein",
+     "start": 208,
+     "end": 228,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "the processor requests the camera to send a moving image and acquires a captured moving image from the camera",
+     "start": 229,
+     "end": 338,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "the processor repeats detecting an I frame from the acquired moving image, creating split data with a sequence allocated in order of captured time in a GOP unit including an I frame, and accumulating the created split data on a storage device",
+     "start": 340,
+     "end": 582,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "in response to a request for split data from the information processor, the processor extracts split data from the storage device with reference to the sequence allocated to the split data",
+     "start": 584,
+     "end": 772,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "the processor transfers the extracted split data to the information processor",
+     "start": 778,
+     "end": 855,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": [
+       "2"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": [
+       "2"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       25
+      ],
+      "quotes": [
+       "video source 102 (or group of sources 102a-102c) is an IP camera disposed at an acquisition end, and an IP camera requires the reception of control commands to send the captured images"
+      ],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       26,
+       34,
+       37
+      ],
+      "quotes": [
+       "non-automatically-transmitted data groups are stored into storage device 110; said data have been compressed (e.g. H.264) at the video source and are, therefore, split in Groups-of-Pictures (GOP)"
+      ],
+      "figures": []
+     },
+     "1[d]": {
+      "paragraphs": [
+       36,
+       40
+      ],
+      "quotes": [
+       "upon request of server 108, video data that had been stored in storage device 110 and still not automatically transmitted, are retrieved and sent to said server 108"
+      ],
+      "figures": []
+     },
+     "1[e]": {
+      "paragraphs": [
+       36
+      ],
+      "quotes": [],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A monitoring camera system having an information processor, terminals connected to the information processor through a network and a moving image splitting device connected to cameras (700A... 700C) of a camera group that captures moving images and connected to the information processor through the network, the moving image splitting device requests the camera to send a moving image and acquires a captured moving image from the camera in a baseline encoding profile, the moving image splitting device repeats detecting an I frame from the acquired moving image, creating split data with serial numbers allocated in order of captured time in a GOP unit including an I frame, and accumulating the created split data on a storage device,\nin response to a scheduled-time-gathering request for split data from the information processor, the moving image splitting device extracts split data from the storage device with reference to the serial numbers allocated to the split data, and the moving image splitting device transfers the extracted split data to the information processor,\ncharacterized in that\nevery time when receiving the split data, the information processor extracts an I frame and saves the I frame in the order of serial numbers as primary image data, the information processor transmits the stored primary image data to a terminal in response to a fast forward request from the terminal.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A monitoring camera system having an information processor, terminals connected to the information processor through a network and a moving image splitting device connected to cameras (700A... 700C) of a camera group that captures moving images and connected to the information processor through the network, the moving image splitting device requests the camera to send a moving image and acquires a captured moving image from the camera in a baseline encoding profile, the moving image splitting device repeats detecting an I frame from the acquired moving image, creating split data with serial numbers allocated in order of captured time in a GOP unit including an I frame, and accumulating the created split data on a storage device,\nin response to a scheduled-time-gathering request for split data from the information processor, the moving image splitting device extracts split data from the storage device with reference to the serial numbers allocated to the split data, and the moving image splitting device transfers the extracted split data to the information processor,\ncharacterized in that",
+     "start": 3,
+     "end": 1107,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "every time when receiving the split data, the information processor extracts an I frame and saves the I frame in the order of serial numbers as primary image data, the information processor transmits the stored primary image data to a terminal in response to a fast forward request from the terminal",
+     "start": 1108,
+     "end": 1407,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[pre]": {
+     "status": "changed",
+     "added_words": [
+      "700a",
+      "700c",
+      "accumulat",
+      "acquir",
+      "allocat",
+      "baseline",
+      "characteriz",
+      "creat",
+      "data",
+      "detect",
+      "encod",
+      "extract",
+      "frame",
+      "gather",
+      "gop",
+      "i",
+      "includ",
+      "monitor",
+      "number",
+      "order",
+      "profile",
+      "reference",
+      "repeat",
+      "request",
+      "response",
+      "schedul",
+      "send",
+      "serial",
+      "split",
+      "storage",
+      "system",
+      "terminal",
+      "time",
+      "transfer",
+      "unit"
+     ]
+    },
+    "1[a]": {
+     "status": "new",
+     "added_words": [
+      "data",
+      "every",
+      "extract",
+      "fast",
+      "forward",
+      "frame",
+      "i",
+      "image",
+      "informat",
+      "number",
+      "order",
+      "primary",
+      "processor",
+      "receiv",
+      "request",
+      "response",
+      "save",
+      "serial",
+      "split",
+      "stor",
+      "terminal",
+      "time",
+      "transmit",
+      "when"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]"
+    ],
+    "elements": {}
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17802392",
+   "claim": "rejected",
+   "reference": "US20110273563A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.09741599999999999,
+    "latency_ms": 24400,
+    "input_tokens": 15173,
+    "output_tokens": 3926,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because elements 1[b] (processor requests the camera to send the moving image), 1[c] (split data accumulated in a sequence allocated by captured time) and 1[d] (extraction with reference to that sequence) are only suggested, not disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "Video data that are captured using the video source 102 are transmitted to a server 108 via gateway 104 and IP network 106, such as for instance the Internet of the World Wide Web.",
+       "start": 516,
+       "end": 696
+      },
+      {
+       "paragraph": 30,
+       "quote": "FIG. 2 shows a video monitoring system 200 in which similar reference numerals are used to indicate similar parts as in FIG. 1, but with this arrangement the video source 102 is replaced by a plurality of co-located video sources 102a-c, which connect to IP network 106 via router 116.",
+       "start": 0,
+       "end": 285
+      }
+     ],
+     "analysis": "D1 describes a system in which a group of cameras at the acquisition end are connected over an IP network to a server (the information processor), and the video is divided into data-frame-groups. This is the same kind of system as the claimed splitting device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "If it is determined that the video data frame is to be added to the data-frame-group, then at 806 the data-frame-group is updated to include the most recent video data frame.",
+       "start": 659,
+       "end": 833
+      },
+      {
+       "paragraph": 27,
+       "quote": "A workstation 112, including a not illustrated processing device, a display device and an input device, is also provided in communication with server 108 for supporting end-user control and video review functions.",
+       "start": 0,
+       "end": 213
+      }
+     ],
+     "analysis": "The acquisition-end equipment executes the flow-diagram steps of determining, updating and forming data-frame-groups. A skilled person would accept that this necessarily implies a processor, and D1 also expressly mentions a processing device.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "The captured video data is encoded and retrievably stored in a video storage device at 802.",
+       "start": 110,
+       "end": 201
+      },
+      {
+       "paragraph": 36,
+       "quote": "The server 108 transmits a message to the acquisition end, requesting at least a portion of the 59 seconds of video data that was stored during the time between transmission of data-frame-group 402a and transmission of data-frame-group 402b.",
+       "start": 766,
+       "end": 1007
+      }
+     ],
+     "analysis": "D1 acquires the captured video from the camera and stores it. The only request in D1 is the server asking the acquisition end for stored video, not a processor asking the camera to send a moving image.",
+     "missing": "processor requesting the camera to send the moving image"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 39,
+       "quote": "Thus, every 10 seconds a data-frame group is transmitted including an I-frame and a predetermined number of P-frames.",
+       "start": 243,
+       "end": 360
+      },
+      {
+       "paragraph": 35,
+       "quote": "During the remainder of the one-minute time period that is indicated in FIG. 4, the video data are captured and stored in video storage device 110, but they are not transmitted automatically to the server 108.",
+       "start": 721,
+       "end": 930
+      }
+     ],
+     "analysis": "D1 forms data-frame-groups that begin with an I-frame, similar to a GOP unit, and stores the captured video. It does not describe detecting I-frames to create split data, allocating a captured-time sequence to the units, or accumulating those units on the storage device.",
+     "missing": "split data units with an allocated captured-time sequence accumulated on the storage device"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 52,
+       "quote": "Optionally, the server 108 requests transmission of stored video data from the acquisition end, the stored video data having been captured during a period of time between transmission of a current data-frame-group and transmission of a previous data-frame-group.",
+       "start": 640,
+       "end": 902
+      },
+      {
+       "paragraph": 36,
+       "quote": "then some or all of the video data that was stored subsequent to transmitting data-frame-group 402a may be retrieved from video storage device 110",
+       "start": 303,
+       "end": 449
+      }
+     ],
+     "analysis": "The server's request leads to stored video being retrieved from the storage device, identified by its position between earlier and later data-frame-groups. D1 does not say that stored split data is extracted by reference to a sequence allocated to it.",
+     "missing": "extraction of split data by reference to an allocated sequence"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "then some or all of the video data that was stored subsequent to transmitting data-frame-group 402a may be retrieved from video storage device 110 and transmitted to the server 108 via the IP network 106.",
+       "start": 303,
+       "end": 507
+      }
+     ],
+     "analysis": "The video data retrieved from the storage device is transmitted to the server, which is the claimed information processor.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17802392",
+   "claim": "granted",
+   "reference": "US20110273563A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0746794,
+    "latency_ms": 11903,
+    "input_tokens": 15289,
+    "output_tokens": 1605,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses the monitoring camera system of the preamble, but element 1[a] is not disclosed: D1 does not describe the server saving received I-frames in serial-number order as primary image data or sending them to a terminal in response to a fast forward request.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "Video data that are captured using the video source 102 are transmitted to a server 108 via gateway 104 and IP network 106, such as for instance the Internet of the World Wide Web.",
+       "start": 516,
+       "end": 696
+      },
+      {
+       "paragraph": 26,
+       "quote": "a video storage device 110 is provided at the acquisition end via a router 116, the video storage device 110 for retrievably storing the captured video data.",
+       "start": 27,
+       "end": 184
+      }
+     ],
+     "analysis": "D1 describes a networked video monitoring system with IP cameras, a central server (information processor), user computers and workstations (terminals), and storage at the acquisition end, which is the same kind of system as the preamble.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 41,
+       "quote": "Accordingly, each one of the individual frames of video data in data-frame-group 502 is an I-frame, which is capable of being independently decoded without any reference to other images.",
+       "start": 447,
+       "end": 633
+      },
+      {
+       "paragraph": 52,
+       "quote": "Optionally, the server 108 requests transmission of stored video data from the acquisition end, the stored video data having been captured during a period of time between transmission of a current data-frame-group and transmission of a previous data-frame-group.",
+       "start": 640,
+       "end": 902
+      },
+      {
+       "paragraph": 28,
+       "quote": "a user uses a web browser application that is in execution on computer 114 for monitoring portions of the video data that are captured by the video source 102.",
+       "start": 151,
+       "end": 310
+      }
+     ],
+     "analysis": "D1's server receives data-frame-groups that consist of I-frames and analyzes them, and a user computer can monitor portions of the video. D1 does not describe the server extracting and saving I-frames in serial-number order as primary image data, nor sending them to a terminal in response to a fast forward request.",
+     "missing": "Server saving extracted I-frames in serial order as primary image data and transmitting them to a terminal in response to a fast forward request"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17802392",
+   "claim": "granted",
+   "reference": "US20110273563A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0746794,
+    "latency_ms": 11903,
+    "input_tokens": 15289,
+    "output_tokens": 1605,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "Video data that are captured using the video source 102 are transmitted to a server 108 via gateway 104 and IP network 106, such as for instance the Internet of the World Wide Web.",
+       "start": 516,
+       "end": 696
+      },
+      {
+       "paragraph": 26,
+       "quote": "a video storage device 110 is provided at the acquisition end via a router 116, the video storage device 110 for retrievably storing the captured video data.",
+       "start": 27,
+       "end": 184
+      }
+     ],
+     "analysis": "D1 describes a networked video monitoring system with IP cameras, a central server (information processor), user computers and workstations (terminals), and storage at the acquisition end, which is the same kind of system as the preamble.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 41,
+       "quote": "Without the intermediate frames of video data, there is insufficient information about motion vectors to relate the pixels in one frame to the pixels in another frame that was captured several seconds earlier.",
+       "start": 791,
+       "end": 1000
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      516,
+      696
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 2 shows a video monitoring system 200 in which similar reference...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      285
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If it is determined that the video data frame is to be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      659,
+      833
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A workstation 112, including a not illustrated processing device, a display device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      213
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The captured video data is encoded and retrievably stored in a video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      110,
+      201
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The server 108 transmits a message to the acquisition end, requesting at...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      766,
+      1007
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Thus, every 10 seconds a data-frame group is transmitted including an I-frame...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      243,
+      360
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "During the remainder of the one-minute time period that is indicated in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      721,
+      930
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Optionally, the server 108 requests transmission of stored video data from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      640,
+      902
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "then some or all of the video data that was stored subsequent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      303,
+      449
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "then some or all of the video data that was stored subsequent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      303,
+      507
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 2 shows a video monitoring system 200 in which similar reference...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If it is determined that the video data frame is to be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A workstation 112, including a not illustrated processing device, a display device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      27
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The captured video data is encoded and retrievably stored in a video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The server 108 transmits a message to the acquisition end, requesting at...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Thus, every 10 seconds a data-frame group is transmitted including an I-frame...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      39
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "During the remainder of the one-minute time period that is indicated in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      35
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Optionally, the server 108 requests transmission of stored video data from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      52
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "then some or all of the video data that was stored subsequent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "then some or all of the video data that was stored subsequent...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      516,
+      696
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 2 shows a video monitoring system 200 in which similar reference...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      285
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If it is determined that the video data frame is to be...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      659,
+      833
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A workstation 112, including a not illustrated processing device, a display device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      213
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The captured video data is encoded and retrievably stored in a video...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      110,
+      201
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The server 108 transmits a message to the acquisition end, requesting at...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      766,
+      1007
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Thus, every 10 seconds a data-frame group is transmitted including an I-frame...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      243,
+      360
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "During the remainder of the one-minute time period that is indicated in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      721,
+      930
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Optionally, the server 108 requests transmission of stored video data from the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      640,
+      902
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "then some or all of the video data that was stored subsequent...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      303,
+      449
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "then some or all of the video data that was stored subsequent...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      303,
+      507
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 3,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 11
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Only a router or gateway links the cameras to the network. D1 does not say it splits moving images..",
+    "evidence": "Video data that are captured using the video source 102 are transmitted to a server 108 vi",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Only a router or gateway links the cameras to the network. D1 does not say it splits moving images.",
+     "parts": [
+      {
+       "part": "device connected to cameras of a camera group that captures moving images",
+       "found": true,
+       "quote": "a plurality of co-located video sources 102a-c, which connect to IP network 106 via router 116",
+       "grounded": true
+      },
+      {
+       "part": "connected to an information processor through a network",
+       "found": true,
+       "quote": "the captured video data is transmitted from the acquisition end to the centrally located server 108 via IP network 106",
+       "grounded": true
+      },
+      {
+       "part": "the device is a moving image splitting device sitting between the cameras and the information processor",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If it is determined that the video data frame is to be added to the data-frame-group, then",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a processor",
+       "found": true,
+       "quote": "it is determined whether the captured video data, e.g. a most recent video data frame, is to be added to the data-frame-group",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The captured video data is encoded and retrievably stored in a video storage device at 802",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Request from the processor to the camera to send a moving image. D1 has only the server requesting stored video from the acquisition end.",
+     "parts": [
+      {
+       "part": "processor requests the camera to send a moving image",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "processor acquires a captured moving image from the camera",
+       "found": true,
+       "quote": "video data is captured using a video source disposed at an acquisition end. The captured video data is encoded and retrievably stored",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Thus, every 10 seconds a data-frame group is transmitted including an I-frame and a predet",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "I-frame detection, an allocated sequence in captured-time order, and accumulation of the split data in storage. D1 stores the whole video, not the data-frame-groups.",
+     "parts": [
+      {
+       "part": "repeatedly detecting an I frame from the acquired moving image",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "creating split data in GOP units including an I frame",
+       "found": true,
+       "quote": "every 10 seconds a data-frame group is transmitted including an I-frame and a predetermined number of P-frames",
+       "grounded": true
+      },
+      {
+       "part": "sequence allocated in order of captured time",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "accumulating the created split data on a storage device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Optionally, the server 108 requests transmission of stored video data from the acquisition",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "Extraction by reference to an allocated sequence. D1 identifies the video only by the time period between group transmissions.",
+     "parts": [
+      {
+       "part": "in response to a request for split data from the information processor",
+       "found": true,
+       "quote": "The server 108 transmits a message to the acquisition end, requesting at least a portion of the 59 seconds of video data",
+       "grounded": true
+      },
+      {
+       "part": "processor extracts split data from the storage device",
+       "found": true,
+       "quote": "may be retrieved from video storage device 110 and transmitted to the server 108",
+       "grounded": true
+      },
+      {
+       "part": "extraction with reference to the sequence allocated to the split data",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "then some or all of the video data that was stored subsequent to transmitting data-frame-g",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "processor transfers the extracted split data to the information processor",
+       "found": true,
+       "quote": "retrieved from video storage device 110 and transmitted to the server 108 via the IP network 106",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 2,
+     "rows": 2
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      516,
+      696
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a video storage device 110 is provided at the acquisition end via...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      27,
+      184
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Accordingly, each one of the individual frames of video data in data-frame-group...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      447,
+      633
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Optionally, the server 108 requests transmission of stored video data from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      640,
+      902
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a user uses a web browser application that is in execution on...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      151,
+      310
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a video storage device 110 is provided at the acquisition end via...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Accordingly, each one of the individual frames of video data in data-frame-group...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Optionally, the server 108 requests transmission of stored video data from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      52
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a user uses a web browser application that is in execution on...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      516,
+      696
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a video storage device 110 is provided at the acquisition end via...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      27,
+      184
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Accordingly, each one of the individual frames of video data in data-frame-group...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      447,
+      633
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Optionally, the server 108 requests transmission of stored video data from the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      640,
+      902
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a user uses a web browser application that is in execution on...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      151,
+      310
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 1,
+     "suggested": 0,
+     "not_disclosed": 1
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 5
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose splitting device, baseline profile acquisition, GOP split data with serial numbers, scheduled gathering request, extraction by serial number and transfer.",
+    "evidence": "Video data that are captured using the video source 102 are transmitted to a server 108 vi",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "splitting device, baseline profile acquisition, GOP split data with serial numbers, scheduled gathering request, extraction by serial number and transfer",
+     "parts": [
+      {
+       "part": "Monitoring camera system with an information processor",
+       "found": true,
+       "quote": "a schematic block diagram of a video monitoring system with video analytics processing at a centralized location",
+       "grounded": true
+      },
+      {
+       "part": "Terminals connected to the information processor through a network",
+       "found": true,
+       "quote": "a computer 114 is provided in communication with the IP network 106 for supporting remote access to the captured video data",
+       "grounded": false
+      },
+      {
+       "part": "Cameras of a camera group capturing moving images",
+       "found": true,
+       "quote": "the video source 102 is a network IP camera",
+       "grounded": true
+      },
+      {
+       "part": "Moving image splitting device connected to the cameras and to the information processor through the network",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "Splitting device requests the camera to send a moving image and acquires it in a baseline encoding profile",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "Detecting an I frame and creating split data with serial numbers in capture-time order in GOP units",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "Accumulating the split data on a storage device",
+       "found": true,
+       "quote": "a video storage device 110 is provided at the acquisition end via a router 116, the video storage device 110 for retrievably storing the captured video data",
+       "grounded": true
+      },
+      {
+       "part": "Scheduled-time-gathering request from the information processor, with extraction by serial numbers and transfer of split data",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Accordingly, each one of the individual frames of video data in data-frame-group 502 is an",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "I-frame extraction from received split data, saving in serial-number order as primary image data, transmission to terminal, fast forward request",
+     "parts": [
+      {
+       "part": "On each receipt of split data, the information processor extracts an I frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "Saving the I frames in serial-number order as primary image data",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "Transmitting the stored primary image data to a terminal",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "Transmission in response to a fast forward request from the terminal",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 2,
+     "rows": 2
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      516,
+      696
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a video storage device 110 is provided at the acquisition end via...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      27,
+      184
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Without the intermediate frames of video data, there is insufficient information about...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      791,
+      1000
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a video storage device 110 is provided at the acquisition end via...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Without the intermediate frames of video data, there is insufficient information about...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Video data that are captured using the video source 102 are transmitted...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      516,
+      696
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a video storage device 110 is provided at the acquisition end via...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      27,
+      184
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Without the intermediate frames of video data, there is insufficient information about...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      791,
+      1000
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 2,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 3
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose terminals; splitting device; camera request/baseline profile; I-frame detection and serial-numbered GOP split data; scheduled gathering request and extraction by serial numbers; transfer to processor.",
+    "evidence": "Video data that are captured using the video source 102 are transmitted to a server 108 vi",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "terminals; splitting device; camera request/baseline profile; I-frame detection and serial-numbered GOP split data; scheduled gathering request and extraction by serial numbers; transfer to processor",
+     "parts": [
+      {
+       "part": "A monitoring camera system having an information processor (server), terminals connected to the information processor through a network",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "moving image splitting device connected to cameras of a camera group and connected to the information processor through the network",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "splitting device requests the camera to send a moving image and acquires a captured moving image in a baseline encoding profile",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "splitting device repeatedly detects an I frame, creates split data with serial numbers allocated in order of captured time in a GOP unit including an I frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "accumulating the created split data on a storage device",
+       "found": true,
+       "quote": "a video storage device 110 is provided at the acquisition end via a router 116, the video storage device 110 for retrievably storing the captured video data",
+       "grounded": true
+      },
+      {
+       "part": "in response to a scheduled-time-gathering request from the information processor, the splitting device extracts split data from storage with reference to serial numbers",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "splitting device transfers the extracted split data to the information processor",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose I-frame extraction on receipt of split data; saving in serial order as primary image data; transmission to terminal upon fast forward request.",
+    "evidence": "Without the intermediate frames of video data, there is insufficient information about mot",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "I-frame extraction on receipt of split data; saving in serial order as primary image data; transmission to terminal upon fast forward request",
+     "parts": [
+      {
+       "part": "every time the information processor receives split data, it extracts an I frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "saves the I frame in the order of serial numbers as primary image data",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "transmits the stored primary image data to a terminal in response to a fast forward request from the terminal",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "suggested",
+    "1[e]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "not_disclosed",
+    "1[a]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "not_disclosed",
+    "1[a]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

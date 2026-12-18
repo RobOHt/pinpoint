@@ -1,0 +1,3733 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP13189079",
+ "title": "Monitoring systems of a vehicle by generating and transmitting customized information messages to wireless networked computers",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20100174439A1",
+  "cited_as": "US 2010/174439 A1",
+  "title": "VARIABLE FUNCTION COMMUNICATION GATEWAY FOR VEHICLES",
+  "url": "https://patents.google.com/patent/US20100174439A1/en"
+ },
+ "document": {
+  "pub": "US20100174439A1",
+  "title": "VARIABLE FUNCTION COMMUNICATION GATEWAY FOR VEHICLES",
+  "source_url": "https://patents.google.com/patent/US20100174439A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "Modern vehicles (mostly passenger automobiles) include devices that allow a driver or passenger to integrate his or her phone with the vehicle's electronics. For example, the Ford Motor Company offers an integrated, voice-activated, in-car communication and entertainment system for a user's mobile-phone and digital music player called “Sync.” Using such systems, it is possible to place a telephone call or search through a music library (stored in a device located within the vehicle) and play a selected song or album in the vehicle using voice commands."
+   },
+   {
+    "n": 2,
+    "text": "While modern in-car telephone and entertainment systems offer hands-free control of devices and enhanced convenience, there are a number of ways in which in-vehicle systems can be improved and integrated with external systems. For example, in-vehicle systems have not, in general, been integrated with home and building systems. In addition, existing components within a vehicle have not been developed in such a way that they can provide diagnostic information to a vehicle driver or owner or allow a vehicle user to remotely control the vehicle."
+   },
+   {
+    "n": 3,
+    "text": "In one embodiment, the invention provides a vehicle communication gateway configured to be located within an overland vehicle. In one embodiment, the communication gateway includes a controller; a memory connected to the controller; a short-range wireless communication interface connected to the controller; a long-range wireless communication interface connected to the controller; and an input-output module configured to connect to a CAN bus, an in-vehicle entertainment system, and a user interface. The controller is configured to receive information from the CAN bus, the in-vehicle entertainment system, and the user interface. The controller also generates diagnostic messages regarding vehicle systems based on information received through the CAN bus and synchronizes files between the in-vehicle entertainment system and extra-vehicular devices such as portable music players and the like. The communication gateway communicates with in-building systems through the short-range wireless communication interface, and selected destinations (such as vehicle manufacturer, repair shop, and a mobile phone of a vehicle driver or owner, etc.) through the long-range wireless interface."
+   },
+   {
+    "n": 4,
+    "text": "In some embodiments, the controller of the communication gateway is configured to 1) receive information from a GPS and to generate messages regarding the vehicle's location; 2) to initiate a diagnostic scan of one or more vehicle systems; and 3) receive messages from one or more extra-vehicular devices and control one or more vehicle systems based on at least one message from the one or more extra-vehicular devices. The controller controls the one or more vehicle systems by generating CAN bus compliant messages."
+   },
+   {
+    "n": 5,
+    "text": "In another embodiment, the invention provides a method of communicating between in-vehicle systems and extra-vehicular devices. The method includes communicating with one or more in-building systems through a short-range wireless communication interface; and communicating with one or more destinations through a long-range wireless communication interface. The destinations include a vehicle manufacturer IT system, a vehicle repair service provider IT system, and a mobile phone of a vehicle occupant. The method also includes receiving information from a CAN bus, an in-vehicle entertainment system, and an in-vehicle user interface; generating diagnostic messages regarding vehicle systems based on information received through the CAN bus; and synchronizing files between the in-vehicle entertainment system and extra-vehicular devices."
+   },
+   {
+    "n": 6,
+    "text": "In some embodiments, the method includes receiving information from a GPS and generating messages regarding the vehicle's location; initiating a diagnostic scan of one or more in-vehicle systems; and receiving messages from one or more extra-vehicular devices and controlling one or more vehicle systems based on at least one message from the one or more extra-vehicular devices."
+   },
+   {
+    "n": 7,
+    "text": "Other aspects of the invention will become apparent by consideration of the detailed description and accompanying drawings."
+   },
+   {
+    "n": 20,
+    "text": "Before any embodiments of the invention are explained in detail, it is to be understood that the invention is not limited in its application to the details of construction and the arrangement of components set forth in the following description or illustrated in the following drawings. The invention is capable of other embodiments and of being practiced or of being carried out in various ways."
+   },
+   {
+    "n": 21,
+    "text": "FIG. 1 illustrates a system 15 in which a vehicle communication gateway 20 communicates with a number or other devices and networks. The vehicle communication gateway 20 may be incorporated within a vehicle's audio/video or entertainment system or may be a separate module configured to be located within the vehicle. In some embodiments, the vehicle communication gateway 20 includes a short-range communication interface. For example, a WI-FI communication interface, which in some implementations has an indoor range of approximately 120 ft. and an outdoor range of approximately 300 ft., may be used. With the short-range interface, the gateway 20 communicates through a local-area network 21 (as represented by the LAN cloud in FIG. 1) with devices and systems that are in relatively close proximity such as an in-building fire, security, or HVAC control system 22 (represented by the building illustrated in FIG. 1) or a personal computer 24 having a WI-FI communications module (not shown)."
+   },
+   {
+    "n": 22,
+    "text": "The gateway 20 also includes a second or long-range communications interface (discussed below) that permits it to communicate over longer distances. For example, a cellular telephone network or similar radio communications interface may communicate with devices that are approximately 5 to 8 miles away. With the long-range interface, the gateway 20 communicates through a wide-area network 26 (as represented by the WAN cloud in FIG. 1) with other devices such as a mobile phone 28 and a computer such as a web server 29. The devices connected to the LAN and WAN in FIG. 1 are examples, and the system 15 could include more devices, fewer devices, or devices that are not shown."
+   },
+   {
+    "n": 23,
+    "text": "FIG. 2 illustrates the gateway 20 in greater detail. As shown in FIG. 2, the gateway includes a memory or storage 30, a short-range wireless communication interface 32, a long-range wireless communication interface 34, and a controller 36 (such as a microprocessor). A bus 38 connects the storage 30, interfaces 32, and interface 34 to the controller 36. As noted above, the short-range interface 32 could be a WI-FI or similar interface and the long-range interface 34 could be cellular telephone network interface."
+   },
+   {
+    "n": 24,
+    "text": "The controller 36 is also connected to an input/output or I/O module 39. The I/O module 39 is connected to other devices and networks including a CAN bus 40 (through which vehicle information can be obtained and communications can occur with vehicle systems such as anti-lock braking systems, stability control systems, window and sun-roof control systems, engine control systems, and the like). The I/O module 39 is also connected to an in-vehicle audio, video, or entertainment system (represented by block 42), and a global positioning system (“GPS”). Additional or auxiliary devices (for example, an MP3 player, an iPod music player, a portable disk drive, a personal computer, etc.) can be connected to the I/O module 39 as represented by block 46 (general purpose input/output (“GPIO”)). Finally, the gateway 20 includes a user interface 48 (such as a flat screen display, cursor control device, and keypad) on which a graphical user interface (“GUI”) generated by the controller 36 may be displayed and through which a user may enter information and make selections presented on the GUI."
+   },
+   {
+    "n": 25,
+    "text": "As noted above, in certain embodiments, the gateway 20 is able to communicate with components and systems in a vehicle through a CAN bus. Nonetheless, it is possible that the gateway 20 could be connected to other types of in-vehicle buses or communication networks. A CAN bus is a broadcast type of bus, meaning that all nodes or devices connected to the bus can hear all the messages transmitted on the bus. However, most CAN devices include filters or similar devices so that a particular node or device reacts only to those messages that are of interest to the particular device. FIG. 3 is a flowchart illustrating communications between the devices connected to a CAN bus in a vehicle and the gateway 20. As shown in step 55, the gateway 20 receives information from the CAN bus. The information on the CAN bus is formatted in accordance with a CAN protocol and the controller 36 is programmed or otherwise configured to understand messages in the CAN protocol format. In the embodiment shown, the controller 36 analyzes messages or information received over the CAN bus and determines whether it should take action based upon that information, based upon the lapse of a predetermined amount of time, or both."
+   },
+   {
+    "n": 26,
+    "text": "The CAN bus may provide information to the controller 36 such as an indication that the vehicle's engine has started, the vehicle's brakes have been applied or activated, an entertainment system has been turned on, or the like. In one embodiment, when such events occur, the controller 36 initiates or gathers diagnostic information from vehicle devices or systems. FIG. 4 illustrates a process whereby the controller determines if an event has occurred (such as the vehicle engine being started) (step 57) and the controller 36 then gathers information about the health or status of the vehicle engine (for example, by monitoring messages broadcast by the engine electronic control unit (“ECU”) or by sending a message to the engine ECU requesting that the engine broadcast a diagnostic message). The controller 36 then determines whether an engine problem exists (step 59). For example, a message from the engine ECU might indicate that coolant temperate has exceeded a predetermined level. In such a case, the controller 36 generates a warning message, as is explained below. In addition to gathering diagnostic information about the vehicle's engine, the controller 36 is configured to check the health or status of the anti-lock braking system (step 61). If a problem is found, the controller generates a warning message (step 62). If no problems are found, the controller 36 continues monitoring information from the CAN bus (step 55)."
+   },
+   {
+    "n": 27,
+    "text": "The flowchart in FIG. 3 illustrates an embodiment where the controller 36 is programmed or otherwise configured to check the status of the vehicle's engine and anti-lock braking system. In other embodiments, the controller 36 could be programmed to check the status of other and additional vehicle systems."
+   },
+   {
+    "n": 28,
+    "text": "If information obtained from the vehicle bus does not indicate that an event has occurred (step 57), the controller 36 determines whether a predetermined amount of time has lapsed (step 63), i.e., whether a timeout period has lapsed. This amount of time may be adjusted programmatically to suit the needs of a particular vehicle or application of the system 15. If a timeout period has lapsed, the controller 36 initiates a diagnostic scan of vehicle systems such as the vehicle engine and ABS, as shown in steps 65 through 69. If the scan or inquiry of a vehicle system indicates that a problem or error condition exists, then the controller generates a warning message or error record (step 62). If the timeout period has not lapsed or no error conditions are uncovered, the controller 36 continues to analyze information from the CAN bus (step 57)."
+   },
+   {
+    "n": 29,
+    "text": "As noted above, if a problem in a vehicle system or error condition is detected, a warning/error message or record is generated (step 62). The controller 36 is programmed to send the message or record to one or more destinations (step 72). These destinations can include a remote database (block 74), a mobile device (such as a mobile phone) associated with an end user (such as a vehicle driver or owner) (block 76), and a local storage (block 78). In some embodiments, the gateway 20 (and particularly, the controller 36) is configured to communicate with other devices or entities. Some alternatives are described below."
+   },
+   {
+    "n": 30,
+    "text": "FIGS. 5 and 6 illustrate how communications from an overland vehicle 85 (having a gateway 20) are processed and directed to various destinations. The vehicle 85 is illustrated as a sedan but other automobiles, trucks, and the like can be used in embodiments of the invention. In FIG. 5, communications from the vehicle 85 are directed to a first network 90 (which could be either of the networks 21 or 26). A computer 92 (e.g., a router or server) is connected to the first network 90 and a second network 93 (such as the Internet). The computer 92 may include a database in which messages and records received from the gateway 20 are stored. The information in the database is then transferred to one or more destinations such as a computer or information technology (“IT”) system of the vehicle manufacturer. For example, if an in-vehicle system error is found as the result of a diagnostic scan the vehicle manufacturer can obtain information about that error as a result of transferring information from the database to the manufacturer. Information can also be transferred to other destinations such as an IT system of an industry watchdog group or consumer protection organization 96. Information may also be delivered to the vehicle owner or user 98. For example, the computer 92 generates a text message for a vehicle occupant (e.g., the owner of the vehicle) sent to the person's mobile phone indicating that the vehicle 85 needs maintenance service (e.g., an oil change). The computer 92 may also deliver information to a vehicle dealer or other provider of automobile repair services (for example, a message indicating that the dealer should schedule an appointment with the vehicle owner to perform needed maintenance services)."
+   },
+   {
+    "n": 31,
+    "text": "FIG. 6 illustrates an embodiment that lacks the computer 92 and where the vehicle 85 communicates directly to the destinations 94-100 through a single network 102. The network 102 could be a LAN, but in many implementations the network is a WAN such as the Internet."
+   },
+   {
+    "n": 32,
+    "text": "FIGS. 7 and 8 illustrate processes by which information such as audio and video files are synchronized between an in-vehicle system and extra-vehicular devices and systems. As shown in FIG. 7, a person or end user may select files of interest using one of three access techniques depending on the initial location of the desired files. For example, the user can access files stored at a remote location or on a server (e.g., for a website) using the user interface 48 (as shown by block 110). The user may also access files in a computer such as the computer 24 (block 112) or in a mobile device such as the device 28 (block 114). In one embodiment, the files are placed in a vehicle directory (block 116). The files are then transferred to the internal storage 30 of the gateway 20."
+   },
+   {
+    "n": 33,
+    "text": "FIG. 8 illustrates an embodiment where external devices (such as devices 24 and 28) connect directly to the gateway 20 (block 122) without placing files in a directory. Files are transferred from the remote devices (such as devices 24 and 28) to internal storage 30 (block 124) of the gateway 20 or from the storage 30 to the remote devices 24 and 28. Files from the remote devices that are transferred to the storage 30 are then accessible through the user interface 48 (block 120). Files can also be transferred from the storage 30 to extra-vehicular storage locations, such as a server, using the user interface 48."
+   },
+   {
+    "n": 34,
+    "text": "FIGS. 9 and 10 provide additional information regarding the communications that were described above with respect to FIGS. 5 and 6. As noted above, the gateway 20 receives information from a variety sources which include sensors in systems connected to the CAN bus 40 and other devices and systems connected to I/O module 39. Information from these sources is used by the gateway 20 to create messages or records regarding the status of various vehicle systems. The messages generated by the gateway 20 include, in one embodiment, commands for various indicators 132, such as a command or signal that results in the sounding of an alarm, lighting of a light (e.g., a check engine light), change in operation of a vehicle system, or display of information on a monitor or display. As shown in FIG. 10, the gateway 20 monitors information provided to the I/O module 39 (block 134), and determines if an error or alarm condition exists (block 136). For example, messages sent to the gateway 20 that conform to the CAN protocol may include information having a predefined format or value that corresponds to one or more error conditions. In one embodiment, these error conditions are programmed into or stored in the gateway 20 and incoming messages are analyzed to determine if they contain one or more predefined codes corresponding to an error or alarm condition. If an alarm condition exists, the gateway 20 activates an indicator (for example, a warning light or audible alarm) (step 138) and generates an alarm message or record (step 140). The alarm record may be delivered to one or more destinations such as the vehicle owner or other end user 98, a database 141 (such as one stored internally within the gateway 20 of vehicle 85 or a database connected to or integrated with the computer 92), or other destinations (such as those shown in FIGS. 5 and 6). In some embodiments, the gateway 20 is also configured to track the vehicle's location in addition to transmitting information about an error or alarm condition. When an alarm condition is detected, tracking (through, for example, the GPS 44) is activated (block 142) and information regarding the vehicle's location is transmitted (block 144) to the one or more end destinations. Location information may be sent along with error condition information or separately from such information."
+   },
+   {
+    "n": 35,
+    "text": "FIGS. 11 and 12 illustrate an embodiment where the gateway 20 can be implemented as a remote control system for a vehicle. Remote-control functionality and features may be provided in combination with other functionality and features described above. In the embodiment shown, the gateway 20 receives commands from remote devices such as the computer 24 or mobile phone 28. These commands can include instructions to lock or unlock the vehicle's doors (block 150), start or stop the vehicle's engine (block 152), turn lights of the vehicle on or off (block 154), and other commands (block 156). As shown in FIG. 12, the gateway 20 implements a process where the gateway receives messages from devices (such as devices 24 and 28) (step 160) and verifies that the command it receives is from an authorized source (step 162). The gateway 20 then processes the command by opening or locking the doors, opening or closing windows, starting or stopping the engine, or carrying out other remote operations as shown in steps 164 through 169."
+   },
+   {
+    "n": 36,
+    "text": "Various features and advantages of the invention are set forth in the following claims."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A method for monitoring systems of a vehicle, comprising:\ndetermining, by a processor, relevant information used by at least one of a plurality of wireless networked computers based on at least a function performed by the at least one wireless networked computer with respect to an associated one of a multiplicity of components of the systems of the vehicle;\nformulating, by the processor, a customized information message for the at least one of the plurality of wireless networked computers based on at least the relevant information used and the function performed by the at least one wireless networked computer; and\ntransmitting, by a transceiver, the customized information message to the at least one of the plurality of wireless networked computers.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method for monitoring systems of a vehicle, comprising",
+     "start": 3,
+     "end": 59,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "determining, by a processor, relevant information used by at least one of a plurality of wireless networked computers based on at least a function performed by the at least one wireless networked computer with respect to an associated one of a multiplicity of components of the systems of the vehicle",
+     "start": 61,
+     "end": 361,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "formulating, by the processor, a customized information message for the at least one of the plurality of wireless networked computers based on at least the relevant information used and the function performed by the at least one wireless networked computer",
+     "start": 363,
+     "end": 619,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "transmitting, by a transceiver, the customized information message to the at least one of the plurality of wireless networked computers",
+     "start": 625,
+     "end": 760,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       26
+      ],
+      "quotes": [
+       "vehicle"
+      ],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       24,
+       28,
+       29,
+       30,
+       31
+      ],
+      "quotes": [
+       "controller 36",
+       "warning/error message or record is generated",
+       "(a mobile phone) associated with an end user (such as a vehicle driver)",
+       "indicating",
+       "A text message for a vehicle occupant (e.g., the owner of the vehicle) sent to the person’s mobile phone indicating that the vehicle 85 needs maintenance service ... The computer 92 may also deliver information to a vehicle dealer ... indicating that the dealer should schedule an appointment",
+       "vehicle 85 communicates directly to the destinations",
+       "vehicle systems such as anti-lock braking systems, stability control systems, window and sun-roof control systems, engine control systems",
+       "information obtained from the vehicle bus"
+      ],
+      "figures": [
+       "2",
+       "4"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       29
+      ],
+      "quotes": [
+       "warning/error message",
+       "warning/error message or record is generated"
+      ],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       29
+      ],
+      "quotes": [
+       "controller 36 is programmed to send the message or record to one or more destinations"
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A method for monitoring systems of a vehicle, comprising:\nreceiving data by a vehicle data recorder from a plurality of sensors associated with the systems of the vehicle;\ndetermining, by a processor, from the received data relevant information to be sent to at least one of a plurality of wireless networked computers, wherein the determining is based on the information to be used by the at least one wireless networked computer and at least a function to be performed by the at least one wireless networked computer with respect to an associated one of a multiplicity of components of the systems of the vehicle;\ngenerating a configuration table, wherein the configuration table comprises a listing of the at least one wireless networked computer, the relevant information to be sent to the at least one of the wireless networked computers, and a specification for formatting and transmitting the customized information message to the at least one of the wireless networked computers;\nformulating, by the processor, a customized information message for the at least one of the plurality of wireless networked computers based on said determined relevant information, wherein formulating the customized information message comprises formulating the customized information message from the configuration table;\ntransmitting, by a transceiver, the customized information message including the determined relevant information to the at least one of the plurality of wireless networked computers;\nreceiving, by the at least one wireless networked computer, of the customized information message and of data from at least one local sensor electrically connected to said\nwireless networked computer, said local sensor being associated with a system or component of a system of the vehicle for monitoring a condition of the component or system;\nintegrating, by said wireless networked computer, the data from the at least one local sensor with the relevant information; and\ntransmitting, by said wireless networked computer, resulting information from integrating the data from the at least one local sensor with the relevant information to the vehicle data recorder,\nreceiving, by the vehicle data recorder, of the resulting information, and using it to monitor the component associated with the at least one wireless networked computer.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method for monitoring systems of a vehicle, comprising",
+     "start": 3,
+     "end": 59,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "receiving data by a vehicle data recorder from a plurality of sensors associated with the systems of the vehicle",
+     "start": 61,
+     "end": 173,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining, by a processor, from the received data relevant information to be sent to at least one of a plurality of wireless networked computers, wherein the determining is based on the information to be used by the at least one wireless networked computer and at least a function to be performed by the at least one wireless networked computer with respect to an associated one of a multiplicity of components of the systems of the vehicle",
+     "start": 175,
+     "end": 617,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "generating a configuration table, wherein the configuration table comprises a listing of the at least one wireless networked computer, the relevant information to be sent to the at least one of the wireless networked computers, and a specification for formatting and transmitting the customized information message to the at least one of the wireless networked computers",
+     "start": 619,
+     "end": 989,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "formulating, by the processor, a customized information message for the at least one of the plurality of wireless networked computers based on said determined relevant information, wherein formulating the customized information message comprises formulating the customized information message from the configuration table",
+     "start": 991,
+     "end": 1312,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "transmitting, by a transceiver, the customized information message including the determined relevant information to the at least one of the plurality of wireless networked computers",
+     "start": 1314,
+     "end": 1495,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "receiving, by the at least one wireless networked computer, of the customized information message and of data from at least one local sensor electrically connected to said",
+     "start": 1497,
+     "end": 1668,
+     "part": "body"
+    },
+    {
+     "id": "1[g]",
+     "label": "g",
+     "text": "wireless networked computer, said local sensor being associated with a system or component of a system of the vehicle for monitoring a condition of the component or system",
+     "start": 1669,
+     "end": 1840,
+     "part": "body"
+    },
+    {
+     "id": "1[h]",
+     "label": "h",
+     "text": "integrating, by said wireless networked computer, the data from the at least one local sensor with the relevant information",
+     "start": 1842,
+     "end": 1965,
+     "part": "body"
+    },
+    {
+     "id": "1[i]",
+     "label": "i",
+     "text": "transmitting, by said wireless networked computer, resulting information from integrating the data from the at least one local sensor with the relevant information to the vehicle data recorder",
+     "start": 1971,
+     "end": 2163,
+     "part": "body"
+    },
+    {
+     "id": "1[j]",
+     "label": "j",
+     "text": "receiving, by the vehicle data recorder, of the resulting information, and using it to monitor the component associated with the at least one wireless networked computer",
+     "start": 2165,
+     "end": 2334,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "new",
+     "added_words": [
+      "associat",
+      "data",
+      "plurality",
+      "receiv",
+      "recorder",
+      "sensor",
+      "system",
+      "vehicle"
+     ]
+    },
+    "1[b]": {
+     "status": "changed",
+     "added_words": [
+      "data",
+      "receiv",
+      "sent"
+     ]
+    },
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "compris",
+      "configurat",
+      "formatt",
+      "generat",
+      "list",
+      "relevant",
+      "sent",
+      "specificat",
+      "table"
+     ]
+    },
+    "1[d]": {
+     "status": "changed",
+     "added_words": [
+      "compris",
+      "configurat",
+      "determin",
+      "table"
+     ]
+    },
+    "1[e]": {
+     "status": "changed",
+     "added_words": [
+      "determin",
+      "includ",
+      "relevant"
+     ]
+    },
+    "1[f]": {
+     "status": "changed",
+     "added_words": [
+      "connect",
+      "data",
+      "electrical",
+      "local",
+      "receiv",
+      "sensor"
+     ]
+    },
+    "1[g]": {
+     "status": "changed",
+     "added_words": [
+      "condit",
+      "local",
+      "monitor",
+      "sensor"
+     ]
+    },
+    "1[h]": {
+     "status": "new",
+     "added_words": [
+      "computer",
+      "data",
+      "informat",
+      "integrat",
+      "local",
+      "network",
+      "relevant",
+      "sensor",
+      "wireles"
+     ]
+    },
+    "1[i]": {
+     "status": "new",
+     "added_words": [
+      "computer",
+      "data",
+      "informat",
+      "integrat",
+      "local",
+      "network",
+      "recorder",
+      "relevant",
+      "result",
+      "sensor",
+      "transmitt",
+      "vehicle",
+      "wireles"
+     ]
+    },
+    "1[j]": {
+     "status": "new",
+     "added_words": [
+      "associat",
+      "component",
+      "computer",
+      "data",
+      "informat",
+      "monitor",
+      "network",
+      "receiv",
+      "recorder",
+      "result",
+      "using",
+      "vehicle",
+      "wireles"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]",
+     "1[b]",
+     "1[c]",
+     "1[d]",
+     "1[e]",
+     "1[f]",
+     "1[g]",
+     "1[h]",
+     "1[i]",
+     "1[j]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       26
+      ],
+      "quotes": [
+       "vehicle"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[pre]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP13189079",
+   "claim": "rejected",
+   "reference": "US20100174439A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.061262199999999996,
+    "latency_ms": 24510,
+    "input_tokens": 8434,
+    "output_tokens": 3061,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1 discloses every element of claim 1: it monitors vehicle systems, picks and formulates destination-specific messages (owner's phone, dealer, manufacturer), and transmits them over its wireless interfaces.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 5,
+       "quote": "generating diagnostic messages regarding vehicle systems based on information received through the CAN bus",
+       "start": 637,
+       "end": 743
+      },
+      {
+       "paragraph": 26,
+       "quote": "the controller 36 initiates or gathers diagnostic information from vehicle devices or systems.",
+       "start": 271,
+       "end": 365
+      }
+     ],
+     "analysis": "D1 describes a method in which the gateway gathers diagnostic information from vehicle systems and generates messages about them, which is a method for monitoring vehicle systems.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "For example, the computer 92 generates a text message for a vehicle occupant (e.g., the owner of the vehicle) sent to the person's mobile phone indicating that the vehicle 85 needs maintenance service (e.g., an oil change).",
+       "start": 1258,
+       "end": 1481
+      },
+      {
+       "paragraph": 30,
+       "quote": "The computer 92 may also deliver information to a vehicle dealer or other provider of automobile repair services (for example, a message indicating that the dealer should schedule an appointment with the vehicle owner to perform needed maintenance services).",
+       "start": 1482,
+       "end": 1740
+      }
+     ],
+     "analysis": "D1's processor selects, for each networked recipient (owner's mobile phone, dealer or repair provider IT system), the information that fits that recipient's role with respect to a vehicle component or system (maintenance such as an oil change; scheduling repair). Those recipients are the claimed wireless networked computers with their functions.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "The computer 92 may also deliver information to a vehicle dealer or other provider of automobile repair services (for example, a message indicating that the dealer should schedule an appointment with the vehicle owner to perform needed maintenance services).",
+       "start": 1482,
+       "end": 1740
+      },
+      {
+       "paragraph": 30,
+       "quote": "For example, if an in-vehicle system error is found as the result of a diagnostic scan the vehicle manufacturer can obtain information about that error as a result of transferring information from the database to the manufacturer.",
+       "start": 811,
+       "end": 1041
+      }
+     ],
+     "analysis": "The processor formulates a message tailored to each recipient from the relevant vehicle information and the recipient's function: a scheduling request for the dealer, an error report for the manufacturer, and a maintenance notice for the owner's phone. This is the customized information message.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 3,
+       "quote": "The communication gateway communicates with in-building systems through the short-range wireless communication interface, and selected destinations (such as vehicle manufacturer, repair shop, and a mobile phone of a vehicle driver or owner, etc.) through the long-range wireless interface.",
+       "start": 902,
+       "end": 1191
+      },
+      {
+       "paragraph": 29,
+       "quote": "The controller 36 is programmed to send the message or record to one or more destinations (step 72).",
+       "start": 139,
+       "end": 239
+      }
+     ],
+     "analysis": "The gateway's wireless communication interfaces (a transceiver) send the generated messages to the selected destinations, such as the mobile phone, the repair shop and the manufacturer, which are the wireless networked computers.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP13189079",
+   "claim": "granted",
+   "reference": "US20100174439A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0810228,
+    "latency_ms": 32376,
+    "input_tokens": 9540,
+    "output_tokens": 4596,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1's vehicle communication gateway monitors vehicle systems and sends messages to remote destinations, but it does not disclose a configuration table (1[c]), wireless networked computers with local sensors that integrate data and return it to the recorder (1[f]-1[j]), or recipient-specific determination and formulation of messages (1[b], 1[d]).",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "Information from these sources is used by the gateway 20 to create messages or records regarding the status of various vehicle systems.",
+       "start": 326,
+       "end": 461
+      }
+     ],
+     "analysis": "D1 describes a gateway that monitors the status of vehicle systems, which is the same kind of method for monitoring systems of a vehicle.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "the gateway 20 receives information from a variety sources which include sensors in systems connected to the CAN bus 40 and other devices and systems connected to I/O module 39.",
+       "start": 148,
+       "end": 325
+      },
+      {
+       "paragraph": 29,
+       "quote": "and a local storage (block 78).",
+       "start": 418,
+       "end": 449
+      }
+     ],
+     "analysis": "The gateway, which records data in local storage, is read as the vehicle data recorder. It receives information from sensors in the vehicle systems.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "The controller 36 is programmed to send the message or record to one or more destinations (step 72).",
+       "start": 139,
+       "end": 239
+      }
+     ],
+     "analysis": "The controller selects information and sends it to remote destinations such as a mobile phone. D1 does not describe determining it based on the recipient's use of the information or on a function the recipient performs for a vehicle component.",
+     "missing": "determination based on the recipient computer's use and function with respect to a vehicle component"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "These destinations can include a remote database (block 74), a mobile device (such as a mobile phone) associated with an end user (such as a vehicle driver or owner) (block 76), and a local storage (block 78).",
+       "start": 240,
+       "end": 449
+      }
+     ],
+     "analysis": "D1 lists possible destinations. It does not describe a generated configuration table that pairs recipients with the information to send and a format and transmission specification.",
+     "missing": "configuration table listing recipients, information to send, and formatting/transmission specification"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "In such a case, the controller 36 generates a warning message, as is explained below.",
+       "start": 993,
+       "end": 1078
+      },
+      {
+       "paragraph": 30,
+       "quote": "For example, the computer 92 generates a text message for a vehicle occupant (e.g., the owner of the vehicle) sent to the person's mobile phone indicating that the vehicle 85 needs maintenance service (e.g., an oil change).",
+       "start": 1258,
+       "end": 1481
+      }
+     ],
+     "analysis": "The controller formulates messages from diagnostic information, and a message is tailored for a mobile phone. D1 does not describe formulating the message from a configuration table.",
+     "missing": "formulating the message from a configuration table"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "With the long-range interface, the gateway 20 communicates through a wide-area network 26 (as represented by the WAN cloud in FIG. 1) with other devices such as a mobile phone 28 and a computer such as a web server 29.",
+       "start": 304,
+       "end": 522
+      },
+      {
+       "paragraph": 29,
+       "quote": "The controller 36 is programmed to send the message or record to one or more destinations (step 72).",
+       "start": 139,
+       "end": 239
+      }
+     ],
+     "analysis": "The gateway's long-range wireless interface (a transceiver) transmits the message to wireless networked devices such as a mobile phone or computer.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "by sending a message to the engine ECU requesting that the engine broadcast a diagnostic message",
+       "start": 699,
+       "end": 795
+      }
+     ],
+     "analysis": "An engine ECU receives a message from the controller. D1 does not describe that ECU as a wireless networked computer, and it does not describe it receiving data from an electrically connected local sensor together with the message.",
+     "missing": "wireless networked computer receiving the message together with data from an electrically connected local sensor"
+    },
+    {
+     "element": "1[g]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "the gateway 20 receives information from a variety sources which include sensors in systems connected to the CAN bus 40",
+       "start": 148,
+       "end": 267
+      }
+     ],
+     "analysis": "Sensors associated with vehicle systems are disclosed. They are connected to the CAN bus rather than to a wireless networked computer.",
+     "missing": "local sensor electrically connected to the wireless networked computer"
+    },
+    {
+     "element": "1[h]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "Information from these sources is used by the gateway 20 to create messages or records regarding the status of various vehicle systems.",
+       "start": 326,
+       "end": 461
+      }
+     ],
+     "analysis": "The gateway itself combines information into records. No wireless networked computer is described as integrating local sensor data with information received from the recorder.",
+     "missing": "integration by the wireless networked computer of local sensor data with the received relevant information"
+    },
+    {
+     "element": "1[i]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "by sending a message to the engine ECU requesting that the engine broadcast a diagnostic message",
+       "start": 699,
+       "end": 795
+      }
+     ],
+     "analysis": "An ECU may broadcast a diagnostic message back to the controller. D1 does not describe the result of integrating local sensor data with received information being returned.",
+     "missing": "transmission of integrated information from the networked computer to the recorder"
+    },
+    {
+     "element": "1[j]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "the controller 36 then gathers information about the health or status of the vehicle engine",
+       "start": 511,
+       "end": 602
+      }
+     ],
+     "analysis": "The controller gathers status information from vehicle systems. D1 describes no resulting integrated information from a wireless networked computer that is used to monitor its associated component.",
+     "missing": "receipt and use of integrated information returned by the wireless networked computer"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP13189079",
+   "claim": "granted",
+   "reference": "US20100174439A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0810228,
+    "latency_ms": 32376,
+    "input_tokens": 9540,
+    "output_tokens": 4596,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]",
+     "1[b]",
+     "1[c]",
+     "1[d]",
+     "1[e]",
+     "1[f]",
+     "1[g]",
+     "1[h]",
+     "1[i]",
+     "1[j]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "Information from these sources is used by the gateway 20 to create messages or records regarding the status of various vehicle systems.",
+       "start": 326,
+       "end": 461
+      }
+     ],
+     "analysis": "D1 describes a gateway that monitors the status of vehicle systems, which is the same kind of method for monitoring systems of a vehicle.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "As noted above, the gateway 20 receives information from a variety sources which include sensors in systems connected to the CAN bus 40 and other devices and systems connected to I/O module 39.",
+       "start": 132,
+       "end": 325
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "The information in the database is then transferred to one or more destinations such as a computer or information technology (“IT”) system of the vehicle manufacturer.",
+       "start": 643,
+       "end": 810
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "For example, the computer 92 generates a text message for a vehicle occupant (e.g., the owner of the vehicle) sent to the person's mobile phone indicating that the vehicle 85 needs maintenance service (e.g., an oil change).",
+       "start": 1258,
+       "end": 1481
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "In the embodiment shown, the controller 36 analyzes messages or information received over the CAN bus and determines whether it should take action based upon that information, based upon the lapse of a predetermined amount of time, or both.",
+       "start": 974,
+       "end": 1214
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "The computer 92 may also deliver information to a vehicle dealer or other provider of automobile repair services (for example, a message indicating that the dealer should schedule an appointment with the vehicle owner to perform needed maintenance services).",
+       "start": 1482,
+       "end": 1740
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "As noted above, the gateway 20 receives information from a variety sources which include sensors in systems connected to the CAN bus 40 and other devices and systems connected to I/O module 39.",
+       "start": 132,
+       "end": 325
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "As noted above, in certain embodiments, the gateway 20 is able to communicate with components and systems in a vehicle through a CAN bus.",
+       "start": 0,
+       "end": 137
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "A computer 92 (e.g., a router or server) is connected to the first network 90 and a second network 93 (such as the Internet).",
+       "start": 407,
+       "end": 532
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[i]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "The information in the database is then transferred to one or more destinations such as a computer or information technology (“IT”) system of the vehicle manufacturer.",
+       "start": 643,
+       "end": 810
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[j]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "The information in the database is then transferred to one or more destinations such as a computer or information technology (“IT”) system of the vehicle manufacturer.",
+       "start": 643,
+       "end": 810
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "generating diagnostic messages regarding vehicle systems based on information received through the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      637,
+      743
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the controller 36 initiates or gathers diagnostic information from vehicle devices or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      271,
+      365
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1258,
+      1481
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1482,
+      1740
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1482,
+      1740
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, if an in-vehicle system error is found as the result...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      811,
+      1041
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication gateway communicates with in-building systems through the short-range wireless communication...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      902,
+      1191
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      139,
+      239
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "generating diagnostic messages regarding vehicle systems based on information received through the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the controller 36 initiates or gathers diagnostic information from vehicle devices or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, if an in-vehicle system error is found as the result...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication gateway communicates with in-building systems through the short-range wireless communication...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      3
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "generating diagnostic messages regarding vehicle systems based on information received through the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      637,
+      743
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the controller 36 initiates or gathers diagnostic information from vehicle devices or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      271,
+      365
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1258,
+      1481
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1482,
+      1740
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1482,
+      1740
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, if an in-vehicle system error is found as the result...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      811,
+      1041
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication gateway communicates with in-building systems through the short-range wireless communication...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      902,
+      1191
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      139,
+      239
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 4,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "generating diagnostic messages regarding vehicle systems based on information received thr",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "method for monitoring systems of a vehicle",
+       "found": true,
+       "quote": "generating diagnostic messages regarding vehicle systems based on information received through the CAN bus",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose determination of relevant information based on the function performed by the networked computer with respect to a vehicle component.",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle occupant (e.g., the ow",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "determination of relevant information based on the function performed by the networked computer with respect to a vehicle component",
+     "parts": [
+      {
+       "part": "determining by a processor relevant information used by at least one of a plurality of wireless networked computers",
+       "found": true,
+       "quote": "The computer 92 may also deliver information to a vehicle dealer or other provider of automobile repair services",
+       "grounded": true
+      },
+      {
+       "part": "based on a function performed by the wireless networked computer with respect to an associated one of a multiplicity of vehicle components/systems",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose message customization based on the function performed by the recipient computer.",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or other provider of auto",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "message customization based on the function performed by the recipient computer",
+     "parts": [
+      {
+       "part": "formulating by the processor a customized information message for the wireless networked computer",
+       "found": true,
+       "quote": "a message indicating that the dealer should schedule an appointment with the vehicle owner to perform needed maintenance services",
+       "grounded": true
+      },
+      {
+       "part": "based on the relevant information used and the function performed by the wireless networked computer",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication gateway communicates with in-building systems through the short-range wi",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "transmitting by a transceiver",
+       "found": true,
+       "quote": "a long-range wireless communication interface connected to the controller",
+       "grounded": true
+      },
+      {
+       "part": "the customized information message to the at least one of the plurality of wireless networked computers",
+       "found": true,
+       "quote": "The controller 36 is programmed to send the message or record to one or more destinations (step 72).",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 11,
+     "rows": 11
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      326,
+      461
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the gateway 20 receives information from a variety sources which include sensors...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      148,
+      325
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "and a local storage (block 78).",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      418,
+      449
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      139,
+      239
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "These destinations can include a remote database (block 74), a mobile device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      240,
+      449
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In such a case, the controller 36 generates a warning message, as...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      993,
+      1078
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1258,
+      1481
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "With the long-range interface, the gateway 20 communicates through a wide-area network...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      304,
+      522
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      139,
+      239
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "by sending a message to the engine ECU requesting that the engine...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      699,
+      795
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the gateway 20 receives information from a variety sources which include sensors...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      148,
+      267
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      326,
+      461
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "by sending a message to the engine ECU requesting that the engine...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      699,
+      795
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the controller 36 then gathers information about the health or status of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      511,
+      602
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the gateway 20 receives information from a variety sources which include sensors...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "and a local storage (block 78).",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "These destinations can include a remote database (block 74), a mobile device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In such a case, the controller 36 generates a warning message, as...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "With the long-range interface, the gateway 20 communicates through a wide-area network...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "by sending a message to the engine ECU requesting that the engine...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the gateway 20 receives information from a variety sources which include sensors...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "by sending a message to the engine ECU requesting that the engine...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the controller 36 then gathers information about the health or status of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      326,
+      461
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the gateway 20 receives information from a variety sources which include sensors...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      148,
+      325
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "and a local storage (block 78).",
+    "fix": "",
+    "details": {
+     "anchor": [
+      418,
+      449
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      139,
+      239
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "These destinations can include a remote database (block 74), a mobile device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      240,
+      449
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In such a case, the controller 36 generates a warning message, as...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      993,
+      1078
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1258,
+      1481
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "With the long-range interface, the gateway 20 communicates through a wide-area network...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      304,
+      522
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      139,
+      239
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "by sending a message to the engine ECU requesting that the engine...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      699,
+      795
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the gateway 20 receives information from a variety sources which include sensors...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      148,
+      267
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      326,
+      461
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "by sending a message to the engine ECU requesting that the engine...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      699,
+      795
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the controller 36 then gathers information about the health or status of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      511,
+      602
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 4,
+     "not_disclosed": 4
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 14
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create messages or records reg",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "method for monitoring systems of a vehicle",
+       "found": true,
+       "quote": "the gateway 20 monitors information provided to the I/O module 39 (block 134), and determines if an error or alarm condition exists",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the gateway 20 receives information from a variety sources which include sensors in system",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "vehicle data recorder (gateway) receiving data",
+       "found": true,
+       "quote": "the gateway 20 receives information from a variety sources which include sensors in systems connected to the CAN bus 40",
+       "grounded": true
+      },
+      {
+       "part": "from a plurality of sensors associated with vehicle systems",
+       "found": true,
+       "quote": "sensors in systems connected to the CAN bus 40 and other devices and systems connected to I/O module 39",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 36 is programmed to send the message or record to one or more destinations ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Determination based on the recipient's use of the information and its function relative to a vehicle component",
+     "parts": [
+      {
+       "part": "processor determining relevant information from received data",
+       "found": true,
+       "quote": "The controller 36 is programmed to send the message or record to one or more destinations (step 72).",
+       "grounded": true
+      },
+      {
+       "part": "to be sent to at least one of a plurality of wireless networked computers",
+       "found": true,
+       "quote": "a mobile device (such as a mobile phone) associated with an end user",
+       "grounded": true
+      },
+      {
+       "part": "determining based on information to be used by the networked computer and a function it performs with respect to an associated vehicle component",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "These destinations can include a remote database (block 74), a mobile device (such as a mo",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Configuration table and its contents",
+     "parts": [
+      {
+       "part": "generating a configuration table",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "listing of the wireless networked computer, relevant information, and formatting/transmission specification",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In such a case, the controller 36 generates a warning message, as is explained below.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Formulating the message from a configuration table",
+     "parts": [
+      {
+       "part": "processor formulating customized information message for the wireless networked computer based on determined relevant information",
+       "found": true,
+       "quote": "the computer 92 generates a text message for a vehicle occupant (e.g., the owner of the vehicle) sent to the person's mobile phone",
+       "grounded": true
+      },
+      {
+       "part": "formulating the message from the configuration table",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "With the long-range interface, the gateway 20 communicates through a wide-area network 26 ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "transmitting by a transceiver the customized message with relevant information",
+       "found": true,
+       "quote": "the gateway 20 communicates through a wide-area network 26 (as represented by the WAN cloud in FIG. 1) with other devices such as a mobile phone 28",
+       "grounded": true
+      },
+      {
+       "part": "to at least one wireless networked computer",
+       "found": true,
+       "quote": "The controller 36 is programmed to send the message or record to one or more destinations (step 72).",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "by sending a message to the engine ECU requesting that the engine broadcast a diagnostic m",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Networked computer receiving the message together with data from an electrically connected local sensor",
+     "parts": [
+      {
+       "part": "wireless networked computer receiving the customized information message",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "receiving data from a local sensor electrically connected to the wireless networked computer",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the gateway 20 receives information from a variety sources which include sensors in system",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Sensor connected locally to the wireless networked computer",
+     "parts": [
+      {
+       "part": "local sensor associated with a system or component of the vehicle for monitoring a condition",
+       "found": true,
+       "quote": "sensors in systems connected to the CAN bus 40 and other devices and systems connected to I/O module 39",
+       "grounded": true
+      },
+      {
+       "part": "sensor local to and connected to the wireless networked computer",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create messages or records reg",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Integration of local sensor data with the relevant information by the wireless networked computer",
+     "parts": [
+      {
+       "part": "wireless networked computer integrating local sensor data with the relevant information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "by sending a message to the engine ECU requesting that the engine broadcast a diagnostic m",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Transmission of integrated information from the networked computer back to the recorder",
+     "parts": [
+      {
+       "part": "wireless networked computer transmitting resulting integrated information to the vehicle data recorder",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the controller 36 then gathers information about the health or status of the vehicle engin",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Recorder receiving the resulting information from the wireless networked computer",
+     "parts": [
+      {
+       "part": "vehicle data recorder receiving the resulting information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "using it to monitor the component associated with the networked computer",
+       "found": true,
+       "quote": "the controller 36 then gathers information about the health or status of the vehicle engine",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 11,
+     "rows": 11
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      326,
+      461
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, the gateway 20 receives information from a variety sources...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      132,
+      325
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      643,
+      810
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1258,
+      1481
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the embodiment shown, the controller 36 analyzes messages or information received...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      974,
+      1214
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1482,
+      1740
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, the gateway 20 receives information from a variety sources...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      132,
+      325
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, in certain embodiments, the gateway 20 is able to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      137
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A computer 92 (e.g., a router or server) is connected to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      407,
+      532
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      643,
+      810
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      643,
+      810
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, the gateway 20 receives information from a variety sources...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the embodiment shown, the controller 36 analyzes messages or information received...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, the gateway 20 receives information from a variety sources...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, in certain embodiments, the gateway 20 is able to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A computer 92 (e.g., a router or server) is connected to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      326,
+      461
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, the gateway 20 receives information from a variety sources...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      132,
+      325
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      643,
+      810
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1258,
+      1481
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the embodiment shown, the controller 36 analyzes messages or information received...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      974,
+      1214
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1482,
+      1740
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, the gateway 20 receives information from a variety sources...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      132,
+      325
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, in certain embodiments, the gateway 20 is able to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      137
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A computer 92 (e.g., a router or server) is connected to the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      407,
+      532
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      643,
+      810
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      643,
+      810
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 11,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[b], 1[i] and 1[j].",
+    "evidence": "The information in the database is then transferred to one or more...",
+    "fix": "Cite a passage that discloses 1[j] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[b]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[b]",
+       "citation": 0
+      },
+      {
+       "element": "1[i]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Information from these sources is used by the gateway 20 to create messages or records reg",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "method for monitoring systems of a vehicle",
+       "found": true,
+       "quote": "the gateway 20 monitors information provided to the I/O module 39 (block 134), and determines if an error or alarm condition exists",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As noted above, the gateway 20 receives information from a variety sources which include s",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "vehicle data recorder (read as the gateway, which stores records)",
+       "found": true,
+       "quote": "a database 141 (such as one stored internally within the gateway 20 of vehicle 85",
+       "grounded": true
+      },
+      {
+       "part": "receiving data from a plurality of sensors associated with vehicle systems",
+       "found": true,
+       "quote": "the gateway 20 receives information from a variety sources which include sensors in systems connected to the CAN bus 40",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose wireless networked computers on the vehicle; determination based on the computer's function for a component.",
+    "evidence": "The information in the database is then transferred to one or more destinations such as a ",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "wireless networked computers on the vehicle; determination based on the computer's function for a component",
+     "parts": [
+      {
+       "part": "processor determining relevant information from the received data",
+       "found": true,
+       "quote": "if an in-vehicle system error is found as the result of a diagnostic scan the vehicle manufacturer can obtain information about that error",
+       "grounded": true
+      },
+      {
+       "part": "relevant information to be sent to a wireless networked computer",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "determination based on the information to be used and a function to be performed by the computer with respect to an associated vehicle component",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose configuration table and all of its contents.",
+    "evidence": "For example, the computer 92 generates a text message for a vehicle occupant (e.g., the ow",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "configuration table and all of its contents",
+     "parts": [
+      {
+       "part": "generating a configuration table",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "table listing the computers, the relevant information, and a formatting/transmission specification",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose customized message; configuration table.",
+    "evidence": "In the embodiment shown, the controller 36 analyzes messages or information received over ",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "customized message; configuration table",
+     "parts": [
+      {
+       "part": "processor formulating a customized information message for the networked computer",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "formulating the message from the configuration table",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests transceiver not described in the cited passage.",
+    "evidence": "The computer 92 may also deliver information to a vehicle dealer or other provider of auto",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "transceiver not described in the cited passage",
+     "parts": [
+      {
+       "part": "transmitting the customized message with the relevant information to the wireless networked computers",
+       "found": true,
+       "quote": "communications from the vehicle 85 are directed to a first network 90",
+       "grounded": true
+      },
+      {
+       "part": "transmission by a transceiver",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose networked computer receiving the message; local sensor connected to it.",
+    "evidence": "As noted above, the gateway 20 receives information from a variety sources which include s",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "networked computer receiving the message; local sensor connected to it",
+     "parts": [
+      {
+       "part": "wireless networked computer receiving the customized message",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "receiving data from a local sensor electrically connected to the computer",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose local sensor and its monitoring role.",
+    "evidence": "As noted above, in certain embodiments, the gateway 20 is able to communicate with compone",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "local sensor and its monitoring role",
+     "parts": [
+      {
+       "part": "local sensor associated with a vehicle system or component",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "sensor monitoring a condition of the component or system",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose integration step.",
+    "evidence": "A computer 92 (e.g., a router or server) is connected to the first network 90 and a second",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "integration step",
+     "parts": [
+      {
+       "part": "networked computer integrating local sensor data with the relevant information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose transmission of integrated information back to the recorder.",
+    "evidence": "The information in the database is then transferred to one or more destinations such as a ",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "transmission of integrated information back to the recorder",
+     "parts": [
+      {
+       "part": "networked computer transmitting the integrated result to the vehicle data recorder",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose recorder receiving the result and using it to monitor the component.",
+    "evidence": "The information in the database is then transferred to one or more destinations such as a ",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "recorder receiving the result and using it to monitor the component",
+     "parts": [
+      {
+       "part": "vehicle data recorder receiving the resulting information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "using it to monitor the component associated with the networked computer",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "not_disclosed",
+    "1[g]": "not_disclosed",
+    "1[h]": "not_disclosed",
+    "1[i]": "not_disclosed",
+    "1[j]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "suggested",
+    "1[f]": "not_disclosed",
+    "1[g]": "not_disclosed",
+    "1[h]": "not_disclosed",
+    "1[i]": "not_disclosed",
+    "1[j]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

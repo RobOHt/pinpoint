@@ -1,0 +1,2110 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP17810134",
+ "title": "IMAGE CAPTURE CONTROL DEVICE AND METHOD, AND VEHICLE",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20090225189A1",
+  "cited_as": "US 2009/225189 A1",
+  "title": "System and Method For Independent Image Sensor Parameter Control in Regions of Interest",
+  "url": "https://patents.google.com/patent/US20090225189A1/en"
+ },
+ "document": {
+  "pub": "US20090225189A1",
+  "title": "System and Method For Independent Image Sensor Parameter Control in Regions of Interest",
+  "source_url": "https://patents.google.com/patent/US20090225189A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present invention is generally related to techniques to improve image quality in a region of interest. More particularly, the present invention is directed to improving image quality in multiple regions of interest."
+   },
+   {
+    "n": 2,
+    "text": "There is increasing interest in improving the safety of automobiles using on-board safety systems. One approach in the prior art is the use of radar based collision avoidance systems. For example, a radar based collision avoidance system can provide information on the distance between cars even when there is poor visibility. However, radar based automotive systems can be expensive, with some radar systems costing several thousand dollars."
+   },
+   {
+    "n": 3,
+    "text": "Image sensors, such as Complementary Metal Oxide Semiconductor (CMOS) image sensors, detect light in the visible and/or infrared wavelengths. Consequently image sensors can also be utilized to improve automobile safety. Conventionally, image sensors have been widely used as in the context of rear-view automobile cameras to assist drivers to safely park their cars. Such rear-view automobile camera applications are inherently designed for low-speed, short distance collision avoidance. In such rear-view camera applications the resolution of the camera and the frame rate can be comparatively low."
+   },
+   {
+    "n": 4,
+    "text": "Forward-looking camera systems are also of interest to improve automobile safety. Forward looking automobile camera systems, such as that proposed in Pat. Pub. US 2007/0242153, typically include an image recognition process to automatically identify objects within an image and adjust the image sensor parameters across the entire image based on analyzing a region of interest and then readjusting a sensor setting (e.g., gain for the entire image). However, there is substantial vibration and shock in automobiles, which makes it difficult to integrate a zoom lens with a forward looking camera system in a cost effective manner. Consequently, in conventional forward looking automobile camera systems the resolution may be too poor to effectively support many desirable applications. Additionally, prior art forward looking automobile camera systems, such as that disclosed in US 2007/0242153 typically provide only a very limited capability to control a limited subset of sensor parameters (e.g., gain) for the entire image based on analysis of a single region of interest. As a consequence of the combination of these limitations, conventional forward looking automobile camera systems can not be used in a cost-effective manner to support the suite of safety applications that automobile designers desire."
+   },
+   {
+    "n": 5,
+    "text": "Therefore, what is desired is an improved forward looking image sensing system and method applicable to support automobile safety applications."
+   },
+   {
+    "n": 6,
+    "text": "An image sensor includes an array of pixels. The image sensor is designed to permit image sensor parameters to be independently set in two or more different portions of the image sensor. In one implementation resolution, exposure time, and gain are independently selectable in two or more different regions of interest."
+   },
+   {
+    "n": 7,
+    "text": "One embodiment of an image sensing system includes an image sensor having an array of pixels to capture images. A controller independently sets image sensor parameters in a plurality of regions of interest with the controller selecting default image sensor parameter in other portions of the image outside of the plurality of regions of interest. A processor receives image data from the image sensor and identifies regions of interest. The processor provides control signals to the image sensor to selectively adjust image sensor parameters in each of the plurality of regions of interest."
+   },
+   {
+    "n": 8,
+    "text": "One embodiment of a method of operating an image sensor includes identifying regions of interest in an image. Each region of interest corresponds to an image recognition detection task. A minimum pixel resolution, pixel exposure time, and pixel gain are selected for each region of interest based on the corresponding image recognition detection task. The minimum pixel resolution, pixel exposure time, and pixel gain are adjusted in each region of interest based on the selection."
+   },
+   {
+    "n": 17,
+    "text": "Like reference numerals refer to corresponding parts throughout the several views of the drawings."
+   },
+   {
+    "n": 18,
+    "text": "FIG. 1 illustrates an exemplary image sensing system 100 in accordance with one embodiment of the present invention. An image sensor 105 includes a pixel array 108 with a maximum inherent pixel resolution based on a total maximum number of pixels. As an illustrative example, image sensor 105 may be a CMOS image sensor having a pixel resolution of 4-to-10M pixels or higher when operated in a full resolution mode. An exemplary frame rate for automotive applications is the range of 30-60 frames per second. However, image sensor 105 also supports sub-sampling, i.e., a mode of operation in which data is collected for only a pre-selected fraction of the pixels with, for example one pixel representing a larger group of pixels. As an illustrative example, the sub-sampling frequency may be selected such that the effective resolution is reduced by a factor of 4 to 10."
+   },
+   {
+    "n": 19,
+    "text": "Operating image sensor 105 at sub-sampling frequencies reduces the power consumption and heat generation of image sensor 105 since the clock rate may be reduced. More importantly, it reduces the pixel data rate on bus 130 (i.e., number of pixels for which data is transported per unit time) sent for processing to image processor 150. This permits, in turn, image processor 150 to have reduced power consumption, heating, and processing requirements. Additionally, reducing the rate at which pixel data is transported on bus 130 reduces bus bandwidth and electromagnetic interference (EMI) shielding requirements for bus 130. In particular, for frame rates of 30-60 frames per second a full high resolution mode for an image processor having 4M-10M pixel resolution would require a substantial image buffer capacity and have stringent electromagnetic compatibility (EMC) requirements requiring more stringent shielding of bus 130."
+   },
+   {
+    "n": 20,
+    "text": "In one embodiment image sensor 105 has a sensor controller 110 that includes a region of interest (ROI) configuration controller 112. The ROI configuration controller 112 is responsible for setting image sensor parameters such as pixel exposure time, gain, and resolution of the pixels within each ROI. ROI controller 112 may be implemented in hardware, software, or firmware. In one embodiment, two or more different ROIs can each have image sensor parameters independently set to improve image recognition reliability. This permits, for example, exposure time and gain to be independently set for each ROI. Additionally, in one implementation the resolution is independently selected in each ROI. For example, a minimum resolution may be defined in a ROI appropriate to achieve reliable image detection for a selected image recognition task. However, other portions of the same image may have a lower (default) resolution to reduce the average pixel data rate."
+   },
+   {
+    "n": 21,
+    "text": "A variety of techniques may be used to set the exposure time of pixels across the image sensor. In one implementation, the image sensor 105 sets a default exposure time of pixels across the pixel array 108 using any conventional technique, such as setting the exposure time and gain based on illumination of the image as a whole. However, in a ROI the exposure time and gain is independently set for the illumination within the ROI using, for example, an average based or histogram based technique."
+   },
+   {
+    "n": 22,
+    "text": "In one embodiment, image processor 150 includes an image analyzer 155 to analyze image data received from image sensor 105. A ROI analyzer 160 identifies ROIs within an image and generates control parameters for each ROI that are sent to sensor controller 110 via bus 135 to adjust sensor parameters in ROIs in subsequent frames. For example, the statistical characteristics of the pixel data within a ROI may be analyzed to determine an adjustment to exposure time and gain to improve image recognition for a particular application. As one example, the resolution may be increased from a low default value to a high maximum value in a ROI based on an image recognition criteria. Alternatively, the resolution may be iteratively increased in steps (over a sequence of frames) based on an analysis of an image recognition criteria by image analyzer 155. For example, if the ROI is a traffic light the resolution could either be step changed to a maximum value or alternatively the resolution gradually increased over a sequence of frames until details of the traffic light were resolvable."
+   },
+   {
+    "n": 23,
+    "text": "In some applications it is desirable to support an infrared light mode, such as night driving applications. An infrared light source 170 may be included to provide infrared illumination. In this embodiment image sensor 105 would include pixels that are sensitive to infrared. As an illustrative example, in an automotive implementation infrared light source 170 may be used to illuminate the road ahead with infrared light to support image recognition via infrared light."
+   },
+   {
+    "n": 24,
+    "text": "It will be understood that the division of tasks performed by image analyzer 155 and ROI analyzer 160 may vary depending on implementation details. As an illustrative example, in one embodiment after an initial image analysis in image analyzer 155 is completed a preliminary identification of ROIs is provided to ROI analyzer 160. ROI analyzer 160 then determines image sensor parameter adjustments in each ROI that are required to reliably complete a desired image recognition task, such as adjusting a pixel exposure time, pixel gain, and a minimum resolution in the ROI. According to an embodiment of the present invention, the resolution is selectively increased in one or more regions of interest (ROIs) if required to achieved reliable image detection. For image recognition tasks this is equivalent to performing a zoom operation in a ROI. In many image recognition applications the total area of a ROI is small compared to the total image area. Consequently, by selectively increasing the resolution in ROIs requiring increased resolution the effective (average) pixel data rate on bus 130 is kept at an average level that is much lower than would be the case if the entire image sensor 105 was continuously operated in a full high resolution mode."
+   },
+   {
+    "n": 25,
+    "text": "FIG. 2 is a high-level flow chart illustrating an exemplary process. An image is analyzed in step 205. ROIs are identified and control signals are generated for the ROIs in step 210. In the image sensor the resolution, exposure time, and gain is adjusted for each ROI in step 215."
+   },
+   {
+    "n": 26,
+    "text": "FIG. 3 illustrates exemplary software sub-modules in image processor 150 to support multiple ROIs in a forward looking automobile camera application in accordance with one embodiment of the present invention. In one implementation the software sub-modules are stored in a computer readable memory associated with image analyzer 155 and ROI analyzer 160. In this example, there is a set of image recognition sub-modules, such as a license plate detection sub-module 305, a headlight detection sub-module 310, a pedestrian detection sub-module 315, a road sign detection sub-module 320, a stoplight detection sub-module 325, a lane detection sub-module 330, and a brake light detection sub-module 335. Each of the image recognition sub-modules 310, 315, 320, 325, 330, and 335 may, for example, generate an initial determination of a ROI such as a potential license plate, a potential headlight, a potential pedestrian, a potential road sign, a potential stop light, a potential traffic lane, or a potential brake light based on shape and/or other image recognition considerations. In one implementation the image recognition sub-modules 310, 315, 320, 330, and 335 are associated with the image analyzer 155. ROI image sensor adjustment sub-modules 355, 360, 365, 370, 375, 380, and 385 are provided to independently adjust image sensor parameters (resolution, exposure and/or gain) in each ROI to achieve reliable image recognition. In one implementation the ROI image sensor adjustment sub-modules 355, 360, 365, 370, 375, 380, and 385 are associated with ROI analyzer 160. Note that in the case of multiple ROIs a single exposure time and gain may be inadequate to achieve reliable image recognition if there are different illumination conditions in each ROI. Additionally, note that image recognition is further complicated by the possibility that objects in each ROI may be located at different distances from the image sensor, have different physical sizes and have different minimum required distances for detection. Thus, the minimum required image sensor resolution may differ for each ROI. However, in accordance with the example of FIG. 3, pixel exposure, gain, and a minimum resolution may be independently set in each ROI appropriate to achieve reliable image recognition for a set of different image recognition tasks."
+   },
+   {
+    "n": 27,
+    "text": "FIG. 4 illustrates an exemplary example in which an image 400 has two ROIs, namely a first ROI 405 corresponding to a stop sign and a second ROI 410 corresponding to a stop light. In the most general case, the stop sign and the stop light may be at different distances from the image sensor. Additionally, the illumination conditions of the stop sign and the stop light may be quite different from each other, particularly at different times of the day."
+   },
+   {
+    "n": 28,
+    "text": "FIG. 5 illustrates the resolution, exposure time, and gain in each ROI of image 400. In most of the image sensor a default exposure time and gain is used along with a default (low) resolution (low res 1, exp 1, gain 1). For example, the default pixel exposure time and default gain may be set based on characteristics of the image as a whole. However, first ROI 405 has its pixel resolution, (Res 2), exposure time (exp 2), and first gain (gain 2) independently selected. Second ROI 410 has a second pixel resolution (Res 3), a second exposure time (exp 3), and a second gain (gain 3) independently selected. Thus, in this example the sensor parameters in each ROI are separately selectable to improve the image recognition reliability of different ROIs. Additionally, as can be seen in this illustrative example, the total area of the ROIs may still be a small fraction of the total image area, thus reducing the amount of pixel data generated compared to the case that the entire image sensor was operated in a full high resolution mode."
+   },
+   {
+    "n": 29,
+    "text": "FIG. 6 illustrates an example of an illustrative image in a forward-looking automobile camera application. The scene corresponds to a night driving example in which there is a car located a short distance ahead from a forward-looking automobile camera, a road sign positioned farther ahead in the distance, and a stop light. In this example the different illumination conditions would make it impractical to use a common exposure time to achieve reliable image recognition for every ROI. Moreover, in this example the minimum resolution required for reliable image recognition will differ in each ROI. A traffic light ROI 601 corresponds to a comparatively brightly lit region (compared to other objects under night time illumination) and requires a reduction in gain and exposure time to reliably identify which of three lights (red, green, or yellow) is illuminated. The road sign ROI 603 corresponds to a dimly lit ROI (under night time illumination) for a road sign located at a distance from the camera. Thus, in this example, the resolution, exposure time, and gain are increased for reliable image recognition of a road sign in ROI 602. The license plate ROI 603 corresponds to a license plate that is comparatively close to the camera and that is brightly lit by car headlights. Consequently, the resolution may be left at a default value but the gain and exposure time are reduced in ROI 603 to achieve reliable image recognition of the license plate."
+   },
+   {
+    "n": 30,
+    "text": "FIG. 7 illustrates another example of an illustrative scene for a forward looking automobile camera application in which multiple ROIs are supported. In this example the image recognition ROIs can include pedestrian detection ROI 701, headlight detection ROI 702, stop light detection ROI 703, road sign detection ROI 704, lane detection ROI 705, license plate detection ROI 706, brake light detection ROI 707, and lane detection ROI 708. Note that in this example the illumination of objects within each ROI varies widely (e.g., the pedestrian ROI 701 is dimly lit whereas the brake light ROI 707 is brightly lit). Additionally, note that relative distances of ROIs from the camera varies. For example, the pedestrian ROI 701 is located farther away from the camera than the license plate ROI 706. Moreover, in an automobile safety application, each image recognition task may have a different desired minimum detection distance. Consequently, it will be understood that independently adjusting pixel exposure time, gain, and resolution in multiple ROIs permits a suite of different automobile safety applications to be supported."
+   },
+   {
+    "n": 31,
+    "text": "Embodiments of the present invention have numerous automotive applications, to either replace or enhance conventional radar collision avoidance systems. For night vision applications, an infrared light source may be used to perform collision detection/avoidance actions."
+   },
+   {
+    "n": 32,
+    "text": "While examples of applications have been provided of automobile applications, it will be understood that other applications are contemplated for embodiments of the image sensing system of the present invention in which there are two or more ROIs and/or a need to adjust resolution in a single ROI. As one example, an embodiment of the image sensing system may be used to monitor a road or highway. In such road monitoring applications, license plate detection may be desirable. Additionally, in road monitoring applications it may be useful to monitor other aspects of the cars and the road, such as detecting potential road hazards. As one example of a road monitoring application, an image sensing system monitoring a car pool lane could monitor information associated with vehicles in the car pool lane (e.g., detection of the number of occupants of a car driving in a car pool lane) and also support license plate detection. In another embodiment, the image sensing system is used for security applications. In security applications it may be desirable to selectively adjust resolution in a ROI, such as a ROI corresponding to a person's face. Additionally, in many security applications the illumination will vary across a frame and there may be different ROIs corresponding to different image detection tasks. For example, in a security application the image detection tasks could include detecting cars, pedestrians, and trucks entering a site and under a variety of illumination conditions."
+   },
+   {
+    "n": 33,
+    "text": "As previously described, some of the operations performed on the image processor and/or the image processor may be implemented as software sub-modules. Consequently, it will be understood that an embodiment of the present invention relates to a computer storage product with a computer-readable medium having computer code thereon for performing various computer-implemented operations. The media and computer code may be those specially designed and constructed for the purposes of the present invention, or they may be of the kind well known and available to those having skill in the computer software arts. Examples of computer-readable media include, but are not limited to: magnetic media such as hard disks, floppy disks, and magnetic tape; optical media such as CD-ROMs, DVDs and holographic devices; magneto-optical media; and hardware devices that are specially configured to store and execute program code, such as application-specific integrated circuits (“ASICs”), programmable logic devices (“PLDs”) and ROM and RAM devices. Examples of computer code include machine code, such as produced by a compiler, and files containing higher-level code that are executed by a computer using an interpreter. For example, an embodiment of the invention may be implemented using Java, C++, or other object-oriented programming language and development tools. Another embodiment of the invention may be implemented in hardwired circuitry in place of, or in combination with, machine-executable software instructions."
+   },
+   {
+    "n": 34,
+    "text": "The foregoing description, for purposes of explanation, used specific nomenclature to provide a thorough understanding of the invention. However, it will be apparent to one skilled in the art that specific details are not required in order to practice the invention. Thus, the foregoing descriptions of specific embodiments of the invention are presented for purposes of illustration and description. They are not intended to be exhaustive or to limit the invention to the precise forms disclosed; obviously, many modifications and variations are possible in view of the above teachings. The embodiments were chosen and described in order to best explain the principles of the invention and its practical applications, they thereby enable others skilled in the art to best utilize the invention and various embodiments with various modifications as are suited to the particular use contemplated. It is intended that the following claims and their equivalents define the scope of the invention."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. An imaging control apparatus comprising:\na controller that causes a short accumulation signal of a preceding frame to correspond to the short accumulation signal of a succeeding frame; and\na processor that uses the short accumulation signal of the preceding frame to process the signal of the succeeding frame.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An imaging control apparatus comprising",
+     "start": 3,
+     "end": 42,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a controller that causes a short accumulation signal of a preceding frame to correspond to the short accumulation signal of a succeeding frame",
+     "start": 44,
+     "end": 186,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a processor that uses the short accumulation signal of the preceding frame to process the signal of the succeeding frame",
+     "start": 192,
+     "end": 312,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       18
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [
+       22
+      ],
+      "quotes": [],
+      "figures": [
+       "5"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       22,
+       25
+      ],
+      "quotes": [],
+      "figures": [
+       "2"
+      ]
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. An imaging control apparatus comprising:\na controller configured to control a photographing timing of an image sensor to output a long accumulation signal and a short accumulation signal, wherein the photographing is performed in an N-frame sequence, wherein each frame sequence includes N frames and the image sensor is configured to electronically change an exposure setting of internal pixels on pixel-by-pixel basis, wherein the controller is further configured to cause a short accumulation signal of a preceding frame to correspond to a short accumulation signal of a succeeding frame by setting a short accumulation exposure time for generating the short accumulation signal of the succeeding frame to a short accumulation exposure time for generating the short accumulation signal of the preceding frame;\na processor configured to use the short accumulation signal of the preceding frame to process the signal of the succeeding frame, wherein the processor uses the short accumulation signal of the preceding frame to apply tone conversion on a composite signal of the short accumulation signal and a long accumulation signal of the succeeding frame; and\nan examination unit configured to apply histogram examination on the short accumulation signal of the preceding frame to generate a tone conversion curve,\nwherein the processor performs the tone conversion on the basis of the tone conversion curve.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An imaging control apparatus comprising",
+     "start": 3,
+     "end": 42,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a controller configured to control a photographing timing of an image sensor to output a long accumulation signal and a short accumulation signal, wherein the photographing is performed in an N-frame sequence, wherein each frame sequence includes N frames and the image sensor is configured to electronically change an exposure setting of internal pixels on pixel-by-pixel basis, wherein the controller is further configured to cause a short accumulation signal of a preceding frame to correspond to a short accumulation signal of a succeeding frame by setting a short accumulation exposure time for generating the short accumulation signal of the succeeding frame to a short accumulation exposure time for generating the short accumulation signal of the preceding frame",
+     "start": 44,
+     "end": 814,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a processor configured to use the short accumulation signal of the preceding frame to process the signal of the succeeding frame, wherein the processor uses the short accumulation signal of the preceding frame to apply tone conversion on a composite signal of the short accumulation signal and a long accumulation signal of the succeeding frame",
+     "start": 816,
+     "end": 1160,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "an examination unit configured to apply histogram examination on the short accumulation signal of the preceding frame to generate a tone conversion curve",
+     "start": 1166,
+     "end": 1319,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "wherein the processor performs the tone conversion on the basis of the tone conversion curve",
+     "start": 1321,
+     "end": 1413,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "new",
+     "added_words": [
+      "accumulat",
+      "basi",
+      "cause",
+      "change",
+      "configur",
+      "control",
+      "controller",
+      "correspond",
+      "electronical",
+      "exposure",
+      "fram",
+      "frame",
+      "generat",
+      "image",
+      "includ",
+      "internal",
+      "long",
+      "n",
+      "output",
+      "perform",
+      "photograph",
+      "pixel",
+      "preced",
+      "sensor",
+      "sequence",
+      "sett",
+      "short",
+      "signal",
+      "succeed",
+      "time",
+      "timing"
+     ]
+    },
+    "1[b]": {
+     "status": "changed",
+     "added_words": [
+      "apply",
+      "composite",
+      "configur",
+      "convers",
+      "long",
+      "tone",
+      "use"
+     ]
+    },
+    "1[c]": {
+     "status": "new",
+     "added_words": [
+      "accumulat",
+      "apply",
+      "configur",
+      "convers",
+      "curve",
+      "examinat",
+      "frame",
+      "generate",
+      "histogram",
+      "preced",
+      "short",
+      "signal",
+      "tone",
+      "unit"
+     ]
+    },
+    "1[d]": {
+     "status": "new",
+     "added_words": [
+      "basi",
+      "convers",
+      "curve",
+      "perform",
+      "processor",
+      "tone"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]",
+     "1[b]",
+     "1[c]",
+     "1[d]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       18
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ],
+      "from_rejected_element": "1[pre]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17810134",
+   "claim": "rejected",
+   "reference": "US20090225189A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.048906399999999996,
+    "latency_ms": 12234,
+    "input_tokens": 8742,
+    "output_tokens": 1712,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses an image sensing system with a controller and processor, but nothing in the cited paragraphs discloses a short accumulation signal of a preceding frame that is made to correspond to, or used to process, that of a succeeding frame, so elements 1[a] and 1[b] are not disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "One embodiment of an image sensing system includes an image sensor having an array of pixels to capture images.",
+       "start": 0,
+       "end": 111
+      }
+     ],
+     "analysis": "D1 describes an image sensing system with a controller and a processor that control image sensor parameters, which is the same kind of imaging control apparatus.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "A ROI analyzer 160 identifies ROIs within an image and generates control parameters for each ROI that are sent to sensor controller 110 via bus 135 to adjust sensor parameters in ROIs in subsequent frames.",
+       "start": 124,
+       "end": 329
+      },
+      {
+       "paragraph": 29,
+       "quote": "Consequently, the resolution may be left at a default value but the gain and exposure time are reduced in ROI 603 to achieve reliable image recognition of the license plate.",
+       "start": 1287,
+       "end": 1460
+      }
+     ],
+     "analysis": "D1's sensor controller carries control parameters derived from one frame over to subsequent frames, and a reduced exposure time in a ROI could loosely be read as a short accumulation. D1 never describes a short accumulation signal of a preceding frame being made to correspond to that of a succeeding frame.",
+     "missing": "short accumulation signal of preceding frame corresponding to that of succeeding frame"
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "For example, the statistical characteristics of the pixel data within a ROI may be analyzed to determine an adjustment to exposure time and gain to improve image recognition for a particular application.",
+       "start": 330,
+       "end": 533
+      },
+      {
+       "paragraph": 7,
+       "quote": "A processor receives image data from the image sensor and identifies regions of interest.",
+       "start": 347,
+       "end": 436
+      }
+     ],
+     "analysis": "D1's processor analyzes pixel data of one frame to set exposure and gain for later frames. It does not use a short accumulation signal of the preceding frame to process the signal of the succeeding frame.",
+     "missing": "use of the preceding frame's short accumulation signal to process the succeeding frame's signal"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17810134",
+   "claim": "granted",
+   "reference": "US20090225189A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.046495400000000006,
+    "latency_ms": 7890,
+    "input_tokens": 9451,
+    "output_tokens": 1180,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses an image-sensing control apparatus, but it lacks the long/short accumulation frame sequence, the use of a preceding frame's short accumulation signal, the histogram examination and the tone conversion curve of elements 1[a] to 1[d], so the claim is not anticipated.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "One embodiment of an image sensing system includes an image sensor having an array of pixels to capture images. A controller independently sets image sensor parameters in a plurality of regions of interest",
+       "start": 0,
+       "end": 205
+      }
+     ],
+     "analysis": "D1 describes an image sensing system with a controller that controls an image sensor, which is the same kind of imaging control apparatus.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 20,
+       "quote": "The ROI configuration controller 112 is responsible for setting image sensor parameters such as pixel exposure time, gain, and resolution of the pixels within each ROI.",
+       "start": 134,
+       "end": 302
+      },
+      {
+       "paragraph": 21,
+       "quote": "However, in a ROI the exposure time and gain is independently set for the illumination within the ROI using, for example, an average based or histogram based technique.",
+       "start": 330,
+       "end": 498
+      }
+     ],
+     "analysis": "D1's controller sets exposure time per region, which resembles the pixel-by-pixel exposure setting. D1 does not describe long and short accumulation signals, an N-frame sequence, or matching the short exposure time of a succeeding frame to that of a preceding frame.",
+     "missing": "long/short accumulation signals in an N-frame sequence, and setting the succeeding frame's short exposure time equal to the preceding frame's"
+    },
+    {
+     "element": "1[b]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "A ROI analyzer 160 identifies ROIs within an image and generates control parameters for each ROI that are sent to sensor controller 110 via bus 135 to adjust sensor parameters in ROIs in subsequent frames.",
+       "start": 124,
+       "end": 329
+      }
+     ],
+     "analysis": "D1 uses analysis of earlier frames to adjust sensor parameters in later frames. It does not use a short accumulation signal of a preceding frame, or apply tone conversion to a composite of short and long accumulation signals.",
+     "missing": "use of the preceding frame's short accumulation signal, and tone conversion on a composite of short and long accumulation signals"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 21,
+       "quote": "However, in a ROI the exposure time and gain is independently set for the illumination within the ROI using, for example, an average based or histogram based technique.",
+       "start": 330,
+       "end": 498
+      }
+     ],
+     "analysis": "D1 mentions a histogram-based technique for setting exposure and gain. It does not apply histogram examination to a short accumulation signal of a preceding frame, and it does not generate a tone conversion curve.",
+     "missing": "histogram examination of the preceding frame's short accumulation signal to generate a tone conversion curve"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "For example, the statistical characteristics of the pixel data within a ROI may be analyzed to determine an adjustment to exposure time and gain to improve image recognition for a particular application.",
+       "start": 330,
+       "end": 533
+      }
+     ],
+     "analysis": "D1 adjusts exposure and gain from pixel statistics. It does not describe tone conversion or a tone conversion curve.",
+     "missing": "tone conversion performed on the basis of a tone conversion curve"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17810134",
+   "claim": "granted",
+   "reference": "US20090225189A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.046495400000000006,
+    "latency_ms": 7890,
+    "input_tokens": 9451,
+    "output_tokens": 1180,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]",
+     "1[b]",
+     "1[c]",
+     "1[d]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "One embodiment of an image sensing system includes an image sensor having an array of pixels to capture images. A controller independently sets image sensor parameters in a plurality of regions of interest",
+       "start": 0,
+       "end": 205
+      }
+     ],
+     "analysis": "D1 describes an image sensing system with a controller that controls an image sensor, which is the same kind of imaging control apparatus.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "In the image sensor the resolution, exposure time, and gain is adjusted for each ROI in step 215.",
+       "start": 183,
+       "end": 280
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "The processor provides control signals to the image sensor to selectively adjust image sensor parameters in each of the plurality of regions of interest.",
+       "start": 437,
+       "end": 590
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "ROIs are identified and control signals are generated for the ROIs in step 210.",
+       "start": 103,
+       "end": 182
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "As previously described, some of the operations performed on the image processor and/or the image processor may be implemented as software sub-modules.",
+       "start": 0,
+       "end": 151
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 3,
+     "rows": 3
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      111
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      124,
+      329
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Consequently, the resolution may be left at a default value but the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1287,
+      1460
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      330,
+      533
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A processor receives image data from the image sensor and identifies regions...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      347,
+      436
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Consequently, the resolution may be left at a default value but the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A processor receives image data from the image sensor and identifies regions...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      111
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      124,
+      329
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Consequently, the resolution may be left at a default value but the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1287,
+      1460
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      330,
+      533
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A processor receives image data from the image sensor and identifies regions...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      347,
+      436
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 1,
+     "suggested": 2,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 5
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having an array of pixe",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An imaging control apparatus",
+       "found": true,
+       "quote": "An image sensing system includes an image sensor having an array of pixels to capture images. A controller independently sets image sensor parameters",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control parameters for ea",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "short accumulation signal; correspondence between preceding and succeeding frame short accumulation signals",
+     "parts": [
+      {
+       "part": "a controller",
+       "found": true,
+       "quote": "sends to sensor controller 110 via bus 135 to adjust sensor parameters in ROIs in subsequent frames",
+       "grounded": false
+      },
+      {
+       "part": "short accumulation signal (short exposure signal) of a preceding frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "causing the short accumulation signal of the preceding frame to correspond to the short accumulation signal of the succeeding frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the statistical characteristics of the pixel data within a ROI may be analyze",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "short accumulation signal of preceding frame used to process succeeding frame signal",
+     "parts": [
+      {
+       "part": "a processor",
+       "found": true,
+       "quote": "A processor receives image data from the image sensor and identifies regions of interest.",
+       "grounded": true
+      },
+      {
+       "part": "uses the short accumulation signal of the preceding frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "to process the signal of the succeeding frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      205
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The ROI configuration controller 112 is responsible for setting image sensor parameters...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      134,
+      302
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "However, in a ROI the exposure time and gain is independently set...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      330,
+      498
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      124,
+      329
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "However, in a ROI the exposure time and gain is independently set...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      330,
+      498
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      330,
+      533
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The ROI configuration controller 112 is responsible for setting image sensor parameters...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      20
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "However, in a ROI the exposure time and gain is independently set...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "However, in a ROI the exposure time and gain is independently set...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      205
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The ROI configuration controller 112 is responsible for setting image sensor parameters...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      134,
+      302
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "However, in a ROI the exposure time and gain is independently set...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      330,
+      498
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      124,
+      329
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "However, in a ROI the exposure time and gain is independently set...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      330,
+      498
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      330,
+      533
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 1,
+     "suggested": 0,
+     "not_disclosed": 4
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 6
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having an array of pixe",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An imaging control apparatus",
+       "found": true,
+       "quote": "An image sensing system includes an image sensor having an array of pixels to capture images. A controller independently sets image sensor parameters",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The ROI configuration controller 112 is responsible for setting image sensor parameters su",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "long/short accumulation signals; N-frame sequence; succeeding short exposure time set equal to preceding",
+     "parts": [
+      {
+       "part": "controller controlling photographing timing of image sensor to output long and short accumulation signals",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "photographing performed in an N-frame sequence, each sequence including N frames",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "image sensor electronically changes exposure setting of pixels on pixel-by-pixel basis",
+       "found": true,
+       "quote": "setting image sensor parameters such as pixel exposure time, gain, and resolution of the pixels within each ROI",
+       "grounded": true
+      },
+      {
+       "part": "short accumulation signal of preceding frame corresponds to that of succeeding frame by setting succeeding short exposure time to the preceding one",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control parameters for ea",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "short accumulation signal use; composite signal; tone conversion",
+     "parts": [
+      {
+       "part": "processor uses short accumulation signal of preceding frame to process succeeding frame signal",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "tone conversion applied on composite of short and long accumulation signals of succeeding frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "However, in a ROI the exposure time and gain is independently set for the illumination wit",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "short accumulation signal of preceding frame; tone conversion curve",
+     "parts": [
+      {
+       "part": "examination unit applying histogram examination",
+       "found": true,
+       "quote": "an average based or histogram based technique",
+       "grounded": true
+      },
+      {
+       "part": "on the short accumulation signal of the preceding frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "to generate a tone conversion curve",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the statistical characteristics of the pixel data within a ROI may be analyze",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "tone conversion; tone conversion curve",
+     "parts": [
+      {
+       "part": "processor performs tone conversion",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "on the basis of the tone conversion curve",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      205
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the image sensor the resolution, exposure time, and gain is adjusted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      183,
+      280
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processor provides control signals to the image sensor to selectively adjust...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      437,
+      590
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "ROIs are identified and control signals are generated for the ROIs in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      103,
+      182
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As previously described, some of the operations performed on the image processor...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      151
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the image sensor the resolution, exposure time, and gain is adjusted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processor provides control signals to the image sensor to selectively adjust...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "ROIs are identified and control signals are generated for the ROIs in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As previously described, some of the operations performed on the image processor...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      205
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the image sensor the resolution, exposure time, and gain is adjusted...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      183,
+      280
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processor provides control signals to the image sensor to selectively adjust...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      437,
+      590
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "ROIs are identified and control signals are generated for the ROIs in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      103,
+      182
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As previously described, some of the operations performed on the image processor...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      151
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 5
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One embodiment of an image sensing system includes an image sensor having an array of pixe",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An imaging control apparatus",
+       "found": true,
+       "quote": "An image sensing system includes an image sensor having an array of pixels to capture images. A controller independently sets image sensor parameters",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose long/short accumulation signals and timing control; N-frame sequence; succeeding-frame short exposure set equal to preceding frame.",
+    "evidence": "In the image sensor the resolution, exposure time, and gain is adjusted for each ROI in st",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "long/short accumulation signals and timing control; N-frame sequence; succeeding-frame short exposure set equal to preceding frame",
+     "parts": [
+      {
+       "part": "controller controlling photographing timing of an image sensor to output long and short accumulation signals",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "photographing performed in an N-frame sequence, each sequence including N frames",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "image sensor electronically changes exposure setting of internal pixels on a pixel-by-pixel basis",
+       "found": true,
+       "quote": "In the image sensor the resolution, exposure time, and gain is adjusted for each ROI in step 215.",
+       "grounded": true
+      },
+      {
+       "part": "controller sets short accumulation exposure time of succeeding frame to that of preceding frame so short accumulation signals correspond",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose preceding-frame short accumulation signal use; tone conversion on composite short/long signal.",
+    "evidence": "The processor provides control signals to the image sensor to selectively adjust image sen",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "preceding-frame short accumulation signal use; tone conversion on composite short/long signal",
+     "parts": [
+      {
+       "part": "a processor",
+       "found": true,
+       "quote": "A processor receives image data from the image sensor and identifies regions of interest.",
+       "grounded": true
+      },
+      {
+       "part": "using short accumulation signal of preceding frame to process the succeeding frame signal",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "applying tone conversion on a composite of short and long accumulation signals of the succeeding frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose examination unit; histogram examination; short accumulation signal of preceding frame; tone conversion curve.",
+    "evidence": "ROIs are identified and control signals are generated for the ROIs in step 210.",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "examination unit; histogram examination; short accumulation signal of preceding frame; tone conversion curve",
+     "parts": [
+      {
+       "part": "an examination unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "applying histogram examination on the short accumulation signal of the preceding frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "generating a tone conversion curve",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose tone conversion and tone conversion curve; paragraph only describes software/hardware implementation.",
+    "evidence": "As previously described, some of the operations performed on the image processor and/or th",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "tone conversion and tone conversion curve; paragraph only describes software/hardware implementation",
+     "parts": [
+      {
+       "part": "processor performs tone conversion",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "on the basis of the tone conversion curve",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

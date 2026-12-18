@@ -1,0 +1,2878 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP21808874",
+ "title": "IMAGE QUALITY OPTIMIZATION METHOD, AND SYSTEM",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20170103512A1",
+  "cited_as": "US 2017/103512 A1",
+  "title": "LEARNING-BASED FRAMEWORK FOR PERSONALIZED IMAGE QUALITY EVALUATION AND OPTIMIZATION",
+  "url": "https://patents.google.com/patent/US20170103512A1/en"
+ },
+ "document": {
+  "pub": "US20170103512A1",
+  "title": "LEARNING-BASED FRAMEWORK FOR PERSONALIZED IMAGE QUALITY EVALUATION AND OPTIMIZATION",
+  "source_url": "https://patents.google.com/patent/US20170103512A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present invention relates generally to methods, systems, and apparatuses for a learning-based framework for personalized imaging quality evaluation and optimization. The disclosed methods, systems, and apparatuses may be applied to, for example, imaging modalities in the medical imaging field and others."
+   },
+   {
+    "n": 2,
+    "text": "Imaging devices such as Magnetic Resonance Imaging (MRI) scanners provide myriad options which refine image acquisition or processing procedures based on feedback from the user. In order to provide meaningful feedback, the user must be able to articulate his or her concerns in terms of image quality. However, image quality is a fuzzy notion. It varies with the modality, the use-case, and the customer. There are several steps in the imaging and rendering chain which have parameters that can be tuned to affect image quality, but finding the right tuning requires solving two challenging problems. First, since there is not an established description standard for image quality, it is challenging for users to comment upon, or suggest modifications to, image data or its related parameters. Secondly, even when the customer requirements are known, determining the optimal parameter settings may be difficult. For example, a particular change to an image characteristic may require changes to several, unknown parameters."
+   },
+   {
+    "n": 3,
+    "text": "Moreover, the act of getting feedback on image quality is very much of an art. For example, often a service engineer must visit the customer site and proceed by trial and error: dialoging with the customer to try to understand their problem, tuning the parameters, showing the result to the customer, and iterating until the customer is satisfied with the result. This process is time intensive and wastes resources. Accordingly, it is desired to create a technique for gathering image feedback which may be automated, but still personalized, to address the issues set out above."
+   },
+   {
+    "n": 4,
+    "text": "Embodiments of the present invention address and overcome one or more of the above shortcomings and drawbacks, by providing methods, systems, and apparatuses related to a learning-based framework for individualized image quality prediction and optimization."
+   },
+   {
+    "n": 5,
+    "text": "According to some embodiments, a computer-implemented method for providing image quality optimization individualized for a user includes a computer receiving raw image data acquired from an image scanner and identifying one or more raw image quality features based on the raw image data. The computer automatically determines one or more target image quality features by applying one or more user preferences to the one or more raw image quality features. The computer also automatically determines one or more processing parameters based on the one or more target image quality features. The computer may then process the raw image data using the one or more processing parameters to yield an image."
+   },
+   {
+    "n": 6,
+    "text": "The aforementioned method may be refined, supplemented, or otherwise modified in various embodiments. For example, in some embodiments, the method further includes providing the image to the user in a feedback interface which allows the user to associate a preference indicator with the image. This preference indictor may be, for example, a binary tag set to one of an accept value or a reject value and/or a numerical value selected from a range of numerical values. The feedback interface may be further configured to identify new image quality features based on the preference indicator. The target image quality features may then be modified based on the new image quality features. In some embodiments, the processing parameters are determined using a deep learning network (e.g., an artificial neural network) where the target image quality features are an input. The raw image data and/or the one or more raw image quality features may be used as an additional input to this network."
+   },
+   {
+    "n": 7,
+    "text": "According to other embodiments, an article of manufacture for providing image quality optimization individualized for a user comprises a non-transitory, tangible computer-readable medium holding computer-executable instructions for performing the aforementioned method, with or without the additional features discussed above."
+   },
+   {
+    "n": 8,
+    "text": "According to other embodiments, a system for providing image quality optimization individualized for a user includes an image scanner configured to acquire raw image data and a computer comprising one or more processors. The computer's processors are configured to (i) identify one or more raw image quality features based on the raw image data; (ii) determine one or more target image quality features by applying one or more user preferences to the one or more raw image quality features; (iii) determine one or more processing parameters based on the one or more target image quality features; and (iv) process the raw image data using the one or more processing parameters to yield an image. In some embodiments, the system further includes a feedback interface configured to present the image to the user and receive a preference indicator associated with the image from the user. The computer's processors may be further configured to modify the user preferences based on that preference indicator."
+   },
+   {
+    "n": 9,
+    "text": "Additional features and advantages of the invention will be made apparent from the following detailed description of illustrative embodiments that proceeds with reference to the accompanying drawings."
+   },
+   {
+    "n": 14,
+    "text": "Systems, methods, and apparatuses are described herein which relate generally to the automation of personalized parameter tuning for imaging applications. Briefly, a database of imaging device information is leveraged and big data methods are applied to learn what the customers want directly from them. The disclosed techniques are able to prescribe default parameters to fit each user's preferences, allow the user to fine tune those parameters intuitively on his own, and learn from the user's own tuning to refine the default parameters. The examples presented below illustrate the applicability of automation of personalized parameter tuning in the context of Magnetic Resonance Imaging (MRI). However, it should be understood that the techniques described herein may be generally applied to various imaging modalities, in the medical imaging field and others."
+   },
+   {
+    "n": 15,
+    "text": "User preferences for image processing are non-linear and non-physical. Any model is bound to be complex and only able to be validated empirically. Additionally, these preferences are dynamic in the sense that they can change over time. The feature space to represent image quality cannot be known a priori. To address this lack of knowledge, the systems, methods, and apparatuses described herein apply deep learning techniques."
+   },
+   {
+    "n": 16,
+    "text": "FIG. 1 provides an overview of a learning-based framework 100 for individualized image quality prediction and optimization, according to some embodiments. The initial input to this framework 100 is Raw Image Data 105. In some embodiments, this framework 100 is implemented in a live system on a computing device directly connected to the image scanner that acquires the Raw Image Data 105. In other embodiments, the Raw Image Data 105 may be acquired from a database or other computer readable medium storing previously acquired data."
+   },
+   {
+    "n": 17,
+    "text": "The Raw Image Data 105 is processed by a Raw Image Quality (IQ) Feature Determination Component 110 to determine non-linear statistics, referred to herein as IQ features, associated with the Raw Image Data 105. Examples of IQ features include the brightness, the contrast, resolution, and amount of noise present in the image data. These IQ features provide a standardized qualitative tool to described image quality."
+   },
+   {
+    "n": 18,
+    "text": "In some embodiments, the raw IQ features are automatically determined by the Raw Image Quality (IQ) Feature Determination Component 110 using any technique generally known in the art. For example, the Raw Image Quality (IQ) Feature Determination Component 110 may be pre-configured with a list of IQ features and algorithms for determining values for these features based on the image data. In other embodiments, the Raw IQ Feature Determination Component 110 automatically extracts the raw IQ features from metadata associated with the acquisition of the Raw Image Data 105. This metadata may be provided in the Raw Image Data 105 itself or, alternatively, in one or more associated files. In other embodiments, the individual that acquired the Raw Image Data 105 may manually supply the raw IQ features via interaction with a graphical user interface (GUI) providing functionality for the Raw IQ Feature Determination Component 110. In other embodiments, the method to extract the raw IQ features is learnt from a database of images. This learning can be supervised (i.e., the numerical values of the raw IQ features of the training images are known), unsupervised (i.e., the numerical values of the raw IQ features of the training images are not known, and the quality of the raw IQ features is inferred from the user satisfaction with the whole system), or semi-supervised (i.e., the numerical values of the raw IQ features is known for some of the training images, but not all of them.)"
+   },
+   {
+    "n": 19,
+    "text": "The raw IQ features are used as input to a User IQ Feature Recommendation Component 115. The User IQ Feature Recommendation Component 115 transforms the raw IQ features derived from the Raw Image Data 105 into a set of target IQ features which are individualized for a particular User 120. Ideally, the number of target IQ features should be relatively small and highly correlated with image quality."
+   },
+   {
+    "n": 20,
+    "text": "The User IQ Feature Recommendation Component 115 may be implemented via a deep learning network such as, for example, an artificial neural network. The deep learning network may be trained based on the past behavior of the User 120 when operating the imaging system. This deep learning network may be trained using supervised or unsupervised methods. In some embodiments, each user is surveyed with a set of pre-generated images and the User 120 identifies adjustments to image features. This survey may be conducted in an interactive way. For example, the user may be presented with each image in a graphical user interface and be allowed to adjust sliders or some other graphical component to indicate changes to IQ features. In embodiments where unsupervised techniques are used, the deep learning network may be trained based on the feedback provided to the User 120. For example, by comparing the IQ features associated with images rejected by the user with the IQ features associated with images deemed acceptable by the user, a set of preferred IQ features can be learned over time."
+   },
+   {
+    "n": 21,
+    "text": "Continuing with reference to FIG. 1, the Raw Image Data 105 and the target IQ features determined by the User IQ Feature Recommendation Component 115 are processed by a Parameter Recommendation Network 125 to identify image processing parameters. This allows the user to tune IQ features rather than specific parameters that may be used to achieve those features. The Parameter Recommendation Network 125 is implemented as a model trained with images processed with different parameters and their IQ features. This model effectively maps a set of IQ features to parameters which may be applied to the image scanner. The exact parameters that are determined by the Parameter Recommendation Network 125 will vary depending on the imaging modality and the capabilities of the specific image scanner used for image acquisition."
+   },
+   {
+    "n": 22,
+    "text": "One or more deep learning models generally known in the art may be used to implement the Parameter Recommendation Network 125 within a supervised or unsupervised learning paradigm. For example, in one embodiment, the Parameter Recommendation Network 125 is an artificial neural network. In the example of FIG. 1, the Parameter Recommendation Network 125 has two inputs: the target IQ parameters (determined by the User IQ Feature Recommendation Component 115) and the Raw Image Data 105. However, the full image may not be required to estimate the right parameters. Thus, in other embodiments, the inputs may be the raw IQ features (determined by the Raw IQ Feature Determination Component 110) and the target IQ features."
+   },
+   {
+    "n": 23,
+    "text": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation Network 125 to processing the Raw Image Data 105. The Processing Component 130 may implement any of a variety of specific image processing algorithms generally known in the art for the particular imaging modality being supported by the framework 100. The results of processing by the Processing Component 130 are the Processed Image(s) 135."
+   },
+   {
+    "n": 24,
+    "text": "In FIG. 1, a feedback loop is utilized wherein the Processed Image 135 is presented to the User 120 in a graphical user interface (GUI) which is configured to monitor the response of the User 120 to the image. For example, in some embodiments, the GUI may be provided by a proprietary tool such as Siemens CLEARChoice. Based on the response of the User 120 to the Processed Image 135, the operation of the framework 100 may be modified. For example, the response of the User 120 can be used to refine the IQ feature transformations performed by the Raw IQ Feature Determination Component 110. Additionally, the response may be used to generate training data with synthetic labels for the User IQ Feature Recommendation Component 115. This concept may even be extended such that the responses from a large population may be aggregated and users can be clustered based on their individual responses."
+   },
+   {
+    "n": 25,
+    "text": "In some embodiments, the response of the User 120 to the Processed Image 135 is provided in the form of a preference indicator. For example, in some embodiments users provided a preference score, while in other embodiments a simple accept/reject tag is used. Although the preference score provides the benefit of allowing the user to specify preferences within a range of values, the binary tag may be more efficient in embodiments where user preference is modeled as a classifier learning program. Thus, a binary classifier can be learned that would accept the same changes as the user. Moreover, in some embodiments, the user's preferences may be inferred based on actions related the image performed outside of the outside of the feedback interface. For example, the user's reactions to the image (e.g., saving, discarding, etc.) may be used to infer acceptance or rejection of the image."
+   },
+   {
+    "n": 26,
+    "text": "Note that there is a bootstrapping problem associated with the framework 100 illustrated in FIG. 1. Specifically the Parameter Recommendation Network 125 is needed to gather large scale training data, but the IQ feature transform must be learned to build the Parameter Recommendation Network 125. To train the IQ features several user responses (ideally, many more than the number of features) are needed. To address the bootstrapping problem, in some embodiments, the framework learns from simulated users. The simulated users are configured such that their preferences remain consistent across images. Various techniques may be used for creating the simulated users. For example, in some embodiments, Product Specialists use their expertise to simulate users manually (possibly, also simulating different quality characteristics across different vendor image scanners). In other embodiments, recognizing that different scanners have different responses, the output of different scanners is used to simulate users. For example, one group of simulated users may prefer the default parameter settings for a particular scanner. In other embodiments, a testing panel is used. In other embodiments, learning is performed on images with known deformations or degradations with users modelled by decision rules. Additionally, two or more of the techniques discussed above may be used in combination to create the synthetic users."
+   },
+   {
+    "n": 27,
+    "text": "To provide a more detailed example of synthetic user creation, consider a set of pre-generated clinical images. These original images are initially designated as “the gold standard” that all users would accept. For each image, a group of degraded images are generated with various degrees of blurring, motion, noise, etc. The exact degradations may vary, for example, based on their relevance to the modality used to acquire the images. Different users may then be modeled by different sensitivities to the degradations: i.e., from a given degraded image, which images in the same group will the user accept? Note that no user input needed for this technique and clinical images can be re-used at different degradation levels."
+   },
+   {
+    "n": 28,
+    "text": "FIG. 2 shows a process 200 which applies the framework 100 shown in FIG. 1 to provide image quality optimization individualized for a user. This process 200 may be implemented, for example, on an image processing computer associated with image scanner in a live setting or, alternatively on an offline computing system which is able to communicate parameters to the image processing computer."
+   },
+   {
+    "n": 29,
+    "text": "Initially, at step 205, raw image data received, either directly from the image scanner that acquired the data or via retrieval from a data base storing previously acquired data. The imaging modality associated with the raw image data should be known, or inferable, via the raw image data. In instances where the framework 100 is implemented in a live imaging setting (e.g., on an image data processor associated with the image scanner), the imaging modality can be pre-configured. In other situations, where the process 200 is used in an environment with several types of imaging modalities being managed in a single processing environment, metadata information from the raw image data or manual user input may be used to identify the imaging modality associated with the raw image data."
+   },
+   {
+    "n": 30,
+    "text": "Continuing with reference to FIG. 2, at step 210, one or more raw IQ features are identified based on the raw image data. The exact raw IQ features will depend on the imaging modality used to acquire the raw image data; however, there may be certain features that are common across all imaging modalities. The values of the raw IQ features may be determined using any technique generally known in the art. For example, image contrast may be determined using a technique such as the Weber method, the Michaelson method, or the standard deviation of the pixel intensities. The determined image contrast value can then be compared to a preset nominal value for contrast to create a raw IQ feature of “high contrast,” “low contrast,” or “nominal contrast.” At step 215, one or more user preferences are applied to the raw IQ features to identify a set of target IQ features for that user. As noted above with reference to FIG. 1, user preferences may be applied to the raw IQ features using a deep learning model trained based on previous feedback received from the user. Next, at step 220, processing parameters are determined based on the target IQ features determined at step 220. These processing parameters will depend on the exact algorithm being used to process the raw image data. Then, at step 225, the raw image data is processed to yield a final image customized to the user's preferences."
+   },
+   {
+    "n": 31,
+    "text": "The generated image is presented to the user at step 230 in a feedback interface which is configured to allow the user to associate a preference indicator with the image. This preference indicator may then be used to refine the user preferences employed in the determination of the target IQ features. Additionally, in some embodiments, the feedback interface also provides a list of the IQ features used in the generation of the image. The user may then add new IQ features to be used in parameter generation. In some embodiments, the feedback interface may also be used to remove or modify existing IQ features for use in the processing of future images."
+   },
+   {
+    "n": 32,
+    "text": "FIG. 3 illustrates an exemplary computing environment 300 within which embodiments of the invention may be implemented. For example, this computing environment 300 may be configured to implement one or more components of the framework 100 described in FIG. 1 or the process 200 illustrated in FIG. 2. The computing environment 300 may include computer system 310, which is one example of a computing system upon which embodiments of the invention may be implemented. Computers and computing environments, such as computer system 310 and computing environment 300, are known to those of skill in the art and thus are described briefly here."
+   },
+   {
+    "n": 33,
+    "text": "As shown in FIG. 3, the computer system 310 may include a communication mechanism such as a bus 321 or other communication mechanism for communicating information within the computer system 310. The computer system 310 further includes one or more processors 320 coupled with the bus 321 for processing the information. The processors 320 may include one or more central processing units (CPUs), graphical processing units (GPUs), or any other processor known in the art."
+   },
+   {
+    "n": 34,
+    "text": "The computer system 310 also includes a system memory 330 coupled to the bus 321 for storing information and instructions to be executed by processors 320. The system memory 330 may include computer readable storage media in the form of volatile and/or nonvolatile memory, such as read only memory (ROM) 331 and/or random access memory (RAM) 332. The system memory RAM 332 may include other dynamic storage device(s) (e.g., dynamic RAM, static RAM, and synchronous DRAM). The system memory ROM 331 may include other static storage device(s) (e.g., programmable ROM, erasable PROM, and electrically erasable PROM). In addition, the system memory 330 may be used for storing temporary variables or other intermediate information during the execution of instructions by the processors 320. A basic input/output system (BIOS) 333 containing the basic routines that help to transfer information between elements within computer system 310, such as during start-up, may be stored in ROM 331. RAM 332 may contain data and/or program modules that are immediately accessible to and/or presently being operated on by the processors 320. System memory 330 may additionally include, for example, operating system 334, application programs 335, other program modules 336 and program data 337."
+   },
+   {
+    "n": 35,
+    "text": "The computer system 310 also includes a disk controller 340 coupled to the bus 321 to control one or more storage devices for storing information and instructions, such as a hard disk 341 and a removable media drive 342 (e.g., floppy disk drive, compact disc drive, tape drive, and/or solid state drive). The storage devices may be added to the computer system 310 using an appropriate device interface (e.g., a small computer system interface (SCSI), integrated device electronics (IDE), Universal Serial Bus (USB), or FireWire)."
+   },
+   {
+    "n": 36,
+    "text": "The computer system 310 may also include a display controller 365 coupled to the bus 321 to control a display 366, such as a cathode ray tube (CRT) or liquid crystal display (LCD), for displaying information to a computer user. The computer system includes an input interface 360 and one or more input devices, such as a keyboard 362 and a pointing device 361, for interacting with a computer user and providing information to the processor 320. The pointing device 361, for example, may be a mouse, a trackball, or a pointing stick for communicating direction information and command selections to the processor 320 and for controlling cursor movement on the display 366. The display 366 may provide a touch screen interface which allows input to supplement or replace the communication of direction information and command selections by the pointing device 361."
+   },
+   {
+    "n": 37,
+    "text": "The computer system 310 may perform a portion of or all of the processing steps of embodiments of the invention in response to the processors 320 executing one or more sequences of one or more instructions contained in a memory, such as the system memory 330. Such instructions may be read into the system memory 330 from another computer readable medium, such as a hard disk 341 or a removable media drive 342. The hard disk 341 may contain one or more datastores and data files used by embodiments of the present invention. Datastore contents and data files may be encrypted to improve security. The processors 320 may also be employed in a multi-processing arrangement to execute the one or more sequences of instructions contained in system memory 330. In alternative embodiments, hard-wired circuitry may be used in place of or in combination with software instructions. Thus, embodiments are not limited to any specific combination of hardware circuitry and software."
+   },
+   {
+    "n": 38,
+    "text": "As stated above, the computer system 310 may include at least one computer readable medium or memory for holding instructions programmed according to embodiments of the invention and for containing data structures, tables, records, or other data described herein. The term “computer readable medium” as used herein refers to any medium that participates in providing instructions to the processor 320 for execution. A computer readable medium may take many forms including, but not limited to, non-volatile media, volatile media, and transmission media. Non-limiting examples of non-volatile media include optical disks, solid state drives, magnetic disks, and magneto-optical disks, such as hard disk 341 or removable media drive 342. Non-limiting examples of volatile media include dynamic memory, such as system memory 330. Non-limiting examples of transmission media include coaxial cables, copper wire, and fiber optics, including the wires that make up the bus 321. Transmission media may also take the form of acoustic or light waves, such as those generated during radio wave and infrared data communications."
+   },
+   {
+    "n": 39,
+    "text": "The computing environment 300 may further include the computer system 310 operating in a networked environment using logical connections to one or more remote computers, such as remote computer 380. Remote computer 380 may be a personal computer (laptop or desktop), a mobile device, a server, a router, a network PC, a peer device or other common network node, and typically includes many or all of the elements described above relative to computer system 310. When used in a networking environment, computer system 310 may include modem 372 for establishing communications over a network 371, such as the Internet. Modem 372 may be connected to bus 321 via user network interface 370, or via another appropriate mechanism."
+   },
+   {
+    "n": 40,
+    "text": "Network 371 may be any network or system generally known in the art, including the Internet, an intranet, a local area network (LAN), a wide area network (WAN), a metropolitan area network (MAN), a direct connection or series of connections, a cellular telephone network, or any other network or medium capable of facilitating communication between computer system 310 and other computers (e.g., remote computer 380). The network 371 may be wired, wireless or a combination thereof. Wired connections may be implemented using Ethernet, Universal Serial Bus (USB), RJ-11 or any other wired connection generally known in the art. Wireless connections may be implemented using Wi-Fi, WiMAX, and Bluetooth, infrared, cellular networks, satellite or any other wireless connection methodology generally known in the art. Additionally, several networks may work alone or in communication with each other to facilitate communication in the network 371."
+   },
+   {
+    "n": 41,
+    "text": "The embodiments of the present disclosure may be implemented with any combination of hardware and software. In addition, the embodiments of the present disclosure may be included in an article of manufacture (e.g., one or more computer program products) having, for example, computer-readable, non-transitory media. The media has embodied therein, for instance, computer readable program code for providing and facilitating the mechanisms of the embodiments of the present disclosure. The article of manufacture can be included as part of a computer system or sold separately."
+   },
+   {
+    "n": 42,
+    "text": "While various aspects and embodiments have been disclosed herein, other aspects and embodiments will be apparent to those skilled in the art. The various aspects and embodiments disclosed herein are for purposes of illustration and are not intended to be limiting, with the true scope and spirit being indicated by the following claims."
+   },
+   {
+    "n": 43,
+    "text": "An executable application, as used herein, comprises code or machine readable instructions for conditioning the processor to implement predetermined functions, such as those of an operating system, a context data acquisition system or other information processing system, for example, in response to user command or input. An executable procedure is a segment of code or machine readable instruction, sub-routine, or other distinct section of code or portion of an executable application for performing one or more particular processes. These processes may include receiving input data and/or parameters, performing operations on received input data and/or performing functions in response to received input parameters, and providing resulting output data and/or parameters."
+   },
+   {
+    "n": 44,
+    "text": "A graphical user interface (GUI), as used herein, comprises one or more display images, generated by a display processor and enabling user interaction with a processor or other device and associated data acquisition and processing functions. The GUI also includes an executable procedure or executable application. The executable procedure or executable application conditions the display processor to generate signals representing the GUI display images. These signals are supplied to a display device which displays the image for viewing by the user. The processor, under control of an executable procedure or executable application, manipulates the GUI display images in response to signals received from the input devices. In this way, the user may interact with the display image using the input devices, enabling user interaction with the processor or other device."
+   },
+   {
+    "n": 45,
+    "text": "The functions and process steps herein may be performed automatically or wholly or partially in response to user command. An activity (including a step) performed automatically is performed in response to one or more executable instructions or device operation without user direct initiation of the activity."
+   },
+   {
+    "n": 46,
+    "text": "The system and processes of the figures are not exclusive. Other systems, processes and menus may be derived in accordance with the principles of the invention to accomplish the same objectives. Although this invention has been described with reference to particular embodiments, it is to be understood that the embodiments and variations shown and described herein are for illustration purposes only. Modifications to the current design may be implemented by those skilled in the art, without departing from the scope of the invention. As described herein, the various systems, subsystems, agents, managers and processes can be implemented using hardware components, software components, and/or combinations thereof. No claim element herein is to be construed under the provisions of 35 U.S.C. 112, sixth paragraph, unless the element is expressly recited using the phrase “means for.”"
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A method for image quality optimization, comprising:\nobtaining an image to be processed;\ndetermining at least one related feature of the image, the at least one related feature including at least one of an acquisition parameter feature relating to the image, an imaging parameter feature relating to the image, an imaging subject feature of an imaging subject, or a quality feature of the image;\ninputting the image and the at least one related feature into an image processing model; and\ndetermining an optimized image corresponding to the image based on an output of the image processing model.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method for image quality optimization, comprising",
+     "start": 3,
+     "end": 54,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "obtaining an image to be processed",
+     "start": 56,
+     "end": 90,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining at least one related feature of the image, the at least one related feature including at least one of an acquisition parameter feature relating to the image, an imaging parameter feature relating to the image, an imaging subject feature of an imaging subject, or a quality feature of the image",
+     "start": 92,
+     "end": 397,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "inputting the image and the at least one related feature into an image processing model",
+     "start": 399,
+     "end": 486,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "determining an optimized image corresponding to the image based on an output of the image processing model",
+     "start": 492,
+     "end": 598,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       5
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       16
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       17,
+       18
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ]
+     },
+     "1[c]": {
+      "paragraphs": [
+       23
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ]
+     },
+     "1[d]": {
+      "paragraphs": [
+       23,
+       24,
+       25
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ]
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A method for image quality optimization, comprising:\nobtaining an image to be processed;\ndetermining at least one related feature of the image, the at least one related feature including at least one of an acquisition parameter feature relating to the image, an imaging parameter feature relating to the image, an imaging subject feature of an imaging subject, or a quality feature of the image;\nselecting an image processing model based on the at least one related feature of the image, the image processing model being a pre-trained machine learning model;\ninputting the image and the at least one related feature into the image processing model; and\ndetermining an optimized image corresponding to the image based on an output of the image processing model.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method for image quality optimization, comprising",
+     "start": 3,
+     "end": 54,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "obtaining an image to be processed",
+     "start": 56,
+     "end": 90,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining at least one related feature of the image, the at least one related feature including at least one of an acquisition parameter feature relating to the image, an imaging parameter feature relating to the image, an imaging subject feature of an imaging subject, or a quality feature of the image",
+     "start": 92,
+     "end": 397,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "selecting an image processing model based on the at least one related feature of the image, the image processing model being a pre-trained machine learning model",
+     "start": 399,
+     "end": 560,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "inputting the image and the at least one related feature into the image processing model",
+     "start": 562,
+     "end": 650,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "determining an optimized image corresponding to the image based on an output of the image processing model",
+     "start": 656,
+     "end": 762,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "based",
+      "learn",
+      "machine",
+      "pre",
+      "select",
+      "train"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[c]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       5
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[a]": {
+      "paragraphs": [
+       16
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ],
+      "from_rejected_element": "1[a]"
+     },
+     "1[b]": {
+      "paragraphs": [
+       17,
+       18
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ],
+      "from_rejected_element": "1[b]"
+     },
+     "1[d]": {
+      "paragraphs": [
+       23
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ],
+      "from_rejected_element": "1[c]"
+     },
+     "1[e]": {
+      "paragraphs": [
+       23,
+       24,
+       25
+      ],
+      "quotes": [],
+      "figures": [
+       "1"
+      ],
+      "from_rejected_element": "1[d]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP21808874",
+   "claim": "rejected",
+   "reference": "US20170103512A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0615671,
+    "latency_ms": 11988,
+    "input_tokens": 11413,
+    "output_tokens": 1883,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1 discloses every element of claim 1: it receives raw image data, determines image quality features, inputs them with the image into a neural-network model, and produces a processed image from the model's output.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 1,
+       "quote": "The present invention relates generally to methods, systems, and apparatuses for a learning-based framework for personalized imaging quality evaluation and optimization.",
+       "start": 0,
+       "end": 169
+      },
+      {
+       "paragraph": 5,
+       "quote": "a computer-implemented method for providing image quality optimization individualized for a user includes a computer receiving raw image data acquired from an image scanner",
+       "start": 31,
+       "end": 203
+      }
+     ],
+     "analysis": "D1 describes a computer-implemented method for image quality optimization, which is the same kind of method as the preamble.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "Initially, at step 205, raw image data received, either directly from the image scanner that acquired the data or via retrieval from a data base storing previously acquired data.",
+       "start": 0,
+       "end": 178
+      }
+     ],
+     "analysis": "The raw image data received from the scanner or a database is the image to be processed, because it is later processed to yield the final image.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 17,
+       "quote": "Examples of IQ features include the brightness, the contrast, resolution, and amount of noise present in the image data.",
+       "start": 211,
+       "end": 331
+      },
+      {
+       "paragraph": 30,
+       "quote": "at step 210, one or more raw IQ features are identified based on the raw image data.",
+       "start": 37,
+       "end": 121
+      }
+     ],
+     "analysis": "The raw IQ features (brightness, contrast, resolution, noise) are determined from the image data and are quality features of the image, which is one of the listed alternatives.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 21,
+       "quote": "the Raw Image Data 105 and the target IQ features determined by the User IQ Feature Recommendation Component 115 are processed by a Parameter Recommendation Network 125 to identify image processing parameters.",
+       "start": 37,
+       "end": 246
+      },
+      {
+       "paragraph": 22,
+       "quote": "the Parameter Recommendation Network 125 is an artificial neural network.",
+       "start": 213,
+       "end": 286
+      }
+     ],
+     "analysis": "The raw image data and the IQ features, which are derived from the image and describe its quality, are fed as inputs to the Parameter Recommendation Network, a trained neural-network model. This reads on inputting the image and the related feature into an image processing model.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 23,
+       "quote": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation Network 125 to processing the Raw Image Data 105.",
+       "start": 0,
+       "end": 141
+      },
+      {
+       "paragraph": 23,
+       "quote": "The results of processing by the Processing Component 130 are the Processed Image(s) 135.",
+       "start": 343,
+       "end": 432
+      }
+     ],
+     "analysis": "The network's output parameters are used to process the raw image, yielding the processed image. That processed image is the optimized image determined based on the model output.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP21808874",
+   "claim": "granted",
+   "reference": "US20170103512A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0642798,
+    "latency_ms": 13695,
+    "input_tokens": 11538,
+    "output_tokens": 2103,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses elements 1[a], 1[b], 1[d] and 1[e], but element 1[c] is not disclosed in full because D1 never selects an image processing model based on the related feature.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 1,
+       "quote": "The present invention relates generally to methods, systems, and apparatuses for a learning-based framework for personalized imaging quality evaluation and optimization.",
+       "start": 0,
+       "end": 169
+      }
+     ],
+     "analysis": "D1 describes a method for imaging quality optimization, which is the same kind of method as the claimed method for image quality optimization.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "Initially, at step 205, raw image data received, either directly from the image scanner that acquired the data or via retrieval from a data base storing previously acquired data.",
+       "start": 0,
+       "end": 178
+      }
+     ],
+     "analysis": "Receiving raw image data from a scanner or a database is obtaining an image to be processed.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "one or more raw IQ features are identified based on the raw image data",
+       "start": 50,
+       "end": 120
+      },
+      {
+       "paragraph": 17,
+       "quote": "Examples of IQ features include the brightness, the contrast, resolution, and amount of noise present in the image data.",
+       "start": 211,
+       "end": 331
+      }
+     ],
+     "analysis": "The raw IQ features identified from the image data, such as brightness, contrast, resolution and noise, are quality features of the image.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 21,
+       "quote": "The Parameter Recommendation Network 125 is implemented as a model trained with images processed with different parameters and their IQ features.",
+       "start": 364,
+       "end": 509
+      },
+      {
+       "paragraph": 22,
+       "quote": "For example, in one embodiment, the Parameter Recommendation Network 125 is an artificial neural network.",
+       "start": 181,
+       "end": 286
+      }
+     ],
+     "analysis": "D1 discloses a pre-trained machine learning model, the Parameter Recommendation Network, used to process the image. D1 describes a single network and does not describe choosing a model from among several based on the image's related feature.",
+     "missing": "selecting the image processing model based on the related feature"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "In the example of FIG. 1, the Parameter Recommendation Network 125 has two inputs: the target IQ parameters (determined by the User IQ Feature Recommendation Component 115) and the Raw Image Data 105.",
+       "start": 287,
+       "end": 487
+      }
+     ],
+     "analysis": "The network receives the raw image data and IQ features as inputs. Paragraph 0022 also describes an embodiment whose inputs are the raw IQ features and the target IQ features.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 23,
+       "quote": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation Network 125 to processing the Raw Image Data 105.",
+       "start": 0,
+       "end": 141
+      },
+      {
+       "paragraph": 23,
+       "quote": "The results of processing by the Processing Component 130 are the Processed Image(s) 135.",
+       "start": 343,
+       "end": 432
+      }
+     ],
+     "analysis": "The network's output parameters are used to process the raw image, giving a processed image customized to the user's preferences. This corresponds to determining an optimized image based on the model's output.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP21808874",
+   "claim": "granted",
+   "reference": "US20170103512A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0642798,
+    "latency_ms": 13695,
+    "input_tokens": 11538,
+    "output_tokens": 2103,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[c]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 1,
+       "quote": "The present invention relates generally to methods, systems, and apparatuses for a learning-based framework for personalized imaging quality evaluation and optimization.",
+       "start": 0,
+       "end": 169
+      }
+     ],
+     "analysis": "D1 describes a method for imaging quality optimization, which is the same kind of method as the claimed method for image quality optimization.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "Initially, at step 205, raw image data received, either directly from the image scanner that acquired the data or via retrieval from a data base storing previously acquired data.",
+       "start": 0,
+       "end": 178
+      }
+     ],
+     "analysis": "Receiving raw image data from a scanner or a database is obtaining an image to be processed.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "one or more raw IQ features are identified based on the raw image data",
+       "start": 50,
+       "end": 120
+      },
+      {
+       "paragraph": 17,
+       "quote": "Examples of IQ features include the brightness, the contrast, resolution, and amount of noise present in the image data.",
+       "start": 211,
+       "end": 331
+      }
+     ],
+     "analysis": "The raw IQ features identified from the image data, such as brightness, contrast, resolution and noise, are quality features of the image.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 21,
+       "quote": "Continuing with reference to FIG. 1, the Raw Image Data 105 and the target IQ features determined by the User IQ Feature Recommendation Component 115 are processed by a Parameter Recommendation Network 125 to identify image processing parameters.",
+       "start": 0,
+       "end": 246
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "In the example of FIG. 1, the Parameter Recommendation Network 125 has two inputs: the target IQ parameters (determined by the User IQ Feature Recommendation Component 115) and the Raw Image Data 105.",
+       "start": 287,
+       "end": 487
+      }
+     ],
+     "analysis": "The network receives the raw image data and IQ features as inputs. Paragraph 0022 also describes an embodiment whose inputs are the raw IQ features and the target IQ features.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 23,
+       "quote": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation Network 125 to processing the Raw Image Data 105.",
+       "start": 0,
+       "end": 141
+      },
+      {
+       "paragraph": 23,
+       "quote": "The results of processing by the Processing Component 130 are the Processed Image(s) 135.",
+       "start": 343,
+       "end": 432
+      }
+     ],
+     "analysis": "The network's output parameters are used to process the raw image, giving a processed image customized to the user's preferences. This corresponds to determining an optimized image based on the model's output.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      169
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a computer-implemented method for providing image quality optimization individualized for a user...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      31,
+      203
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      178
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      211,
+      331
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "at step 210, one or more raw IQ features are identified based...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      37,
+      121
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Raw Image Data 105 and the target IQ features determined by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      37,
+      246
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Parameter Recommendation Network 125 is an artificial neural network.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      213,
+      286
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      141
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      343,
+      432
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      1
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a computer-implemented method for providing image quality optimization individualized for a user...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      17
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "at step 210, one or more raw IQ features are identified based...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Raw Image Data 105 and the target IQ features determined by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Parameter Recommendation Network 125 is an artificial neural network.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      169
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a computer-implemented method for providing image quality optimization individualized for a user...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      31,
+      203
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      178
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      211,
+      331
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "at step 210, one or more raw IQ features are identified based...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      37,
+      121
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Raw Image Data 105 and the target IQ features determined by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      37,
+      246
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Parameter Recommendation Network 125 is an artificial neural network.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      213,
+      286
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      141
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      343,
+      432
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 9
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a learnin",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A method for image quality optimization",
+       "found": true,
+       "quote": "a computer-implemented method for providing image quality optimization individualized for a user",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the image scanner th",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "obtaining an image to be processed",
+       "found": true,
+       "quote": "raw image data received, either directly from the image scanner that acquired the data or via retrieval from a data base storing previously acquired data",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount of no",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining at least one related feature of the image",
+       "found": true,
+       "quote": "one or more raw IQ features are identified based on the raw image data",
+       "grounded": true
+      },
+      {
+       "part": "feature includes at least one of acquisition parameter, imaging parameter, imaging subject feature, or quality feature of the image",
+       "found": true,
+       "quote": "Examples of IQ features include the brightness, the contrast, resolution, and amount of noise present in the image data.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the Raw Image Data 105 and the target IQ features determined by the User IQ Feature Recomm",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "inputting the image into an image processing model",
+       "found": true,
+       "quote": "the Parameter Recommendation Network 125 has two inputs: the target IQ parameters (determined by the User IQ Feature Recommendation Component 115) and the Raw Image Data 105.",
+       "grounded": true
+      },
+      {
+       "part": "inputting the at least one related feature into the image processing model",
+       "found": true,
+       "quote": "the inputs may be the raw IQ features (determined by the Raw IQ Feature Determination Component 110) and the target IQ features.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendatio",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining an optimized image corresponding to the image",
+       "found": true,
+       "quote": "The results of processing by the Processing Component 130 are the Processed Image(s) 135.",
+       "grounded": true
+      },
+      {
+       "part": "based on an output of the image processing model",
+       "found": true,
+       "quote": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation Network 125 to processing the Raw Image Data 105.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      169
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      178
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "one or more raw IQ features are identified based on the raw...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      50,
+      120
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      211,
+      331
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Parameter Recommendation Network 125 is implemented as a model trained with...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      364,
+      509
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, in one embodiment, the Parameter Recommendation Network 125 is an...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      181,
+      286
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG. 1, the Parameter Recommendation Network 125 has...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      287,
+      487
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      141
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      343,
+      432
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      1
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "one or more raw IQ features are identified based on the raw...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      17
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Parameter Recommendation Network 125 is implemented as a model trained with...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, in one embodiment, the Parameter Recommendation Network 125 is an...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG. 1, the Parameter Recommendation Network 125 has...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      169
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      178
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "one or more raw IQ features are identified based on the raw...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      50,
+      120
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      211,
+      331
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Parameter Recommendation Network 125 is implemented as a model trained with...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      364,
+      509
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, in one embodiment, the Parameter Recommendation Network 125 is an...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      181,
+      286
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG. 1, the Parameter Recommendation Network 125 has...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      287,
+      487
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      141
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      343,
+      432
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 5,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 9
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a learnin",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A method for image quality optimization",
+       "found": true,
+       "quote": "a learning-based framework for personalized imaging quality evaluation and optimization",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the image scanner th",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "obtaining an image to be processed",
+       "found": true,
+       "quote": "raw image data received, either directly from the image scanner that acquired the data or via retrieval from a data base storing previously acquired data",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "one or more raw IQ features are identified based on the raw image data",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining at least one related feature of the image",
+       "found": true,
+       "quote": "one or more raw IQ features are identified based on the raw image data",
+       "grounded": true
+      },
+      {
+       "part": "the feature includes at least one of acquisition, imaging, subject or image quality feature (here a quality feature)",
+       "found": true,
+       "quote": "Examples of IQ features include the brightness, the contrast, resolution, and amount of noise present in the image data.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Parameter Recommendation Network 125 is implemented as a model trained with images pro",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "selecting a model based on the related feature (only a single network is described, with no selection among models)",
+     "parts": [
+      {
+       "part": "image processing model being a pre-trained machine learning model",
+       "found": true,
+       "quote": "The Parameter Recommendation Network 125 is implemented as a model trained with images processed with different parameters and their IQ features.",
+       "grounded": true
+      },
+      {
+       "part": "selecting an image processing model based on the related feature",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG. 1, the Parameter Recommendation Network 125 has two inputs: the tar",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "inputting the image into the model",
+       "found": true,
+       "quote": "the Parameter Recommendation Network 125 has two inputs: the target IQ parameters (determined by the User IQ Feature Recommendation Component 115) and the Raw Image Data 105",
+       "grounded": true
+      },
+      {
+       "part": "inputting the related feature into the model",
+       "found": true,
+       "quote": "the inputs may be the raw IQ features (determined by the Raw IQ Feature Determination Component 110) and the target IQ features",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendatio",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining an optimized image corresponding to the image",
+       "found": true,
+       "quote": "The results of processing by the Processing Component 130 are the Processed Image(s) 135.",
+       "grounded": true
+      },
+      {
+       "part": "based on an output of the model",
+       "found": true,
+       "quote": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation Network 125 to processing the Raw Image Data 105.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      169
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      178
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "one or more raw IQ features are identified based on the raw...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      50,
+      120
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      211,
+      331
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Continuing with reference to FIG. 1, the Raw Image Data 105 and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      246
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG. 1, the Parameter Recommendation Network 125 has...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      287,
+      487
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      141
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      343,
+      432
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      1
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "one or more raw IQ features are identified based on the raw...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      17
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Continuing with reference to FIG. 1, the Raw Image Data 105 and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG. 1, the Parameter Recommendation Network 125 has...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      169
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      178
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "one or more raw IQ features are identified based on the raw...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      50,
+      120
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Examples of IQ features include the brightness, the contrast, resolution, and amount...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      211,
+      331
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Continuing with reference to FIG. 1, the Raw Image Data 105 and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      246
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG. 1, the Parameter Recommendation Network 125 has...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      287,
+      487
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      141
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The results of processing by the Processing Component 130 are the Processed...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      343,
+      432
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 6,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates generally to methods, systems, and apparatuses for a learnin",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A method for image quality optimization",
+       "found": true,
+       "quote": "a learning-based framework for personalized imaging quality evaluation and optimization",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Initially, at step 205, raw image data received, either directly from the image scanner th",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "obtaining an image to be processed",
+       "found": true,
+       "quote": "raw image data received, either directly from the image scanner that acquired the data or via retrieval from a data base",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "one or more raw IQ features are identified based on the raw image data",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining at least one related feature of the image",
+       "found": true,
+       "quote": "one or more raw IQ features are identified based on the raw image data",
+       "grounded": true
+      },
+      {
+       "part": "feature includes a quality feature of the image (at least one of the listed feature types)",
+       "found": true,
+       "quote": "Examples of IQ features include the brightness, the contrast, resolution, and amount of noise present in the image data.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose selecting a model based on the related feature (only a single network is described, with features as inputs).",
+    "evidence": "Continuing with reference to FIG. 1, the Raw Image Data 105 and the target IQ features det",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "selecting a model based on the related feature (only a single network is described, with features as inputs)",
+     "parts": [
+      {
+       "part": "image processing model is a pre-trained machine learning model",
+       "found": true,
+       "quote": "The Parameter Recommendation Network 125 is implemented as a model trained with images processed with different parameters and their IQ features.",
+       "grounded": true
+      },
+      {
+       "part": "selecting the image processing model based on the at least one related feature",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG. 1, the Parameter Recommendation Network 125 has two inputs: the tar",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "inputting the image into the image processing model",
+       "found": true,
+       "quote": "the Parameter Recommendation Network 125 has two inputs: the target IQ parameters (determined by the User IQ Feature Recommendation Component 115) and the Raw Image Data 105.",
+       "grounded": true
+      },
+      {
+       "part": "inputting the at least one related feature into the model",
+       "found": true,
+       "quote": "the inputs may be the raw IQ features (determined by the Raw IQ Feature Determination Component 110) and the target IQ features.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The Processing Component 130 uses the parameters determined by the Parameter Recommendatio",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining an optimized image corresponding to the image",
+       "found": true,
+       "quote": "The results of processing by the Processing Component 130 are the Processed Image(s) 135.",
+       "grounded": true
+      },
+      {
+       "part": "based on an output of the image processing model",
+       "found": true,
+       "quote": "The Processing Component 130 uses the parameters determined by the Parameter Recommendation Network 125 to processing the Raw Image Data 105.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": true,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

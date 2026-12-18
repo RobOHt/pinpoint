@@ -1,0 +1,3515 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP18760912",
+ "title": "METHOD AND DEVICE FOR PROCESSING MULTIMEDIA DATA",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "EP2669893A2",
+  "cited_as": "EP 2 669 893 A2",
+  "title": "Apparatus and method for high speed visualization of audio stream in an electronic device",
+  "url": "https://patents.google.com/patent/EP2669893A2/en"
+ },
+ "document": {
+  "pub": "EP2669893A2",
+  "title": "Apparatus and method for high speed visualization of audio stream in an electronic device",
+  "source_url": "https://patents.google.com/patent/EP2669893A2/en",
+  "numbering": "eps",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present invention relates to a method of processing an audio stream and an electronic device thereof. More particularly, the present invention relates to a method for high speed visualization of an audio stream that can be displayed immediately without a time latency while satisfying a visual desire of a user."
+   },
+   {
+    "n": 2,
+    "text": "An electronic device having a function of a media player or a recorder may display an audio stream by visualizing the audio stream. For example, when a specific audio file is reproduced in the electronic device having the media player function, a sound of the audio file which is currently being reproduced is displayed through visualization by using highs and lows of a graphic chart. Therefore, a user can enjoy the audio file currently being reproduced not only in an acoustic manner but also in a visual manner. Accordingly, the electronic device having the audio stream satisfies various demands of the user."
+   },
+   {
+    "n": 3,
+    "text": "However, the technique of the related art has a problem in that a time latency occurs since an electronic device having an audio stream function needs to fully decode the entire audio file to be reproduced in order to display an audio stream in the electronic device."
+   },
+   {
+    "n": 4,
+    "text": "Therefore, a need exists for a method for high speed visualization of an audio stream that can be displayed immediately without a time latency while satisfying a visual desire of a user."
+   },
+   {
+    "n": 5,
+    "text": "The above information is presented as background information only to assist with an understanding of the present disclosure. No determination has been made, and no assertion is made, as to whether any of the above might be applicable as prior art with regard to the present invention."
+   },
+   {
+    "n": 6,
+    "text": "It is an object of the present invention to address at least the above-mentioned problems and/or disadvantages and to provide at least the advantages described below. A further object of the present invention is to provide an apparatus and a method for high speed visualization of an audio stream without a time latency by analyzing only a frame header instead of fully decoding the entire raw data of an audio file to be reproduced."
+   },
+   {
+    "n": 7,
+    "text": "A further object of the present invention is to provide an apparatus and a method for visualization of an audio stream in an environment where a decoder is not provided for each format since the entire data of an audio file is not fully decoded."
+   },
+   {
+    "n": 8,
+    "text": "A further object of the present invention is to provide an apparatus and a method for visualization of an audio stream to facilitate identification of a music section and for reproducing the audio stream by extracting only a specific part thereof."
+   },
+   {
+    "n": 9,
+    "text": "A further object of the present invention is to provide an apparatus and a method for satisfying various desires of a user by displaying an audio stream in a waveform pattern or a specific color pattern."
+   },
+   {
+    "n": 10,
+    "text": "In accordance with the present invention at least one of the above mentioned object is achieved by a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file, extracting a global gain value, which is an average volume of the at least two frames, by using the extracted frame header information, filtering the extracted global gain value, and displaying the filtered values."
+   },
+   {
+    "n": 11,
+    "text": "In an embodiment of the method, the filtering of the extracted global gain value may include connecting the respective extracted global gain value, normalizing the connected global gain value, and smoothing the normalized value."
+   },
+   {
+    "n": 12,
+    "text": "In an embodiment of the method, the normalizing of the connected global gain value may be determined by the equation of fʹx=x-B⁢Aʹ-BʹA-B+Bʹ."
+   },
+   {
+    "n": 13,
+    "text": "In a further embodiment of the method, the smoothing of the normalized value may use a moving average method."
+   },
+   {
+    "n": 14,
+    "text": "In a different embodiment of the method, the displaying of the filtered value may include displaying an entire area of the audio file in an audio stream waveform pattern."
+   },
+   {
+    "n": 15,
+    "text": "In a still further embodiment of the method, the displaying of the entire area of the audio file in the audio stream waveform pattern may include displaying the entire area of the audio file so that the entire area can be divided into a verse, an intro, a bridge, and highlight (e.g., chorus) parts."
+   },
+   {
+    "n": 16,
+    "text": "In a further embodiment of the method, the displaying of the entire area so that the entire area can be divided into the four parts may include confirming each peak value of the filtered value, and matching the confirmed peak value to any one of pre-set three areas."
+   },
+   {
+    "n": 17,
+    "text": "In a further embodiment of the method, the method may further include receiving an input for reproducing only one of the four divided parts of the area, and reproducing only the input part of the area."
+   },
+   {
+    "n": 18,
+    "text": "In a further embodiment of the method, the method may further include receiving at least one audio file selected from a plurality of stored audio files, receiving an input for reproducing only at least one area among the at least one selected audio file area, automatically skipping to only the at least one input area by analyzing a waveform of the audio stream, and orderly reproducing only the automatically skipped parts."
+   },
+   {
+    "n": 19,
+    "text": "In a further embodiment of the method, the displaying of the filtered value may include displaying the entire area of the audio file in a color gradation."
+   },
+   {
+    "n": 20,
+    "text": "In a further embodiment of the method, the displaying of the entire area of the audio file in the color gradation may include displaying the entire area of the audio file in first to third colors so that the entire area can be divided into a verse, an intro, a bridge, and highlight parts."
+   },
+   {
+    "n": 21,
+    "text": "In a further embodiment of the method, the displaying of the entire area of the audio file in the first to third colors may include confirming each peak value of the filtered value, and matching the confirmed peak value to any one of pre-set three areas."
+   },
+   {
+    "n": 22,
+    "text": "In a further embodiment of the method, the method may further include receiving an input for reproducing only one of the four divided parts of the area, and reproducing only the input part of the area."
+   },
+   {
+    "n": 23,
+    "text": "In a further embodiment of the method, the method may further include receiving at least one audio file selected from a plurality of stored audio files, receiving an input for reproducing only at least one area among the at least one selected audio file area, automatically skipping to only the at least one input area by analyzing the color gradation, and orderly reproducing only the automatically skipped parts."
+   },
+   {
+    "n": 24,
+    "text": "In accordance with another aspect of the present invention at least one of the above mentioned objects is achieved in an electronic device comprising a memory including software modules for extracting only header information from at least one frame included in a specific audio file and for extracting a global gain value, which is an average volume of respective frames, by using the extracted frame header information, a processor unit for filtering the extracted global gain value and executing the software modules, and a touch screen for displaying the filtered value."
+   },
+   {
+    "n": 25,
+    "text": "In an embodiment of the invention, the touch screen may receive a command for reproducing the specific audio file."
+   },
+   {
+    "n": 26,
+    "text": "In a further embodiment, the memory may include a side information extraction module for extracting side information from the extracted frame header information, and a filtering module for extracting the global gain value by using information included in the extracted side information."
+   },
+   {
+    "n": 27,
+    "text": "In a further embodiment, the processor unit may connect the respective extracted global gain value, normalize the connected global gain value, and smooth the normalized value."
+   },
+   {
+    "n": 28,
+    "text": "In a further embodiment, the processor unit may normalize the connected global gain value according to the equation of fʹx=x-B⁢Aʹ-BʹA-B+Bʹ."
+   },
+   {
+    "n": 29,
+    "text": "In a further embodiment, the processor unit may perform smoothing by using a moving average method."
+   },
+   {
+    "n": 30,
+    "text": "In a further embodiment, the touch screen may display the entire area of the audio file in an audio stream waveform pattern."
+   },
+   {
+    "n": 31,
+    "text": "In a further embodiment, the touch screen may display the entire area of the audio file so that the entire area can be divided into a verse, an intro, a bridge, and highlight (i.e., chorus) parts."
+   },
+   {
+    "n": 32,
+    "text": "In a further embodiment, the electronic device may further include a processor unit for confirming each peak value of the filtered value and for matching the confirmed peak value to any one of pre-set three areas."
+   },
+   {
+    "n": 33,
+    "text": "In a further embodiment, the touch screen may receive an input for reproducing only one of the four divided parts of the area, and the electronic device may further include a processor unit for reproducing only the input part of the area."
+   },
+   {
+    "n": 34,
+    "text": "In a further embodiment, the touch screen may receive at least one audio file selected from a plurality of stored audio files, receive an input for reproducing only at least one area among the at least one selected audio file area, automatically skip to only the at least one input area by analyzing a waveform of the audio stream, and orderly reproduce only the automatically skipped parts."
+   },
+   {
+    "n": 35,
+    "text": "In a further embodiment, the touch screen may display the entire area of the audio file in a color gradation."
+   },
+   {
+    "n": 36,
+    "text": "In a further embodiment, the touch screen may display the entire area of the audio file in first to third colors so that the entire area can be divided into a verse, an intro, a bridge, and highlight parts."
+   },
+   {
+    "n": 37,
+    "text": "In a further embodiment, the electronic device may further include a processor unit for confirming each peak value of the filtered value and for matching the confirmed peak value to any one of pre-set three areas."
+   },
+   {
+    "n": 38,
+    "text": "In a further embodiment, the touch screen may receive an input for reproducing only one of the four divided parts of the area, and the electronic device may further include a processor unit for reproducing only the input part of the area."
+   },
+   {
+    "n": 39,
+    "text": "In a further embodiment, the touch screen may receive at least one audio file selected from a plurality of stored audio files, receives an input for reproducing only at least one area among the at least one selected audio file area, automatically skip to only the at least one input area by analyzing the color gradation, and orderly reproduce only the automatically skipped parts."
+   },
+   {
+    "n": 40,
+    "text": "In accordance with a further aspect of the present invention at least one of the above mentioned object is achieved by a method of operating an electronic device comprising selecting at least two audio files; and reproducing each one of a verse, an intro, a bridge, and highlight parts of the at least two files successively."
+   },
+   {
+    "n": 41,
+    "text": "In a further embodiment of the method, the method further comprises displaying extracted global gain values for reproduced frames of the at least two audio files in an audio stream waveform pattern."
+   },
+   {
+    "n": 42,
+    "text": "Further advantageous embodiments are specified in the dependent claims."
+   },
+   {
+    "n": 43,
+    "text": "Other aspects, advantages, and salient features of the invention will become apparent to those skilled in the art from the following detailed description, which, taken in conjunction with the annexed drawings, discloses exemplary embodiments of the invention."
+   },
+   {
+    "n": 44,
+    "text": "The above and other aspects, features, and advantages of certain exemplary embodiments of the present invention will be more apparent from the following description taken in conjunction with the accompanying drawings, in which:"
+   },
+   {
+    "n": 45,
+    "text": "FIG. 1 illustrates an audio stream display according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 46,
+    "text": "FIGs. 2A and 2B illustrate extracting each piece of frame header information included in a specific audio file according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 47,
+    "text": "FIGs. 3A and 3B illustrate normalizing a global gain value according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 48,
+    "text": "FIG. 4 illustrates smoothing of a normalized value according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 49,
+    "text": "FIGs. 5A and 5B illustrate displaying of an audio stream in a waveform pattern according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 50,
+    "text": "FIGs. 6A and 6B illustrate displaying of an audio stream by using a color gradation according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 51,
+    "text": "FIGs. 7A and 7B illustrate receiving of an input for reproducing only a specific area according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 52,
+    "text": "FIGs. 8A and 8B illustrate receiving of an input for reproducing only a specific area according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 53,
+    "text": "FIGs. 9A through 9C illustrate reproducing of only a specific part of at least one file in an electronic device according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 54,
+    "text": "FIGs. 10A through 10C illustrate reproducing of only a specific part of at least one file in an electronic device according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 55,
+    "text": "FIG. 11 is a flowchart of displaying an audio stream in a waveform pattern according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 56,
+    "text": "FIG. 12 is a flowchart of displaying an audio stream in a color gradation according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 57,
+    "text": "FIG. 13 is a flowchart of orderly reproducing only at least any one area by analyzing a waveform of an audio stream in an electronic device according to an exemplary embodiment of the present invention;"
+   },
+   {
+    "n": 58,
+    "text": "FIG. 14 is a flowchart of orderly reproducing only at least one area by analyzing a color gradation according to an exemplary embodiment of the present invention; and"
+   },
+   {
+    "n": 59,
+    "text": "FIG. 15 is a block diagram illustrating a structure of an electronic device according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 60,
+    "text": "Throughout the drawings, it should be noted that like reference numbers are used to depict the same or similar elements, features, and structures."
+   },
+   {
+    "n": 61,
+    "text": "The following description with reference to the accompanying drawings is provided to assist in a comprehensive understanding of exemplary embodiments of the invention as defined by the claims and their equivalents. It includes various specific details to assist in that understanding but these are to be regarded as merely exemplary. Accordingly, those of ordinary skill in the art will recognize that various changes and modifications of the embodiments described herein can be made without departing from the scope of the invention. In addition, descriptions of well-known functions and constructions may be omitted for clarity and conciseness."
+   },
+   {
+    "n": 62,
+    "text": "The terms and words used in the following description and claims are not limited to the bibliographical meanings, but, are merely used by the inventor to enable a clear and consistent understanding of the invention. Accordingly, it should be apparent to those skilled in the art that the following description of exemplary embodiments of the present invention is provided for illustration purpose only and not for the purpose of limiting the invention as defined by the appended claims and their equivalents."
+   },
+   {
+    "n": 63,
+    "text": "It is to be understood that the singular forms \"a,\" \"an,\" and \"the\" include plural referents unless the context clearly dictates otherwise. Thus, for example, reference to \"a component surface\" includes reference to one or more of such surfaces."
+   },
+   {
+    "n": 64,
+    "text": "By the term \"substantially\" it is meant that the recited characteristic, parameter, or value need not be achieved exactly, but that deviations or variations, including for example, tolerances, measurement error, measurement accuracy limitations and other factors known to those of skill in the art, may occur in amounts that do not preclude the effect the characteristic was intended to provide."
+   },
+   {
+    "n": 65,
+    "text": "Exemplary embodiments of the present invention provide an apparatus and a method for high speed visualization of an audio stream without a time latency by analyzing only a frame header instead of fully decoding the entire raw data of an audio file to be reproduced."
+   },
+   {
+    "n": 66,
+    "text": "FIG. 1 illustrates an audio stream display according to an exemplary embodiment of the present invention. It is assumed that an electronic device of the present invention has a media player function. For example, it is assumed that the electronic device is capable of reproducing an audio file. Hereinafter, the audio stream of the present invention will be described."
+   },
+   {
+    "n": 67,
+    "text": "In an exemplary embodiment of the present invention, when a specific audio file is reproduced in the electronic device, not only is the audio file reproduced but also an audio stream of the audio file currently being reproduced is displayed on a touch screen. Herein, the audio stream can be defined as a function which displays the audio file currently being reproduced in a pre-set waveform pattern or color gradation pattern so that a user can easily identify a section or the like of the audio file. More specifically, the audio stream can be visualized at a high speed based on the pre-set waveform pattern or color gradation pattern by analyzing only each frame header of at least one frame included in a specific audio file. The audio stream function-equipped electronic device of the related art experiences a time latency since the entire audio file currently being reproduced is fully decoded to display an audio stream in the electronic device. As a result, the electronic device cannot display the audio stream until the entire audio file to be reproduced is fully decoded, and thus, a desire of a user who demands fast feedback cannot be satisfied. On the other hand, the electronic device has an advantage in that the audio stream can be displayed fast by analyzing only each frame header included in a specific audio file without having to fully decode the entire audio file to be reproduced. Hereinafter, the audio stream of FIG. 1 will be described."
+   },
+   {
+    "n": 68,
+    "text": "Referring to FIG. 1, a song A is currently being reproduced in the electronic device, and a progress bar 101 of a media player shows a reproduction position of an audio file being reproduced. In addition, an audio stream 102 is displayed in a waveform pattern. More specifically, if it is assumed that the audio stream 102 is not displayed in the waveform pattern, it is difficult for a user to recognize a location of the audio file currently being reproduced or a location of a specific part of the audio file by seeing only the progress bar 101 of the media player. For example, if it is assumed that the user reproduces the specific audio file and thereafter desires to listen to only a highlight part of the audio file, the user moves the progress bar 101 by approximately presuming the highlight part. For example, in order to move to the highlight part of the audio file, the user inevitably experiences several times of trial and error. However, as shown in the example of FIG. 1, the electronic device not only provides a fast audio stream to the user by displaying the audio stream 102 in the waveform pattern on the progress bar 101 but also facilitates easy identification of the audio file currently being reproduced. In the above example, by using the audio stream 102 displayed in the waveform pattern, the user can easily recognize that a part having a highest waveform peak is the highlight part. Therefore, the user can move the progress bar to the highlight part of the audio file without having to experience the several times of trial and error."
+   },
+   {
+    "n": 69,
+    "text": "FIGs. 2A and 2B illustrate extracting each piece of frame header information included in a specific audio file according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 70,
+    "text": "Referring to FIGs. 2A and 2B, the audio file includes a file header 201 and at least one frame 202. In addition, each frame includes a frame header 203 and data 204."
+   },
+   {
+    "n": 71,
+    "text": "FIG. 2A illustrates a configuration of the audio file according to an exemplary embodiment of the present invention. More specifically, the audio file has the file header 201 located in a front part of the audio file, and the file header 201 includes the number of frames included in the audio file, tagging information, and the like. For example, the file header 201 of the audio file includes information regarding the total number of frames currently included in the audio file and tagging information (e.g., an artist, a title, album information, or the like) of the audio file."
+   },
+   {
+    "n": 72,
+    "text": "FIG. 2B illustrates a configuration of any one of the respective frames included in the audio file according to an exemplary embodiment of the present invention. More specifically, the frame header 203 is located in a front part of the specific frame, and the frame header 203 includes a data size, decoding information, or the like, of the data 204 included in the frame. For example, the header 203 of the specific frame includes the data size, an encoding compression option, bit rate information, side information, and the like."
+   },
+   {
+    "n": 73,
+    "text": "Hereinafter, a process of extracting header information of each frame included in the specific audio file will be described. First, the electronic device receives a command for reproducing the specific audio file from the user. Thereafter, the electronic device extracts only information of the header 203 of each frame among at least one frame 202 included in the audio file for which the command for reproducing the audio file is received from the user. For example, the information of the frame header 203 included in each of the plurality of frames 202 included in the audio file to be reproduced by the electronic device is extracted. More specifically, side information is extracted from the information included in the frame header 203 and a global gain value, which is an average volume of respective frames, is extracted. After the electronic device extracts the global gain value which is the average volume of respective frames, the electronic device connects the extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values. The normalization and smoothing process will be described below with reference to FIGs. 3A and 3B and FIG. 4. Herein, the average volume of the frames indicates an average signal size of a plurality of pieces of data included in the frame. The pieces of data are audio signals. For example, the global gain value is a representative value for each frame which represents an average signal size of audio signals included in each frame. A volume (or level) of each frame can be adjusted while varying the global gain value."
+   },
+   {
+    "n": 74,
+    "text": "FIGs. 3A and 3B illustrate normalizing a global gain value according to an exemplary embodiment of the present invention. FIG. 3A illustrates a graph before normalization, and FIG. 3B illustrates a graph after normalization according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 75,
+    "text": "Referring to FIGs. 3A and 3B, first, as described above with reference to FIGs. 2A and 2B, the electronic device receives a command for reproducing a specific audio file from a user. Upon receiving the command for reproducing the specific audio file, the electronic device extracts only each piece of frame header information from at least one frame included in the audio file. Thereafter, the electronic device extracts side information from information included in each frame header, extracts a global gain value which is an average volume of respective frames, and connects the respective extracted global gain value. For example, f(x) of FIG. 3A illustrates a graph after connecting the respective extracted global gain values."
+   },
+   {
+    "n": 76,
+    "text": "More specifically, f'(x) of FIG. 3B illustrates a graph obtained by normalizing f(x) of FIG. 3A. Referring to FIG. 3B, comparing f'(x) and f(x), the two graphs have the same pattern. However, the y-axis is in the range of A to B before normalization, whereas the range of the y-axis is decreased to the range of A' to B' after normalization. Herein, the range of the y-axis refers to a dynamic range which represents a difference between a minimum peak value and a maximum peak value. For example, although the dynamic range may be from A to B before normalization, the dynamic range is decreased to the range from A' to B' after normalization. As described above, normalization is performed by decreasing the dynamic range because a great memory capacity is required for data processing in a case of data having a great dynamic range. For example, a normalization task is required to decrease the dynamic range of the graph f(x) before normalization. Herein, normalization of the global gain value can be determined by Equation (1) below. fʹx=x-B⁢Aʹ-BʹA-B+Bʹ"
+   },
+   {
+    "n": 77,
+    "text": "Herein, f'(x) denotes a normalized value after connecting the respective global gain values, A denotes a maximum peak value before normalization, B denotes a minimum peak value before normalization, A' denotes a maximum peak value after normalization, and B' denotes a minimum peak value after normalization."
+   },
+   {
+    "n": 78,
+    "text": "For example, an exemplary embodiment of the present invention performs normalization by connecting the respective extracted global gain values, because in doing so, a less memory capacity is required when the electronic device performs data processing by the use of normalization of the graph f'(x) according to Equation (1) above, if an audio file (i.e., raw data) before decoding has a great range from A to B."
+   },
+   {
+    "n": 79,
+    "text": "FIG. 4 illustrates smoothing of a normalized value according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 80,
+    "text": "Referring to FIG. 4, the normalized value is first smoothed so that data 401 with an angular pattern before smoothing is filtered by using a moving average method and thus, is displayed in a smoothed graph 402. As described with reference to FIGs. 3A and 3B, the process of smoothing the normalized value is included in the process of filtering each extracted global gain value. More specifically, the process of filtering each extracted global gain value includes a process of connecting the respective extracted global gain values, a process of normalizing the connected global gain values, and a process of smoothing the normalized values. For example, the process of smoothing the normalized value to be described with reference to FIG. 4 is included in the process of filtering the respective extracted global gain values. Hereinafter, the concept of a moving average for smoothing a normalized value will be described. The moving average is an average of a specific number of only recently measured values, and can be defined as an average of only recent values without considering previous data. More specifically, it is a method of obtaining an tangent line by connecting average values of a specific number of measured values prior or next to a certain measured value, with respect to each measured value of a time series. The aforementioned moving average method is advantageous in terms of easy understanding and easy calculation. For example, exemplary embodiments of the present invention can smooth the normalized values to the moving average."
+   },
+   {
+    "n": 81,
+    "text": "FIGs. 5A and 5B illustrate displaying of an audio stream in a waveform pattern according to an exemplary embodiment of the present invention. FIG. 5A illustrates confirming of a peak value of a filtered value and matching it to any one pre-set area according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 82,
+    "text": "Referring to FIG. 5A, an electronic device filters each extracted global gain value, confirms each peak value of the filtered value, and matches the confirmed peak value to any one of three pre-set areas. More specifically, the electronic device connects the respective extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values. The completion of the normalization and smoothing process implies the completion of filtering of the extracted global gain value. Thereafter, the electronic device confirms each filtered value and matches it to any one of pre-set areas. For example, when a 1st threshold and a 2nd threshold are determined by a user, the electronic device confirms each peak value of the filtered value. First, if a filtered peak value 501 is less than the 1st threshold, a corresponding part may be a verse part or a bridge part in the entire audio file. In addition, if a filtered peak value 502 is greater than or equal to the 1st threshold and is less than the 2nd threshold, the corresponding part may be an intro part in the entire audio file. In addition, if a filtered peak value 503 is greater than or equal to the 2nd threshold, the corresponding part may be a highlight (e.g., a chorus) part in the entire audio file. Each audio file may not be clearly divided into the verse, the intro, the bridge, and the highlight parts and a specific part of a certain audio file may be omitted. However, most audio files may be divided into four parts as described above. For example, the electronic device can confirm each peak value of the filtered value, and can divide the entire audio file into the verse, the intro, the bridge, and the highlight parts. Herein, the verse and bridge parts have the same peak value less than or equal to the 1st threshold. However, the electronic device classifies a first part, of which the peak value of the filtered value is confirmed to be less than or equal to the 1st threshold, as the verse part and classifies a next confirmed part as the bridge part. Therefore, as described above, a part of which the peak value 501 of the filtered value is less than or equal to the 1st threshold may be the verse or the bridge part."
+   },
+   {
+    "n": 83,
+    "text": "FIG. 5B illustrates displaying of an audio stream in a waveform pattern in a touch screen of an electronic device according to an exemplary embodiment of the present invention. As described above with reference to FIG. 5A, the electronic device confirms a peak value of a filtered value and thus, displays the entire audio file so that a user can easily identify a specific part among a verse, an intro, a bridge, and highlight parts."
+   },
+   {
+    "n": 84,
+    "text": "Referring to FIG. 5B, the electronic device can display the entire audio file in a waveform pattern. For example, the entire audio file can be displayed in a waveform pattern of an audio stream on a progress bar shown in FIG. 5B. More specifically, the user can know that a first start part of the audio file is a verse part 504, and can know that a part which comes after the verse part 504 and which shows a higher peak value than the verse part 504 is an intro part 505 which is a part including a first voice, and can confirm that a part which shows a highest peak value is a highlight part 506 of the audio file. In addition, the user can know that a part which comes after the highlight part 506 and of which a peak value is displayed to be low is a bridge part 507, and can confirm that a part which shows a higher peak value again is a highlight part 508. As described above, the electronic device can display an audio stream in a waveform pattern without a time latency by using only each piece of frame header information instead of decoding the entire data of a specific audio file instructed to be reproduced by the user, and also can allow the user to easily identify a section of the entire audio file by seeing the waveform of the audio stream."
+   },
+   {
+    "n": 85,
+    "text": "FIGs. 6A and 6B illustrate displaying of an audio stream by using a color gradation according to an exemplary embodiment of the present invention. FIG. 6A illustrates confirming of a peak value of a filtered value and matching it to any one pre-set color according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 86,
+    "text": "Referring to FIG. 6A, an electronic device filters each extracted global gain value, confirms each peak value of the filtered value, and matches the confirmed peak value to any one of three pre-set colors. More specifically, the electronic device connects the respective extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values. The completion of the normalization and smoothing process implies the completion of filtering of the extracted global gain value. Thereafter, the electronic device confirms each filtered value and matches it to any one of pre-set colors. For example, when a 1st threshold and a 2nd threshold are determined by a user, the electronic device confirms each peak value of the filtered value. First, if a filtered peak value 601 is less than the 1st threshold, a corresponding part may be a verse part or a bridge part in the entire audio file. In addition, if a filtered peak value 602 is greater than or equal to the 1st threshold and is less than the 2nd threshold, the corresponding part may be an intro part in the entire audio file. In addition, if a filtered peak value 603 is greater than or equal to the 2nd threshold, the corresponding part may be a highlight part in the entire audio file. Each audio file may not be clearly divided into the verse, the intro, the bridge, and the highlight parts and a specific part of a certain audio file may be omitted. However, most audio files may be divided into four parts as described above. For example, the electronic device can confirm each peak value of the filtered value, and can divide the entire audio file into the verse, the intro, the bridge, and the highlight parts. Herein, the verse and bridge parts have the same peak value less than or equal to the 1st threshold. However, the electronic device classifies a first part, of which the peak value of the filtered value is confirmed to be less than or equal to the 1st threshold, as the verse part and classifies a next confirmed part as the bridge part. Therefore, as described above, a part of which the peak value 601 of the filtered value is less than or equal to the 1st threshold may be the verse or the bridge part."
+   },
+   {
+    "n": 87,
+    "text": "FIG. 6B illustrates displaying of an audio stream in a touch screen of an electronic device by using a color gradation according to an exemplary embodiment of the present invention. As described above with reference to FIG. 6A, the electronic device confirms a peak value of a filtered value and thus, displays the entire audio file so that a user can easily identify a specific part among the verse, the intro, the bridge, and the highlight parts."
+   },
+   {
+    "n": 88,
+    "text": "Referring to FIG. 6B, the electronic device can display the entire audio file in a color gradation pattern. For example, the entire audio file can be displayed in a color gradation pattern of an audio stream on a progress bar shown in FIG. 6B. More specifically, the user can know that a first color 604 displayed on the progress bar is a verse part which is a first start part, can know that a part which comes after the first color 604 and which is displayed with a second color 605 is an intro part including a first voice, and can confirm that a part which comes after the second color 605 and which is displayed with a third color 606 is a first highlight part of the audio file. In addition, the user can know that a part which comes after the third color 606 and which is displayed again with a first color 607 is a bridge part, and can confirm that a part which is displayed again with a third color 608 is a second highlighted part. For example, since a section of one audio file can be divided into the verse, the intro, the bridge, and the highlight parts, the user can easily know that a part displayed with the first color 604 is a verse part, a part displayed with the second color 605 after the first color 604 is displayed is an intro part, a part displayed with the third color 606 after the second color 605 is displayed is a first highlight part, a part displayed with the first color 607 is a bridge part, and a part displayed with the third color 608 is a second highlight part. As described above, the electronic device can display an audio stream in a color gradation pattern without a time latency by using only each piece of frame header information instead of decoding the entire data of a specific audio file instructed to be reproduced by the user, and also can allow the user to easily identify a section of the entire audio file by seeing the color gradation of the audio stream."
+   },
+   {
+    "n": 89,
+    "text": "FIGs. 7A and 7B illustrate receiving of an input for reproducing only a specific area according to an exemplary embodiment of the present invention. FIG. 7A illustrates displaying of an audio stream in a waveform pattern according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 90,
+    "text": "Referring to FIG. 7A, the electronic device can display the audio stream in the waveform pattern. More specifically, upon receiving a command for reproducing a specific audio file from a user, the electronic device can display an audio stream rapidly by extracting only each piece of frame header information from at least one frame of the audio file. In the audio stream displayed in the waveform pattern in FIG. 7A according to the exemplary embodiment of the present invention, a section of the entire audio file is displayed in a waveform pattern on a progress bar included in a media player. As shown in FIG. 7A, the audio file starts from a verse part 701, followed by an intro part 702 including a voice. The intro part 702 is followed by a first highlight part 703. The first highlight part 703 is followed by a bridge part 704, followed by a second highlight part 705 and the end of the audio file. For example, the electronic device can display an audio stream in a waveform pattern rapidly without a time latency by using only each piece of frame header information instead of decoding the entire data of a specific audio file instructed to be reproduced by the user, and also can allow the user to easily identify a section of the entire audio file by seeing the waveform of the audio stream."
+   },
+   {
+    "n": 91,
+    "text": "FIG. 7B illustrates displaying of only a specific area by using a waveform pattern of a displayed audio stream according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 92,
+    "text": "Referring to FIG. 7B, a section of a specific audio file currently being reproduced is displayed in a waveform pattern on a progress bar of a media player. As described with reference to FIG. 7A, the electronic device displays a section of a specific audio file in a waveform pattern, and thus, there is an advantage in that the section of the audio file currently being displayed can be easily identified. Hereinafter, an example of displaying only a specific area by using a waveform pattern of a displayed audio stream will be described with reference to FIG. 7B. First, if the electronic device receives a command for reproducing a specific audio file, the electronic device can display a section of the audio file rapidly in a waveform pattern, without having to decode the entire audio file, by extracting only frame header information included in at least one frame of the audio file to be reproduced. For example, the user can easily identify the entire section of the audio file by seeing that the audio stream is displayed in a waveform pattern. Assume that the user desires to listen to only a specific part called a highlight part instead of listening to the audio file from the beginning. By seeing the audio stream displayed in the waveform pattern on the progress bar of the media player, the user can directly move the progress bar to a highlight part 705 of the audio file currently being reproduced. For example, as described above, since the electronic device displays the audio stream such that the entire section of the audio file can be confirmed at a glance, the user can move the progress bar to a desired part, i.e., the highlight part 705. In the related art, the audio stream is not provided so that the user can easily recognize the section of the audio file currently being displayed. Therefore, there is a problem in that the user inevitably experiences several times of trial and error to reproduce the audio file starting from a specific part as described in the above example. However, since the entire section of the audio file is displayed in the waveform pattern on the progress bar, there is an advantage in that the user can move the progress bar to a desired part without having to experience several times of trial and error."
+   },
+   {
+    "n": 93,
+    "text": "FIGs. 8A and 8B illustrate receiving of an input for reproducing only a specific area according to an exemplary embodiment of the present invention. FIG. 8A illustrates displaying of an audio stream in a color gradation according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 94,
+    "text": "Referring to FIG. 8A, the electronic device can display the audio stream in the color gradation. More specifically, upon receiving a command for reproducing a specific audio file from a user, the electronic device can display an audio stream rapidly by extracting only each piece of frame header information from at least one frame of the audio file. In the audio stream displayed in the color gradation in FIG. 8A according to the exemplary embodiment of the present invention, a section of the entire audio file is displayed in first to third colors on a progress bar included in a media player. As shown in FIG. 8A, the audio file starts from a verse part (first color) 801, followed by an intro part (second color) 802 including a voice. The intro part 802 is followed by a first highlight part (third color) 803. The first highlight part 803 is followed by a bridge part (first color) 804, followed by a second highlight part (third color) 805 and the end of the audio file. For example, the electronic device can display an audio stream in a color gradation rapidly without a time latency by using only each piece of frame header information instead of decoding the entire data of a specific audio file instructed to be reproduced by the user, and also can allow the user to easily identify a section of the entire audio file by seeing only the color of the audio stream."
+   },
+   {
+    "n": 95,
+    "text": "FIG. 8B illustrates displaying of only a specific area by using an audio stream displayed in a color gradation according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 96,
+    "text": "Referring to FIG. 8B, a section of a specific audio file currently being reproduced is displayed in first to third colors on a progress bar of a media player. As described with reference to FIG. 8A, the electronic device displays a section of a specific audio file in a color gradation, and thus, there is an advantage in that the section of the audio file currently being displayed can be easily identified. Hereinafter, an example of displaying only a specific area by using a color gradation of a displayed audio stream will be described with reference to FIG. 8B. First, if the electronic device receives a command for reproducing a specific audio file, the electronic device can display a section of the audio file rapidly in first to third colors, without having to decode the entire audio file, by extracting only frame header information included in at least one frame of the audio file to be reproduced. For example, the user can easily identify the entire section of the audio file by seeing only the color of the displayed audio stream. Assume that the user desires to listen to only a specific part called a highlight part instead of listening to the audio file from the beginning. By seeing an audio stream displayed in first to third colors on the progress bar of the media player, the user can directly move the progress bar to a second highlight part 805 of the audio file currently being reproduced. For example, as described above, since the electronic device displays the audio stream such that the entire section of the audio file can be confirmed at a glance, the user can move the progress bar to a desired part, i.e., the highlight part 805. In the related art, the audio stream is not provided so that the user can easily recognize the section of the audio file currently being displayed. Therefore, there is a problem in that the user inevitably experiences several times of trial and error to reproduce the audio file starting from a specific part as described in the above example. However, since it is displayed in a specific color on the progress bar, there is an advantage in that the user can move the progress bar to a desired part without having to experience several times of trial and error. For example, the entire audio file can be displayed in the color gradation of the audio stream on the progress bar shown in FIG. 8B. More specifically, the user can know that a first color 801 displayed on the progress bar is a verse part which is a first start part, can know that a part which comes after the first color 801 and which is displayed with a second color 802 is an intro part including a first voice, and can confirm that a part which comes after the second color 802 and which is displayed with a third color 803 is a first highlight part of the audio file. In addition, the user can know that a part which comes after the third color 803 and which is displayed again with a first color 804 is a bridge part, and can confirm that a part which is displayed with a third color 805 is a second highlighted part."
+   },
+   {
+    "n": 97,
+    "text": "FIGs. 9A through 9C illustrate reproducing of only a specific part of at least one file in an electronic device according to an exemplary embodiment of the present invention. FIG. 9A illustrates selecting of at least one file from audio files stored in the electronic device according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 98,
+    "text": "Referring to FIG. 9A, the electronic device can receive at least one file selected by a user from the audio files stored in the electronic device. For example, it is assumed that, when a plurality of audio files are stored in the electronic device, the user intends to reproduce a file by selecting at least one file from the plurality of audio files stored in the electronic device. First, when the electronic device receives a local part selected by the user, the electronic device displays all audio files currently stored therein. Thereafter, as shown in the example of FIG. 9A, songs A, B, and D can be selected by a user touch from the total audio files stored in the electronic device. For example, the user can select a specific song by a touch from all audio files stored locally in the electronic device. In the example of FIG. 9A according to the exemplary embodiment, the at least one audio file is selected by the user touch. Although at least one audio file is selected by the user touch in FIG. 9A, it is apparent that the at least one audio file can also be selected by receiving a specific command instead of the user touch."
+   },
+   {
+    "n": 99,
+    "text": "FIG. 9B illustrates selecting of a reproduction range of an audio file selected in an electronic device according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 100,
+    "text": "Referring to FIG. 9B, when at least one audio file is selected from audio files stored in the electronic device as described with reference to FIG. 9A, in order to select a reproduction range of at least one audio file selected by the user, the electronic device displays the reproduction range of the selected at least one audio file so that the reproduction range can be selected. For example, if the songs A, B, and D are selected by the user in the electronic device in the above example, the electronic device specifically displays reproduction ranges of the selected songs A, B, and C. As shown in FIG. 9B, a specific part (e.g., the entire part, only a verse part, only an intro part, only a bridge part, and only a highlight part) is displayed. For example, the user can select a desired part from the reproduction range of the selected songs displayed on the touch screen of the electronic device, so that only the desired part is reproduced. If the user desires to listen to only the highlight part, what the user has to do is to select only the \"highlight part\" from the specific parts displayed in the electronic device."
+   },
+   {
+    "n": 101,
+    "text": "Referring to FIG. 9C, it illustrates orderly reproducing of only at least one area selected by analyzing a waveform of an audio stream in an electronic device according to an exemplary embodiment of the present invention. More specifically, the electronic device receives a command for reproducing only at least one area among the at least one selected audio file area from the user, analyzes a waveform of an audio stream, and orderly reproduces only a corresponding part by automatically skipping to at least one input area. In the above example, if the electronic device receives an input for reproducing only a highlight part 901 of songs A, B, and D selected by the user, the electronic device automatically skips to the highlight part 901 of the songs A, B, and D and reproduces only the highlight part 901 of the songs A, B, and D. In the related art, there is no method capable of reproducing only a specific part of an audio file and exemplary embodiments of the present invention propose a method capable of reproducing only a specific part of at least one audio file as described above, and thus, advantageously satisfy various desires of the user. Although not shown in FIGs. 9A through 9C, for example, when the user intends to reproduce both of a verse part and a highlight part of the songs A, B, and D, if the user simultaneously selects the \"verse part\" and the \"highlight part\" in a specific reproduction range, the electronic device orderly reproduces only the \"verse part\" and the \"highlight part\" of the songs A, B, and D."
+   },
+   {
+    "n": 102,
+    "text": "FIGs. 10A through 10C illustrate reproducing of only a specific part of at least one file in an electronic device according to an exemplary embodiment of the present invention. FIG. 10A illustrates selecting of at least one file from audio files stored in the electronic device according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 103,
+    "text": "Referring to FIG. 10A, the electronic device can receive at least one file selected by a user from the audio files stored in the electronic device. For example, it is assumed that, when a plurality of audio files are stored in the electronic device, the user intends to reproduce a file by selecting at least one file from the plurality of audio files stored in the electronic device. First, when the electronic device receives a local part selected by the user, the electronic device displays all audio files currently stored therein. Thereafter, as shown in the example of FIG. 10A, songs A and C can be selected by a user touch from the total audio files stored in the electronic device. For example, the user can select a specific song by a touch from all audio files stored locally in the electronic device. In the example of FIG. 10A according to the exemplary embodiment of the present invention, the at least one audio file is selected by the user touch. Although at least one audio file is selected by the user touch in FIG. 10A, it is apparent that the at least one audio file can also be selected by receiving a specific command instead of the user touch."
+   },
+   {
+    "n": 104,
+    "text": "FIG. 10B illustrates selecting of a reproduction range of an audio file selected in an electronic device according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 105,
+    "text": "Referring to FIG. 10B, when at least one audio file is selected from audio files stored in the electronic device as described with reference to FIG. 10A, in order to select a reproduction range of at least one audio file selected by the user, the electronic device displays the reproduction range of the selected at least one audio file so that the reproduction range can be selected. For example, if the songs A and C are selected by the user in the electronic device in the above example, the electronic device specifically displays reproduction ranges of the selected songs A and C. As shown in FIG. 10B, a specific part (e.g., the entire part, only a verse part, only an intro an intro part, only a bridge part, and only a highlight part) is displayed. For example, the user can select a desired part from the reproduction range of the selected songs displayed on the touch screen of the electronic device, so that only the desired part is reproduced. If the user desires to listen to only the verse part, what the user has to do is to select only the \"verse part\" from the specific parts displayed in the electronic device."
+   },
+   {
+    "n": 106,
+    "text": "Referring to FIG. 10C, it illustrates orderly reproducing only at least one area selected by analyzing a gradation of an audio stream in an electronic device according to an exemplary embodiment of the present invention. More specifically, the electronic device receives from a user a command for reproducing only at least one area selected from the at least one audio file area, analyzes an audio stream displayed in a color gradation, and orderly reproduces only a corresponding part by automatically skipping to at least one input area. In the above example, if the electronic device receives an input for reproducing only a verse part 1001 of the songs A and C selected by the user, the electronic device automatically skips to the verse part 1001 of the songs A and C and reproduces only the verse part 1001 of the songs A and C. In the related art, there is no method capable of reproducing only a specific part of an audio file and exemplary embodiments of the present invention propose a method capable of reproducing only a specific part of at least one audio file as described above, and thus, advantageously satisfy various desires of the user. Although not shown in FIGs. 10A through 10C, for example, when the user intends to reproduce both of a verse part and a highlight part of the songs A and C, if the user simultaneously selects the \"verse part\" and the \"highlight part\" in a specific reproduction range, the electronic device orderly reproduces only the \"verse part\" and the \"highlight part\" of the songs A and C."
+   },
+   {
+    "n": 107,
+    "text": "FIG. 11 is a flowchart of displaying an audio stream in a waveform pattern according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 108,
+    "text": "Referring to FIG. 11, an electronic device receives a command for reproducing a specific audio file in step 1101. More specifically, the electronic device receives from a user a command for reproducing a specific file selected from at least one audio file stored locally. For example, it is assumed that, when a plurality of audio files are stored in the electronic device, the user intends to reproduce a file by selecting a specific audio file from the plurality of audio files stored in the electronic device. First, when the electronic device receives a local part selected by the user, the electronic device displays all audio files currently stored therein. Thereafter, any one audio file can be selected by a user touch from the total audio files in the electronic device. For example, the user can select a specific song by a touch from all audio files stored locally in the electronic device."
+   },
+   {
+    "n": 109,
+    "text": "Upon receiving a command for reproducing a specific audio file, the electronic device extracts only each piece of header information from at least one frame included in the specific audio file in step 1102. More specifically, the audio file may consist of a file header and at least one frame. In addition, each frame may consist of a frame header and data. For example, upon receiving a command for reproducing a specific audio file, the electronic device extracts only each piece of header information from at least one frame included in the audio file instead of decoding the entire data of the specific audio file."
+   },
+   {
+    "n": 110,
+    "text": "After extracting only each piece of header information from the at least one frame included in the specific audio file, the electronic device extracts side information from the extracted header information in step 1103. More specifically, a frame header is located in a front part of a specific frame, and the frame header includes a data size of data included in the frame, decoding information, and the like. For example, the header of the specific frame includes a data size of the frame, an encoding compression option, bit-rate information, side information, and the like. Herein, the electronic device extracts the side information included in the frame header."
+   },
+   {
+    "n": 111,
+    "text": "After extracting the side information from the extracted header information, the electronic device extracts a global gain value by using information included in the side information in step 1104. More specifically, a global gain value which is an average volume of the respective frames is extracted by extracting the side information from the information included in the frame header. Herein, the global gain value can be defined as the average volume of the respective frames of the side information extracted from the information included in the frame."
+   },
+   {
+    "n": 112,
+    "text": "Thereafter, the electronic device filters the extracted global gain value in step 1105. More specifically, if the global gain value which is the average volume of the respective frames is extracted in the electronic device, the electronic device connects the extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values. For example, a process of filtering the extracted global gain value may include a process of connecting the extracted global gain values, a process of normalizing the connected global gain values, and a process of smoothing the normalized values. Herein, the connected global gain values are normalized because a great memory capacity is required for data processing in a case of data having a great dynamic range. In addition, the normalized value is smoothed in order to display data in an angular pattern by filtering the value according to a moving average method."
+   },
+   {
+    "n": 113,
+    "text": "After filtering the extracted global value, the electronic device displays the filtered value in an audio stream waveform pattern in step 1106. More specifically, the electronic device confirms a peak value of the filtered value and displays the entire audio file so that the user can easily identify a specific part among the verse, the intro, the bridge, and the highlight parts. For example, the user can know that a first start part of the audio file is a verse part, and can know that a part which comes after the verse part and which shows a higher peak value than the verse part is an intro part, which is a part including a first voice, and can confirm that a part which shows a highest peak value is a highlight part of the audio file. In addition, the user can know that a part which comes after the highlight part and of which a peak value is displayed to be low is a bridge part, and can confirm that a part which shows a higher peak value again is a highlight part. As described above, the electronic device can display an audio stream in a waveform pattern without a time latency by using only each piece of frame header information instead of decoding the entire data of a specific audio file instructed to be reproduced by the user, and also can allow the user to easily identify a section of the entire audio file by seeing the waveform of the audio stream."
+   },
+   {
+    "n": 114,
+    "text": "FIG. 12 is a flowchart of displaying an audio stream in a color gradation according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 115,
+    "text": "Referring to FIG. 12, an electronic device receives a command for reproducing a specific audio file in step 1201. More specifically, the electronic device receives from a user a command for reproducing a specific file selected from at least one audio file stored locally. For example, it is assumed that, when a plurality of audio files are stored in the electronic device, the user intends to reproduce a file by selecting a specific audio file from the plurality of audio files stored in the electronic device. First, when the electronic device receives a local part selected by the user, the electronic device displays all audio files currently stored therein. Thereafter, any one audio file can be selected by a user touch from the total audio files in the electronic device. For example, the user can select a specific song by a touch from all audio files stored locally in the electronic device."
+   },
+   {
+    "n": 116,
+    "text": "Upon receiving the command for reproducing the specific audio file, the electronic device extracts only each piece of header information from at least one frame included in the specific audio file in step 1202. More specifically, the audio file may consist of a file header and at least one frame. In addition, each frame may consist of a frame header and data. For example, upon receiving the command for reproducing the specific audio file, the electronic device extracts only each piece of header information from at least one frame included in the audio file instead of decoding the entire data of the specific audio file."
+   },
+   {
+    "n": 117,
+    "text": "After extracting only each piece of header information from the at least one frame included in the specific audio file, the electronic device extracts side information from the extracted header information in step 1203. More specifically, a frame header is located in a front part of a specific frame, and the frame header includes a data size of data included in the frame, decoding information, and the like. For example, the header of the specific frame includes a data size of the frame, an encoding compression option, bit-rate information, side information, and the like. Herein, the electronic device extracts the side information included in the frame header."
+   },
+   {
+    "n": 118,
+    "text": "After extracting the side information from the extracted header information, the electronic device extracts a global gain value by using information included in the side information in step 1204. More specifically, a global gain value which is an average volume of the respective frames is extracted by extracting the side information from the information included in the frame header. Herein, the global gain value can be defined as the average volume of the respective frames of the side information extracted from the information included in the frame."
+   },
+   {
+    "n": 119,
+    "text": "Thereafter, the electronic device filters the extracted global gain value in step 1205. More specifically, if the global gain value which is the average volume of the respective frames is extracted in the electronic device, the electronic device connects the extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values. For example, a process of filtering the extracted global gain value may include a process of connecting the extracted global gain values, a process of normalizing the connected global gain values, and a process of smoothing the normalized values. Herein, the connected global gain values are normalized because a great memory capacity is required for data processing in a case of data having a great dynamic range. In addition, the normalized value is smoothed in order to display data in an angular pattern by filtering the value according to a moving average method."
+   },
+   {
+    "n": 120,
+    "text": "After filtering the extracted global value, the electronic device displays the filtered value in a color gradation in step 1206. More specifically, the electronic device confirms a peak value of the filtered value and displays the entire audio file in a color gradation so that the user can easily identify a specific part among the verse, the intro, the bridge, and the highlight parts. For example, the user can know that a first color displayed on a progress bar is a verse part which is a first start part, can know that a part which comes after the first color and which is displayed with a second color is an intro part including a first voice, and can confirm that a part which comes after the second color and which is displayed with a third color is a first highlight part of the audio file. In addition, the user can know that a part which comes after the third color and which is displayed again with a first color is a bridge part, and can confirm that a part which is displayed with a third color is a second highlighted part. For example, since a section of one audio file can be divided into the verse, the intro, the bridge, and the highlight parts, the user can easily know that a part displayed with the first color is a verse part, a part displayed with the second color after the first color is displayed is an intro part, a part displayed with the third color after the second color is displayed is a first highlight part, a part displayed with the first color is a bridge part, and a part displayed with the third color is a second highlight part. According to an exemplary embodiment of the present invention, the electronic device can display an audio stream in a color gradation pattern without a time latency by using only each piece of frame header information instead of decoding the entire data of a specific audio file instructed to be reproduced by the user, and also can allow the user to easily identify a section of the entire audio file by seeing the color gradation of the audio stream."
+   },
+   {
+    "n": 121,
+    "text": "FIG. 13 is a flowchart of orderly reproducing only at least any one area by analyzing a waveform of an audio stream in an electronic device according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 122,
+    "text": "Referring to FIG. 13, the electronic device receives a command for reproducing at least one audio file in step 1301. More specifically, the electronic device receives from a user a command for reproducing at least one audio file selected from at least one audio file stored locally. For example, it is assumed that, when a plurality of audio files are stored in the electronic device, the user intends to reproduce a file by selecting at least one file from the plurality of audio files stored in the electronic device. First, when the electronic device receives a local part selected by the user, the electronic device displays all audio files currently stored therein. Thereafter, at least one audio file can be selected by a user touch from all audio files stored in the electronic device. For example, the user can select at least one song from all audio files stored locally in the electronic device."
+   },
+   {
+    "n": 123,
+    "text": "Upon receiving a command for reproducing at least one audio file, the electronic device receives a reproduction range of at least one audio file which is input to be reproduced in step 1302. More specifically, in order to select a reproduction range of at least one audio file selected by the user, the electronic device displays the reproduction range of the selected at least one audio file so that the reproduction range can be selected. For example, if songs A and B are selected by the user in the electronic device, the electronic device specifically displays reproduction ranges of the selected songs A and B. Thereafter, a specific part (e.g., the entire part, only a verse part, only an intro part, only a bridge part, and only a highlight part) is displayed. For example, the user can select a desired part from the reproduction range of the selected songs displayed on the touch screen of the electronic device, so that only the desired part is reproduced. If the user desires to listen to only the verse part, what the user has to do is to select only the \"verse part\" from the specific parts displayed in the electronic device."
+   },
+   {
+    "n": 124,
+    "text": "Thereafter, upon receiving a command for reproducing a specific audio file, the electronic device extracts only each piece of header information from at least one frame included in the specific audio file in step 1303. More specifically, the audio file may consist of a file header and at least one frame. In addition, each frame may consist of a frame header and data. For example, upon receiving a command for reproducing at least one audio file, the electronic device extracts only each piece of header information from at least one frame included in an input audio file without decoding the entire data of at least one input audio file."
+   },
+   {
+    "n": 125,
+    "text": "Upon extracting only each piece of header information from at least one frame included in at least one audio file, the electronic device extracts side information from the extracted header information in step 1304. More specifically, the frame header is located in a front part of the specific frame, and the frame header includes a data size, decoding information, or the like of the data included in the frame. For example, the header of the specific frame includes the data size, an encoding compression option, bit rate information, side information, and the like. Herein, the electronic device extracts the side information included in the frame header."
+   },
+   {
+    "n": 126,
+    "text": "After extracting the side information from the extracted header information, the electronic device extracts a global gain value by using information included in the side information in step 1305. More specifically, a global gain value which is an average volume of the respective frames is extracted by extracting the side information from the information included in the frame header. Herein, the global gain value can be defined as the average volume of the respective frames of the side information extracted from the information included in the frame."
+   },
+   {
+    "n": 127,
+    "text": "Thereafter, the electronic device filters the extracted global gain value in step 1306. More specifically, if the global gain value which is the average volume of the respective frames is extracted in the electronic device, the electronic device connects the extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values. For example, a process of filtering the extracted global gain value may include a process of connecting the extracted global gain values, a process of normalizing the connected global gain values, and a process of smoothing the normalized values. Herein, the connected global gain values are normalized because a great memory capacity is required for data processing in a case of data having a great dynamic range. In addition, the normalized value is smoothed in order to display data in an angular pattern by filtering the value according to a moving average method."
+   },
+   {
+    "n": 128,
+    "text": "After filtering the extracted global value, the electronic device displays the filtered value in an audio stream waveform pattern in step 1307. More specifically, the electronic device confirms a peak value of the filtered value and displays the entire audio file so that the user can easily identify a specific part among the verse, the intro, the bridge, and the highlight parts. For example, the user can know that a first start part of the audio file is a verse part, and can know that a part which comes after the verse part and which shows a higher peak value than the verse part is an intro part which is a part including a first voice, and can confirm that a part which shows a highest peak value is a highlight part of the audio file. In addition, the user can know that a part which comes after the highlight part and of which a peak value is displayed to be low is a bridge part, and can confirm that a part which shows a higher peak value again is a highlight part."
+   },
+   {
+    "n": 129,
+    "text": "Thereafter, the electronic device analyzes a waveform of an audio stream, and orderly reproduces only at least one input area in step 1308. More specifically, the electronic device analyzes the waveform of the audio stream, automatically skips to only at least one input area, and orderly reproduces only a corresponding part. For example, if the electronic device receives an input for reproducing only a highlight part of songs A and D selected by the user, the electronic device automatically skips to the highlight part of the songs A and D, and orderly reproduces only a highlight part of the songs A and D. In the related art, there is no method capable of reproducing only a specific part of an audio file and exemplary embodiments of the present invention propose a method capable of reproducing only a specific part of at least one audio file as described above, and thus, advantageously satisfy various desires of the user. Although not shown in FIG. 13, for example, when the user intends to reproduce both of a verse part and a highlight part of the songs A and D, if the user simultaneously selects the \"verse part\" and the \"highlight part\" in a specific reproduction range, the electronic device orderly reproduces only the \"verse part\" and the \"highlight part\" of the songs A and D."
+   },
+   {
+    "n": 130,
+    "text": "FIG. 14 is a flowchart of orderly reproducing only at least one area by analyzing a color gradation according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 131,
+    "text": "Referring to FIG. 14, the electronic device receives a command for reproducing at least one audio file in step 1401. More specifically, the electronic device receives from a user a command for reproducing at least one audio file selected from at least one audio file stored locally. For example, it is assumed that, when a plurality of audio files are stored in the electronic device, the user intends to reproduce a file by selecting at least one file from the plurality of audio files stored in the electronic device. First, when the electronic device receives a local part selected by the user, the electronic device displays all audio files currently stored therein. Thereafter, at least one audio file can be selected by a user touch from all audio files stored in the electronic device. For example, the user can select at least one song from all audio files stored locally in the electronic device."
+   },
+   {
+    "n": 132,
+    "text": "Upon receiving a command for reproducing at least one audio file, the electronic device receives a reproduction range of at least one audio file which is input to be reproduced in step 1402. More specifically, in order to select a reproduction range of at least one audio file selected by the user, the electronic device displays the reproduction range of the selected at least one audio file so that the reproduction range can be selected. For example, if songs A and B are selected by the user in the electronic device, the electronic device specifically displays reproduction ranges of the selected songs A and B. Thereafter, a specific part (e.g., the entire part, only a verse part, only an intro part, only a bridge part, and only a highlight part) is displayed. For example, the user can select a desired part from the reproduction range of the selected songs displayed on the touch screen of the electronic device, so that only the desired part is reproduced. If the user desires to listen to only the verse part, what the user has to do is to select only the \"verse part\" from the specific parts displayed in the electronic device."
+   },
+   {
+    "n": 133,
+    "text": "Thereafter, upon receiving a command for reproducing a specific audio file, the electronic device extracts only each piece of header information from at least one frame included in the specific audio file in step 1403. More specifically, the audio file may consist of a file header and at least one frame. In addition, each frame may consist of a frame header and data. For example, upon receiving a command for reproducing at least one audio file, the electronic device extracts only each piece of header information from at least one frame included in an input audio file without decoding the entire data of at least one input audio file."
+   },
+   {
+    "n": 134,
+    "text": "Upon extracting only each piece of header information from at least one frame included in at least one audio file, the electronic device extracts side information from the extracted header information in step 1404. More specifically, the frame header is located in a front part of the specific frame, and the frame header includes a data size, decoding information, or the like of the data included in the frame. For example, the header of the specific frame includes the data size, an encoding compression option, bit rate information, side information, and the like. Herein, the electronic device extracts the side information included in the frame header."
+   },
+   {
+    "n": 135,
+    "text": "After extracting the side information from the extracted header information, the electronic device extracts a global gain value by using information included in the side information in step 1405. More specifically, a global gain value which is an average volume of the respective frames is extracted by extracting the side information from the information included in the frame header. Herein, the global gain value can be defined as the average volume of the respective frames of the side information extracted from the information included in the frame."
+   },
+   {
+    "n": 136,
+    "text": "Thereafter, the electronic device filters the extracted global gain value in step 1406. More specifically, if the global gain value which is the average volume of the respective frames is extracted in the electronic device, the electronic device connects the extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values. For example, a process of filtering the extracted global gain value may include a process of connecting the extracted global gain values, a process of normalizing the connected global gain values, and a process of smoothing the normalized values. Herein, the connected global gain values are normalized because a great memory capacity is required for data processing in a case of data having a great dynamic range. In addition, the normalized value is smoothed in order to display data in an angular pattern by filtering the value according to a moving average method."
+   },
+   {
+    "n": 137,
+    "text": "After filtering the extracted global value, the electronic device displays the filtered value in a color gradation in step 1407. More specifically, the electronic device confirms a peak value of the filtered value and displays the entire audio file in a color gradation so that the user can easily identify a specific part among the verse, the intro, the bridge, and the highlight parts. For example, the user can know that a first color displayed on a progress bar is a verse part which is a first start part, can know that a part which comes after the first color and which is displayed with a second color is an intro part including a first voice, and can confirm that a part which comes after the second color and which is displayed with a third color is a first highlight part of the audio file. In addition, the user can know that a part which comes after the third color and which is displayed again with a first color is a bridge part, and can confirm that a part which is displayed with a third color is a second highlighted part. For example, since a section of one audio file can be divided into the verse, the intro, the bridge, and the highlight parts, the user can easily know that a part displayed with the first color is a verse part, a part displayed with the second color after the first color is displayed is an intro part, a part displayed with the third color after the second color is displayed is a first highlight part, a part displayed with the first color is a bridge part, and a part displayed with the third color is a second highlight part."
+   },
+   {
+    "n": 138,
+    "text": "Thereafter, the electronic device analyzes a color gradation, and orderly reproduces only at least one input area in step 1408. More specifically, the electronic device analyzes an audio stream displayed in a color gradation, automatically skips to at least only one input area, and orderly reproduces only a corresponding part. For example, if the electronic device receives an input for reproducing only a verse part of songs A and C selected by the user, the electronic device automatically skips to the verse part of the songs A and C, and orderly reproduces the verse part of the songs A and C. In the related art, there is no method capable of reproducing only a specific part of an audio file and exemplary embodiments of the present invention propose a method capable of reproducing only a specific part of at least one audio file as described above, and thus, advantageously satisfy various desires of the user. Although not shown in FIG. 14, for example, when the user intends to reproduce both of a verse part and a highlight part of the songs A and C, if the user simultaneously selects the \"verse part\" and the \"highlight part\" in a specific reproduction range, the electronic device orderly reproduces only the \"verse part\" and the \"highlight part\" of the songs A and C."
+   },
+   {
+    "n": 139,
+    "text": "FIG. 15 is a block diagram illustrating a structure of an electronic device according to an exemplary embodiment of the present invention."
+   },
+   {
+    "n": 140,
+    "text": "Referring to FIG. 15, an electronic device 1500 may be a portable electronic device. Furthermore, the electronic device may be a portable terminal, a mobile phone, a mobile pad, a media player, a tablet computer, a handheld computer, a Personal Digital Assistant (PDA), and the like. In addition, the electronic device may be any portable electronic device including a device which combines two or more functions among these devices."
+   },
+   {
+    "n": 141,
+    "text": "The electronic device 1500 includes a memory 1510, a processor unit 1520, an Input Output (IO) system 1530, a touch screen 1540, an extra input or control device 1550, an audio sub-system 1560, and an external port 1570."
+   },
+   {
+    "n": 142,
+    "text": "The memory 1510 stores a software component. The software component includes an audio contents reproducing module 1511, a frame header reading module 1512, a side information extracting module 1513, and a filtering module 1514. In an exemplary embodiment of the present invention, the audio contents reproducing module 1511 reproduces at least one audio file received from a user. The frame header reading module 1512 extracts only each piece of header information from at least one frame included in a specific audio file. The side information extracting module 1513 extracts side information from the extracted frame header information. The filtering module 1514 extracts a global gain value by using information included in the extracted side information."
+   },
+   {
+    "n": 143,
+    "text": "The processor unit 1520 includes a memory interface 1521, one or more processors 1522, and a peripheral interface 1523. Occasionally, the entire processor unit 1520 may be referred to as a processor. The processor 1522 performs various functions for the electronic device 1500 by executing a variety of software programs, and processes and controls voice communication and data communication. In addition to such a typical function, the processor 1522 also takes a role of executing a specific software module (i.e., an instruction set) stored in the memory 1510 and thus, performing various specific functions corresponding to the module. For example, the processor 1522 performs the method of the exemplary embodiment of the present invention by interworking with software modules stored in the memory 1510. In addition, the processor 1522 may include one or more data processors, an image processor, or a codec. The data processor, the image processor, or the codec can be configured separately. In addition, these elements can be configured as several processors each of which performs a different function. The peripheral interface 1523 connects various peripheral devices of the electronic device 1500 to the processor 1522 and the memory 1510 (via the memory interface)."
+   },
+   {
+    "n": 144,
+    "text": "In an exemplary embodiment of the present invention, the processor unit 1520 filters extracted respective global gain values, connects the extracted respective global gain values, normalizes the connected global gain values, and smoothes the normalized values. In addition, smoothing is performed by using a moving average method, each peak value of the filtered value is confirmed, and the confirmed peak value is matched to any one of pre-set three areas. In addition, only an area of an input part is reproduced, a waveform of an audio stream is analyzed to automatically skip to only the at least one input area, and only the automatically skipped parts are orderly reproduced. In addition, each peak value of the filtered value is confirmed, the confirmed peak value is matched to any one of pre-set three colors, and only an area of the input part is reproduced. In addition, a color gradation is analyzed to automatically skip to only the at least one input area, and only the automatically skipped parts are orderly reproduced."
+   },
+   {
+    "n": 145,
+    "text": "The I/O system 1530 includes a touch screen controller 1531 and/or an extra input controller 1532. The touch screen controller 1531 can be coupled to the touch screen 1540. Although not limited thereto, the touch screen 1540 and the touch screen controller 1531 can use not only capacitance, resistance, infrared, and surface sound wave techniques for determining one or more contact points but also any multitouch detection technique including other proximity sensor arrays or other elements to detect a contact, a movement, or stopping thereof. The extra input controller 1532 may be coupled to extra input/control devices 1550. The extra input/control devices 1550 may be one or more buttons, a rocker, a switch, a thumb-wheel, a dial, a stick, and/or a pointer device, such as a stylus."
+   },
+   {
+    "n": 146,
+    "text": "The touch screen 1540 provides an input/output interface between the electronic device 1500 and the user. For example, the touch screen 1540 delivers a touch input of the user to the electronic device 1500. In addition, the touch screen 1540 is a medium which shows to the user an output from the electronic device 1500. For example, the touch screen 1540 shows a visual output to the user. Such a visual output is represented in the form of a text, a graphic, a video, and a combination thereof."
+   },
+   {
+    "n": 147,
+    "text": "Another embodiment of present disclosure may be a method of operating an electronic device. The method comprises selecting at least two audio files and reproducing each one of a verse, an intro, a bridge, and highlight parts of the at least two files successively. Here, displaying extracted global gain values for reproduced frames of the at least two audio files in an audio stream waveform pattern may be further performed. Methods for described before in the specification for extracting a global gain value of frames, filtering the extracted global gain value and displaying the filtered value may be used in this another embodiment."
+   },
+   {
+    "n": 148,
+    "text": "A variety of displays can be used as the touch screen 1540. For example, although not limited thereto, the touch screen 1540 may include a Liquid Crystal Display (LCD), a Light Emitting Diode (LED), a Light Emitting Polymer Display (LEPD), an Organic Light Emitting Diode (OLED), an Active Matrix Organic Light Emitting Diode (AMOLED), or a Flexible LED (FLED). In an exemplary embodiment of the present invention, the touch screen 1540 displays a filtered value, receives a command for reproducing a specific audio file, and displays the entire area of the audio file in an audio stream waveform pattern. In addition, the entire area of the audio file is displayed such that it can be divided into a verse, an intro, a bridge, and highlight (i.e., chorus) parts, an input is received for reproducing only any one of the four parts of the area is input, at least one of a plurality of stored audio files is selected, and an input is received for reproducing only at least one of the selected at least one audio file. In addition, the entire area of the audio file is displayed in a color gradation, and the entire area of the audio file is displayed in first to third colors so that it can be divided into the verse, the intro, the bridge, and the highlight parts. In addition, an input is received for reproducing only any one of the four divided parts of the area, at least one of the stored plurality of audio files is selected, and an input is received for reproducing only at least one of the selected one audio file areas."
+   },
+   {
+    "n": 149,
+    "text": "The audio sub-system 1560 communicates with the user via a speaker 1561 and a microphone (not shown). The audio sub-system 1560 receives a data stream via the peripheral interface 1523 of the processor unit 1520, and converts the received data stream into an electric stream. A converted electric signal is delivered to the speaker 1561. The speaker 1561 converts the electric stream into a sound wave that can be heard by the human user, and outputs the electric stream. The audio sub-system 1560 converts the received electric stream into an audio data stream, and transmits the converted audio data stream to the peripheral interface 1523. The audio sub-system 1560 may include an attachable and detachable ear phone, a headphone, a headset, or the like."
+   },
+   {
+    "n": 150,
+    "text": "According to an electronic device and a method for high speed visualization of an audio stream, an apparatus and a method capable of high speed visualization of an audio stream without a time latent by analyzing only a frame header can be provided instead of fully decoding the entire data of an audio file to be reproduced."
+   },
+   {
+    "n": 151,
+    "text": "While the invention has been shown and described with reference to certain exemplary embodiments thereof, it will be understood by those skilled in the art that various changes in form and details may be made therein without departing from the scope of the present invention as defined by the appended claims and their equivalents."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A method of processing multimedia data, the method comprising:\nparsing the multimedia data into at least one frame;\npartially decompressing the at least one frame;\nextracting at least one metadata parameter from the at least one partially decompressed frame; and\nobtaining feature information related to the multimedia data by using the at least one metadata parameter.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method of processing multimedia data, the method comprising",
+     "start": 3,
+     "end": 64,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "parsing the multimedia data into at least one frame",
+     "start": 66,
+     "end": 117,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "partially decompressing the at least one frame",
+     "start": 119,
+     "end": 165,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "extracting at least one metadata parameter from the at least one partially decompressed frame",
+     "start": 167,
+     "end": 260,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "obtaining feature information related to the multimedia data by using the at least one metadata parameter",
+     "start": 266,
+     "end": 371,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       72,
+       73
+      ],
+      "quotes": [
+       "compression options"
+      ],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [
+       "global gain values"
+      ],
+      "figures": []
+     },
+     "1[d]": {
+      "paragraphs": [
+       82,
+       83,
+       84
+      ],
+      "quotes": [
+       "highlights parts"
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A method of processing multimedia data comprising compressed audio data, the method comprising:\nparsing the compressed audio data of the multimedia data into compressed audio frames;\nextracting at least two metadata parameters from each of the compressed audio frames, the at least two metadata parameters including side information and scale factors;\nidentifying a root mean square, RMS, value for each of the compressed audio frames based on the extracted at least two metadata parameters;\ndetermining a sum of at least one RMS value for at least one frame included in each window of a sliding window having a predetermined time interval, over the determined RMS values arranged in a time series; and\ndetermining, as a highlighted part, at least one frame corresponding to a sliding window having the maximum sum among the sum for the each sliding window.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method of processing multimedia data comprising compressed audio data, the method comprising",
+     "start": 3,
+     "end": 97,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "parsing the compressed audio data of the multimedia data into compressed audio frames",
+     "start": 99,
+     "end": 184,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "extracting at least two metadata parameters from each of the compressed audio frames, the at least two metadata parameters including side information and scale factors",
+     "start": 186,
+     "end": 353,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "identifying a root mean square, RMS, value for each of the compressed audio frames based on the extracted at least two metadata parameters",
+     "start": 355,
+     "end": 493,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "determining a sum of at least one RMS value for at least one frame included in each window of a sliding window having a predetermined time interval, over the determined RMS values arranged in a time series",
+     "start": 495,
+     "end": 700,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "determining, as a highlighted part, at least one frame corresponding to a sliding window having the maximum sum among the sum for the each sliding window",
+     "start": 706,
+     "end": 859,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "changed",
+     "added_words": [
+      "audio",
+      "compress",
+      "fram"
+     ]
+    },
+    "1[b]": {
+     "status": "new",
+     "added_words": [
+      "audio",
+      "compress",
+      "extract",
+      "factor",
+      "fram",
+      "includ",
+      "informat",
+      "metadata",
+      "parameter",
+      "scale",
+      "side",
+      "two"
+     ]
+    },
+    "1[c]": {
+     "status": "new",
+     "added_words": [
+      "audio",
+      "based",
+      "compress",
+      "extract",
+      "fram",
+      "identify",
+      "mean",
+      "metadata",
+      "parameter",
+      "rms",
+      "root",
+      "square",
+      "two",
+      "value"
+     ]
+    },
+    "1[d]": {
+     "status": "new",
+     "added_words": [
+      "arrang",
+      "determin",
+      "frame",
+      "includ",
+      "interval",
+      "over",
+      "predetermin",
+      "rms",
+      "seri",
+      "slid",
+      "sum",
+      "time",
+      "valu",
+      "value",
+      "window"
+     ]
+    },
+    "1[e]": {
+     "status": "new",
+     "added_words": [
+      "among",
+      "correspond",
+      "determin",
+      "frame",
+      "highlight",
+      "maximum",
+      "part",
+      "slid",
+      "sum",
+      "window"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]",
+     "1[b]",
+     "1[c]",
+     "1[d]",
+     "1[e]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       73
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[pre]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP18760912",
+   "claim": "rejected",
+   "reference": "EP2669893A2",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1352892,
+    "latency_ms": 20238,
+    "input_tokens": 28127,
+    "output_tokens": 2402,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[b] (partially decompressing the frame) is only suggested, and 1[c], which depends on it, is suggested too; D1 reads frame headers and side information while expressly avoiding decoding.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 1,
+       "quote": "The present invention relates to a method of processing an audio stream and an electronic device thereof.",
+       "start": 0,
+       "end": 105
+      }
+     ],
+     "analysis": "D1 describes a method of processing an audio stream (audio file data), which is multimedia data.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 109,
+       "quote": "More specifically, the audio file may consist of a file header and at least one frame.",
+       "start": 207,
+       "end": 293
+      },
+      {
+       "paragraph": 109,
+       "quote": "the electronic device extracts only each piece of header information from at least one frame included in the specific audio file in step 1102.",
+       "start": 64,
+       "end": 206
+      }
+     ],
+     "analysis": "The audio file is divided into at least one frame, each with its own frame header and data. Extracting header information from each frame requires parsing the file into frames.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 109,
+       "quote": "the electronic device extracts only each piece of header information from at least one frame included in the audio file instead of decoding the entire data of the specific audio file.",
+       "start": 435,
+       "end": 618
+      },
+      {
+       "paragraph": 110,
+       "quote": "the electronic device extracts side information from the extracted header information in step 1103.",
+       "start": 120,
+       "end": 219
+      }
+     ],
+     "analysis": "D1 processes only the frame header and side information and expressly avoids decoding the frame data. Reading that header and side-information processing as partial decompression requires assuming a decoding step that D1 does not describe.",
+     "missing": "Any decompression or decoding of the frame, even partial; D1 only reads header and side information"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 111,
+       "quote": "After extracting the side information from the extracted header information, the electronic device extracts a global gain value by using information included in the side information in step 1104.",
+       "start": 0,
+       "end": 195
+      },
+      {
+       "paragraph": 142,
+       "quote": "The side information extracting module 1513 extracts side information from the extracted frame header information.",
+       "start": 524,
+       "end": 638
+      }
+     ],
+     "analysis": "The global gain value is a metadata parameter extracted from the frame's header and side information. D1 does not say this frame has been partially decompressed, so the claimed source of the parameter is not disclosed.",
+     "missing": "The frame from which the parameter is extracted being a partially decompressed frame"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 111,
+       "quote": "a global gain value which is an average volume of the respective frames is extracted by extracting the side information from the information included in the frame header.",
+       "start": 215,
+       "end": 385
+      },
+      {
+       "paragraph": 113,
+       "quote": "the electronic device confirms a peak value of the filtered value and displays the entire audio file so that the user can easily identify a specific part among the verse, the intro, the bridge, and the highlight parts.",
+       "start": 163,
+       "end": 381
+      }
+     ],
+     "analysis": "The filtered global gain values (average volume per frame) yield peak values that identify the verse, intro, bridge and highlight sections. These sections are feature information about the audio file obtained using the extracted parameter.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP18760912",
+   "claim": "granted",
+   "reference": "EP2669893A2",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1460758,
+    "latency_ms": 25254,
+    "input_tokens": 28444,
+    "output_tokens": 3351,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because elements 1[b] to 1[e] are only suggested: D1 has no scale factors, no RMS value, no per-window sum and no maximum-sum sliding window.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 10,
+       "quote": "a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file",
+       "start": 99,
+       "end": 241
+      },
+      {
+       "paragraph": 72,
+       "quote": "For example, the header 203 of the specific frame includes the data size, an encoding compression option, bit rate information, side information, and the like.",
+       "start": 373,
+       "end": 532
+      }
+     ],
+     "analysis": "D1 describes a method of processing an audio file made of frames with an encoding compression option, which is a method of processing multimedia data comprising compressed audio data.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 70,
+       "quote": "Referring to FIGs. 2A and 2B, the audio file includes a file header 201 and at least one frame 202.",
+       "start": 0,
+       "end": 99
+      },
+      {
+       "paragraph": 73,
+       "quote": "the electronic device extracts only information of the header 203 of each frame among at least one frame 202 included in the audio file",
+       "start": 240,
+       "end": 375
+      }
+     ],
+     "analysis": "D1 divides the audio file into frames and reads each frame's header, which is parsing the compressed audio data into compressed audio frames.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 110,
+       "quote": "Herein, the electronic device extracts the side information included in the frame header.",
+       "start": 578,
+       "end": 667
+      },
+      {
+       "paragraph": 111,
+       "quote": "the electronic device extracts a global gain value by using information included in the side information in step 1104",
+       "start": 77,
+       "end": 194
+      }
+     ],
+     "analysis": "D1 extracts side information and a global gain value from each frame header, which gives two metadata parameters including side information. D1 never mentions scale factors, and reading the global gain as a scale factor would need an assumption D1 does not support.",
+     "missing": "scale factors as a second extracted metadata parameter"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 73,
+       "quote": "Herein, the average volume of the frames indicates an average signal size of a plurality of pieces of data included in the frame.",
+       "start": 1196,
+       "end": 1325
+      },
+      {
+       "paragraph": 111,
+       "quote": "a global gain value which is an average volume of the respective frames is extracted by extracting the side information from the information included in the frame header.",
+       "start": 215,
+       "end": 385
+      }
+     ],
+     "analysis": "D1 derives a per-frame average volume (average signal size) from the extracted side information, which is a per-frame level value. D1 does not say this value is an RMS value, and it is not based on side information plus scale factors.",
+     "missing": "RMS value specifically, and derivation from both side information and scale factors"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 80,
+       "quote": "The moving average is an average of a specific number of only recently measured values, and can be defined as an average of only recent values without considering previous data.",
+       "start": 925,
+       "end": 1102
+      },
+      {
+       "paragraph": 112,
+       "quote": "the electronic device connects the extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values.",
+       "start": 224,
+       "end": 369
+      }
+     ],
+     "analysis": "D1 smooths the time series of per-frame gain values with a moving average over a specific number of recent values, which is a sliding window. It does not describe a sum of RMS values per window or a predetermined time interval.",
+     "missing": "sum of RMS values for each sliding window of a predetermined time interval"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 82,
+       "quote": "if a filtered peak value 503 is greater than or equal to the 2nd threshold, the corresponding part may be a highlight (e.g., a chorus) part in the entire audio file.",
+       "start": 1127,
+       "end": 1292
+      },
+      {
+       "paragraph": 113,
+       "quote": "can confirm that a part which shows a highest peak value is a highlight part of the audio file.",
+       "start": 649,
+       "end": 744
+      }
+     ],
+     "analysis": "D1 identifies a highlight part from the filtered frame values, using a threshold on peak values and the part with the highest peak. It does not select the frames of the sliding window with the maximum sum.",
+     "missing": "highlight chosen as the frames of the sliding window having the maximum sum"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP18760912",
+   "claim": "granted",
+   "reference": "EP2669893A2",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1460758,
+    "latency_ms": 25254,
+    "input_tokens": 28444,
+    "output_tokens": 3351,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]",
+     "1[b]",
+     "1[c]",
+     "1[d]",
+     "1[e]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 10,
+       "quote": "a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file",
+       "start": 99,
+       "end": 241
+      },
+      {
+       "paragraph": 72,
+       "quote": "For example, the header 203 of the specific frame includes the data size, an encoding compression option, bit rate information, side information, and the like.",
+       "start": 373,
+       "end": 532
+      }
+     ],
+     "analysis": "D1 describes a method of processing an audio file made of frames with an encoding compression option, which is a method of processing multimedia data comprising compressed audio data.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 73,
+       "quote": "For example, the information of the frame header 203 included in each of the plurality of frames 202 included in the audio file to be reproduced by the electronic device is extracted.",
+       "start": 456,
+       "end": 639
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 10,
+       "quote": "In accordance with the present invention at least one of the above mentioned object is achieved by a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file, extracting a global gain value, which is an average volume of the at least",
+       "start": 0,
+       "end": 317
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 10,
+       "quote": "In accordance with the present invention at least one of the above mentioned object is achieved by a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file, extracting a global gain value, which is an average volume of the at least",
+       "start": 0,
+       "end": 317
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 80,
+       "quote": "More specifically, it is a method of obtaining an tangent line by connecting average values of a specific number of measured values prior or next to a certain measured value, with respect to each measured value of a time series.",
+       "start": 1103,
+       "end": 1331
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 86,
+       "quote": "In addition, if a filtered peak value 603 is greater than or equal to the 2nd threshold, the corresponding part may be a highlight part in the entire audio file.",
+       "start": 1116,
+       "end": 1277
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates to a method of processing an audio stream...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      105
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the audio file may consist of a file header and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      207,
+      293
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only each piece of header information from at...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      64,
+      206
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only each piece of header information from at...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      435,
+      618
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts side information from the extracted header information in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      120,
+      219
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "After extracting the side information from the extracted header information, the electronic...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      195
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The side information extracting module 1513 extracts side information from the extracted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      524,
+      638
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a global gain value which is an average volume of the respective...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      215,
+      385
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device confirms a peak value of the filtered value and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      163,
+      381
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates to a method of processing an audio stream...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      1
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the audio file may consist of a file header and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      109
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only each piece of header information from at...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      109
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only each piece of header information from at...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      109
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts side information from the extracted header information in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      110
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "After extracting the side information from the extracted header information, the electronic...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      111
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The side information extracting module 1513 extracts side information from the extracted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      142
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a global gain value which is an average volume of the respective...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      111
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device confirms a peak value of the filtered value and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      113
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates to a method of processing an audio stream...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      105
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the audio file may consist of a file header and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      207,
+      293
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only each piece of header information from at...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      64,
+      206
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only each piece of header information from at...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      435,
+      618
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts side information from the extracted header information in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      120,
+      219
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "After extracting the side information from the extracted header information, the electronic...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      195
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The side information extracting module 1513 extracts side information from the extracted...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      524,
+      638
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a global gain value which is an average volume of the respective...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      215,
+      385
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device confirms a peak value of the filtered value and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      163,
+      381
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 2,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 9
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention relates to a method of processing an audio stream and an electronic ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A method of processing multimedia data",
+       "found": true,
+       "quote": "The present invention relates to a method of processing an audio stream and an electronic device thereof.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the audio file may consist of a file header and at least one frame.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "parsing the multimedia data into at least one frame",
+       "found": true,
+       "quote": "the audio file may consist of a file header and at least one frame. In addition, each frame may consist of a frame header and data.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only each piece of header information from at least one fra",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "Partial decompression is not described. D1 only reads header and side information, and says the data is not decoded. Treating that as partial decompression is an assumption.",
+     "parts": [
+      {
+       "part": "the at least one frame",
+       "found": true,
+       "quote": "extracts only each piece of header information from at least one frame included in the specific audio file",
+       "grounded": true
+      },
+      {
+       "part": "partially decompressing (partial decoding) of the frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "After extracting the side information from the extracted header information, the electroni",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "The frame being partially decompressed. D1 extracts the gain from header side information without any described decompression step.",
+     "parts": [
+      {
+       "part": "extracting at least one metadata parameter",
+       "found": true,
+       "quote": "a global gain value which is an average volume of the respective frames is extracted by extracting the side information",
+       "grounded": true
+      },
+      {
+       "part": "from the at least one partially decompressed frame",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a global gain value which is an average volume of the respective frames is extracted by ex",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "obtaining feature information related to the multimedia data",
+       "found": true,
+       "quote": "the user can easily identify a specific part among the verse, the intro, the bridge, and the highlight parts",
+       "grounded": true
+      },
+      {
+       "part": "by using the at least one metadata parameter",
+       "found": true,
+       "quote": "the electronic device displays the filtered value in an audio stream waveform pattern",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method of operating an electronic device comprising extracting header information from...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      99,
+      241
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the header 203 of the specific frame includes the data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      373,
+      532
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      99
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only information of the header 203 of each...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      240,
+      375
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Herein, the electronic device extracts the side information included in the frame...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      578,
+      667
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts a global gain value by using information included...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      77,
+      194
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Herein, the average volume of the frames indicates an average signal size...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1196,
+      1325
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a global gain value which is an average volume of the respective...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      215,
+      385
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The moving average is an average of a specific number of only...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      925,
+      1102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device connects the extracted global gain values, normalizes the connected...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      224,
+      369
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a filtered peak value 503 is greater than or equal to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1127,
+      1292
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "can confirm that a part which shows a highest peak value is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      649,
+      744
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method of operating an electronic device comprising extracting header information from...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      10
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the header 203 of the specific frame includes the data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      72
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      70
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only information of the header 203 of each...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Herein, the electronic device extracts the side information included in the frame...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      110
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts a global gain value by using information included...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      111
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Herein, the average volume of the frames indicates an average signal size...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a global gain value which is an average volume of the respective...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      111
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The moving average is an average of a specific number of only...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      80
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device connects the extracted global gain values, normalizes the connected...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      112
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a filtered peak value 503 is greater than or equal to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      82
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "can confirm that a part which shows a highest peak value is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      113
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method of operating an electronic device comprising extracting header information from...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      99,
+      241
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the header 203 of the specific frame includes the data...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      373,
+      532
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      99
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts only information of the header 203 of each...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      240,
+      375
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Herein, the electronic device extracts the side information included in the frame...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      578,
+      667
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device extracts a global gain value by using information included...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      77,
+      194
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Herein, the average volume of the frames indicates an average signal size...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1196,
+      1325
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a global gain value which is an average volume of the respective...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      215,
+      385
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The moving average is an average of a specific number of only...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      925,
+      1102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the electronic device connects the extracted global gain values, normalizes the connected...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      224,
+      369
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a filtered peak value 503 is greater than or equal to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1127,
+      1292
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "can confirm that a part which shows a highest peak value is...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      649,
+      744
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 2,
+     "suggested": 4,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 12
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method of operating an electronic device comprising extracting header information from a",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A method of processing multimedia data comprising compressed audio data",
+       "found": true,
+       "quote": "a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file header 201 and at least one f",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "parsing the compressed audio data into compressed audio frames",
+       "found": true,
+       "quote": "the audio file includes a file header 201 and at least one frame 202. In addition, each frame includes a frame header 203 and data 204.",
+       "grounded": true
+      },
+      {
+       "part": "of the multimedia data",
+       "found": true,
+       "quote": "the electronic device extracts only information of the header 203 of each frame among at least one frame 202 included in the audio file",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Herein, the electronic device extracts the side information included in the frame header.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "scale factors; no second metadata parameter beyond side information (global gain is derived from side information)",
+     "parts": [
+      {
+       "part": "extracting metadata parameters from each compressed audio frame",
+       "found": true,
+       "quote": "the electronic device extracts the side information included in the frame header.",
+       "grounded": true
+      },
+      {
+       "part": "side information",
+       "found": true,
+       "quote": "the electronic device extracts side information from the extracted header information in step 1103",
+       "grounded": true
+      },
+      {
+       "part": "scale factors (second metadata parameter)",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Herein, the average volume of the frames indicates an average signal size of a plurality o",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "RMS based on at least two metadata parameters including scale factors; global gain is derived from side information only",
+     "parts": [
+      {
+       "part": "identifying an RMS value for each compressed audio frame",
+       "found": true,
+       "quote": "the global gain value is a representative value for each frame which represents an average signal size of audio signals included in each frame.",
+       "grounded": true
+      },
+      {
+       "part": "based on the extracted at least two metadata parameters (side information and scale factors)",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The moving average is an average of a specific number of only recently measured values, an",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "RMS values as the quantity summed; moving average (a sum divided by count) is applied to global gain values, which are not RMS values as disclosed",
+     "parts": [
+      {
+       "part": "sliding window having a predetermined time interval over a time series of values",
+       "found": true,
+       "quote": "an average of a specific number of only recently measured values",
+       "grounded": true
+      },
+      {
+       "part": "determining a sum of RMS values for frames in each window",
+       "found": true,
+       "quote": "obtaining an tangent line by connecting average values of a specific number of measured values prior or next to a certain measured value, with respect to each measured value of a time series",
+       "grounded": true
+      },
+      {
+       "part": "RMS values (as the summed quantity)",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a filtered peak value 503 is greater than or equal to the 2nd threshold, the correspond",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "selection based on the maximum windowed sum; D1 uses peak values of the filtered curve compared to thresholds",
+     "parts": [
+      {
+       "part": "determining a highlighted part",
+       "found": true,
+       "quote": "a part which shows a highest peak value is a highlight part of the audio file",
+       "grounded": true
+      },
+      {
+       "part": "at least one frame corresponding to a sliding window having the maximum sum among the sums for each window",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method of operating an electronic device comprising extracting header information from...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      99,
+      241
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the header 203 of the specific frame includes the data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      373,
+      532
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the information of the frame header 203 included in each...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      456,
+      639
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In accordance with the present invention at least one of the above...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      317
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In accordance with the present invention at least one of the above...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      317
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, it is a method of obtaining an tangent line by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1103,
+      1331
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, if a filtered peak value 603 is greater than or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1116,
+      1277
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method of operating an electronic device comprising extracting header information from...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      10
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the header 203 of the specific frame includes the data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      72
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the information of the frame header 203 included in each...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In accordance with the present invention at least one of the above...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      10
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In accordance with the present invention at least one of the above...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      10
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, it is a method of obtaining an tangent line by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      80
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, if a filtered peak value 603 is greater than or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      86
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method of operating an electronic device comprising extracting header information from...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      99,
+      241
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the header 203 of the specific frame includes the data...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      373,
+      532
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the information of the frame header 203 included in each...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      456,
+      639
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In accordance with the present invention at least one of the above...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      317
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In accordance with the present invention at least one of the above...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      317
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, it is a method of obtaining an tangent line by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1103,
+      1331
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, if a filtered peak value 603 is greater than or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1116,
+      1277
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 6,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method of operating an electronic device comprising extracting header information from a",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "method of processing multimedia data",
+       "found": true,
+       "quote": "a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file",
+       "grounded": true
+      },
+      {
+       "part": "multimedia data comprising compressed audio data",
+       "found": true,
+       "quote": "the header 203 of the specific frame includes the data size, an encoding compression option, bit rate information, side information",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the information of the frame header 203 included in each of the plurality of ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "parsing the compressed audio data into frames",
+       "found": true,
+       "quote": "the electronic device extracts only information of the header 203 of each frame among at least one frame 202 included in the audio file",
+       "grounded": true
+      },
+      {
+       "part": "frames are compressed audio frames",
+       "found": true,
+       "quote": "the header 203 of the specific frame includes the data size, an encoding compression option, bit rate information, side information",
+       "grounded": false
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose side information and scale factors are not mentioned in the cited paragraph [0010]; scale factors not disclosed at all.",
+    "evidence": "In accordance with the present invention at least one of the above mentioned object is ach",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "side information and scale factors are not mentioned in the cited paragraph [0010]; scale factors not disclosed at all",
+     "parts": [
+      {
+       "part": "extracting metadata parameters from each compressed audio frame",
+       "found": true,
+       "quote": "extracting header information from at least two frames included in a specific audio file",
+       "grounded": true
+      },
+      {
+       "part": "side information as one of the parameters",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "scale factors as one of the parameters",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose RMS value; derivation from two metadata parameters (side information and scale factors).",
+    "evidence": "In accordance with the present invention at least one of the above mentioned object is ach",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "RMS value; derivation from two metadata parameters (side information and scale factors)",
+     "parts": [
+      {
+       "part": "identifying a value representing level for each frame",
+       "found": true,
+       "quote": "extracting a global gain value, which is an average volume of the at least two frames, by using the extracted frame header information",
+       "grounded": true
+      },
+      {
+       "part": "the value is an RMS value",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "based on at least two extracted metadata parameters (side information and scale factors)",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, it is a method of obtaining an tangent line by connecting average value",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "RMS values arranged in a time series",
+       "found": true,
+       "quote": "with respect to each measured value of a time series",
+       "grounded": true
+      },
+      {
+       "part": "sliding window with predetermined time interval",
+       "found": true,
+       "quote": "The moving average is an average of a specific number of only recently measured values",
+       "grounded": true
+      },
+      {
+       "part": "determining a sum of RMS values of frames in each window",
+       "found": true,
+       "quote": "average of a specific number of only recently measured values",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose selection of the window with the maximum sum; highlight is determined by threshold comparison of peak values, not by maximum windowed sum.",
+    "evidence": "In addition, if a filtered peak value 603 is greater than or equal to the 2nd threshold, t",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "selection of the window with the maximum sum; highlight is determined by threshold comparison of peak values, not by maximum windowed sum",
+     "parts": [
+      {
+       "part": "determining a highlighted part",
+       "found": true,
+       "quote": "if a filtered peak value 603 is greater than or equal to the 2nd threshold, the corresponding part may be a highlight part in the entire audio file.",
+       "grounded": true
+      },
+      {
+       "part": "highlighted part corresponds to a sliding window having the maximum sum among the window sums",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "suggested",
+    "1[c]": "suggested",
+    "1[d]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "suggested",
+    "1[e]": "suggested"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

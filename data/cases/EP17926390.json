@@ -1,0 +1,2660 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP17926390",
+ "title": "METHOD, APPARATUS, AND COMPUTER READABLE STORAGE MEDIUM FOR RESOURCE ALLOCATION AMONG NETWORK SLICES",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20170208019A1",
+  "cited_as": "US 2017/208019 A1",
+  "title": "SLICE MANAGEMENT SYSTEM AND SLICE MANAGEMENT METHOD",
+  "url": "https://patents.google.com/patent/US20170208019A1/en"
+ },
+ "document": {
+  "pub": "US20170208019A1",
+  "title": "SLICE MANAGEMENT SYSTEM AND SLICE MANAGEMENT METHOD",
+  "source_url": "https://patents.google.com/patent/US20170208019A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present invention relates to a slice management system and a slice management method."
+   },
+   {
+    "n": 2,
+    "text": "A network system using existing virtualization technology virtually divides hardware resources to create slices, which are virtual networks that are logically constructed on a network infrastructure, with use of the virtualization technology disclosed in Non Patent Literature 1. The system then allocates a service to each of the slices and thereby provides the service using a network in each of the slices that are isolated from one another. Thus, when allocating a slice to each of services having a variety of requirements, it is possible to easily satisfy the requirement of each service and thereby reduce the signaling loads and the like."
+   },
+   {
+    "n": 3,
+    "text": "NPL1: Akihiro Nakao, “Virtualization-node project: Virtualization technology for new generation network”, [online], June 2010, National Institute of Information and Communications Technology, [Searched on Mar. 16, 2015], Internet <http://www.nict.go.jp/publication/NICT-News/1006/01.html>"
+   },
+   {
+    "n": 4,
+    "text": "However, there is a case where the amount of hardware resources to be allocated to a slice is insufficient, which causes a problem that a slice corresponding to a new service cannot be created, or, even when it is created, the operation of the system becomes unstable."
+   },
+   {
+    "n": 5,
+    "text": "The present invention has been accomplished to solve the above problems and an object of the present invention is thus to provide a slice management system and a slice management method that can dynamically adjust the amount of resources in the case where the amount of resources is insufficient when creating a slice."
+   },
+   {
+    "n": 6,
+    "text": "To achieve the above object, a slice management system according to one embodiment of the present invention is a slice management system that manages a slice being a virtual network created on a network infrastructure, and the system includes a resource utilization status information storage means configured to store information of a utilization status of resources allocated to created slices, and a resource change means configured to specify a slice based on the information of the resource utilization status stored in the resource utilization status information storage means in accordance with predication information of the resource utilization status by creation of a new slice or extension of an existing slice, and reduce an amount of resources allocated to the slice."
+   },
+   {
+    "n": 7,
+    "text": "A slice management method according to one embodiment of the present invention is a slice management method executed in a slice management system that manages a slice being a virtual network created on a network infrastructure, and the method includes a resource change step of specifying a slice based on information of a utilization status of resources allocated to created slices in accordance with predication information of the resource utilization status by creation of a new slice or extension of an existing slice, and reducing an amount of resources allocated to the slice."
+   },
+   {
+    "n": 8,
+    "text": "According to the slice management system and the slice management method described above, because the amount of resources of an existing slice is reduced by using information of a utilization status of resources allocated to created slices in accordance with predication information of the resource utilization status by creation of a new slice or extension of an existing slice, it is possible to dynamically adjust the amount of resources."
+   },
+   {
+    "n": 9,
+    "text": "In the above-described slice management system, a slice may be specified when resources are found to be insufficient from the information of the resource utilization status and the predication information. Further, in the resource change step, a slice may be specified when resources are found to be insufficient from the information of the resource utilization status and the predication information. In this case, even when resources for creation of a new slice or extension of an existing slice are insufficient, it is possible to create a new slice or extend an existing slice by reducing the amount of resources of an existing slice."
+   },
+   {
+    "n": 10,
+    "text": "Further, in the above-described slice management system, the resource change means may specify the slice where resources are to be reduced when resources for creation of a new slice or extension of an existing slice are found to be insufficient as a result of responding to a request for allocating a slice to a service using the virtual network. Further, in the resource change step, the slice where resources are to be reduced may be specified when resources for creation of a new slice or extension of an existing slice are found to be insufficient as a result of responding to a request for allocating a slice to a service using the virtual network. In this case, because the slice management system carries out the reduction of resources to be allocated to a slice at the time of receiving a service request, it is possible to dynamically adjust the amount of resources so that the slice can be allocated to the service."
+   },
+   {
+    "n": 11,
+    "text": "According to one embodiment of the present invention, it is possible to dynamically adjust the amount of resources so that a slice can be allocated to a service."
+   },
+   {
+    "n": 23,
+    "text": "Embodiments of a slice management system and a slice management method according to the present invention are described hereinafter with reference to the drawings. Note that, in the description of the drawings, the same elements are denoted by the same reference symbols and redundant description thereof is omitted."
+   },
+   {
+    "n": 24,
+    "text": "FIG. 1 shows the configuration of a system 1 (slice management system) that includes a BSS/OSS 10 and an NFVO 30 according to this embodiment. The system 1 is a system that allocates a service to a slice, which is a virtual network. The slice is a virtual network or service network that is logically created on a network infrastructure by virtually dividing link and node resources of a network device and coupling the divided resources, and resources in the slices are isolated from one another and do not interfere with one another. The service is a service using network resources such as a communication service (a leased line service etc.) and an application service (a video distribution service, a service using a sensor device such as an embedded device etc.)."
+   },
+   {
+    "n": 25,
+    "text": "As shown in FIG. 1, the system 1 is composed of BSS/OSS (Operations Support System/Business Support System) 10, SO (Service Operator) 20, NFVO30, VNFM40, and VIM (Virtualized Infrastructure Management) 50. Further, the system 1 is composed of NFVI (NFV (Network Functions Virtualisation) Infrastructure) 60, SB SA (Service-Based Slice Allocator) 70, base station 80, and SU (Service User) 90. The NFVO 30, the VNFM 40 and the VIM 50 are MANO (Management & Orchestration) architecture."
+   },
+   {
+    "n": 26,
+    "text": "Those elements constitute a core network of the system 1. Note that the elements that need to transmit and receive information to and from each other are connected by wired connections or the like so that they can transmit and receive information."
+   },
+   {
+    "n": 27,
+    "text": "The system 1 according to this embodiment provides a communication function to a mobile communication terminal by a virtual server that operates in a virtual machine which is implemented on a physical server. Specifically, the system 1 is a virtualized mobile communication network. The communication function is provided to the mobile communication terminal by executing communication processing corresponding to the communication function by the virtual machine."
+   },
+   {
+    "n": 28,
+    "text": "The NFVI 60 is a network that is formed by physical resources (a group of nodes) that constitute a virtualized environment. Conceptually, the physical resources include computational resources, storage resources and transmission resources. The physical resources are composed of nodes such as a physical server, which is a physical server device that performs communication processing in the system 1, and switches. The physical server is composed of a CPU (core, processor), a memory, and a storage means such as a hard disk. Generally, nodes such as physical servers that constitute the NFVI 60 are collectively located in a point such as a data center (DC). In the data center, the physical servers located therein are connected by a network in the data sensor, so that they can transmit and receive information to and from each other. Further, there are a plurality of data centers in the system 1. The data centers are connected by a network, and physical servers located in different data centers can transmit and receive information to and from each other through the network."
+   },
+   {
+    "n": 29,
+    "text": "The SO (Service Operator) 20 is a device that requests a service, and it is, for example, a terminal device (e.g., personal computer etc.) of a business operator that provides services to various users with use of virtual networks."
+   },
+   {
+    "n": 30,
+    "text": "The BSS/OSS 10 is a node that performs service management in the system 1 and gives instructions related to the communication function in the system 1. For example, the BSS/OSS 10 gives an instruction to add a new communication function (communication service) to the NFVO 30. Further, the BSS/OSS 10 can be operated by a telecommunications carrier related to the system 1."
+   },
+   {
+    "n": 31,
+    "text": "The NFVO 30 is an overall management node (functional entity) that performs management of all virtual networks (slices) constructed on the NFVI 60, which is a physical resource. The NFVO 30 receives an instruction from the BSS/OSS 10 and performs processing in accordance with the instruction. The NFVO 30 performs management of all virtualized networks constructed in the physical resources of the mobile communication network of the infrastructure and communication service. The NFVO 30 implements the communication service that is provided by a virtual network in an appropriate place via the VNFM 40 and the VIM 50. For example, service life cycle management (specifically, creation, update, scale control, event collection, etc.), resource distribution, reservation and allocation management in the entire mobile communication network, service instance management, and policy management (specifically, optimal placement based on resource reservation, allocation, geography, laws and regulations etc.)"
+   },
+   {
+    "n": 32,
+    "text": "The VNFM 40 is a virtual communication function management node (functional entity) that adds a function related to a service to the NFVI 60, which is a physical resource (node). A plurality of VNFMs 40 may be placed in the system 1."
+   },
+   {
+    "n": 33,
+    "text": "The VIM 50 is a physical resource management node (functional entity) that manages each of physical resources (nodes) in the NFVI 60. Specifically, it performs management of resource allocation, update and collection, association of a physical resource with a virtualized network, and management of a list of hardware resources and SW resources (hypervisor). Generally, the VIM 50 performs management for each data center (exchange). The management of physical resources is performed by a scheme corresponding to the data center. There are several types of management schemes of the data center (implementation schemes of management resources) such as OPENSTACK and vCenter. In general, the VIM 50 is placed for each data center management scheme. Specifically, a plurality of VIMs 50 that respectively manage the physical resources in the NFVI 60 by different schemes from one another arc included. Note that the physical resources are not necessarily managed by different schemes for each data center."
+   },
+   {
+    "n": 34,
+    "text": "Note that the NFVO 30, the VNFM 40 and the VIM 50 are implemented by executing a program on a physical server device (note that, however, the way of implementation on virtualization is not particularly limited, and a management system may be separated and implemented on virtualization). The NFVO 30, the VNFM 40 and the VIM 50 may be implemented by separate physical server devices or may be implemented by the same server device. The NFVO 30, the VNFM 40 and the VIM 50 (i.e. programs for implementing them) may be provided from different vendors."
+   },
+   {
+    "n": 35,
+    "text": "The NFVO 30 receives a service allocation request from the BSS/OSS 10 and then makes a resource reservation request for slices (slices SL1, SL2 etc.) to the VIM 50. When the VIM 50 reserves resources in a server device and switches that form the NFVIs 60, the NFVO 30 defines slices for those NFVIs 60."
+   },
+   {
+    "n": 36,
+    "text": "Further, after the NFVO 30 causes the VIM 50 to reserve resources in the NFVI 60, it stores information that defines a slice for the NFVI 60 into a table stored in the NFVO 30. Then, the NFVO 30 makes a request to install software for implementing a function required for the service to the VNFM 40. In response to the installation request, the VNFM 40 installs the software into the NFVI 60 (a node such as a server device, a switch device or a router device) that has been reserved by the VIM 50."
+   },
+   {
+    "n": 37,
+    "text": "When the software is installed by the VNFM 40, the NFVO 30 associates the slice and the service into the table stored in the NFVO 30."
+   },
+   {
+    "n": 38,
+    "text": "For example, as shown in FIG. 2, when the NFVO 30 makes a resource reservation request for slices (slice 1 and slice 2) to the VIM 50, the VIM 50 gives an instruction indicating that request to a switch SW1, a switch SW2, a server SV1 and a switch SW3. Then, the switch SW1, the switch SW2, the server SV1 and the switch SW3 reserve resources for the slice 1. Likewise, in accordance with an instruction from the VIM 50, the switch SW1, the switch SW2, the server SV1 and a switch SW4 reserve resources for the slice 2."
+   },
+   {
+    "n": 39,
+    "text": "Further, when resources arc reserved in switches or the like, the NFVO 30 allocates the service 1 to the slice 1, and allocates the service 2 to the slice 2. In this manner, the NFVO 30 allocates services to the slices that are isolated from one another. Note that a plurality of services may be allocated to each slice."
+   },
+   {
+    "n": 40,
+    "text": "After the NFVO 30 allocates a service to a slice, it transmits access information that contains the ID of this service and the address (e.g., IP address) of hardware that provides the first function of this service to the BSS/OSS 10."
+   },
+   {
+    "n": 41,
+    "text": "When the BSS/OSS 10 receives the access information, it notifies each SBSA 70 of the access information. The SBSA 70 is a server device that can communicate with the base station 80, and when a service request is made, with a service ID, from the SU (Service User) 90 to the base station 80, the base station 80 notifies the SBSA 70 of the service ID received from the SU 90."
+   },
+   {
+    "n": 42,
+    "text": "When the SBSA 70 receives the service ID from the base station 80, it transmits, to the base station 80, the address information of the hardware that provides the first function of the service of the access information corresponding to the service ID received from the base station 80. The base station 80 notifies the SU 90 of this address information. The SU 90 can thereby specify the address to be accessed first to use the service."
+   },
+   {
+    "n": 43,
+    "text": "Hereinafter, the functions related to this embodiment of the BSS/OSS 10, the NFVO 30, the VNFM 40 and the VIM 50 are described with reference to FIG. 3. As shown in FIG. 3, the BSS/OSS 10 includes a service request receiving unit 11, an information receiving unit 12, an allocation determination unit 13 a resource change determination unit 14 (resource change means), a resource change request unit 15, an allocation request unit 16, and an allocation result notification unit 17."
+   },
+   {
+    "n": 44,
+    "text": "The service request receiving unit 11 is a part that receives a service request containing service requirements, which are requirements for the function or performance in the service from the SO. Among the service requirements, the functional requirements are requirements related to the function for carrying out the service. To be specific, the functional requirements include the necessity of mobility control, a possible access area range and a service use time. The necessity of mobility control means whether handover control is required or not. The access area range means the range (area) where a service is provided."
+   },
+   {
+    "n": 45,
+    "text": "The service use time means a period of time when a service is used."
+   },
+   {
+    "n": 46,
+    "text": "The performance requirements are requirements related to the performance of the slice for carrying out the service. To be specific, the performance requirements include an allowed lower limit bandwidth, an allowed delay time, a minimum packet loss rate and the like. The allowed lower limit bandwidth indicates the lower limit of the frequency band to be used for communication, the allowed delay time means the length of time a communication delay is allowed, and the minimum packet loss rate indicates an allowable packet loss rate."
+   },
+   {
+    "n": 47,
+    "text": "Further, at the time of receiving a service request, the service request receiving unit 11 receives information indicating the function for implementing the service. The information indicating the function for implementing the service includes information for specifying the function (function identifying information, function name etc.). Further, the service request receiving unit 11 may receive software for implementing the function from the SO 20."
+   },
+   {
+    "n": 48,
+    "text": "When the service request receiving unit 11 receives the above-described service requirements and information indicating the function for implementing the service, it transmits the service requirements to the allocation determination unit 13, and transmits the information indicating the function for implementing the service (functional information) to the allocation request unit 16. Further, at this timing, the service request receiving unit 11 notifies the information receiving unit 12 that the service request has been received. The functional information contains information for identifying a function and software for implementing the function."
+   },
+   {
+    "n": 49,
+    "text": "The information receiving unit 12 receives information about slices from the NFVO 30 and acquires information about the utilization status of resources allocated to created slices. To be specific, when the information receiving unit 12 receives a notification about the receipt of a service request from the service request receiving unit 11, it sends a request for transmitting slice attribute information, hardware utilization status information, and slice utilization status information to the NFVO 30."
+   },
+   {
+    "n": 50,
+    "text": "Note that the NFVO 30 stores information of a slice management table containing slice attribute information, a hardware utilization status table containing hardware utilization status information, and a slice utilization status table containing slice utilization status information. When the NFVO 30 receives the information transmission request from the information receiving unit 12, it transmits information of the slice management table, information of the hardware utilization status table and information of the slice utilization status table to the BSS/OSS 10."
+   },
+   {
+    "n": 51,
+    "text": "FIG. 4 shows an example of the slice management table stored in the NFVO 30. The slice management table has a slice ID, an available node, the capability of mobility control, a possible access area range, a service use time, an available bandwidth, a minimum delay time, a minimum packet loss rate, a resource utilization rate, and a flag for availability of receipt of multiple services."
+   },
+   {
+    "n": 52,
+    "text": "The slice ID is an ID for uniquely identifying a record that is determined when the NFVO 30 adds a new record to the slice management table. The available node indicates a node that is reserved by the VIM 50 (a node that constitutes the NFVI 60) as a result of making a resource reservation request to the VIM 50. Information defined by the available node includes information that identifies a node (hardware name etc.) and the amount of resources allocated in each node (a memory occupancy, a CPU occupancy rate etc.). The capability of mobility control is information indicating whether the available node is capable of mobility control or not. The possible access area range is information indicating an accessible area based on the location of the available node. The service use time is information indicating a time when a service is available based on the available node. The available bandwidth is information indicating the maximum bandwidth that can be provided in the available node."
+   },
+   {
+    "n": 53,
+    "text": "The minimum delay time indicates the minimum delay time based on the available node. The minimum packet loss rate indicates the minimum packet loss rate based on the available resources. The resource utilization rate indicates the utilization rate of resources allocated in the current node. The flag for availability of receipt of multiple services is a value indicating whether a service that is designated to be isolated from another service is allocated or not, and when a service that is designated to be isolated from another service is allocated, information indicating that (e.g., “1”) is set."
+   },
+   {
+    "n": 54,
+    "text": "FIG. 5 shows an example of the hardware utilization status table. The hardware utilization status table has an HW name, a slice being used, allocated resources, a resource utilization rate, and excess resources. The HW name is a hardware name that can uniquely identifies a server device or a switch. The slice being used is information (e.g., slide ID) of the slice to which the device is allocated. The allocated resources are the amount of resources allocated to each slice, which are resources to be used for the existing slices. The resource utilization rate is the utilization rate of resources in each slice. The excess resources means resources that are not allocated to any slice, which correspond to an unallocated CPU core and clock frequency, an unallocated memory region, an unallocated storage capacity, and an unallocated queue."
+   },
+   {
+    "n": 55,
+    "text": "FIG. 6 shows an example of the slice utilization status table. The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate, a storage utilization rate, and a bandwidth utilization rate. The slice ID is the ID of each slice. The hardware ID is the ID assigned to each hardware. The resources are the amount of resources allocated to each slice. The memory utilization rate is a utilization rate related to a memory of each allocated hardware. To be specific, the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region. The CPU utilization rate is a utilization rate related to a CPU of each allocated hardware. To be specific, the CPU utilization rate is the ratio of a CPU core and a clock frequency used in a slice to the allocated CPU core and clock frequency. The storage utilization rate is a utilization rate related to a storage of each allocated hardware. To be specific, the storage utilization rate means the ratio of a storage region that is used in a slice to the allocated storage region. The bandwidth utilization rate is a utilization rate related to a bandwidth of each allocated hardware. To be specific, the bandwidth utilization rate means a bit rate used in a slice to the maximum output bit rate of an allocated queue or a virtual MC. The bandwidth utilization rate in a server indicates the bandwidth utilization rate of a virtual MC."
+   },
+   {
+    "n": 56,
+    "text": "The information receiving unit 12 receives information contained in the slice management table from the NFVO 30 and then transmits the information to the allocation determination unit 13. Using this information, the allocation determination unit 13 determines whether to allocate the requested service to an existing slice or to a new slice. The information receiving unit 12 receives the slice utilization status information and the hardware utilization status information and then transmits those information to the resource change determination unit 14. Using the hardware utilization status information, the resource change determination unit 14 determines whether it is possible to newly create a slice or extend an existing slice. When there are no sufficient resources to newly create a slice or extend an existing slice, the resource change determination unit 14 determines a slice where resources are to be reduced based on the slice utilization status information and the slice utilization status information."
+   },
+   {
+    "n": 57,
+    "text": "The allocation determination unit 13 is a part that determines to which of an existing slice and a new slice the service is to be allocated based on the service requirements of the service received by the service request receiving unit 11 and the attribute of the existing slice. The allocation determination unit 13 receives the service requirements from the service request receiving unit 11 and receives the slice information from the information receiving unit 12 and, using the service requirements and the slice information, determines to which of an existing slice and a new slice the service is to be allocated."
+   },
+   {
+    "n": 58,
+    "text": "First, in the case where the service requirements include a requirement indicating isolation from another service (isolation requirement), the allocation determination unit 13 determines to allocate the service to a new slice. On the other hand, in the case where the service requirements do not include a requirement indicating isolation from another service, the allocation determination unit 13 determines whether the attribute information of an existing slice that satisfies the service requirements exists or not."
+   },
+   {
+    "n": 59,
+    "text": "In the case where the attribute information of an existing slice that satisfies the service requirements exists, the allocation determination unit 13 determines to allocate (accommodate) the requested service to this existing slice, and transmits this determination result to the allocation request unit 16."
+   },
+   {
+    "n": 60,
+    "text": "Further, there is a case where it is determined that addition to a current slice is not possible even when the functional and performance requirements are satisfied based on the utilization rate of an available node. In such a case, the allocation determination unit 13 determines to extend an existing slice or add a new slice. In this case, the allocation determination unit 13 notifies the resource change determination unit 14 of this determination, and receives a determination result as to whether it is possible to extend an existing slice or add a new slice from the resource change determination unit 14."
+   },
+   {
+    "n": 61,
+    "text": "For example, in the case where there is a slice that satisfies the functional and performance requirements other than the utilization rate of an available node, the allocation determination unit 13 determines to allocate the service to this slice, and notifies the resource change determination unit 14 of the amount of resources required for the extension (e.g., the amount of resources to be cut) and the slice to be extended."
+   },
+   {
+    "n": 62,
+    "text": "On the other hand, in the case where there is no slice that satisfies the functional and performance requirements other than the utilization rate of an available node, the allocation determination unit 13 determines to create a new slice and allocate the service to this slice, and notifies the resource change determination unit 14 of creation of a new slice and the amount of resources required for the service."
+   },
+   {
+    "n": 63,
+    "text": "When the allocation determination unit 13 determines to extend an existing slice or add a new slice and receives a notification that it is possible to extend an existing slice or add a new slice from the resource change determination unit 14, it sends a notification of extending an existing slice or adding a new slice to the allocation request unit 16."
+   },
+   {
+    "n": 64,
+    "text": "After the allocation determination unit 13 determines whether to create a new slice and allocate the service, allocate the service to an existing slice, or extend an existing slice and allocate the service, it sends the result of determination to the allocation request unit 16."
+   },
+   {
+    "n": 65,
+    "text": "In the case where the allocation determination unit 13 determines to create a new slice and allocate the service, it sends, as the result of determination, a notification of generating a new slice and the service requirements to the allocation request unit 16."
+   },
+   {
+    "n": 66,
+    "text": "In the case where the allocation determination unit 13 determines to allocate the service to an existing slice, it sends, as the result of determination, a notification of allocating the service to an existing slice, the slice ID of the existing slice, and the service requirements to the allocation request unit 16."
+   },
+   {
+    "n": 67,
+    "text": "In the case where the allocation determination unit 13 determines to extend an existing slice and allocate the service, it sends, as the result of determination, a notification of extending an existing slice and allocating the service, the slice ID of the existing slice, the amount of resources to be extended, and the service requirements to the allocation request unit 16."
+   },
+   {
+    "n": 68,
+    "text": "The resource change determination unit 14 is a part that determines whether it is possible to create a new slice or extend an existing slice or not. Further, the resource change determination unit 14 is a part that, when resources are found to be insufficient as a result of trying to create a new slice or extend an existing slice, performs determination processing that determines a slice where the amount of allocated resources is to be reduced based on information of the resource utilization status. Specifically, the resource change determination unit 14 specifies a slice based on information of the resource utilization status (e.g., resource utilization rate) according to predication information of the resource utilization status by creation of a new slice or extension of an existing slice. Note that the predication information of the resource utilization status is information based on a change in the resource utilization status, and it corresponds to the amount of resources required for creation of a new slice or extension of an existing slice, a difference value between the amount of resources required for creation of a new slice or extension of an existing slice and the excess resources, for example."
+   },
+   {
+    "n": 69,
+    "text": "The resource change determination unit 14 receives the slice utilization status information and the hardware utilization status information from the information receiving unit 12 and, using those information, determines whether it is necessary to change resources or specifies a slice where resources are to be changed."
+   },
+   {
+    "n": 70,
+    "text": "When the resource change determination unit 14 receives a notification of creating a new slice and the amount of resources required for the service from the allocation determination unit 13, it refers to the excess resources in the hardware utilization status information and determines whether there is an amount of resources required for the service, and when there is an amount of resources required for the service, it notifies the allocation determination unit 13 that it is possible to create a new slice."
+   },
+   {
+    "n": 71,
+    "text": "On the other hand, when the resource change determination unit 14 determines that there is no amount of resources required for the service, it refers to the slice utilization status table and determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold (e.g., the utilization rate is 20% or less) as a target slice for reduction. Note that the resource change determination unit 14 may determine a target slice for reduction by comparing the highest utilization rate among the plurality of types of utilization rates described above with the threshold, or may determine a target slice for reduction by comparing the average of all of the plurality of types of utilization rates described above with the threshold. The resource change determination unit 14 notifies the resource change request unit 15 of the target slice for reduction and the amount of resources to be reduced. When the resource change determination unit 14 receives a notification of completion of resource change from the resource change request unit 15, it notifies the allocation determination unit 13 that it is possible to create a new slice."
+   },
+   {
+    "n": 72,
+    "text": "When the resource change determination unit 14 receives a notification of extending an existing slice and the amount of resources required for the extension from the allocation determination unit 13, it refers to the excess resources in the hardware utilization status information of the existing slice to be extended and determines whether the extension is possible or not, and in the case where the extension is possible, notifies the allocation determination unit 13 that it is possible to extend the existing slice."
+   },
+   {
+    "n": 73,
+    "text": "On the other hand, in the case where there is no excess resources for extension in the existing slice to be extended, the resource change determination unit 14 refers to the slice utilization status table and, when there is hardware where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate in the hardware allocated to the existing slice to be extended is low (e.g., the utilization rate is 20% or less), determines this existing slice to be extended as a target slice for reduction. The resource change determination unit 14 notifies the resource change request unit 15 of the target slice for reduction and the amount of resources to be reduced. When the resource change determination unit 14 receives a notification of completion of resource change from the resource change request unit 15, it notifies the allocation determination unit 13 that it is possible to extend the existing slice."
+   },
+   {
+    "n": 74,
+    "text": "The resource change request unit 15 is a part that makes a resource change request to the NFVO 30 based on a notification from the resource change determination unit 14. When the resource change request unit 15 receives the target slice for reduction and the amount of resources to be reduced from the resource change determination unit 14, it notifies the NFVO of the target slice for reduction and the amount of resources to be reduced and makes a resource change request. In response to the resource change request, the NFVO 30 changes resources and then sends a notification of completion of resource change to the BSS/OSS 10. The resource change request unit 15 receives the notification of completion of resource change and sends a notification of completion of resource change to the resource change determination unit 14."
+   },
+   {
+    "n": 75,
+    "text": "The allocation request unit 16 is a part that makes a request for allocating the service to the slice determined by the allocation determination unit 13. To be specific, the allocation request unit 16 transmits a result of determination by the allocation determination unit 13 described above from the allocation determination unit 13 to the NFVO 30 and makes a service allocation request. Then, the NFVO 30 allocates the service to the slice."
+   },
+   {
+    "n": 76,
+    "text": "The allocation result notification unit 17 is a part that receives a result of allocation from the NFVO 30. To be specific, the allocation result notification unit 17 receives a result of allocation (a result indicating whether allocation is completed or allocation cannot be done) from the NFVO 30. The information indicating completion of allocation contains the service ID and the address of an access destination. In the case where the allocation result is completion of allocation, the allocation result notification unit 17 transmits the service ID and the access destination to the SBSA 70."
+   },
+   {
+    "n": 77,
+    "text": "The NFVO 30 includes an information transmitting unit 31, a resource change receiving unit 32, a service allocation request receiving unit 33, a storing unit 34 (resource utilization status information storage means), a resource request unit 35 (resource change means), a function addition request unit 36, and a service allocation unit 37. The information transmitting unit 31 receives an information transmission request from the BSS/OSS 10 and then transmits information of the slice management table, information of the slice utilization status table and information of the hardware utilization status table to the BSS/OSS 10."
+   },
+   {
+    "n": 78,
+    "text": "The resource change receiving unit 32 is a part that receives, from the BSS/OSS 10, the target slice for reduction and the amount of resources to be reduced, and a resource change request. When the resource change receiving unit 32 receives the resource change request, it notifies the resource request unit 35 of the target slice for reduction and the amount of resources to be reduced and causes it to change resources. The resource change receiving unit 32 receives a notification of resource change from the resource request unit 35, and then gives a notification of resource change to the BSS/OSS 10."
+   },
+   {
+    "n": 79,
+    "text": "The service allocation request receiving unit 33 is a part that receives, from the BSS/OSS 10, a result of determination by the allocation determination unit 13 and a service allocation request. In the case where the result of determination by the allocation determination unit 13 includes “extending an existing slice and allocating the service” or “generating a new slice”, the service allocation request receiving unit 33 sends information about resources to the resource request unit 35."
+   },
+   {
+    "n": 80,
+    "text": "Further, when the service allocation request receiving unit 33 receives a notification of resource reservation from the resource request unit 35, it gives a notification of the reservation to the BSS/OSS 10. Further, the service allocation request receiving unit 33 receives functional information at specified timing. When the service allocation request receiving unit 33 receives the functional information, it sends the functional information to the function addition request unit 36."
+   },
+   {
+    "n": 81,
+    "text": "After the service allocation unit 37 allocates the service, the service allocation request receiving unit 33 receives a result of allocation from the service allocation unit 37 and transmits the result of allocation to the BSS/OSS 10."
+   },
+   {
+    "n": 82,
+    "text": "The storing unit 34 is a part that stores various types of tables. The storing unit 34 stores the slice management table, the slice utilization status table, the hardware utilization status table, the service management table, and the service correspondence slice management table. FIG. 7 shows the service management table. The service management table is information based on the service requirements which the service allocation request receiving unit 33 has received from the BSS/OSS 10. The service management table has a service ID, mobility control, an access area range, a service use time, an allowed lower limit bandwidth, an allowed delay time, an allowed packet loss, a function, and an isolation flag. The service allocation unit 37 registers information where a service ID is added to the service requirements in the service management table."
+   },
+   {
+    "n": 83,
+    "text": "FIG. 8 shows the service correspondence slice management table. The service correspondence slice management table has a service ID and a slice ID. The service allocation unit 37 registers a service ID when information is added to the service management table and a slice ID where the service is to be allocated in the service correspondence slice management table."
+   },
+   {
+    "n": 84,
+    "text": "The resource request unit 35 is a part that makes a request for resource reservation to the VIM 50. The resource request unit 35 requests the VIM 50 to reserve resources corresponding to the amount of resources received from the service allocation request receiving unit 33. When the resource request unit 35 receives a notification of completion of resource reservation from the VIM 50, it gives the notification to the service allocation request receiving unit 33."
+   },
+   {
+    "n": 85,
+    "text": "The function addition request unit 36 is a part that makes a request for function addition to the VNFM 40. The function addition request unit 36 requests the VNFM 40 to reserve resources corresponding to the amount of resources received from the service allocation request receiving unit 33. When the function addition request unit 36 receives a notification of completion of function addition from the VNFM 40, it gives the notification to the service allocation unit 37."
+   },
+   {
+    "n": 86,
+    "text": "The service allocation unit 37 is a part that allocates the service. When a notification of completion of function addition is received by the function addition request unit 36, the service allocation unit 37 registers information based on the service requirements in the service management table and further registers a service ID and a slice ID in the service correspondence slice management table."
+   },
+   {
+    "n": 87,
+    "text": "The VNFM 40 is described hereinafter. The VNFM 40 includes a function addition request receiving unit 41, a storing unit 42, and a function addition unit 43. The function addition request receiving unit 41 is a part that receives a function addition request from the NFVO 30. The function addition request receiving unit 41 notifies the function addition unit 43 that it has received a function addition request. Further, when the function addition request receiving unit 41 receives software related to an additional function from the NFVO 30, it sends this software also to the function addition unit 43."
+   },
+   {
+    "n": 88,
+    "text": "When the function addition request receiving unit 41 receives a notification of completion of function addition after addition of a function by the function addition unit 43, it gives a notification of completion of function addition to the NFVO 30."
+   },
+   {
+    "n": 89,
+    "text": "The storing unit 34 is a part (e.g., repository) that stores software. The storing unit 34 stores software related to communication which is likely to be used in common."
+   },
+   {
+    "n": 90,
+    "text": "The function addition unit 43 is a part that installs a function. When the function addition unit 43 receives a function addition request from the function addition request receiving unit 41, it carries out installation to the target available node. At the time of installation, when the requested function is the function of software stored in the storing unit 42, the function addition unit 43 installs the software stored in the storing unit 42 to the available node. When, on the other hand, the function addition unit 43 receives software to be installed from the function addition request receiving unit 41, it installs the software. After the installation is completed, the function addition unit 43 gives a notification of completion of installation to the NFVO 30."
+   },
+   {
+    "n": 91,
+    "text": "The VIM 50 includes a resource request receiving unit 51, a storing unit 52, a resource reservation unit 53, and a monitoring unit 54. The resource request receiving unit 51 is a part that receives a resource reservation request from the NFVO 30. When a resource request is received, the request is notified to the resource reservation unit 53. The storing unit 52 is a part that stores information about resources. The storing unit 52 stores information of a hardware table."
+   },
+   {
+    "n": 92,
+    "text": "When the VIM 50 receives a request for transmitting hardware information and identification information of an available node from the BSS/OSS 10, it acquires the hardware information corresponding to the identification information of the available node from the hardware table."
+   },
+   {
+    "n": 93,
+    "text": "FIG. 9 shows the hardware table stored in the VIM 50. The hardware table is a table that manages hardware information containing an HW name, the amount of resources, and the amount of electricity."
+   },
+   {
+    "n": 94,
+    "text": "The HW name is identification information of hardware. The amount of resources indicates the amount of resources of the hardware such as a memory capacity and CPU capabilities (number, execution speed etc.). The amount of electricity is the amount of electricity when the entire hardware is used."
+   },
+   {
+    "n": 95,
+    "text": "The VIM 50 receives the hardware information corresponding to the identification information of the available node from the hardware table and then transmits the information to the BSS/OSS 10."
+   },
+   {
+    "n": 96,
+    "text": "The resource reservation unit 53 is a part that reserves resources. When a notification of a resource request is received by the resource request receiving unit 51, the resource reservation unit 53 allocates a slice based on excess resources. After reserving the resources, the resource reservation unit 53 gives a notification to the resource request receiving unit 51. The monitoring unit 54 is a part that monitors the utilization status of the NFVI 60. The monitoring unit 54 reflects a result of monitoring on the resource utilization rate."
+   },
+   {
+    "n": 97,
+    "text": "The functions related to this embodiment are described above. FIG. 10 shows the hardware configuration of a server device that implements the BSS/OSS 10, the NFVO 30, the VNFM 40 and the VIM 50. As shown in FIG. 10, the server device is configured to include a computer that has hardware such as one or a plurality of CPU 101, RAM (Random Access Memory) 102 and ROM (Read Only Memory) 103 serving as a main memory device, a communication module 104 (transmitter or receiver) for communication, and an auxiliary storage device 105 (memory) such as a hard disk. Those elements operate by a program or the like, and thereby the functions of the BSS/OSS 10, the NFVO 30, the VNFM 40 and the VIM 50 described above are implemented."
+   },
+   {
+    "n": 98,
+    "text": "Note that, instead of executing the functions in FIG. 3 by a processor such as the CPU 101, all or some of the functions may be executed by constructing a dedicated integrated circuit (IC). For example, the above-described functions may be executed by constructing a dedicated integrated circuit for performing image processing and communication control."
+   },
+   {
+    "n": 99,
+    "text": "Software may be called any of software, firmware, middleware, microcode, hardware description language or another name, and it should be should be interpreted widely so as to mean an instruction, an instruction set, a code, a code segment, a program code, a program, a sub-program, a software module, an application, a software application, a software package, a routine, a sub-routine, an object, an executable file, a thread of execution, a procedure, a function and the like."
+   },
+   {
+    "n": 100,
+    "text": "Further, software, instructions and the like may be transmitted and received via a transmission medium. For example, when software is transmitted from a website, a server or another remote source using wired technology such as a coaxial cable, an optical fiber cable, a twisted pair and a digital subscriber line (DSL) and/or wireless technology such as infrared rays, radio and microwaves, those wired technology and/or wireless technology are included in the definition of the transmission medium."
+   },
+   {
+    "n": 101,
+    "text": "Note that the BSS/OSS 10, the NFVO 30, the VNFM 40 and the VIM 50 may be implemented by a computer system that is composed of a plurality of server devices. Further, a node different from the above-described nodes included in the system 1 may be implemented by a server device having the above-described hardware configuration. Further, some or all of the functions of the base station 80 and the SU 90 (mobile communication terminal) may be implemented using hardware such as ASIC (Application Specific Integrated Circuit), PLD (Programmable Logic Device) and FPGA (Field Programmable Gate Array). Further, the base station 80 and the SU 90 may be implemented by a computer device that includes a processor (CPU), a communication interface for network connection, a memory and a computer-readable storage medium storing a program. In other words, the base station 80, the SU 90 and the like according to one embodiment of the present invention may function as a computer that performs processing related to the present invention."
+   },
+   {
+    "n": 102,
+    "text": "The processor, the memory and the like are connected through a bus for communicating information. Further, the computer-readable recording medium is an appropriate storage medium such as a flexible disk, a magneto-optical disk (e.g., compact disk, a digital versatile disc, a Blu-ray (registered trademark) disc), a smartcard, a flash memory device (e.g., a card, a stick, a key drive), a ROM, an EPROM (Erasable Programmable ROM), an EEPROM (Electrically Erasable Programmable ROM), a CD-ROM (Compact Disc-ROM), a RAM, a register, a removable disk, a hard disk, a floppy (registered trademark) disk, a magnetic strip, a database, a server and the like. Further, the program may be transmitted from a network through a telecommunications line. Further, the base station 80 and the SU 90 may include an input device such as an input key and an output device such as a display."
+   },
+   {
+    "n": 103,
+    "text": "The functional configurations of the base station 80 and the SU 90 may be implemented by the above-described hardware, may be implemented by a software module executed by a processor, or may be implemented by a combination of them. The processor causes an operation system to operate and controls a user terminal as a whole. Further, the processor reads a program, a software module and data from a storage medium to a memory and performs various processing according to them."
+   },
+   {
+    "n": 104,
+    "text": "Note that the program may be a program that causes a computer to execute the operations described in the above-described embodiment. For example, a control unit of the mobile communication terminal may be implemented by a control program that is stored in the memory and operates on the processor, and another functional block may be implemented in the same manner. The system 1 according to this embodiment has the above-described configuration."
+   },
+   {
+    "n": 105,
+    "text": "A management method, which is a process executed in the system 1 according to this embodiment, is described hereinafter with reference to the sequence chart of FIG. 11. In this example, a process in the case where the BSS/OSS 10 determines to create a new slice or extend an existing slice and allocate a service when a service start request is made from the SO 20 is described."
+   },
+   {
+    "n": 106,
+    "text": "First, when the SO 20 makes a service start request, the service request receiving unit 11 of the BSS/OSS 10 receives the service start request (Step S1). Next, the information receiving unit 12 makes an information transmission request to the NFVO 30 (Step S2), and receives information from the NFVO 30 (Step S3). Then, the allocation determination unit 13 performs service allocation slice determination processing (Step S4). Based on this determination, the resource change determination unit 14 determines whether it is necessary to change resources (Step S5). When it is necessary to change resources, the resource change request unit 15 makes a resource change request to the NFVO 30 (Step S6). In response to the resource change request, the NFVO 30 makes a resource change request to the VIM 50 (Step S7). Receiving the resource change request, the VIM 50 changes resources (Step S8) and gives a resource change completion notification to the NFVO 30 (Step S9). The NFVO 30 receives the resource change completion notification and gives a resource change completion notification to the BSS/OSS 10 (Step S10)."
+   },
+   {
+    "n": 107,
+    "text": "The resource change request unit 15 receives the resource change completion notification from the NFVO 30 and gives a notification of resource change to the resource change determination unit 14 and, in response to this, the resource change determination unit 14 gives a notification that it is possible to create a new slice or extend an existing slice to the allocation determination unit 13. In response to this notification, the allocation determination unit 13 causes the allocation request unit 16 to make a service allocation request (Step S11)."
+   },
+   {
+    "n": 108,
+    "text": "In response to the service allocation request, the NFVO 30 creates a slice (Step S12)."
+   },
+   {
+    "n": 109,
+    "text": "The operations and effects of the system 1 according to this embodiment are described hereinafter. The storing unit 34 of the NFVO 30 stores the slice utilization status information. In the BSS/OSS 10, the allocation determination unit 13 determines to create a new slice or extend an existing slice and, when resources for creation of a new slice or extension of an existing slice are insufficient, the resource change determination unit 14 determines a slice where resources are to be reduced based on the slice utilization status information. The resource request unit 35 of the NFVO 30 reduces the resources of the determined slice."
+   },
+   {
+    "n": 110,
+    "text": "In this case, because the system 1 reduces the amount of resources of an existing slice by using information of the utilization status of resources allocated to created slices even when resources are found to be insufficient as a result of trying to create a new slice or extend an existing slice, it is possible to dynamically adjust the amount of resources."
+   },
+   {
+    "n": 111,
+    "text": "Further, when it is determined that resources for creation of a new slice or extension of an existing slice after receiving a service request from the SO 20, the resource change determination unit 14 determines resources to be reduced. In this case, because the system 1 carries out the reduction of resources to be allocated to a slice at the time of receiving a service request, it is possible to dynamically adjust the amount of resources so that the slice can be allocated to the service."
+   },
+   {
+    "n": 112,
+    "text": "Although the case where the resource change determination unit 14 of the BSS/OSS 10 determines a slice where resources are to be reduced is described in the above embodiment, the NFVO 30 may make this determination."
+   },
+   {
+    "n": 113,
+    "text": "Although the case where resources in an existing slice are reduced triggered by receiving a service request is described in the above embodiment, this may be done at specified timing. For example, whether there is a slice where resources can be reduced may be determined during stable operation. Further, resources in another slice may be reduced in order to create (extend) a slice to be used preferentially in the event of a disaster."
+   },
+   {
+    "n": 114,
+    "text": "Although the case where the resource change determination unit 14 determines whether resources are sufficient or not based on the predication information of the resource utilization status and reduces resources in a slice when resources are found to be insufficient is described in the above embodiment, it may determine whether the probability that resources will become insufficient is high or not based on the predication information of the resource utilization status and reduce resources in a slice when it is determined that the probability of insufficient resources is high (e.g., when the amount of resources required to create a new slice is larger than a prestored threshold etc.)"
+   },
+   {
+    "n": 115,
+    "text": "Note that the term “specifying” used in this specification includes a variety of operations. For example, “specifying” can include determining, determining, calculating, computing, processing, deriving, investigating, looking up (e.g., looking up in a table, a database or another data structure), ascertaining and the like. Further, “specifying” can include resolving, selecting, choosing, establishing, comparing and the like."
+   },
+   {
+    "n": 116,
+    "text": "Further, the description “based on” used in this specification does not mean “based only on” unless otherwise noted. In other words, the description “based on” means both of “based only on” and “based at least on”."
+   },
+   {
+    "n": 117,
+    "text": "As long as “including”, “comprising” and transformation of them are used in the present specification or claims, those terms are intended to be comprehensive like the term “comprising”. Further, the term “or” used in the present specification or claims is intended not to be exclusive OR."
+   },
+   {
+    "n": 118,
+    "text": "The term “connected” or every transformation of this term means every direct or indirect connection or coupling between two or more elements, and it includes the case where there are one or more intermediate elements between two elements that are “connected” to each other. The connection between elements may be physical connection, logical connection, or a combination of them. When used in this specification, it is considered that two elements are “connected” to each other by using one or more electric wires, cables and/or printed electric connections and, as several non-definitive and non-comprehensive examples, by using electromagnetic energy such as electromagnetic energy having a wavelength of a radio frequency region, a microwave region and an optical (both visible and invisible) region."
+   },
+   {
+    "n": 119,
+    "text": "The mobile communication terminal can be also called, by those skilled in the art, a mobile station, a subscriber station, a mobile unit, a subscriber unit, a wireless unit, a remote unit, a mobile device, a wireless device, a wireless communication device, a remote device, a mobile subscriber station, an access terminal, a mobile terminal, a wireless terminal, a remote terminal, a handset, a user agent, a mobile client, a client or several other appropriate terms."
+   },
+   {
+    "n": 120,
+    "text": "The procedure, the sequence, the flowchart and the like in each aspect/embodiment described in this specification may be in a different order unless inconsistency arises. For example, for the method described in this specification, elements of various steps are described in an exemplified order, and it is not limited to the specific order described above."
+   },
+   {
+    "n": 121,
+    "text": "Each aspect/embodiment described in this specification may be used alone, may be used in combination, or may be used by being switched according to the execution. Further, a notification of specified information (e.g., a notification of “being X”) is not limited to be made explicitly, and it may be made implicitly (e.g., a notification of the specified information is not made)."
+   },
+   {
+    "n": 122,
+    "text": "Although the present invention is described in detail in the foregoing, it is apparent to those skilled in the art that the present invention is not restricted to the embodiment described in this specification. The present invention can be implemented as a modified and changed form without deviating from the spirit and scope of the present invention defined by the appended claims. Accordingly, the description of the present specification is given merely by way of illustration and does not have any restrictive meaning to the present invention,"
+   },
+   {
+    "n": 123,
+    "text": "1 . . . system, 10 . . . BSS/OSS, 11 . . . service request receiving unit, 12 . . . information receiving unit, 13 . . . allocation determination unit, 14 . . . resource change determination unit, 15 . . . resource change request unit, 16 . . . allocation request unit, 17 . . . allocation result notification unit, 20 . . . SO, 30 . . . NFVO, 31 . . . information transmitting unit, 32 . . . resource change receiving unit, 33 . . . service allocation request receiving unit, 34 . . . storing unit, 35 . . . resource request unit, 36 . . . function addition request unit, 37 . . . service allocation unit, 40 . . . VNFM, 41 . . . function addition request receiving unit, 42 . . . storing unit, 43 . . . function addition unit, 50 . . . VIM, 51 . . . resource request receiving unit, 52 . . . storing unit, 53 . . . resource reservation unit, 54 . . . monitoring unit, 60 . . . NFVI, 70 . . . SBSA, 80 . . . base station, 90 . . . SU, 101 . . . CPU, 102 . . . RAM, 103 . . . ROM, 104 . . . communication module, 105 . . . auxiliary storage device"
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A method implemented at a network device in a communication network, comprising:\ndetermining a first utility value of a first network slice and a second utility value of a second network slice of the communication network, a network slice corresponding to a set of network functions for a set of services, a utility value of the network slice indicating a level of demand for system resources of the communication network by the set of services associated with the network slice;\ndetermining a difference between the first utility value and the second utility value; and\nin response to the difference exceeding a threshold utility value, updating system resources for a plurality of network slices of the communication network.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method implemented at a network device in a communication network, comprising",
+     "start": 3,
+     "end": 82,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "determining a first utility value of a first network slice and a second utility value of a second network slice of the communication network, a network slice corresponding to a set of network functions for a set of services, a utility value of the network slice indicating a level of demand for system resources of the communication network by the set of services associated with the network slice",
+     "start": 84,
+     "end": 481,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining a difference between the first utility value and the second utility value",
+     "start": 483,
+     "end": 568,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "in response to the difference exceeding a threshold utility value, updating system resources for a plurality of network slices of the communication network",
+     "start": 574,
+     "end": 729,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       31,
+       38,
+       39,
+       49,
+       51
+      ],
+      "quotes": [
+       "The NFVO is an overall management node, that performs management of all virtual networks, constructed on the NFVI which is a physical resource.",
+       "the NFVO makes a resource reservation request for slices...when resources are reserved in switches...the NFVO allocates the service 1 to slice 1 and allocates the service 2 to the slice 2...a plurality of services may be allocated to each slice.",
+       "The information receiving unit 12 receives information about slices from the NFVO 30 and acquires information about the utilization status of resources allocated to created slices. To be specific, when the information receiving unit 12 receives a notification about the receipt of a service request from the service request receiving unit 11, it sends a request for transmitting slice attribute information, hardware utilization status information, and slice utilization status information to the NFVO 30",
+       "the slice management table stored in the NFVO 30. The slice management table has a slice ID, an available node,... an available bandwidth, a minimum delay time, a minimum packet loss rate, a resource utilization rate, and a flag for availability of receipt of multiple services."
+      ],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       55,
+       68,
+       69,
+       70,
+       71
+      ],
+      "quotes": [
+       "FIG. 6 shows an example of the slice utilization status table. The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate, a storage utilization rate, and a bandwidth utilization rate. The slice ID is the ID of each slice. The hardware ID is the ID assigned to each hardware. The resources are the amount of resources allocated to each slice.",
+       "When the resource change determination unit 14 receives a notification of creating a new slice and the amount of resources required for the service from the allocation determination unit 13, it refers to the excess resources in the hardware utilization status information and determines whether there is an amount of resources required for the service,...when the resource change determination unit 14 determines that there is no amount of resources required for the service, it refers to the slice utilization status table and determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold (e.g., the utilization rate is 20% or less) as a target slice for reduction. Note that the resource change determination unit 14 may determine a target slice for reduction by comparing the highest utilization rate among the plurality of types of utilization rates described above with the threshold, or may determine a target slice for reduction by comparing the average of all of the plurality of types of utilization rates described above with the threshold. The resource change determination unit 14 notifies the resource change request unit 15 of the target slice for reduction and the amount of resources to be reduced. When the resource change determination unit 14 receives a notification of completion of resource change from the resource change request unit 15, it notifies the allocation determination unit 13 that it is possible to create a new slice."
+      ],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       55,
+       68,
+       69,
+       70,
+       71
+      ],
+      "quotes": [
+       "FIG. 6 shows an example of the slice utilization status table. The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate, a storage utilization rate, and a bandwidth utilization rate. The slice ID is the ID of each slice. The hardware ID is the ID assigned to each hardware. The resources are the amount of resources allocated to each slice.",
+       "When the resource change determination unit 14 receives a notification of creating a new slice and the amount of resources required for the service from the allocation determination unit 13, it refers to the excess resources in the hardware utilization status information and determines whether there is an amount of resources required for the service,...when the resource change determination unit 14 determines that there is no amount of resources required for the service, it refers to the slice utilization status table and determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold (e.g., the utilization rate is 20% or less) as a target slice for reduction. Note that the resource change determination unit 14 may determine a target slice for reduction by comparing the highest utilization rate among the plurality of types of utilization rates described above with the threshold, or may determine a target slice for reduction by comparing the average of all of the plurality of types of utilization rates described above with the threshold. The resource change determination unit 14 notifies the resource change request unit 15 of the target slice for reduction and the amount of resources to be reduced. When the resource change determination unit 14 receives a notification of completion of resource change from the resource change request unit 15, it notifies the allocation determination unit 13 that it is possible to create a new slice."
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A method implemented at a network device in a communication network, the communication network comprising a plurality of network slices which share system resources of the communication network, the method comprising: determining a first utility value of a first network slice of the plurality of network slices and a second utility value of a second network slice of the plurality of network slices of the communication network, a network slice corresponding to a set of network functions for a set of services, a utility value of the network slice indicating a level of demand for system resources of the communication network by the set of services associated with the network slice; determining a difference between the first utility value and the second utility value; and in response to the difference exceeding a threshold utility value, updating system resources by reallocating the system resources for the plurality of network slices of the communication network.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method implemented at a network device in a communication network, the communication network comprising a plurality of network slices which share system resources of the communication network, the method comprising",
+     "start": 3,
+     "end": 219,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "determining a first utility value of a first network slice of the plurality of network slices and a second utility value of a second network slice of the plurality of network slices of the communication network, a network slice corresponding to a set of network functions for a set of services, a utility value of the network slice indicating a level of demand for system resources of the communication network by the set of services associated with the network slice",
+     "start": 221,
+     "end": 688,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining a difference between the first utility value and the second utility value",
+     "start": 690,
+     "end": 775,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "in response to the difference exceeding a threshold utility value, updating system resources by reallocating the system resources for the plurality of network slices of the communication network",
+     "start": 781,
+     "end": 975,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "changed",
+     "added_words": [
+      "plurality",
+      "slic"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]"
+    ],
+    "elements": {
+     "1[b]": {
+      "paragraphs": [
+       55,
+       68,
+       69,
+       70,
+       71
+      ],
+      "quotes": [
+       "FIG. 6 shows an example of the slice utilization status table. The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate, a storage utilization rate, and a bandwidth utilization rate. The slice ID is the ID of each slice. The hardware ID is the ID assigned to each hardware. The resources are the amount of resources allocated to each slice.",
+       "When the resource change determination unit 14 receives a notification of creating a new slice and the amount of resources required for the service from the allocation determination unit 13, it refers to the excess resources in the hardware utilization status information and determines whether there is an amount of resources required for the service,...when the resource change determination unit 14 determines that there is no amount of resources required for the service, it refers to the slice utilization status table and determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold (e.g., the utilization rate is 20% or less) as a target slice for reduction. Note that the resource change determination unit 14 may determine a target slice for reduction by comparing the highest utilization rate among the plurality of types of utilization rates described above with the threshold, or may determine a target slice for reduction by comparing the average of all of the plurality of types of utilization rates described above with the threshold. The resource change determination unit 14 notifies the resource change request unit 15 of the target slice for reduction and the amount of resources to be reduced. When the resource change determination unit 14 receives a notification of completion of resource change from the resource change request unit 15, it notifies the allocation determination unit 13 that it is possible to create a new slice."
+      ],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     },
+     "1[c]": {
+      "paragraphs": [
+       55,
+       68,
+       69,
+       70,
+       71
+      ],
+      "quotes": [
+       "FIG. 6 shows an example of the slice utilization status table. The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate, a storage utilization rate, and a bandwidth utilization rate. The slice ID is the ID of each slice. The hardware ID is the ID assigned to each hardware. The resources are the amount of resources allocated to each slice.",
+       "When the resource change determination unit 14 receives a notification of creating a new slice and the amount of resources required for the service from the allocation determination unit 13, it refers to the excess resources in the hardware utilization status information and determines whether there is an amount of resources required for the service,...when the resource change determination unit 14 determines that there is no amount of resources required for the service, it refers to the slice utilization status table and determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold (e.g., the utilization rate is 20% or less) as a target slice for reduction. Note that the resource change determination unit 14 may determine a target slice for reduction by comparing the highest utilization rate among the plurality of types of utilization rates described above with the threshold, or may determine a target slice for reduction by comparing the average of all of the plurality of types of utilization rates described above with the threshold. The resource change determination unit 14 notifies the resource change request unit 15 of the target slice for reduction and the amount of resources to be reduced. When the resource change determination unit 14 receives a notification of completion of resource change from the resource change request unit 15, it notifies the allocation determination unit 13 that it is possible to create a new slice."
+      ],
+      "figures": [],
+      "from_rejected_element": "1[c]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17926390",
+   "claim": "rejected",
+   "reference": "US20170208019A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.09943529999999999,
+    "latency_ms": 16629,
+    "input_tokens": 19571,
+    "output_tokens": 2325,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate the claim: element 1[b], a difference between the utility values of two network slices, is not disclosed, and 1[c] is only suggested because D1's trigger is a per-slice utilization threshold rather than a threshold on a difference.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "a slice management method executed in a slice management system that manages a slice being a virtual network created on a network infrastructure",
+       "start": 82,
+       "end": 226
+      },
+      {
+       "paragraph": 105,
+       "quote": "A management method, which is a process executed in the system 1 according to this embodiment, is described hereinafter with reference to the sequence chart of FIG. 11.",
+       "start": 0,
+       "end": 168
+      }
+     ],
+     "analysis": "D1 describes a slice management method run on server-device nodes (BSS/OSS, NFVO) of a virtualized mobile communication network, which is a method at a network device in a communication network.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 54,
+       "quote": "The resource utilization rate is the utilization rate of resources in each slice.",
+       "start": 534,
+       "end": 615
+      },
+      {
+       "paragraph": 55,
+       "quote": "the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region",
+       "start": 525,
+       "end": 642
+      },
+      {
+       "paragraph": 39,
+       "quote": "Note that a plurality of services may be allocated to each slice.",
+       "start": 255,
+       "end": 320
+      }
+     ],
+     "analysis": "D1 determines a per-slice resource utilization rate for each created slice, which reads on a utility value showing the level of demand for system resources by the services allocated to that slice. Each slice carries the functions required for its services, so it corresponds to a set of network functions for a set of services.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 71,
+       "quote": "determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold",
+       "start": 192,
+       "end": 404
+      }
+     ],
+     "analysis": "D1 compares each slice's utilization rate with a stored threshold. The only difference it computes is between required resources and excess resources ([0068]), which is not a difference between two slices' utility values.",
+     "missing": "difference between the first and second slices' utility values"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 71,
+       "quote": "determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold",
+       "start": 192,
+       "end": 404
+      },
+      {
+       "paragraph": 74,
+       "quote": "it notifies the NFVO of the target slice for reduction and the amount of resources to be reduced and makes a resource change request.",
+       "start": 341,
+       "end": 474
+      }
+     ],
+     "analysis": "D1 changes the resources of slices when a utilization rate crosses a threshold, which is a threshold-triggered update of slice resources. The trigger is a single slice's rate against a threshold, not a difference between two slices' utility values exceeding a threshold.",
+     "missing": "trigger of the update being a difference between two slices' utility values exceeding a threshold"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17926390",
+   "claim": "granted",
+   "reference": "US20170208019A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.100705,
+    "latency_ms": 18359,
+    "input_tokens": 19683,
+    "output_tokens": 2406,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[b] is not disclosed: D1 compares each slice's utilization rate to a prestored threshold and never determines a difference between two slices' values; 1[c] is also only suggested for the same reason.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 24,
+       "quote": "The system 1 is a system that allocates a service to a slice, which is a virtual network.",
+       "start": 143,
+       "end": 232
+      },
+      {
+       "paragraph": 2,
+       "quote": "virtually divides hardware resources to create slices, which are virtual networks that are logically constructed on a network infrastructure",
+       "start": 58,
+       "end": 198
+      }
+     ],
+     "analysis": "D1 describes a slice management system and method, run on server devices of a mobile network, in which several slices are created by dividing shared hardware resources of one network infrastructure. This is the same kind of method in a communication network with multiple slices sharing resources.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 55,
+       "quote": "the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region",
+       "start": 525,
+       "end": 642
+      },
+      {
+       "paragraph": 39,
+       "quote": "the NFVO 30 allocates the service 1 to the slice 1, and allocates the service 2 to the slice 2.",
+       "start": 62,
+       "end": 157
+      }
+     ],
+     "analysis": "The slice utilization status table holds a per-slice utilization rate, which reads on a utility value indicating how much of the system resources the slice's services demand. Slices 1 and 2 carry services and have their own rates, which reads on first and second slices with sets of services.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 71,
+       "quote": "is lower than a prestored threshold (e.g., the utilization rate is 20% or less)",
+       "start": 369,
+       "end": 448
+      }
+     ],
+     "analysis": "D1 compares each slice's utilization rate with a fixed prestored threshold. It never determines a difference between one slice's value and another slice's value.",
+     "missing": "difference computed between first and second slices' utility values"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 71,
+       "quote": "determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold (e.g., the utilization rate is 20% or less) as a target slice for reduction",
+       "start": 192,
+       "end": 480
+      },
+      {
+       "paragraph": 74,
+       "quote": "it notifies the NFVO of the target slice for reduction and the amount of resources to be reduced and makes a resource change request.",
+       "start": 341,
+       "end": 474
+      }
+     ],
+     "analysis": "D1 changes the resources allocated to existing slices when one slice's utilization is below a threshold, which is a form of reallocation. The trigger is a single slice's rate against a threshold, not a difference between two slices' utility values exceeding a threshold.",
+     "missing": "trigger of the difference between two slices' utility values exceeding a threshold"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17926390",
+   "claim": "granted",
+   "reference": "US20170208019A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.100705,
+    "latency_ms": 18359,
+    "input_tokens": 19683,
+    "output_tokens": 2406,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 24,
+       "quote": "The system 1 is a system that allocates a service to a slice, which is a virtual network.",
+       "start": 143,
+       "end": 232
+      },
+      {
+       "paragraph": 2,
+       "quote": "virtually divides hardware resources to create slices, which are virtual networks that are logically constructed on a network infrastructure",
+       "start": 58,
+       "end": 198
+      }
+     ],
+     "analysis": "D1 describes a slice management system and method, run on server devices of a mobile network, in which several slices are created by dividing shared hardware resources of one network infrastructure. This is the same kind of method in a communication network with multiple slices sharing resources.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 24,
+       "quote": "The slice is a virtual network or service network that is logically created on a network infrastructure by virtually dividing link and node resources of a network device and coupling the divided resources, and resources in the slices are isolated from one another and do not interfere with one another.",
+       "start": 233,
+       "end": 535
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 71,
+       "quote": "is lower than a prestored threshold (e.g., the utilization rate is 20% or less)",
+       "start": 369,
+       "end": 448
+      }
+     ],
+     "analysis": "D1 compares each slice's utilization rate with a fixed prestored threshold. It never determines a difference between one slice's value and another slice's value.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 71,
+       "quote": "determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold (e.g., the utilization rate is 20% or less) as a target slice for reduction",
+       "start": 192,
+       "end": 480
+      },
+      {
+       "paragraph": 74,
+       "quote": "it notifies the NFVO of the target slice for reduction and the amount of resources to be reduced and makes a resource change request.",
+       "start": 341,
+       "end": 474
+      }
+     ],
+     "analysis": "D1 changes the resources allocated to existing slices when one slice's utilization is below a threshold, which is a form of reallocation. The trigger is a single slice's rate against a threshold, not a difference between two slices' utility values exceeding a threshold.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a slice management method executed in a slice management system that manages...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      82,
+      226
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A management method, which is a process executed in the system 1...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      168
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The resource utilization rate is the utilization rate of resources in each...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      534,
+      615
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the memory utilization rate means the ratio of a memory region that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      525,
+      642
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Note that a plurality of services may be allocated to each slice.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      255,
+      320
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      192,
+      404
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      192,
+      404
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      341,
+      474
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a slice management method executed in a slice management system that manages...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A management method, which is a process executed in the system 1...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      105
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The resource utilization rate is the utilization rate of resources in each...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      54
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the memory utilization rate means the ratio of a memory region that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      55
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Note that a plurality of services may be allocated to each slice.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      39
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      74
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a slice management method executed in a slice management system that manages...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      82,
+      226
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A management method, which is a process executed in the system 1...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      168
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The resource utilization rate is the utilization rate of resources in each...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      534,
+      615
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the memory utilization rate means the ratio of a memory region that...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      525,
+      642
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Note that a plurality of services may be allocated to each slice.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      255,
+      320
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      192,
+      404
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      192,
+      404
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      341,
+      474
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 2,
+     "suggested": 1,
+     "not_disclosed": 1
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a slice management method executed in a slice management system that manages a slice being",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A method implemented at a network device in a communication network",
+       "found": true,
+       "quote": "a slice management method executed in a slice management system that manages a slice being a virtual network created on a network infrastructure",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The resource utilization rate is the utilization rate of resources in each slice.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining a first utility value of a first network slice and a second utility value of a second network slice (per-slice utilization values)",
+       "found": true,
+       "quote": "The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate, a storage utilization rate, and a bandwidth utilization rate.",
+       "grounded": true
+      },
+      {
+       "part": "network slice corresponding to a set of network functions for a set of services",
+       "found": true,
+       "quote": "the NFVO 30 allocates the service 1 to the slice 1, and allocates the service 2 to the slice 2.",
+       "grounded": true
+      },
+      {
+       "part": "utility value indicating a level of demand for system resources by the set of services associated with the slice",
+       "found": true,
+       "quote": "the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory utilization rate, the",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "difference between the two slices' utility values; D1 only compares each slice's utilization rate to a fixed threshold",
+     "parts": [
+      {
+       "part": "determining a difference between the first utility value and the second utility value",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory utilization rate, the",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "difference between slice utility values exceeding a threshold as the trigger; D1 triggers on a single slice's utilization rate being below a threshold",
+     "parts": [
+      {
+       "part": "in response to the difference exceeding a threshold utility value",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "updating system resources for a plurality of network slices",
+       "found": true,
+       "quote": "notifies the NFVO of the target slice for reduction and the amount of resources to be reduced and makes a resource change request.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system 1 is a system that allocates a service to a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      143,
+      232
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "virtually divides hardware resources to create slices, which are virtual networks that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      58,
+      198
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the memory utilization rate means the ratio of a memory region that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      525,
+      642
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the NFVO 30 allocates the service 1 to the slice 1, and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      62,
+      157
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "is lower than a prestored threshold (e.g., the utilization rate is 20%...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      369,
+      448
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      192,
+      480
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      341,
+      474
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system 1 is a system that allocates a service to a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "virtually divides hardware resources to create slices, which are virtual networks that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      2
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the memory utilization rate means the ratio of a memory region that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      55
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the NFVO 30 allocates the service 1 to the slice 1, and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      39
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "is lower than a prestored threshold (e.g., the utilization rate is 20%...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      74
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system 1 is a system that allocates a service to a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      143,
+      232
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "virtually divides hardware resources to create slices, which are virtual networks that...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      58,
+      198
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the memory utilization rate means the ratio of a memory region that...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      525,
+      642
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the NFVO 30 allocates the service 1 to the slice 1, and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      62,
+      157
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "is lower than a prestored threshold (e.g., the utilization rate is 20%...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      369,
+      448
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      192,
+      480
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      341,
+      474
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 2,
+     "suggested": 1,
+     "not_disclosed": 1
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system 1 is a system that allocates a service to a slice, which is a virtual network.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "method implemented at a network device in a communication network",
+       "found": true,
+       "quote": "a system 1 (slice management system) that includes a BSS/OSS 10 and an NFVO 30",
+       "grounded": true
+      },
+      {
+       "part": "plurality of network slices",
+       "found": true,
+       "quote": "The system then allocates a service to each of the slices",
+       "grounded": true
+      },
+      {
+       "part": "slices share system resources of the network",
+       "found": true,
+       "quote": "virtually dividing link and node resources of a network device and coupling the divided resources",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests set of network functions for the slice is not described in the cited paragraphs.",
+    "evidence": "the memory utilization rate means the ratio of a memory region that is used in a slice to ",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "set of network functions for the slice is not described in the cited paragraphs",
+     "parts": [
+      {
+       "part": "determining a utility value for each of a first and a second network slice",
+       "found": true,
+       "quote": "The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate",
+       "grounded": true
+      },
+      {
+       "part": "utility value indicates the level of demand for system resources by the services of the slice",
+       "found": true,
+       "quote": "the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region",
+       "grounded": true
+      },
+      {
+       "part": "slice corresponds to a set of services",
+       "found": true,
+       "quote": "Note that a plurality of services may be allocated to each slice.",
+       "grounded": true
+      },
+      {
+       "part": "slice corresponds to a set of network functions",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "is lower than a prestored threshold (e.g., the utilization rate is 20% or less)",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "difference between the utility values of two slices; D1 compares each slice's utilization rate to a fixed threshold",
+     "parts": [
+      {
+       "part": "determining a difference between the first utility value and the second utility value",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory utilization rate, the",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "the trigger is a difference between two utility values exceeding a threshold; D1 triggers on a single slice's utilization falling below a threshold",
+     "parts": [
+      {
+       "part": "the difference between the first and second utility values exceeding a threshold",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "updating system resources by reallocating resources across the slices in response",
+       "found": true,
+       "quote": "notifies the NFVO of the target slice for reduction and the amount of resources to be reduced and makes a resource change request",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system 1 is a system that allocates a service to a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      143,
+      232
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "virtually divides hardware resources to create slices, which are virtual networks that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      58,
+      198
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The slice is a virtual network or service network that is logically...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      233,
+      535
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "is lower than a prestored threshold (e.g., the utilization rate is 20%...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      369,
+      448
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      192,
+      480
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      341,
+      474
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system 1 is a system that allocates a service to a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "virtually divides hardware resources to create slices, which are virtual networks that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      2
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The slice is a virtual network or service network that is logically...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "is lower than a prestored threshold (e.g., the utilization rate is 20%...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      74
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system 1 is a system that allocates a service to a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      143,
+      232
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "virtually divides hardware resources to create slices, which are virtual networks that...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      58,
+      198
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The slice is a virtual network or service network that is logically...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      233,
+      535
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "is lower than a prestored threshold (e.g., the utilization rate is 20%...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      369,
+      448
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determines a slice where at least one utilization rate of the memory...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      192,
+      480
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it notifies the NFVO of the target slice for reduction and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      341,
+      474
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 4,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 6
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system 1 is a system that allocates a service to a slice, which is a virtual network.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "method implemented at a network device in a communication network",
+       "found": true,
+       "quote": "The system 1 is a system that allocates a service to a slice, which is a virtual network.",
+       "grounded": true
+      },
+      {
+       "part": "communication network comprising a plurality of network slices",
+       "found": true,
+       "quote": "resources in the slices are isolated from one another and do not interfere with one another",
+       "grounded": true
+      },
+      {
+       "part": "slices share system resources of the communication network",
+       "found": true,
+       "quote": "virtually divides hardware resources to create slices, which are virtual networks that are logically constructed on a network infrastructure",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose utility values of two slices; utility value indicating level of resource demand.",
+    "evidence": "The slice is a virtual network or service network that is logically created on a network i",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "utility values of two slices; utility value indicating level of resource demand",
+     "parts": [
+      {
+       "part": "determining a first utility value of a first network slice and a second utility value of a second network slice",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "network slice corresponding to a set of network functions for a set of services",
+       "found": true,
+       "quote": "The system 1 is a system that allocates a service to a slice, which is a virtual network.",
+       "grounded": true
+      },
+      {
+       "part": "utility value indicating a level of demand for system resources by the set of services associated with the slice",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose difference between two slices' utility values (only a per-slice utilization rate compared to a threshold).",
+    "evidence": "is lower than a prestored threshold (e.g., the utilization rate is 20% or less)",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "difference between two slices' utility values (only a per-slice utilization rate compared to a threshold)",
+     "parts": [
+      {
+       "part": "determining a difference between the first utility value and the second utility value",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose difference exceeding a threshold as the trigger (D1 compares a single slice's utilization rate to a threshold).",
+    "evidence": "determines a slice where at least one utilization rate of the memory utilization rate, the",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "difference exceeding a threshold as the trigger (D1 compares a single slice's utilization rate to a threshold)",
+     "parts": [
+      {
+       "part": "in response to the difference exceeding a threshold utility value",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "updating system resources by reallocating the system resources for the plurality of network slices",
+       "found": true,
+       "quote": "In response to the resource change request, the NFVO 30 changes resources and then sends a notification of completion of resource change",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "suggested",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

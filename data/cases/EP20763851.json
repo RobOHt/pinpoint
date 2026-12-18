@@ -1,0 +1,3214 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP20763851",
+ "title": "CONTROL DEVICE, MANAGEMENT PROGRAM, AND CONTROL SYSTEM",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20170257370A1",
+  "cited_as": "US 2017/257370 A1",
+  "title": "CONTROLLED PROVISION OF CONTROLLED DATA",
+  "url": "https://patents.google.com/patent/US20170257370A1/en"
+ },
+ "document": {
+  "pub": "US20170257370A1",
+  "title": "CONTROLLED PROVISION OF CONTROLLED DATA",
+  "source_url": "https://patents.google.com/patent/US20170257370A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "This application claims the priority of European Patent Application, Serial No. EP16158708.4, filed Mar. 4, 2016, pursuant to 35 U.S.C. 119(a)-(d), the content of which is incorporated herein by reference in its entirety as if fully set forth herein."
+   },
+   {
+    "n": 2,
+    "text": "The invention relates to an operating method for a computer system, to a computer program, to a logic unit of a computer system, and to a computer system."
+   },
+   {
+    "n": 3,
+    "text": "The following discussion of related art is provided to assist the reader in understanding the advantages of the invention, and is not to be construed as an admission that this related art is prior art to this invention."
+   },
+   {
+    "n": 4,
+    "text": "Control devices such as numerical controllers, programmable logic control units or industry PCs have input/output interfaces that can be programmed by a programmer of the control device, so that there can be access from outside to the data of the respective control device. Examples of such interfaces are HMI-OA, OPC-UA, MT Connect, NCK-OA and more besides. Via the interfaces status information, process variables and other values can be read out from the control device, for example, and then further processed outside the control device. The further processing can, in particular, take place on computers that do not have any connection at all to the control device."
+   },
+   {
+    "n": 5,
+    "text": "The external evaluation of such data is of considerable interest. Thus for example, on the basis of such data, future needs of the operator of the associated industrial technical processes can be established. It is also possible to establish optimizations of the operation of the industrial technical process."
+   },
+   {
+    "n": 6,
+    "text": "In the prior art, there are no barriers within the control device or within the computer system of which the control device is a component that restrict access to the process data occurring within the control device. There is no deliberate influencing, i.e. an influencing controlled by the computer system of the data transferred to the external computer. Instead the process data, restricted only by the bandwidth of the link between the external computer and the computer system, is transferred to the external computer."
+   },
+   {
+    "n": 7,
+    "text": "It would therefore be desirable and advantageous to address prior art shortcomings and to create opportunities to enable both a restriction of access to the process data and also an unrestricted access to the process data."
+   },
+   {
+    "n": 8,
+    "text": "According to one aspect of the present invention, an operating method for a computer system includes controlling by a control device of the computer system an industrial technical process in an operating cycle, thereby generating process data, at least temporarily storing the process data in a memory device of the computer system, a logic unit of the computer system receiving from an external computer outside of the computer system a request for the process data via an interface to a computer network, the logic unit transferring the process data stored in the memory device to the external computer in accordance with the request, when the request fulfils an access condition, and the logic unit preprocessing the process data stored in the memory device, when the request fails to fulfill the access condition, so that the preprocessed process data have a reduced information content in comparison with the stored process data, and the logic unit only transfers the preprocessed process data to the external computer in accordance with the request."
+   },
+   {
+    "n": 9,
+    "text": "On the one hand, as it is also the case in the prior art, this enables the process data stored in the memory device to be transferred to the external computer without preprocessing, i.e. just as it is. However, this transfer is only made if the external computer has qualified itself for this. Otherwise, only the preprocessed process data, i.e. the process data with the reduced information content, is transferred to the external computer."
+   },
+   {
+    "n": 10,
+    "text": "Preprocessing can be designed in various ways."
+   },
+   {
+    "n": 11,
+    "text": "Thus, it is possible, for example, for the preprocessing to include filtering out of process data stored in the memory device relating to specific operating cycles. For example, the process data stored in the memory device for 4 of 5 operating cycles, respectively, or for 9 of 10 operating cycles, respectively, can be filtered out by the preprocessing. It is also possible, for example, to make the process data available only for shorter, self-contained periods of time and not to make the process data available for the remaining periods of time. For example, the process data can be made available just for five minutes per hour in each case or just for one day per week. The result that can be achieved, in particular, by making the data available for periods of time, where the periods of time, depending on the circumstances of the individual case, can range from seconds to minutes to beyond. A user of the external computer can better judge, whether the complete process data is relevant for them."
+   },
+   {
+    "n": 12,
+    "text": "As an alternative, or in addition, it is possible for the preprocessing to include an averaging of process data stored in the memory device relating to a period of a number of operating cycles. For example, position values (actual values or setpoint values) can be averaged over 5 or 10 operating cycles. Naturally, other numbers of operating cycles are also possible."
+   },
+   {
+    "n": 13,
+    "text": "As an alternative, or in addition, it is possible for the preprocessing to include the establishment of a value based on a number of process data stored in the memory device relating to a respective operating cycle. For a number of drives for example, only the overall power drawn by the drives, i.e. without dividing it up between the individual drives can be made available."
+   },
+   {
+    "n": 14,
+    "text": "As an alternative, or in addition, it is possible for the preprocessing to include a rounding of process data stored in the memory device. Values can thus be made more imprecise. For example, a position acquired can be available before the preprocessing with an accuracy of 0.1 mm, after the preprocessing with only an accuracy of 1 mm."
+   },
+   {
+    "n": 15,
+    "text": "As an alternative, or in addition, it is possible for the process data stored in the memory device to include, in addition to the acquired process data, an assigned name in each case, and for the preprocessing to include a complete or partial removal of the name. The efficiency of this measure can be increased by the preprocessing including a dynamic re-sorting of the preprocessed process data in relation to the process data stored in the memory device. For example, the order can be swapped for a number of drives. The result achieved by the dynamics of the re-sorting can be that a retroactive establishment of the correct order is made more difficult or even becomes impossible under some circumstances."
+   },
+   {
+    "n": 16,
+    "text": "As an alternative, or in addition, it is possible for the preprocessing to include a filtering out of part of the process data relating to a specific operating cycle. For example, it is possible, that for a five-axis machine tool, only the values for 2 of the 5 axes will be made available."
+   },
+   {
+    "n": 17,
+    "text": "It is possible, that the process data stored in the memory device will only be stored there temporarily. Advantageously, however, a time stamp is assigned to the process data held in the memory device and the process data in the memory device will continue to be archived. In this case, the data is never overwritten or is only overwritten in response to an express erase command specified to the computer system from outside or also after a sufficiently long waiting time has elapsed. The waiting time here generally corresponds to a period of several years."
+   },
+   {
+    "n": 18,
+    "text": "The control device can be embodied as required. In particular, it is possible, for the control device to be embodied as a numerical controller, as a programmable logic control unit or as an industry PC."
+   },
+   {
+    "n": 19,
+    "text": "It is possible for the logic unit and the control device to form one unit. As an alternative, it is possible, for the logic unit to be a different device from the control device."
+   },
+   {
+    "n": 20,
+    "text": "According to another aspect of the present invention, a computer program embodied in a non-transitory computer readable medium includes a machine code which, when processed by a logic unit of a computer system, causes the logic unit to perform the steps of an operating method for the computer system."
+   },
+   {
+    "n": 21,
+    "text": "According to still another aspect of the present invention, a logic unit of a computer system: includes a computer program, which is embodied in a non-transitory computer readable medium, with the computer program, when processed by the logic unit, causing the logic unit to perform the steps of an operating method for the computer system."
+   },
+   {
+    "n": 22,
+    "text": "According to still another aspect of the present invention, a computer system includes a control device for controlling an industrial technical process, a memory device and a logic unit, with the logic unit including a computer program, which is embodied in a non-transitory computer readable medium and, when loaded into the logic unit of the computer system and executed by the logic unit causes the logic unit to perform the steps of the operating method for the computer system."
+   },
+   {
+    "n": 34,
+    "text": "Throughout the figures, same or corresponding elements may generally be indicated by same reference numerals. These depicted embodiments are to be understood as illustrative of the invention and not as limiting in any way. It should also be understood that the figures are not necessarily to scale and that the embodiments are sometimes illustrated by graphic symbols, phantom lines, diagrammatic representations and fragmentary views. In certain instances, details which are not necessary for an understanding of the present invention or which render other details difficult to perceive may have been omitted."
+   },
+   {
+    "n": 35,
+    "text": "Turning now to the drawings and in particular to FIG. 1, there is shown a block diagram of a computer system 1 according to the present invention. The computer system 1 includes a control device 2, a logic unit 3 and a memory device 4. The control device 2 serves to control an industrial technical process 5, for example, of a machine tool, of a robot or of a production process. Accordingly, the control device 2 can be embodied as a numerical control, as a programmable logic control unit or as an industry PC for example."
+   },
+   {
+    "n": 36,
+    "text": "The control device 2 controls the industrial technical process 5, in accordance with the diagram shown in FIG. 2, by iteratively executing steps S1 to S4 with an operating cycle T. In step S1, the control device 2 accepts actual values of the industrial technical process 5 via sensors 6. In step S2, the control device 2 establishes internal data and setpoint values for the industrial technical process 5. In step S3, the control device 2 controls actuators 7 acting on the industrial technical process 5 in accordance with the setpoint values established. In step S4, the control device 2 stores process data D1 to Dn in the memory device 4 (see FIG. 3). The process data D1 to Dn can involve actual values or setpoint values of the industrial technical process 5 or internal data of the control device 2. In many cases, the control device 2 assigns a time stamp Ti to the stored process data D1 to Dn. The respective time stamp Ti is characteristic of the operating cycle T, for which, the process data D1 to Dn is valid, i.e. depending on which data is involved for the operating cycle T, in which, the actual values were acquired, the internal data was established or the setpoint values were output to the actuators 7. This method of operation is especially of advantage when the process data D1 to Dn will be archived in the memory device 4."
+   },
+   {
+    "n": 37,
+    "text": "In accordance with the block diagram in FIG. 1, it is possible for the logic unit 3 to be a device different from the control device 2. As an alternative, it is possible for the logic unit 3 and the control device 2 to form one unit. This is indicated in FIG. 1 by a dashed-line surrounding frame."
+   },
+   {
+    "n": 38,
+    "text": "The logic unit 3 is programmed with a computer program 8. The computer program 8 includes machine code 9 that can be executed by the logic unit 3. The effect of the execution of the machine code 9 by the logic unit 3 is that the logic unit 3 operates in a way that is explained in greater detail below in conjunction with the further Figures."
+   },
+   {
+    "n": 39,
+    "text": "In accordance with the block diagram depicted in FIG. 1, the logic unit 3 is connected at least for some of the time to a computer 11 via an interface to a computer network 10 (for example a LAN or a WAN, especially the Internet). The computer 11 is located outside the computer system 1. It is therefore referred to below as an external computer 11. The logic unit 3 checks in accordance with the diagram in FIG. 4, in a step S11, whether a request A for the process data D1 to Dn has been transferred to it from the external computer 11. If it has, it accepts the data in step S11 and moves to step S12. Otherwise, the logic unit 3 stays at step S11. In step S12, the logic unit 3 checks whether the request A fulfills an access condition Z. If this is the case, the logic unit 3 moves to steps S13 to S15, otherwise to steps S16 to S19."
+   },
+   {
+    "n": 40,
+    "text": "In step S13, the logic unit 3 establishes the process data D1 to Dn requested by the request A. In step S14, the logic unit 3 retrieves this process data D1 to Dn from the memory device 4. In step S15, the logic unit 3 transfers the corresponding process data D1 to Dn to the external computer 11 in accordance with the request A."
+   },
+   {
+    "n": 41,
+    "text": "In step S16, the logic unit 3 establishes, just as in step S13, the process data D1 to Dn requested by the request A. In step S17, the logic unit 3 retrieves this process data D1 to Dn, just as in step S14, from the memory device 4. In step S18, the logic unit 3 undertakes a preprocessing of the process data D1 to Dn retrieved from the memory device 4. It thereby establishes preprocessed process data D1′ to Dn′. The preprocessing is such, that the preprocessed process data D1′ to Dn′, by comparison with the stored process data D1 to Dn, has a reduced information content. Possible preprocessings will be explained below. In step S19, the logic unit 3 transfers the preprocessed process data D1′ to Dn′ to the external computer 11 in accordance with the request A."
+   },
+   {
+    "n": 42,
+    "text": "The process data D1 to Dn stored in the memory device 4 (even if the process data D1 to Dn is not assigned the respective time stamp Ti) is always related to a specific operating cycle T. The preprocessing can, for example, include the logic unit 3 filtering out process data D1 to Dn stored in the memory device 4 relating to specific operating cycles T. Purely by way of example, this is shown in FIG. 5 by the preprocessed process data D1′ to Dn′ only containing every tenth set of process data D1 to Dn."
+   },
+   {
+    "n": 43,
+    "text": "As an alternative or in addition, it is possible for the preprocessing, in accordance with the diagram shown in FIG. 6, to include the logic unit 3 undertaking an averaging in relation to the process data D1 to Dn stored in the memory device 4 over a period of a number of operating cycles T, purely by way of example, ten operating cycles T."
+   },
+   {
+    "n": 44,
+    "text": "As an alternative or in addition, it is possible for the preprocessing, in accordance with the diagram shown in FIG. 7, to include the logic unit 3 establishing a value, for example the sum or the average value, for a number of items of process data D1 to Dn stored in the memory device 4, which however are all related to a specific operating cycle T. In this case, instead of the original process data D1 to Dn that is included in the established value, only the established value is transferred to the external computer 11."
+   },
+   {
+    "n": 45,
+    "text": "As an alternative or in addition, it is possible for the preprocessing, in accordance with the diagram shown in FIG. 8, to include the logic unit 3 undertaking a rounding of process data D1 to Dn stored in the memory device 4. In this case, instead of the original process data D1 to Dn, only the rounded values D1′ to Dn′ are transferred to the external computer 11."
+   },
+   {
+    "n": 46,
+    "text": "In many cases, the process data D1 to Dn stored in the memory device 4 in accordance with the diagram in FIG. 3, in addition to the process data D1 to Dn itself, includes an assigned name XYZ in each case. In this case the preprocessing, in accordance with the diagram shown in FIG. 9, can include the logic unit 3 completely or partially removing the name XYZ. In addition, the logic unit 3 in this case, in accordance with the diagram shown in FIG. 9, can also include a re-sorting in relation to the process data D1 to Dn stored in the memory device 4. In this case, the preprocessed process data D1′ to Dn′ thus does not have the same order as the process data D1 to Dn itself. If the re-sorting is undertaken, it is advantageously dynamic. The re-sorting thus varies from request A to request A and/or within a request A from process data D1 to Dn relating to a specific operating cycle T to process data D1 to Dn relating to another operating cycle T."
+   },
+   {
+    "n": 47,
+    "text": "As an alternative or in addition, it is possible for the preprocessing, in accordance with the diagram shown in FIG. 10, to include the logic unit 3 only accepting some of the process data D1 to Dn stored in the memory device 4 as preprocessed process data D1′ to Dn′. Thus a partial filtering out of process data D1 to Dn is undertaken. The difference from the method of operation depicted in FIG. 5 lies in the fact that, within the framework of the method of operation of FIG. 10, the filtering out is done internally within process data D1 to Dn relating to a specific operating cycle T. Thus, for example, only the process data D1, D7 and D12 is transferred, but not the process data D2 to D6 and D8 to D11 and also, if present, D13, D14 etc."
+   },
+   {
+    "n": 48,
+    "text": "The aforementioned possible preprocessings are independent of one another. They can be combined with one another as required."
+   },
+   {
+    "n": 49,
+    "text": "In summary, the present invention discloses a computer system 1 which includes a control device 2 for control of an industrial technical process 5, a logic unit 3 and a memory device 4. The control device 2 controls the industrial technical process 5 in an operating cycle T. It stores process data D1 to Dn, which arises within the framework of controlling the industrial technical process 5 within the control device 2 with the operating cycle T, at least temporarily in the memory device 4. The logic unit 3 accepts a request A from an external computer 11 outside of the computer system 1 for the process data D1 to Dn via an interface to a computer network 10. In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers the process data D1 to Dn stored in the memory device 4 to the external computer 11 in accordance with the request A. Otherwise the logic unit 3 preprocesses the process data D1 to Dn stored in the memory device 4, so that the preprocessed process data D1′ to Dn′ has a reduced information content compared to the stored process data D1 to Dn. It transfers only the preprocessed process data D1′ to Dn′ to the external computer 11 in accordance with the request A."
+   },
+   {
+    "n": 50,
+    "text": "The present invention has many advantages. In particular a decision can be made by the logic unit 3 and thus on the side of the computer system 1 as to whether the process data D1 to Dn is to be made available to the external computer 11 (to expand: just as it is) or whether only the preprocessed process data D1′ to Dn′ is to be made available."
+   },
+   {
+    "n": 51,
+    "text": "While the invention has been illustrated and described in connection with currently preferred embodiments shown and described in detail, it is not intended to be limited to the details shown since various modifications and structural changes may be made without departing in any way from the spirit and scope of the present invention. The embodiments were chosen and described in order to explain the principles of the invention and practical application to thereby enable a person skilled in the art to best utilize the invention and various embodiments with various modifications as are suited to the particular use contemplated."
+   },
+   {
+    "n": 52,
+    "text": "What is claimed as new and desired to be protected by Letters Patent is set forth in the appended claims and includes equivalents of the elements recited therein:"
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A control device that executes a control program for controlling a control target, the control device comprising:\nmanagement means configured to manage one or more process values relating to the execution of the control program;\ncommunication means configured to exchange data including at least part of the one or more process values with an external device in accordance with a publishing setting for the one or more process values; and\npublishing management means configured to dynamically determine the publishing setting in accordance with information on at least one of an execution result of the control program and an operating state of the control device.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A control device that executes a control program for controlling a control target, the control device comprising",
+     "start": 3,
+     "end": 115,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "management means configured to manage one or more process values relating to the execution of the control program",
+     "start": 117,
+     "end": 230,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "communication means configured to exchange data including at least part of the one or more process values with an external device in accordance with a publishing setting for the one or more process values",
+     "start": 232,
+     "end": 436,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "publishing management means configured to dynamically determine the publishing setting in accordance with information on at least one of an execution result of the control program and an operating state of the control device",
+     "start": 442,
+     "end": 666,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       35,
+       36
+      ],
+      "quotes": [
+       "computer system. the control device 2 can be embodied as a numerical control, as a programmable logic control unit or as an industry PC for example. the control device 2 controls actuators 7 acting on the industrial technical process 5 in accordance with the setpoint values established."
+      ],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       36
+      ],
+      "quotes": [
+       "the control device 2 stores process data D1 to Dn in the memory device 4 (see FIG. 3). The process data D1 to Dn can involve actual values or setpoint values of the industrial technical process 5 or internal data of the control device 2. In many cases, the control device 2 assigns a time stamp Ti to the stored process data D1 to Dn"
+      ],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       39,
+       40
+      ],
+      "quotes": [
+       "the logic unit 3 is connected at least for some of the time to a computer 11 via an interface to a computer network. logic unit 3 establishes the process data D1 to Dn requested by the request A. In step S14, the logic unit 3 retrieves this process data D1 to Dn from the memory device 4"
+      ],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       39
+      ],
+      "quotes": [
+       "The logic unit 3 checks in accordance with the diagram in FIG. 4, in a step S11, whether a request A for the process data D1 to Dn has been transferred to it from the external computer 11"
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A programmable logic controller configured to execute a control program for controlling a control target, the PLC comprising:\nmanagement means configured to manage one or more process values relating to the execution of the control program;\ncommunication means configured to exchange data including at least part of the one or more process values with an external device in accordance with a publishing setting for the one or more process values; and\npublishing management means configured to dynamically determine the publishing setting in accordance with information on an execution result of the control program and an operating state of the PLC, characterized in that\nthe operating state of the PLC is a state that changes in accordance with a result of detection of any unauthorized intrusion occurring in the PLC, and the operating state includes a state with no incident occurring and a state corresponding to a nature of an occurring incident,\nthe state corresponding to a nature of an occurring incident includes a state in a first mode corresponding to a stage at which a serious accident has occurred and a state in a second mode corresponding to a stage before a serious accident is highly likely to occur, and\nthe publishing management means causes a scope of data published by the publishing setting to be narrower in the first mode than in the second mode.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A programmable logic controller configured to execute a control program for controlling a control target, the PLC comprising",
+     "start": 3,
+     "end": 127,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "management means configured to manage one or more process values relating to the execution of the control program",
+     "start": 129,
+     "end": 242,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "communication means configured to exchange data including at least part of the one or more process values with an external device in accordance with a publishing setting for the one or more process values",
+     "start": 244,
+     "end": 448,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "publishing management means configured to dynamically determine the publishing setting in accordance with information on an execution result of the control program and an operating state of the PLC",
+     "start": 454,
+     "end": 651,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "the operating state of the PLC is a state that changes in accordance with a result of detection of any unauthorized intrusion occurring in the PLC, and the operating state includes a state with no incident occurring and a state corresponding to a nature of an occurring incident",
+     "start": 675,
+     "end": 953,
+     "part": "characterizing"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "the state corresponding to a nature of an occurring incident includes a state in a first mode corresponding to a stage at which a serious accident has occurred and a state in a second mode corresponding to a stage before a serious accident is highly likely to occur",
+     "start": 955,
+     "end": 1220,
+     "part": "characterizing"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "the publishing management means causes a scope of data published by the publishing setting to be narrower in the first mode than in the second mode",
+     "start": 1226,
+     "end": 1373,
+     "part": "characterizing"
+    }
+   ],
+   "amendment": {
+    "1[pre]": {
+     "status": "changed",
+     "added_words": [
+      "configur",
+      "controller",
+      "execute",
+      "logic",
+      "plc",
+      "programmable"
+     ]
+    },
+    "1[d]": {
+     "status": "new",
+     "added_words": [
+      "accordance",
+      "any",
+      "chang",
+      "correspond",
+      "detect",
+      "incident",
+      "includ",
+      "intrus",
+      "nature",
+      "no",
+      "occurr",
+      "operat",
+      "plc",
+      "result",
+      "state",
+      "unauthoriz"
+     ]
+    },
+    "1[e]": {
+     "status": "new",
+     "added_words": [
+      "accident",
+      "before",
+      "correspond",
+      "first",
+      "high",
+      "incident",
+      "includ",
+      "like",
+      "mode",
+      "nature",
+      "occur",
+      "occurr",
+      "second",
+      "seriou",
+      "stage",
+      "state"
+     ]
+    },
+    "1[f]": {
+     "status": "new",
+     "added_words": [
+      "caus",
+      "data",
+      "first",
+      "management",
+      "mean",
+      "mode",
+      "narrower",
+      "publish",
+      "scope",
+      "second",
+      "sett"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[d]",
+     "1[e]",
+     "1[f]"
+    ],
+    "elements": {
+     "1[a]": {
+      "paragraphs": [
+       36
+      ],
+      "quotes": [
+       "the control device 2 stores process data D1 to Dn in the memory device 4 (see FIG. 3). The process data D1 to Dn can involve actual values or setpoint values of the industrial technical process 5 or internal data of the control device 2. In many cases, the control device 2 assigns a time stamp Ti to the stored process data D1 to Dn"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     },
+     "1[b]": {
+      "paragraphs": [
+       39,
+       40
+      ],
+      "quotes": [
+       "the logic unit 3 is connected at least for some of the time to a computer 11 via an interface to a computer network. logic unit 3 establishes the process data D1 to Dn requested by the request A. In step S14, the logic unit 3 retrieves this process data D1 to Dn from the memory device 4"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     },
+     "1[c]": {
+      "paragraphs": [
+       39
+      ],
+      "quotes": [
+       "The logic unit 3 checks in accordance with the diagram in FIG. 4, in a step S11, whether a request A for the process data D1 to Dn has been transferred to it from the external computer 11"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[c]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20763851",
+   "claim": "rejected",
+   "reference": "US20170257370A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0550512,
+    "latency_ms": 17211,
+    "input_tokens": 8563,
+    "output_tokens": 2389,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate the claim because element 1[c] is not fully disclosed: D1 decides the publishing setting from the external request's access condition, not from an execution result of the control program or an operating state of the control device.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 35,
+       "quote": "The control device 2 serves to control an industrial technical process 5, for example, of a machine tool, of a robot or of a production process.",
+       "start": 236,
+       "end": 380
+      },
+      {
+       "paragraph": 36,
+       "quote": "The control device 2 controls the industrial technical process 5, in accordance with the diagram shown in FIG. 2, by iteratively executing steps S1 to S4 with an operating cycle T.",
+       "start": 0,
+       "end": 180
+      }
+     ],
+     "analysis": "D1's control device (numerical control, PLC or industry PC) executes the steps S1 to S4 to control an industrial process, which corresponds to a control device executing a control program for a control target.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "In step S4, the control device 2 stores process data D1 to Dn in the memory device 4 (see FIG. 3).",
+       "start": 559,
+       "end": 657
+      },
+      {
+       "paragraph": 36,
+       "quote": "The process data D1 to Dn can involve actual values or setpoint values of the industrial technical process 5 or internal data of the control device 2.",
+       "start": 658,
+       "end": 808
+      }
+     ],
+     "analysis": "The control device stores and holds process data (actual values, setpoint values, internal data) produced while it executes its control steps, which is managing process values relating to execution of the control program. The logic unit may form one unit with the control device (para. 37).",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 39,
+       "quote": "the logic unit 3 is connected at least for some of the time to a computer 11 via an interface to a computer network 10",
+       "start": 57,
+       "end": 175
+      },
+      {
+       "paragraph": 49,
+       "quote": "In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers the process data D1 to Dn stored in the memory device 4 to the external computer 11 in accordance with the request A.",
+       "start": 666,
+       "end": 874
+      },
+      {
+       "paragraph": 41,
+       "quote": "In step S19, the logic unit 3 transfers the preprocessed process data D1′ to Dn′ to the external computer 11 in accordance with the request A.",
+       "start": 627,
+       "end": 769
+      }
+     ],
+     "analysis": "The logic unit communicates over a network interface with the external computer, receiving requests and transferring either the full process data or the preprocessed process data. Which version is released (the publishing setting) depends on the access condition and preprocessing, so part of the process values is exchanged according to a publishing setting.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 39,
+       "quote": "In step S12, the logic unit 3 checks whether the request A fulfills an access condition Z.",
+       "start": 653,
+       "end": 743
+      },
+      {
+       "paragraph": 46,
+       "quote": "The re-sorting thus varies from request A to request A and/or within a request A from process data D1 to Dn relating to a specific operating cycle T to process data D1 to Dn relating to another operating cycle T.",
+       "start": 745,
+       "end": 957
+      }
+     ],
+     "analysis": "The logic unit decides on its own side, per request, whether to publish the data as stored or preprocessed, and the re-sorting is dynamic. However, the decision rests on the request's access condition, and D1 does not base it on an execution result of the control program or an operating state of the control device.",
+     "missing": "Basing the dynamic determination on execution-result or operating-state information of the control device"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20763851",
+   "claim": "granted",
+   "reference": "US20170257370A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0593123,
+    "latency_ms": 16661,
+    "input_tokens": 9109,
+    "output_tokens": 2602,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1: element 1[d] (intrusion-detection-based operating state) and element 1[e] (first and second incident modes) are not disclosed, 1[f] (narrower scope in the first mode than in the second) is not disclosed, and 1[c] is only suggested.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 18,
+       "quote": "In particular, it is possible, for the control device to be embodied as a numerical controller, as a programmable logic control unit or as an industry PC.",
+       "start": 48,
+       "end": 202
+      },
+      {
+       "paragraph": 35,
+       "quote": "The control device 2 serves to control an industrial technical process 5, for example, of a machine tool, of a robot or of a production process.",
+       "start": 236,
+       "end": 380
+      }
+     ],
+     "analysis": "D1's control device can be a programmable logic control unit that controls an industrial process (the control target), which is a PLC controlling a target.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "In step S4, the control device 2 stores process data D1 to Dn in the memory device 4 (see FIG. 3).",
+       "start": 559,
+       "end": 657
+      }
+     ],
+     "analysis": "The control device stores and holds process data, i.e. actual values, setpoint values and internal data produced as it runs its control cycle. This reads on managing process values relating to execution of the control program.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 49,
+       "quote": "In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers the process data D1 to Dn stored in the memory device 4 to the external computer 11 in accordance with the request A.",
+       "start": 666,
+       "end": 874
+      },
+      {
+       "paragraph": 41,
+       "quote": "In step S19, the logic unit 3 transfers the preprocessed process data D1′ to Dn′ to the external computer 11 in accordance with the request A.",
+       "start": 627,
+       "end": 769
+      }
+     ],
+     "analysis": "The logic unit exchanges process data with an external computer over a network interface. Which data goes out (full or preprocessed) is set by the access condition, which is the claimed publishing setting.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 50,
+       "quote": "In particular a decision can be made by the logic unit 3 and thus on the side of the computer system 1 as to whether the process data D1 to Dn is to be made available to the external computer 11",
+       "start": 43,
+       "end": 237
+      },
+      {
+       "paragraph": 41,
+       "quote": "In step S18, the logic unit 3 undertakes a preprocessing of the process data D1 to Dn retrieved from the memory device 4.",
+       "start": 233,
+       "end": 354
+      }
+     ],
+     "analysis": "The logic unit decides on its own side, per request, what scope of data is published, which resembles determining a publishing setting. That decision rests on whether the request meets the access condition, not on a control-program execution result or an operating state of the PLC.",
+     "missing": "Determination of the publishing setting based on the execution result of the control program and the PLC operating state"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 39,
+       "quote": "In step S12, the logic unit 3 checks whether the request A fulfills an access condition Z.",
+       "start": 653,
+       "end": 743
+      }
+     ],
+     "analysis": "D1's only gating is the access condition on the external request. It has no operating state of the PLC, no detection of unauthorized intrusion, and no no-incident or incident states.",
+     "missing": "PLC operating state changing with unauthorized-intrusion detection, with no-incident and incident states"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 39,
+       "quote": "In step S12, the logic unit 3 checks whether the request A fulfills an access condition Z.",
+       "start": 653,
+       "end": 743
+      }
+     ],
+     "analysis": "D1 has no incident modes, and nothing corresponds to a stage at which a serious accident has occurred or to a stage before a serious accident is highly likely.",
+     "missing": "First mode (serious accident occurred) and second mode (serious accident highly likely) of an incident state"
+    },
+    {
+     "element": "1[f]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 9,
+       "quote": "Otherwise, only the preprocessed process data, i.e. the process data with the reduced information content, is transferred to the external computer.",
+       "start": 294,
+       "end": 441
+      }
+     ],
+     "analysis": "D1 narrows the published data when the access condition is not met. That narrowing is not tied to any first or second incident mode, so no scope comparison between such modes is disclosed.",
+     "missing": "Narrower published scope in the first mode than in the second mode"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20763851",
+   "claim": "granted",
+   "reference": "US20170257370A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0593123,
+    "latency_ms": 16661,
+    "input_tokens": 9109,
+    "output_tokens": 2602,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[d]",
+     "1[e]",
+     "1[f]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 18,
+       "quote": "In particular, it is possible, for the control device to be embodied as a numerical controller, as a programmable logic control unit or as an industry PC.",
+       "start": 48,
+       "end": 202
+      },
+      {
+       "paragraph": 35,
+       "quote": "The control device 2 serves to control an industrial technical process 5, for example, of a machine tool, of a robot or of a production process.",
+       "start": 236,
+       "end": 380
+      }
+     ],
+     "analysis": "D1's control device can be a programmable logic control unit that controls an industrial process (the control target), which is a PLC controlling a target.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "In step S4, the control device 2 stores process data D1 to Dn in the memory device 4 (see FIG. 3).",
+       "start": 559,
+       "end": 657
+      }
+     ],
+     "analysis": "The control device stores and holds process data, i.e. actual values, setpoint values and internal data produced as it runs its control cycle. This reads on managing process values relating to execution of the control program.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 49,
+       "quote": "In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers the process data D1 to Dn stored in the memory device 4 to the external computer 11 in accordance with the request A.",
+       "start": 666,
+       "end": 874
+      },
+      {
+       "paragraph": 41,
+       "quote": "In step S19, the logic unit 3 transfers the preprocessed process data D1′ to Dn′ to the external computer 11 in accordance with the request A.",
+       "start": 627,
+       "end": 769
+      }
+     ],
+     "analysis": "The logic unit exchanges process data with an external computer over a network interface. Which data goes out (full or preprocessed) is set by the access condition, which is the claimed publishing setting.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 50,
+       "quote": "In particular a decision can be made by the logic unit 3 and thus on the side of the computer system 1 as to whether the process data D1 to Dn is to be made available to the external computer 11",
+       "start": 43,
+       "end": 237
+      },
+      {
+       "paragraph": 41,
+       "quote": "In step S18, the logic unit 3 undertakes a preprocessing of the process data D1 to Dn retrieved from the memory device 4.",
+       "start": 233,
+       "end": 354
+      }
+     ],
+     "analysis": "The logic unit decides on its own side, per request, what scope of data is published, which resembles determining a publishing setting. That decision rests on whether the request meets the access condition, not on a control-program execution result or an operating state of the PLC.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 6,
+       "quote": "In the prior art, there are no barriers within the control device or within the computer system of which the control device is a component that restrict access to the process data occurring within the control device.",
+       "start": 0,
+       "end": 216
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 17,
+       "quote": "The waiting time here generally corresponds to a period of several years.",
+       "start": 486,
+       "end": 559
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 51,
+       "quote": "While the invention has been illustrated and described in connection with currently preferred embodiments shown and described in detail, it is not intended to be limited to the details shown since various modifications and structural changes may be made without departing in any way from the spirit and scope of the",
+       "start": 0,
+       "end": 315
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      236,
+      380
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 controls the industrial technical process 5, in accordance...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      180
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      559,
+      657
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The process data D1 to Dn can involve actual values or setpoint...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      658,
+      808
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the logic unit 3 is connected at least for some of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      57,
+      175
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      666,
+      874
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      627,
+      769
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      653,
+      743
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The re-sorting thus varies from request A to request A and/or within...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      745,
+      957
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      35
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 controls the industrial technical process 5, in accordance...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The process data D1 to Dn can involve actual values or setpoint...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the logic unit 3 is connected at least for some of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      39
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      39
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The re-sorting thus varies from request A to request A and/or within...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      46
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      236,
+      380
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 controls the industrial technical process 5, in accordance...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      180
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      559,
+      657
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The process data D1 to Dn can involve actual values or setpoint...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      658,
+      808
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the logic unit 3 is connected at least for some of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      57,
+      175
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      666,
+      874
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      627,
+      769
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      653,
+      743
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The re-sorting thus varies from request A to request A and/or within...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      745,
+      957
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 9
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5, for example, of ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A control device that executes a control program",
+       "found": true,
+       "quote": "the control device 2 controls the industrial technical process 5, in accordance with the diagram shown in FIG. 2, by iteratively executing steps S1 to S4",
+       "grounded": true
+      },
+      {
+       "part": "for controlling a control target",
+       "found": true,
+       "quote": "The control device 2 serves to control an industrial technical process 5, for example, of a machine tool, of a robot or of a production process.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to Dn in the memory device 4 (see ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "management means (control device handling/storing data)",
+       "found": true,
+       "quote": "the control device 2 stores process data D1 to Dn in the memory device 4",
+       "grounded": true
+      },
+      {
+       "part": "one or more process values relating to execution of the control program",
+       "found": true,
+       "quote": "The process data D1 to Dn can involve actual values or setpoint values of the industrial technical process 5 or internal data of the control device 2.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the logic unit 3 is connected at least for some of the time to a computer 11 via an interf",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "communication means exchanging data with an external device",
+       "found": true,
+       "quote": "the logic unit 3 is connected at least for some of the time to a computer 11 via an interface to a computer network 10",
+       "grounded": true
+      },
+      {
+       "part": "data includes at least part of the process values",
+       "found": true,
+       "quote": "the logic unit 3 transfers the preprocessed process data D1′ to Dn′ to the external computer 11 in accordance with the request A.",
+       "grounded": true
+      },
+      {
+       "part": "in accordance with a publishing setting for the process values",
+       "found": true,
+       "quote": "In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers the process data D1 to Dn stored in the memory device 4 to the external computer 11",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A fulfills an access condition Z.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Basis of the determination: execution result of the control program or operating state of the control device (D1 bases it on the request/access condition)",
+     "parts": [
+      {
+       "part": "publishing management means determining the publishing setting",
+       "found": true,
+       "quote": "In step S12, the logic unit 3 checks whether the request A fulfills an access condition Z.",
+       "grounded": true
+      },
+      {
+       "part": "determination is dynamic",
+       "found": true,
+       "quote": "If the re-sorting is undertaken, it is advantageously dynamic. The re-sorting thus varies from request A to request A",
+       "grounded": true
+      },
+      {
+       "part": "determined in accordance with information on an execution result of the control program or an operating state of the control device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 7,
+     "rows": 7
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, it is possible, for the control device to be embodied...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      48,
+      202
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      236,
+      380
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      559,
+      657
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      666,
+      874
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      627,
+      769
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular a decision can be made by the logic unit 3...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      43,
+      237
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S18, the logic unit 3 undertakes a preprocessing of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      233,
+      354
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      653,
+      743
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      653,
+      743
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Otherwise, only the preprocessed process data, i.e. the process data with the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      294,
+      441
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, it is possible, for the control device to be embodied...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      18
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      35
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular a decision can be made by the logic unit 3...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      50
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S18, the logic unit 3 undertakes a preprocessing of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      39
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      39
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Otherwise, only the preprocessed process data, i.e. the process data with the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      9
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, it is possible, for the control device to be embodied...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      48,
+      202
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      236,
+      380
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      559,
+      657
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      666,
+      874
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      627,
+      769
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular a decision can be made by the logic unit 3...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      43,
+      237
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S18, the logic unit 3 undertakes a preprocessing of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      233,
+      354
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      653,
+      743
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      653,
+      743
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Otherwise, only the preprocessed process data, i.e. the process data with the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      294,
+      441
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 1,
+     "not_disclosed": 3
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 10
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests explicit execution of a control program (only implied by control device operating cycle).",
+    "evidence": "In particular, it is possible, for the control device to be embodied as a numerical contro",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "explicit execution of a control program (only implied by control device operating cycle)",
+     "parts": [
+      {
+       "part": "programmable logic controller",
+       "found": true,
+       "quote": "the control device 2 can be embodied as a numerical control, as a programmable logic control unit or as an industry PC",
+       "grounded": true
+      },
+      {
+       "part": "configured to execute a control program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "for controlling a control target",
+       "found": true,
+       "quote": "The control device 2 serves to control an industrial technical process 5, for example, of a machine tool, of a robot or of a production process.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to Dn in the memory device 4 (see ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "management means managing process values",
+       "found": true,
+       "quote": "the control device 2 stores process data D1 to Dn in the memory device 4",
+       "grounded": true
+      },
+      {
+       "part": "process values relate to execution of control program",
+       "found": true,
+       "quote": "The process data D1 to Dn can involve actual values or setpoint values of the industrial technical process 5 or internal data of the control device 2.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "communication means exchanging data with external device",
+       "found": true,
+       "quote": "the logic unit 3 transfers the process data D1 to Dn stored in the memory device 4 to the external computer 11 in accordance with the request A",
+       "grounded": true
+      },
+      {
+       "part": "data includes at least part of process values",
+       "found": true,
+       "quote": "transfers the preprocessed process data D1′ to Dn′ to the external computer 11 in accordance with the request A",
+       "grounded": true
+      },
+      {
+       "part": "in accordance with a publishing setting for the process values",
+       "found": true,
+       "quote": "In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers the process data D1 to Dn",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular a decision can be made by the logic unit 3 and thus on the side of the compu",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "dependence on control program execution result and on PLC operating state (decision is based on request access condition)",
+     "parts": [
+      {
+       "part": "publishing management means dynamically determining the publishing setting",
+       "found": true,
+       "quote": "a decision can be made by the logic unit 3 and thus on the side of the computer system 1 as to whether the process data D1 to Dn is to be made available",
+       "grounded": true
+      },
+      {
+       "part": "in accordance with information on execution result of control program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "in accordance with an operating state of the PLC",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A fulfills an access condition Z.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "intrusion detection; operating states of no incident / incident nature",
+     "parts": [
+      {
+       "part": "operating state changes in accordance with result of detection of unauthorized intrusion in the PLC",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "operating state includes a no-incident state and a state corresponding to nature of an incident",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S12, the logic unit 3 checks whether the request A fulfills an access condition Z.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "first and second incident modes (serious accident / pre-accident stages)",
+     "parts": [
+      {
+       "part": "first mode corresponding to stage at which serious accident has occurred",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "second mode corresponding to stage before serious accident is highly likely",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Otherwise, only the preprocessed process data, i.e. the process data with the reduced info",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "first/second modes and narrower scope in first mode relative to second mode",
+     "parts": [
+      {
+       "part": "publishing management means causes scope of published data to be narrower in first mode than in second mode",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "scope of published data reduced (generic)",
+       "found": true,
+       "quote": "only the preprocessed process data, i.e. the process data with the reduced information content, is transferred to the external computer.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 7,
+     "rows": 7
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, it is possible, for the control device to be embodied...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      48,
+      202
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      236,
+      380
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      559,
+      657
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      666,
+      874
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      627,
+      769
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular a decision can be made by the logic unit 3...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      43,
+      237
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S18, the logic unit 3 undertakes a preprocessing of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      233,
+      354
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the prior art, there are no barriers within the control device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      216
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The waiting time here generally corresponds to a period of several years.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      486,
+      559
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "While the invention has been illustrated and described in connection with currently...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      315
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, it is possible, for the control device to be embodied...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      18
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      35
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular a decision can be made by the logic unit 3...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      50
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S18, the logic unit 3 undertakes a preprocessing of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the prior art, there are no barriers within the control device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      6
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The waiting time here generally corresponds to a period of several years.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      17
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "While the invention has been illustrated and described in connection with currently...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      51
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, it is possible, for the control device to be embodied...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      48,
+      202
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control device 2 serves to control an industrial technical process 5,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      236,
+      380
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      559,
+      657
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      666,
+      874
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S19, the logic unit 3 transfers the preprocessed process data...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      627,
+      769
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular a decision can be made by the logic unit 3...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      43,
+      237
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S18, the logic unit 3 undertakes a preprocessing of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      233,
+      354
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the prior art, there are no barriers within the control device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      216
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The waiting time here generally corresponds to a period of several years.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      486,
+      559
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "While the invention has been illustrated and described in connection with currently...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      315
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 7,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 10
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests explicit execution of a control program.",
+    "evidence": "In particular, it is possible, for the control device to be embodied as a numerical contro",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "explicit execution of a control program",
+     "parts": [
+      {
+       "part": "programmable logic controller",
+       "found": true,
+       "quote": "the control device 2 can be embodied as a numerical control, as a programmable logic control unit or as an industry PC",
+       "grounded": true
+      },
+      {
+       "part": "configured to execute a control program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "for controlling a control target",
+       "found": true,
+       "quote": "The control device 2 serves to control an industrial technical process 5, for example, of a machine tool, of a robot or of a production process.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In step S4, the control device 2 stores process data D1 to Dn in the memory device 4 (see ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "management means",
+       "found": true,
+       "quote": "the control device 2 stores process data D1 to Dn in the memory device 4",
+       "grounded": true
+      },
+      {
+       "part": "manage one or more process values",
+       "found": true,
+       "quote": "The process data D1 to Dn can involve actual values or setpoint values of the industrial technical process 5 or internal data of the control device 2.",
+       "grounded": true
+      },
+      {
+       "part": "relating to the execution of the control program",
+       "found": true,
+       "quote": "controls the industrial technical process 5, in accordance with the diagram shown in FIG. 2, by iteratively executing steps S1 to S4 with an operating cycle T",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "communication means exchanging data with an external device",
+       "found": true,
+       "quote": "the logic unit 3 transfers the preprocessed process data D1′ to Dn′ to the external computer 11 in accordance with the request A.",
+       "grounded": true
+      },
+      {
+       "part": "data including at least part of the process values",
+       "found": true,
+       "quote": "transfers the process data D1 to Dn stored in the memory device 4 to the external computer 11 in accordance with the request A",
+       "grounded": true
+      },
+      {
+       "part": "in accordance with a publishing setting for the process values",
+       "found": true,
+       "quote": "In the event of the request A fulfilling an access condition Z, the logic unit 3 transfers the process data D1 to Dn",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose dependence on execution result of control program; dependence on PLC operating state.",
+    "evidence": "In particular a decision can be made by the logic unit 3 and thus on the side of the compu",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "dependence on execution result of control program; dependence on PLC operating state",
+     "parts": [
+      {
+       "part": "publishing management means dynamically determining the publishing setting",
+       "found": true,
+       "quote": "a decision can be made by the logic unit 3 and thus on the side of the computer system 1 as to whether the process data D1 to Dn is to be made available",
+       "grounded": true
+      },
+      {
+       "part": "in accordance with information on an execution result of the control program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "in accordance with an operating state of the PLC",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose intrusion detection; operating states (no incident / incident nature).",
+    "evidence": "In the prior art, there are no barriers within the control device or within the computer s",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "intrusion detection; operating states (no incident / incident nature)",
+     "parts": [
+      {
+       "part": "operating state of the PLC changes in accordance with detection of unauthorized intrusion",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "state with no incident and state corresponding to nature of an incident",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose first and second incident modes.",
+    "evidence": "The waiting time here generally corresponds to a period of several years.",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "first and second incident modes",
+     "parts": [
+      {
+       "part": "first mode corresponding to a stage at which a serious accident has occurred",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "second mode corresponding to a stage before a serious accident is highly likely",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose narrower publishing scope in first mode than second mode.",
+    "evidence": "While the invention has been illustrated and described in connection with currently prefer",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "narrower publishing scope in first mode than second mode",
+     "parts": [
+      {
+       "part": "publishing management means causes scope of published data to be narrower in the first mode than in the second mode",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "not_disclosed",
+    "1[f]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "not_disclosed",
+    "1[f]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

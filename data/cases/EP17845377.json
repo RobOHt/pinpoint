@@ -1,0 +1,3267 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP17845377",
+ "title": "RESOURCE ACCESS METHOD APPLIED TO COMPUTER, AND COMPUTER",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20150254189A1",
+  "cited_as": "US 2015/254189 A1",
+  "title": "RESOURCE ACCESS CONTROL IN A SYSTEM-ON-CHIP",
+  "url": "https://patents.google.com/patent/US20150254189A1/en"
+ },
+ "document": {
+  "pub": "US20150254189A1",
+  "title": "RESOURCE ACCESS CONTROL IN A SYSTEM-ON-CHIP",
+  "source_url": "https://patents.google.com/patent/US20150254189A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The invention relates to controlling access to resources, in particular to memory areas that may contain sensitive data reserved to specific processes. The invention relates more specifically to implementing access control in a system-on-chip providing virtualization, extending existing security protection mechanisms, such as those based on “secure/non-secure domain” design principles, by allowing validating permissions on a finer level of granularity."
+   },
+   {
+    "n": 2,
+    "text": "FIG. 1 illustrates a typical system-on-chip (SoC) “ecosystem”, comprising hardware components HW under a dashed line, and software components SW above the dashed line. The hardware components may include multiple processing units CPU, a shared memory MEM, a graphics-processing unit GPU, and other hardware accelerators, peripheral or input/output devices IO."
+   },
+   {
+    "n": 3,
+    "text": "Software components designed to run on that hardware may include an operating system OS in which individual application programs (App) may be executed. In some instances, the software may instead include a hypervisor that can run multiple virtual machines VM. Each virtual machine may then run its own guest operating system and specific application programs."
+   },
+   {
+    "n": 4,
+    "text": "The use of virtual machines may be desired in situations needing tight isolation between operating environments on a same device. For instance a user may install two virtual machines on a smartphone, a first one provided by his employer for business use, and the second one for personal use. The virtual machine for business use would implement strict security policies to restrict access to company information, and thus limit the features available to the user. To benefit from the full feature set of the smartphone, the user would switch to the second virtual machine that has no restrictions."
+   },
+   {
+    "n": 5,
+    "text": "In theory, the data of the virtual machines are isolated from each other, i.e. one virtual machine cannot access the data of another virtual machine even though the data is stored in the same memory of the SoC. The hypervisor ensures this isolation, in particular, by mapping the address spaces used by the virtual machines to non-overlapping physical address spaces on the SoC."
+   },
+   {
+    "n": 6,
+    "text": "In practice, however, a rogue program running in a virtual machine may be designed to exploit security vulnerabilities of the hypervisor, for instance using buffer overflow or “virtual machine escape” techniques. With such exploits, the rogue program may access data beyond the address space assigned to the virtual machine and reach sensitive data belonging to the host system or to another virtual machine."
+   },
+   {
+    "n": 7,
+    "text": "In view of the foregoing, a method is proposed herein for controlling access of a processor to a resource, wherein the processor has an instruction set including a virtualization extension. The method comprises executing a resource access instruction by the processor using the virtualization extension, whereby the resource access instruction conveys a virtual address and a virtual machine identifier. The method also includes translating the virtual address to a physical address based on the virtual machine identifier and looking-up an access control rule table using the physical address as a search key. Each entry of the rule table includes a virtual machine identifier. The method further includes controlling access to the resource based on the output of the rule table and a match between the virtual machine identifier returned by the table and the virtual machine identifier conveyed in the resource access instruction."
+   },
+   {
+    "n": 8,
+    "text": "The step of controlling access may comprise granting access to the resource if the rule table returns no entry. The step of controlling access may comprise denying access by ignoring the instruction. Denying access may comprise invalidating the content of a cache memory of the processor."
+   },
+   {
+    "n": 9,
+    "text": "In an embodiment, the resource and the processor may be connected through a network-on-chip (NoC), and the steps of looking-up the access control rule table and controlling access may be performed in a network interface configured to couple the processor to the network-on-chip."
+   },
+   {
+    "n": 10,
+    "text": "A system-on-chip may be provided, comprising a network-on-chip (NoC), a resource connected to the network-on-chip, and a processor comprising a virtual address to physical address translation table and an instruction set including a virtualization extension. The execution of a resource access instruction by the processor using the virtualization extension produces a virtual machine identifier stored in the translation table with the virtual address. The system-on-chip may also include a network interface coupling the processor to the network-on-chip for accessing the resource, and an access control rule table having an input wired to receive the physical address output by the translation table as a search key and the corresponding virtual machine identifier. Each entry of the rule table includes a virtual machine identifier. Access control logic is coupled to the output of the rule table and configured to control access to the resource at the network interface level based on the output of the rule table and a match between the virtual machine identifier returned by the table and the virtual machine identifier input to the table."
+   },
+   {
+    "n": 11,
+    "text": "The system may comprise multiple processors, each coupled to the network-on-chip through a respective network interface, similar access control logic, and a similar access control rule table for each network interface. The system may further comprise a master device, a network interface coupling the master device to the network-on-chip, and an auxiliary access control rule table having a search key input wired to receive a current physical address from the master device. The system may also include access control logic coupled to the output of the auxiliary rule table and configured to control access to the resource at the network interface level based on the output of the auxiliary rule table."
+   },
+   {
+    "n": 15,
+    "text": "The hardware components of systems-on-chip are often interconnected through a network-on-chip (NoC). FIG. 2 schematically shows such an interconnection. Each hardware component, here two CPUs, a shared memory MEM, and an input/output device IO, is connected to the NoC through a respective network interface NI. Some hardware components, in particular the processing units, may be delivered by third parties in the form of “black-box” RTL code and are usable through a standard interface, such as the AXI bus according to the AMBA® standards. All the hardware components of a same SoC are usually designed to use the same bus. Therefore, in this example, each hardware component is connected to its respective network interface through an AXI bus."
+   },
+   {
+    "n": 16,
+    "text": "On the software side, a hypervisor may run on all CPUs and have access to all the system resources. A virtual machine spawned by the hypervisor may be assigned a specified portion of the resources, and may be allowed to use any number of the available CPUs, depending on the computing power required by the virtual machine."
+   },
+   {
+    "n": 17,
+    "text": "In the context of a macroscopic network (LAN or WAN), computers connected to the network may share data using standard network protocols. Such data sharing can be controlled through firewalls usually implemented in routers placed between network segments. The firewalls apply rules based on source and target addresses, and application-level protocols. The source and target addresses are the IP addresses of the source and target computers when using the TCP/IP transport protocol. The term “computer” may include “virtual machine”. Indeed, virtual machines running on a same computer may be configured by the hypervisor to be seen on the LAN as independent computers, with distinct IP addresses."
+   },
+   {
+    "n": 18,
+    "text": "A similar approach may be used in a NoC, where the hardware components or their network interfaces would replace the computers connected to a LAN. U.S. Pat. No. 8,185,934 discloses a resource access control device implementing such an approach. The access control is based on physical target addresses and source node identifiers. A “source node” is in practice a network interface or the corresponding hardware component."
+   },
+   {
+    "n": 19,
+    "text": "Such an approach does not allow controlling access between two virtual machines running on a same processor, since the two virtual machines then use the same source node an cannot be differentiated, i.e. an access restriction based on a source node would restrict access from all virtual machines running on the same processor. Thus an access control based on virtual machine identification on a NoC is desirable. A NoC, using low-level protocols and simple hardware for optimizing speed and latency, provides nothing equivalent to an IP address that can be flexibly assigned to a computer or a virtual machine on a LAN. The bus used for connecting each hardware component to the network interface NI, for instance an AXI bus, does not convey information directly usable to identify virtual machines initiating transactions. In fact, the NoC is transparent to the processors and the programs running on the processors, which see the hardware components of the system as if they were sharing the same AXI bus."
+   },
+   {
+    "n": 20,
+    "text": "Processors used in SoCs may offer so-called “virtualization extensions”, which are specific instructions used for accelerating virtual machine execution. Such instructions convey a parameter VMID that identifies the virtual machine that executes the instruction. The virtual machine identifier VMID is however used internally in the processor and is not provided on the AXI bus. Use of the VMID is explained, for instance, in “ARM Cortex A-15 Technical Reference Manual, Chapter 5: Memory Management Unit”."
+   },
+   {
+    "n": 21,
+    "text": "FIG. 2 schematically illustrates a firewall configuration that may use the virtual machine identifier VMID with a minor hardware modification of the processing units. A firewall device FW is integrated in a network interface NI assigned to a processing unit CPU. In order to achieve better flexibility, as shown, a similar firewall device is integrated in each network interface assigned to a CPU. The device FW is wired to receive the address lines of the AXI bus and the VMID conveyed by the currently executed instruction, tapped from within the processing unit. Further details are explained with reference to the next figure."
+   },
+   {
+    "n": 22,
+    "text": "FIG. 3 schematically illustrates an embodiment of the firewall device FW and further details of an exemplary processing unit CPU. The CPU usually comprises a core 10 in charge of executing the instructions, a memory management unit MMU, and a cache memory 12 (CACHE)."
+   },
+   {
+    "n": 23,
+    "text": "Application programs may be designed to use a uniform address space called “virtual memory” (which should not be mistaken with the memory space allocated to a virtual machine, i.e. real machines also use such virtual memory). In that case, the addresses conveyed in the instructions executed on the core 10 are virtual addresses VA."
+   },
+   {
+    "n": 24,
+    "text": "The memory management unit MMU is configured to translate the virtual addresses VA presented by the core to the actual physical addresses PA that are used for accessing the resources. The translation may be carried out by a translation look-aside buffer TLB that is configured at system boot by the operating system or the hypervisor. In operation, the TLB may be refreshed by the operating system or hypervisor upon context switches. The physical addresses PA output by the TLB are presented on the AXI bus and used also by the cache memory 12. For sake of clarity, only the address lines of the buses are shown."
+   },
+   {
+    "n": 25,
+    "text": "When virtual machines are used, each virtual machine offers a same virtual address space to the application programs running within it. This implies that instructions executed within distinct virtual machines may use the same virtual addresses VA. One role of the VMID used by processors having a virtualization extension is to differentiate the virtual address spaces used by the different virtual machines in the TLB. In practice, the VMID values may be appended, as shown, to the most significant bits of the virtual addresses contained in the TLB to form the search keys of the TLB entries."
+   },
+   {
+    "n": 26,
+    "text": "For sake of simplicity, the TLB entries are shown as containing the full virtual and physical addresses VA, PA. In practice the virtual addresses are separated in an “offset”, an “index” and a “tag”, wherein only the tag is contained in the TLB rows with the VMID, and the offset forms the least significant bits of the physical address PA. The detailed structure and operation of a TLB are out of the scope of this disclosure, and unnecessary to understand the principles described herein. The TLB may be considered ideally as a content-addressable memory (CAM) where the pair (VMID, VA) is used as the search key to find the corresponding physical address PA."
+   },
+   {
+    "n": 27,
+    "text": "As mentioned previously, the firewall device FW is wired to receive the physical address PA conveyed on the AXI bus, output by the TLB, and the corresponding VMID. The processing unit is not originally configured to output the VMID. It may be modified so that the VMID can be tapped at the same time as the physical address PA. For this purpose, the TLB may be modified to output the VMID with the physical address PA, as illustrated."
+   },
+   {
+    "n": 28,
+    "text": "As an alternative, the VMID may be tapped from the search key input lines of the TLB. The VMID may then require synchronization with the output of the TLB through a latch."
+   },
+   {
+    "n": 29,
+    "text": "The firewall device FW includes a hardware access control table 14, which may be considered ideally as a content-addressable memory. In practice it may have a similar structure as the TLB of the MMU and be managed in a similar fashion by the hypervisor. The table 14 is designed to assign access control rules ACR to specified pairs of virtual machine and physical address values (VMID, PA), i.e. the current pair (VMID, PA) is used as the search key in table 14 to find the corresponding ACR rule. The firewall device FW is configured to implement the ACR rules output by the table, for instance, between the network interface NI and the NoC, as illustrated by a gate 16."
+   },
+   {
+    "n": 30,
+    "text": "An access control rule ACR may include a few bits for encoding usual file system rights such as read-only, read/write, write-only, none. By default, the absence of data in the access control table 14 corresponds to a conventional system where no access control is implemented."
+   },
+   {
+    "n": 31,
+    "text": "The access control table may be populated by the hypervisor at boot time for a set of preconfigured virtual machines. The table may also be modified at run time as further virtual machines are installed or existing virtual machines are removed."
+   },
+   {
+    "n": 32,
+    "text": "In practice, the table 14 may contain only a group of most significant bits of the physical addresses PA, whereby each address entry in the table designates an address range of the size defined by the absent least significant bits. For instance, when the offset bits of the virtual addresses are also used as the offset bits of the physical addresses, and those bits are not stored in table 14, each physical address entry of table 14 designates a memory “page”."
+   },
+   {
+    "n": 33,
+    "text": "In operation, when the core 10 executes a resource access instruction, using the virtualization extension, the virtual address VA and the VMID conveyed by the instruction are provided to the MMU. The TLB is looked-up using the pair of values (VMID, VA) as the search key. The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB. In parallel, the access control table 14 is looked-up using the pair (VMID, PA) as the search key. The rule ACR returned by the table is implemented by gate 16 before the NoC takes the access request into account."
+   },
+   {
+    "n": 34,
+    "text": "If the rule ACR is void, i.e. the table returns a “miss” because there is no entry in the table matching the pair (VMID, PA), the access request may be forwarded normally to the NoC. If the access request is a write request, and the rule denies write permission, the gate 16 may simply void the request, such that the NoC sees no request presented by the network interface NI. In this case the write request is silently ignored: the program that issued the request “thinks” that the write request has completed and continues normally."
+   },
+   {
+    "n": 35,
+    "text": "If the access request is a read request, and the rule denies read permission, the gate 16 may again void the request as seen from the NoC. However, the read request expects data to be returned at some point in time. If the request is ignored, no data is returned, and the program that issued the request may stall. Since that program is performing unauthorized operations, making it stall may be a satisfactory approach. Such unauthorized read and write requests are thus not forwarded to the NoC, whereby the NoC cannot become saturated with repeated unauthorized requests, such as produced, for instance, by denial-of-service attacks."
+   },
+   {
+    "n": 36,
+    "text": "An alternative response of the firewall to an unauthorized read request would be to let the request through with a modified physical address pointing to a specific area containing zero or random data. The program that issued the request will see no error and continue with useless data. Thus causing unauthorized operations to be silently ignored makes the technique very simple to implement in hardware."
+   },
+   {
+    "n": 37,
+    "text": "In some circumstances it may be desirable to notify such operations to take additional measures. The firewall device may then be designed to issue an interruption to signal a read or write error, whereby the hypervisor may be configured to kill the process or virtual machine that performed the unauthorized operation. The event may then also be written in a log."
+   },
+   {
+    "n": 38,
+    "text": "As described up to now, the firewall device can prevent unauthorized access to address spaces when the access requests are forwarded to the NoC. If the physical address designates data that is stored in the cache memory 12, the CPU accesses the data directly in the cache memory and the request is not presented to the network interface NI, i.e. a gate 16 such as shown in FIG. 3 cannot prevent the unauthorized access."
+   },
+   {
+    "n": 39,
+    "text": "Although the actual data is accessed in cache, the corresponding (VMID, PA) pair is still seen by the firewall device. Therefore, the firewall device may be designed to invalidate the cache contents through a line INVAL when the table 14 denies access. A “cache-miss” is then produced, forcing the request to go through the NoC, where it can be controlled through gate 16."
+   },
+   {
+    "n": 40,
+    "text": "As previously mentioned, the rules contained in table 14 may also grant access (read or write) to the corresponding physical addresses. Such access grants may be interpreted by the firewall device as exclusive, i.e. such that only the designated virtual machines have access to the specified physical addresses. This is in fact symmetrical to access denial rules that are also exclusive in that only the designated virtual machines are denied access. For implementing both grant and denial rules, the table 14 may be used in the following manner."
+   },
+   {
+    "n": 41,
+    "text": "For a current (VMID, PA) pair, the table 14 is looked-up using only the physical address PA as the search key. If the returned entry contains a denial rule, the firewall device denies access only if the entry contains a VMID equal to the current VMID, i.e. if the VMIDs don't match, access is granted by default. If the returned entry contains a grant rule, the firewall grants access only if the VMIDs match, i.e. if the VMIDs don't match, access is denied by default."
+   },
+   {
+    "n": 42,
+    "text": "Such an operation implies that the physical addresses stored in the table are unique, otherwise the table may return multiple rows. The flexibility provided by this operation mode, in the context of protecting the data belonging to virtual machines from other virtual machines, may however never require that a physical address be present in the table more than once (such as for granting access to one virtual machine and denying access to a number of other virtual machines to the same physical address space). In this context, the table may be kept small, requiring only “secure” virtual machines to be listed with access grants to the physical memory areas that need protection."
+   },
+   {
+    "n": 43,
+    "text": "As previously mentioned in relation with FIG. 2, a similar firewall device FW is provided preferably in each network interface assigned to a CPU. If the virtual machines are all configured by the hypervisor to use all available CPUs, the access control tables 14 of the firewall devices may have identical contents, so that instructions of a same virtual machine executed on different CPUs are granted the same access rights."
+   },
+   {
+    "n": 44,
+    "text": "In some circumstances, virtual machines may be configured to use only one CPU. In such a case, access rights defined for that virtual machine may be present only in the firewall device assigned to that CPU. However, for simplifying the table content management, the table contents may remain identical also in this situation."
+   },
+   {
+    "n": 45,
+    "text": "Certain devices connected to the NoC, other than the processors, such as input/output interfaces IO, may be configured to operate in a bus-master mode. Such devices may then access physical addresses directly through their network interfaces NI, unassisted by a processor, i.e. the access requests would be unseen by the firewall devices FW of the processors, and would not be controllable. In such circumstances, resource contents of the system-on-chip may be made accessible to an external rogue device connected to a master IO interface."
+   },
+   {
+    "n": 46,
+    "text": "In order to control such access requests, the network interfaces NI of master devices, as shown in FIG. 2 for device IO, may be provided with respective firewall devices FW′. The firewall devices FW′ may be a simplified version of the previously described firewall devices FW in that their access control tables do not use virtual machine identifiers VMID, i.e. they only use the physical address conveyed on the AXI bus as a search key. In all other respects the devices FW′ may be similar to devices FW."
+   },
+   {
+    "n": 47,
+    "text": "In an exemplary configuration where the processor firewall devices FW have entries for granting access from specific virtual machines to specific physical address spaces (meaning that access is denied to those address spaces from anything else than the specified virtual machines), the tables of the firewall devices FW′ may replicate those address spaces, thus meaning that access is denied to them from the respective master devices. In such a configuration, all the firewall tables (FW and FW′) may contain the same physical addresses, whereby their management would be particularly simple and systematic for the hypervisor."
+   },
+   {
+    "n": 48,
+    "text": "In another exemplary configuration, the tables of the devices FW′ may contain entries granting access to specific address spaces, wherein access is denied by default. Such a configuration may be useful in situations where the master devices are known to have access to physical address spaces dedicated to them."
+   },
+   {
+    "n": 49,
+    "text": "The described use and content of the access control rules are exemplary. Many alternatives and variations will appear to those skilled in the art as to the definition of address ranges, the content of the access control rules, and the interpretation of the rules or the absence of rules. In simple situations, the tables may not need to contain rules specifically: the rule to apply may then be based on the table returning a hit or a miss. For instance, full access is granted if the table returns a hit, and access is denied if the table returns a miss."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A resource access method applied to a computer, wherein the computer comprises a resource and a resource controller, and a virtual machine runs on the computer; and the method comprises:\nreceiving, by the resource controller, a resource access request of the virtual machine for the resource, wherein the resource access request carries a resource virtual address and an identifier of the virtual machine;\ntranslating, by the resource controller, the resource virtual address into a resource physical address by using the identifier of the virtual machine and based on a preset resource information mapping relationship;\nupdating, by the resource controller, the resource virtual address in the resource access request by using the resource physical address; and\nsending, by the resource controller, an updated resource access request to a to-be-accessed resource corresponding to the resource physical address, so as to access the to-be-accessed resource.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A resource access method applied to a computer, wherein the computer comprises a resource and a resource controller, and a virtual machine runs on the computer; and the method comprises",
+     "start": 3,
+     "end": 188,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "receiving, by the resource controller, a resource access request of the virtual machine for the resource, wherein the resource access request carries a resource virtual address and an identifier of the virtual machine",
+     "start": 190,
+     "end": 407,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "translating, by the resource controller, the resource virtual address into a resource physical address by using the identifier of the virtual machine and based on a preset resource information mapping relationship",
+     "start": 409,
+     "end": 622,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "updating, by the resource controller, the resource virtual address in the resource access request by using the resource physical address",
+     "start": 624,
+     "end": 760,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "sending, by the resource controller, an updated resource access request to a to-be-accessed resource corresponding to the resource physical address, so as to access the to-be-accessed resource",
+     "start": 766,
+     "end": 958,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": [
+       "2",
+       "3"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [
+       23,
+       24,
+       25,
+       33
+      ],
+      "quotes": [
+       "the virtual address VA and the VMID conveyed by the instruction are provided to the MMU."
+      ],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       26,
+       33
+      ],
+      "quotes": [
+       "The TLB is looked-up using the pair of values (VMID, VA) as the search key."
+      ],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       27,
+       28,
+       33
+      ],
+      "quotes": [
+       "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB."
+      ],
+      "figures": []
+     },
+     "1[d]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A resource access method applied to a computer, wherein the computer comprises a resource and at least two resource controllers, wherein the resource comprises at least one processing unit, and a virtual machine runs on the computer; and the method comprises:\ndetermining, by the processing unit, a target resource controller based on an address space in which a resource virtual address is located;\nreceiving, by the target resource controller, a resource access request of the virtual machine for the resource, wherein the resource access request carries the resource virtual address and an identifier of the virtual machine;\ntranslating, by the target resource controller, the resource virtual address into a resource physical address by using the identifier of the virtual machine and based on a preset resource information mapping relationship;\nupdating, by the target resource controller, the resource virtual address in the resource access request by using the resource physical address; and\nsending, by the target resource controller, an updated resource access request to a to-be-accessed resource corresponding to the resource physical address, so as to access the to-be-accessed resource.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A resource access method applied to a computer, wherein the computer comprises a resource and at least two resource controllers, wherein the resource comprises at least one processing unit, and a virtual machine runs on the computer; and the method comprises",
+     "start": 3,
+     "end": 261,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "determining, by the processing unit, a target resource controller based on an address space in which a resource virtual address is located",
+     "start": 263,
+     "end": 401,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "receiving, by the target resource controller, a resource access request of the virtual machine for the resource, wherein the resource access request carries the resource virtual address and an identifier of the virtual machine",
+     "start": 403,
+     "end": 629,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "translating, by the target resource controller, the resource virtual address into a resource physical address by using the identifier of the virtual machine and based on a preset resource information mapping relationship",
+     "start": 631,
+     "end": 851,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "updating, by the target resource controller, the resource virtual address in the resource access request by using the resource physical address",
+     "start": 853,
+     "end": 996,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "sending, by the target resource controller, an updated resource access request to a to-be-accessed resource corresponding to the resource physical address, so as to access the to-be-accessed resource",
+     "start": 1002,
+     "end": 1201,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "new",
+     "added_words": [
+      "addres",
+      "based",
+      "controller",
+      "determin",
+      "locat",
+      "process",
+      "resource",
+      "space",
+      "target",
+      "unit",
+      "virtual"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]"
+    ],
+    "elements": {
+     "1[b]": {
+      "paragraphs": [
+       23,
+       24,
+       25,
+       33
+      ],
+      "quotes": [
+       "the virtual address VA and the VMID conveyed by the instruction are provided to the MMU."
+      ],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     },
+     "1[c]": {
+      "paragraphs": [
+       26,
+       33
+      ],
+      "quotes": [
+       "The TLB is looked-up using the pair of values (VMID, VA) as the search key."
+      ],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     },
+     "1[d]": {
+      "paragraphs": [
+       27,
+       28,
+       33
+      ],
+      "quotes": [
+       "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB."
+      ],
+      "figures": [],
+      "from_rejected_element": "1[c]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17845377",
+   "claim": "rejected",
+   "reference": "US20150254189A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0587102,
+    "latency_ms": 16272,
+    "input_tokens": 9579,
+    "output_tokens": 2349,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1's virtualization-extension access control method maps onto every element of claim 1, so the claim is anticipated; no element is missing.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "a method is proposed herein for controlling access of a processor to a resource, wherein the processor has an instruction set including a virtualization extension.",
+       "start": 26,
+       "end": 189
+      },
+      {
+       "paragraph": 3,
+       "quote": "the software may instead include a hypervisor that can run multiple virtual machines VM.",
+       "start": 171,
+       "end": 259
+      }
+     ],
+     "analysis": "D1 describes a resource access method on a system-on-chip computer with a resource, in which virtual machines run. The MMU and network interface/firewall device serve as the resource controller.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "The method comprises executing a resource access instruction by the processor using the virtualization extension, whereby the resource access instruction conveys a virtual address and a virtual machine identifier.",
+       "start": 190,
+       "end": 403
+      },
+      {
+       "paragraph": 33,
+       "quote": "the virtual address VA and the VMID conveyed by the instruction are provided to the MMU",
+       "start": 107,
+       "end": 194
+      }
+     ],
+     "analysis": "The virtual machine's resource access instruction conveys a virtual address and a VMID (the virtual machine identifier). These are received by the MMU and the firewall device, which together act as the resource controller.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "translating the virtual address to a physical address based on the virtual machine identifier",
+       "start": 429,
+       "end": 522
+      },
+      {
+       "paragraph": 33,
+       "quote": "The TLB is looked-up using the pair of values (VMID, VA) as the search key.",
+       "start": 196,
+       "end": 271
+      },
+      {
+       "paragraph": 24,
+       "quote": "The translation may be carried out by a translation look-aside buffer TLB that is configured at system boot by the operating system or the hypervisor.",
+       "start": 184,
+       "end": 334
+      }
+     ],
+     "analysis": "The MMU translates the virtual address to a physical address using the VMID as part of the TLB search key. The TLB is a pre-configured mapping, which reads on the preset resource information mapping relationship.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "start": 272,
+       "end": 413
+      }
+     ],
+     "analysis": "After translation, the access request carries the physical address output by the TLB in place of the virtual address. This corresponds to updating the request's virtual address with the physical address.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "start": 272,
+       "end": 413
+      },
+      {
+       "paragraph": 34,
+       "quote": "the access request may be forwarded normally to the NoC.",
+       "start": 126,
+       "end": 182
+      }
+     ],
+     "analysis": "The request, now carrying the physical address, is forwarded through the network interface and NoC to the resource at that physical address. This is how the resource is accessed.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17845377",
+   "claim": "granted",
+   "reference": "US20150254189A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.07065,
+    "latency_ms": 24633,
+    "input_tokens": 9735,
+    "output_tokens": 3479,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 is not found to anticipate claim 1 because element 1[a], the processing unit determining a target resource controller from the address space of the virtual address, is not disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 11,
+       "quote": "The system may comprise multiple processors, each coupled to the network-on-chip through a respective network interface, similar access control logic, and a similar access control rule table for each network interface.",
+       "start": 0,
+       "end": 218
+      },
+      {
+       "paragraph": 3,
+       "quote": "the software may instead include a hypervisor that can run multiple virtual machines VM.",
+       "start": 171,
+       "end": 259
+      }
+     ],
+     "analysis": "D1 describes a system-on-chip with a processing unit (CPU) and a resource such as the shared memory, running virtual machines. Each CPU has its own network interface and access-control (firewall) logic, which gives at least two controllers.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "In operation, when the core 10 executes a resource access instruction, using the virtualization extension, the virtual address VA and the VMID conveyed by the instruction are provided to the MMU.",
+       "start": 0,
+       "end": 195
+      },
+      {
+       "paragraph": 21,
+       "quote": "A firewall device FW is integrated in a network interface NI assigned to a processing unit CPU.",
+       "start": 167,
+       "end": 262
+      }
+     ],
+     "analysis": "D1 ties each CPU to its own network interface and MMU, and the instruction's virtual address goes to that MMU. Nothing says the processing unit picks one of several controllers according to the address space containing the virtual address.",
+     "missing": "selection of a target controller by the processing unit based on the address space of the virtual address"
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "executing a resource access instruction by the processor using the virtualization extension, whereby the resource access instruction conveys a virtual address and a virtual machine identifier.",
+       "start": 211,
+       "end": 403
+      },
+      {
+       "paragraph": 33,
+       "quote": "In operation, when the core 10 executes a resource access instruction, using the virtualization extension, the virtual address VA and the VMID conveyed by the instruction are provided to the MMU.",
+       "start": 0,
+       "end": 195
+      }
+     ],
+     "analysis": "The access request conveys the virtual address and the VMID, and these are received by the MMU. The MMU, which belongs to the CPU's access path, is read as the controller.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The TLB is looked-up using the pair of values (VMID, VA) as the search key.",
+       "start": 196,
+       "end": 271
+      },
+      {
+       "paragraph": 24,
+       "quote": "The translation may be carried out by a translation look-aside buffer TLB that is configured at system boot by the operating system or the hypervisor.",
+       "start": 184,
+       "end": 334
+      }
+     ],
+     "analysis": "The MMU's TLB translates the virtual address to a physical address using the VMID together with the VA as the key. The TLB is configured in advance, which corresponds to the preset mapping relationship.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "start": 272,
+       "end": 413
+      }
+     ],
+     "analysis": "After translation the access request goes out carrying the physical address output by the TLB. The virtual address in the request is thereby replaced by the physical address.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "the access request may be forwarded normally to the NoC.",
+       "start": 126,
+       "end": 182
+      },
+      {
+       "paragraph": 33,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "start": 272,
+       "end": 413
+      }
+     ],
+     "analysis": "The request carrying the physical address is forwarded through the network interface to the NoC, and on to the resource (for example the shared memory) at that physical address.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17845377",
+   "claim": "granted",
+   "reference": "US20150254189A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.07065,
+    "latency_ms": 24633,
+    "input_tokens": 9735,
+    "output_tokens": 3479,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 11,
+       "quote": "The system may comprise multiple processors, each coupled to the network-on-chip through a respective network interface, similar access control logic, and a similar access control rule table for each network interface.",
+       "start": 0,
+       "end": 218
+      },
+      {
+       "paragraph": 3,
+       "quote": "the software may instead include a hypervisor that can run multiple virtual machines VM.",
+       "start": 171,
+       "end": 259
+      }
+     ],
+     "analysis": "D1 describes a system-on-chip with a processing unit (CPU) and a resource such as the shared memory, running virtual machines. Each CPU has its own network interface and access-control (firewall) logic, which gives at least two controllers.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "The method comprises executing a resource access instruction by the processor using the virtualization extension, whereby the resource access instruction conveys a virtual address and a virtual machine identifier.",
+       "start": 190,
+       "end": 403
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "executing a resource access instruction by the processor using the virtualization extension, whereby the resource access instruction conveys a virtual address and a virtual machine identifier.",
+       "start": 211,
+       "end": 403
+      },
+      {
+       "paragraph": 33,
+       "quote": "In operation, when the core 10 executes a resource access instruction, using the virtualization extension, the virtual address VA and the VMID conveyed by the instruction are provided to the MMU.",
+       "start": 0,
+       "end": 195
+      }
+     ],
+     "analysis": "The access request conveys the virtual address and the VMID, and these are received by the MMU. The MMU, which belongs to the CPU's access path, is read as the controller.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The TLB is looked-up using the pair of values (VMID, VA) as the search key.",
+       "start": 196,
+       "end": 271
+      },
+      {
+       "paragraph": 24,
+       "quote": "The translation may be carried out by a translation look-aside buffer TLB that is configured at system boot by the operating system or the hypervisor.",
+       "start": 184,
+       "end": 334
+      }
+     ],
+     "analysis": "The MMU's TLB translates the virtual address to a physical address using the VMID together with the VA as the key. The TLB is configured in advance, which corresponds to the preset mapping relationship.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "start": 272,
+       "end": 413
+      }
+     ],
+     "analysis": "After translation the access request goes out carrying the physical address output by the TLB. The virtual address in the request is thereby replaced by the physical address.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 34,
+       "quote": "the access request may be forwarded normally to the NoC.",
+       "start": 126,
+       "end": 182
+      },
+      {
+       "paragraph": 33,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "start": 272,
+       "end": 413
+      }
+     ],
+     "analysis": "The request carrying the physical address is forwarded through the network interface to the NoC, and on to the resource (for example the shared memory) at that physical address.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method is proposed herein for controlling access of a processor to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      26,
+      189
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      259
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method comprises executing a resource access instruction by the processor using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      190,
+      403
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the virtual address VA and the VMID conveyed by the instruction are...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      107,
+      194
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "translating the virtual address to a physical address based on the virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      429,
+      522
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      196,
+      271
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      184,
+      334
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      272,
+      413
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      272,
+      413
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      126,
+      182
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method is proposed herein for controlling access of a processor to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      3
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method comprises executing a resource access instruction by the processor using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the virtual address VA and the VMID conveyed by the instruction are...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "translating the virtual address to a physical address based on the virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method is proposed herein for controlling access of a processor to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      26,
+      189
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      259
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method comprises executing a resource access instruction by the processor using...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      190,
+      403
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the virtual address VA and the VMID conveyed by the instruction are...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      107,
+      194
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "translating the virtual address to a physical address based on the virtual...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      429,
+      522
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      196,
+      271
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      184,
+      334
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      272,
+      413
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      272,
+      413
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      126,
+      182
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 10
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method is proposed herein for controlling access of a processor to a resource, wherein t",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "method applied to a computer comprising a resource",
+       "found": true,
+       "quote": "a method is proposed herein for controlling access of a processor to a resource",
+       "grounded": true
+      },
+      {
+       "part": "computer comprises a resource controller",
+       "found": true,
+       "quote": "controlling access to the resource based on the output of the rule table",
+       "grounded": true
+      },
+      {
+       "part": "a virtual machine runs on the computer",
+       "found": true,
+       "quote": "the software may instead include a hypervisor that can run multiple virtual machines VM",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method comprises executing a resource access instruction by the processor using the vi",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "resource controller receives a resource access request of the VM for the resource",
+       "found": true,
+       "quote": "the virtual address VA and the VMID conveyed by the instruction are provided to the MMU",
+       "grounded": true
+      },
+      {
+       "part": "request carries a resource virtual address",
+       "found": true,
+       "quote": "the resource access instruction conveys a virtual address and a virtual machine identifier",
+       "grounded": true
+      },
+      {
+       "part": "request carries an identifier of the VM",
+       "found": true,
+       "quote": "the resource access instruction conveys a virtual address and a virtual machine identifier",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "translating the virtual address to a physical address based on the virtual machine identif",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "translating the virtual address into a physical address by the resource controller",
+       "found": true,
+       "quote": "The memory management unit MMU is configured to translate the virtual addresses VA presented by the core to the actual physical addresses PA",
+       "grounded": true
+      },
+      {
+       "part": "using the identifier of the virtual machine",
+       "found": true,
+       "quote": "The TLB is looked-up using the pair of values (VMID, VA) as the search key.",
+       "grounded": true
+      },
+      {
+       "part": "based on a preset resource information mapping relationship",
+       "found": true,
+       "quote": "translation look-aside buffer TLB that is configured at system boot by the operating system or the hypervisor",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded by the network interface toget",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "updating the virtual address in the access request by the resource controller",
+       "found": true,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "grounded": true
+      },
+      {
+       "part": "using the resource physical address",
+       "found": true,
+       "quote": "together with the physical address PA output by the TLB",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded by the network interface toget",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "sending the updated access request",
+       "found": true,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA",
+       "grounded": true
+      },
+      {
+       "part": "to a to-be-accessed resource corresponding to the physical address, to access it",
+       "found": true,
+       "quote": "the access request may be forwarded normally to the NoC",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system may comprise multiple processors, each coupled to the network-on-chip through...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      218
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      259
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      195
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A firewall device FW is integrated in a network interface NI assigned...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      167,
+      262
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "executing a resource access instruction by the processor using the virtualization extension,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      211,
+      403
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      195
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      196,
+      271
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      184,
+      334
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      272,
+      413
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      126,
+      182
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      272,
+      413
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system may comprise multiple processors, each coupled to the network-on-chip through...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      11
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      3
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A firewall device FW is integrated in a network interface NI assigned...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "executing a resource access instruction by the processor using the virtualization extension,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system may comprise multiple processors, each coupled to the network-on-chip through...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      218
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      259
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      195
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A firewall device FW is integrated in a network interface NI assigned...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      167,
+      262
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "executing a resource access instruction by the processor using the virtualization extension,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      211,
+      403
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      195
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      196,
+      271
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      184,
+      334
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      272,
+      413
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      126,
+      182
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      272,
+      413
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 1
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 11
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests resource comprising a processing unit is not stated; it can be read in only by assuming the processors are part of the resource.",
+    "evidence": "The system may comprise multiple processors, each coupled to the network-on-chip through a",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "resource comprising a processing unit is not stated; it can be read in only by assuming the processors are part of the resource",
+     "parts": [
+      {
+       "part": "computer comprises a resource",
+       "found": true,
+       "quote": "control access to the resource at the network interface level",
+       "grounded": true
+      },
+      {
+       "part": "at least two resource controllers",
+       "found": true,
+       "quote": "each coupled to the network-on-chip through a respective network interface, similar access control logic, and a similar access control rule table for each network interface",
+       "grounded": true
+      },
+      {
+       "part": "the resource comprises at least one processing unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "a virtual machine runs on the computer",
+       "found": true,
+       "quote": "the software may instead include a hypervisor that can run multiple virtual machines VM",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using the virtualiz",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "determining a target controller by the processing unit; selection based on the address space of the virtual address",
+     "parts": [
+      {
+       "part": "the processing unit determines a target resource controller",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "the determination is based on the address space in which the resource virtual address is located",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "executing a resource access instruction by the processor using the virtualization extensio",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "target resource controller receives a resource access request of the virtual machine for the resource",
+       "found": true,
+       "quote": "when the core 10 executes a resource access instruction, using the virtualization extension, the virtual address VA and the VMID conveyed by the instruction are provided to the MMU",
+       "grounded": true
+      },
+      {
+       "part": "the request carries the resource virtual address and the VM identifier",
+       "found": true,
+       "quote": "the resource access instruction conveys a virtual address and a virtual machine identifier",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as the search key.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "translating the virtual address into a physical address",
+       "found": true,
+       "quote": "The memory management unit MMU is configured to translate the virtual addresses VA presented by the core to the actual physical addresses PA",
+       "grounded": true
+      },
+      {
+       "part": "using the VM identifier",
+       "found": true,
+       "quote": "The TLB is looked-up using the pair of values (VMID, VA) as the search key.",
+       "grounded": true
+      },
+      {
+       "part": "based on a preset mapping relationship",
+       "found": true,
+       "quote": "a translation look-aside buffer TLB that is configured at system boot by the operating system or the hypervisor",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded by the network interface toget",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "updating the virtual address in the access request with the physical address",
+       "found": true,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "sending the updated access request to the resource corresponding to the physical address",
+       "found": true,
+       "quote": "the access request may be forwarded normally to the NoC",
+       "grounded": true
+      },
+      {
+       "part": "so as to access the resource",
+       "found": true,
+       "quote": "to be forwarded by the network interface together with the physical address PA output by the TLB",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system may comprise multiple processors, each coupled to the network-on-chip through...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      218
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      259
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method comprises executing a resource access instruction by the processor using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      190,
+      403
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "executing a resource access instruction by the processor using the virtualization extension,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      211,
+      403
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      195
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      196,
+      271
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      184,
+      334
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      272,
+      413
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      126,
+      182
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      272,
+      413
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system may comprise multiple processors, each coupled to the network-on-chip through...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      11
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      3
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method comprises executing a resource access instruction by the processor using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "executing a resource access instruction by the processor using the virtualization extension,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The system may comprise multiple processors, each coupled to the network-on-chip through...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      218
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the software may instead include a hypervisor that can run multiple virtual...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      259
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method comprises executing a resource access instruction by the processor using...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      190,
+      403
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "executing a resource access instruction by the processor using the virtualization extension,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      211,
+      403
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In operation, when the core 10 executes a resource access instruction, using...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      195
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      196,
+      271
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The translation may be carried out by a translation look-aside buffer TLB...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      184,
+      334
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      272,
+      413
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      126,
+      182
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      272,
+      413
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 6,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 10
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests resource comprising a processing unit (D1 shows processors separate from the resource they access).",
+    "evidence": "The system may comprise multiple processors, each coupled to the network-on-chip through a",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "resource comprising a processing unit (D1 shows processors separate from the resource they access)",
+     "parts": [
+      {
+       "part": "computer comprises a resource",
+       "found": true,
+       "quote": "controlling access of a processor to a resource",
+       "grounded": false
+      },
+      {
+       "part": "at least two resource controllers",
+       "found": true,
+       "quote": "each coupled to the network-on-chip through a respective network interface, similar access control logic",
+       "grounded": true
+      },
+      {
+       "part": "resource comprises at least one processing unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "a virtual machine runs on the computer",
+       "found": true,
+       "quote": "the software may instead include a hypervisor that can run multiple virtual machines VM",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose selecting a target controller; basing the selection on the address space of the virtual address.",
+    "evidence": "The method comprises executing a resource access instruction by the processor using the vi",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "selecting a target controller; basing the selection on the address space of the virtual address",
+     "parts": [
+      {
+       "part": "processing unit determines a target resource controller",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "determination based on the address space in which the resource virtual address is located",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "executing a resource access instruction by the processor using the virtualization extensio",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "target resource controller receives a resource access request of the virtual machine for the resource",
+       "found": true,
+       "quote": "the virtual address VA and the VMID conveyed by the instruction are provided to the MMU",
+       "grounded": true
+      },
+      {
+       "part": "request carries the resource virtual address and the VM identifier",
+       "found": true,
+       "quote": "the resource access instruction conveys a virtual address and a virtual machine identifier",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The TLB is looked-up using the pair of values (VMID, VA) as the search key.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "translating the virtual address into a physical address",
+       "found": true,
+       "quote": "translate the virtual addresses VA presented by the core to the actual physical addresses PA that are used for accessing the resources",
+       "grounded": true
+      },
+      {
+       "part": "using the VM identifier",
+       "found": true,
+       "quote": "The TLB is looked-up using the pair of values (VMID, VA) as the search key.",
+       "grounded": true
+      },
+      {
+       "part": "based on a preset mapping relationship",
+       "found": true,
+       "quote": "a translation look-aside buffer TLB that is configured at system boot by the operating system or the hypervisor",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The access request is placed on the AXI bus to be forwarded by the network interface toget",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "replacing the virtual address in the access request with the physical address",
+       "found": true,
+       "quote": "The access request is placed on the AXI bus to be forwarded by the network interface together with the physical address PA output by the TLB.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the access request may be forwarded normally to the NoC.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "sending the updated request toward the resource corresponding to the physical address",
+       "found": true,
+       "quote": "the access request may be forwarded normally to the NoC",
+       "grounded": true
+      },
+      {
+       "part": "updated request carries the physical address so as to access the resource",
+       "found": true,
+       "quote": "forwarded by the network interface together with the physical address PA output by the TLB",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "not_disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "not_disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": true,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}
