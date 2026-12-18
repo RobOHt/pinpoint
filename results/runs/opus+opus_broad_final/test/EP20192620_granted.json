@@ -1,0 +1,1236 @@
+{
+ "case": "EP20192620",
+ "claim": "granted",
+ "config": "opus+opus/broad",
+ "candidates": {
+  "1[pre]": [
+   27,
+   28,
+   52,
+   23,
+   26,
+   81,
+   84,
+   29
+  ],
+  "1[a]": [
+   31,
+   4,
+   27,
+   87,
+   26,
+   5,
+   80,
+   34
+  ],
+  "1[b]": [
+   26,
+   87,
+   78,
+   31,
+   61,
+   29,
+   80,
+   34
+  ],
+  "1[c]": [
+   26,
+   5,
+   4,
+   47,
+   87,
+   48,
+   31,
+   78
+  ],
+  "1[d]": [
+   37,
+   41,
+   35,
+   80,
+   31,
+   38,
+   34,
+   5
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP20192620",
+  "claim": "granted",
+  "reference": "US20050278502A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-opus-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.24851199999999998,
+   "latency_ms": 34939,
+   "input_tokens": 21746,
+   "output_tokens": 4021,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Not anticipated: D1 discloses chained FPGA-implementable accelerators invoked by a host playlist, but it keeps intermediate output in card memory 340, which is not shown to be on the programmable integrated circuit, so the 'without routing the first output data off of the programmable integrated circuit' part of element 1[d] is only suggested.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 27,
+      "quote": "The logic space consumed by the hardware accelerators 130 may be implemented in a variety of methods, including Field Programmable Gate Arrays (FPGAs), Application Specific Integrated Circuits (ASICs), and/or Full Custom Integrated Circuits, or in any other method known in the art.",
+      "start": 157,
+      "end": 439
+     }
+    ],
+    "analysis": "D1's hardware accelerators can be implemented in FPGA logic, and an FPGA is a programmable integrated circuit. This is the same kind of apparatus as the claim.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 31,
+      "quote": "The operation can correspond to an operation that is performed by one of the hardware accelerators 130.",
+      "start": 218,
+      "end": 321
+     },
+     {
+      "paragraph": 41,
+      "quote": "The first hardware accelerator 330A then processes the input data 310A and produces output data or an output file.",
+      "start": 180,
+      "end": 294
+     },
+     {
+      "paragraph": 56,
+      "quote": "Additionally, the rules based playlist may contain certain requirements that must be met before operations may be performed by a particular accelerator.",
+      "start": 362,
+      "end": 514
+     }
+    ],
+    "analysis": "The first accelerator 330A performs an operation that corresponds to an operation the host software directs. It processes input data 310A, which the host computing device sent over the I/O bus ([0040]), and it produces output data. Its operations run only when the playlist requirements are met, which is a set of conditions being satisfied.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 29,
+      "quote": "In one embodiment, each of the hardware accelerators 130 performs a different operation on data.",
+      "start": 360,
+      "end": 456
+     },
+     {
+      "paragraph": 43,
+      "quote": "The second accelerator 330B operates on the data 312 output from the first accelerator 330A.",
+      "start": 296,
+      "end": 388
+     }
+    ],
+    "analysis": "A second accelerator 330B performs an operation that differs from the first accelerator's operation. Like the first, its operation corresponds to a function the host software would otherwise execute ([0031]-[0032]).",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 47,
+      "quote": "The table of commands, also referred to herein as a playlist, lists one or more of the accelerators 330A-330N and available acceleration command options for particular accelerators.",
+      "start": 600,
+      "end": 781
+     },
+     {
+      "paragraph": 48,
+      "quote": "In block 420, the computing device 320 transmits the playlist to the TMU 355 in the hardware domain.",
+      "start": 0,
+      "end": 100
+     }
+    ],
+    "analysis": "The external host generates a playlist of commands that names each accelerator's operation and transmits it to the card. Under the broadest reasonable interpretation, this is the host calling the first and second functions.",
+    "missing": ""
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 79,
+      "quote": "The current accelerator then sends a synchronizing command to the next accelerator using the accelerator ID supplied.",
+      "start": 770,
+      "end": 887
+     },
+     {
+      "paragraph": 38,
+      "quote": "The system of FIG. 3 is advantageously enabled to execute a succession of operations by multiple independent hardware accelerators 300, with each hardware accelerator 330 passing its output data to the next hardware accelerator 330 in succession without an intervening trip across the I/O bus 332, and without any hardware/software synchronization.",
+      "start": 159,
+      "end": 507
+     },
+     {
+      "paragraph": 43,
+      "quote": "Thus, the second accelerator 330B accesses the data 312 stored in memory 340 and performs the acceleration process on the data 312 to produce an output file or output data.",
+      "start": 988,
+      "end": 1160
+     }
+    ],
+    "analysis": "The second accelerator receives the first accelerator's output in response to a synchronizing command, which is a predetermined chaining signal. It processes that output and produces second output data, and the data never crosses the I/O bus to the host. However, the intermediate data is stored in card memory 340, a separate component on the circuit card bus, and D1 does not show that this memory is part of the programmable integrated circuit.",
+    "missing": "first output data kept on the programmable IC itself"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The logic space consumed by the hardware accelerators 130 may be implemented...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     157,
+     439
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The operation can correspond to an operation that is performed by one...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     218,
+     321
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The first hardware accelerator 330A then processes the input data 310A and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     180,
+     294
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Additionally, the rules based playlist may contain certain requirements that must be...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     362,
+     514
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment, each of the hardware accelerators 130 performs a different...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     360,
+     456
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The second accelerator 330B operates on the data 312 output from the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     296,
+     388
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The table of commands, also referred to herein as a playlist, lists...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     600,
+     781
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In block 420, the computing device 320 transmits the playlist to the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     100
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The current accelerator then sends a synchronizing command to the next accelerator...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     770,
+     887
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The system of FIG. 3 is advantageously enabled to execute a succession...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     159,
+     507
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus, the second accelerator 330B accesses the data 312 stored in memory...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     988,
+     1160
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The logic space consumed by the hardware accelerators 130 may be implemented...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     27
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The operation can correspond to an operation that is performed by one...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     31
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The first hardware accelerator 330A then processes the input data 310A and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     41
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Additionally, the rules based playlist may contain certain requirements that must be...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     56
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment, each of the hardware accelerators 130 performs a different...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     29
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The second accelerator 330B operates on the data 312 output from the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The table of commands, also referred to herein as a playlist, lists...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     47
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In block 420, the computing device 320 transmits the playlist to the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The current accelerator then sends a synchronizing command to the next accelerator...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     79
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The system of FIG. 3 is advantageously enabled to execute a succession...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     38
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus, the second accelerator 330B accesses the data 312 stored in memory...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The logic space consumed by the hardware accelerators 130 may be implemented...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     157,
+     439
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The operation can correspond to an operation that is performed by one...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     218,
+     321
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The first hardware accelerator 330A then processes the input data 310A and...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     180,
+     294
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Additionally, the rules based playlist may contain certain requirements that must be...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     362,
+     514
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment, each of the hardware accelerators 130 performs a different...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     360,
+     456
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The second accelerator 330B operates on the data 312 output from the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     296,
+     388
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The table of commands, also referred to herein as a playlist, lists...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     600,
+     781
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In block 420, the computing device 320 transmits the playlist to the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     100
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The current accelerator then sends a synchronizing command to the next accelerator...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     770,
+     887
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The system of FIG. 3 is advantageously enabled to execute a succession...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     159,
+     507
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus, the second accelerator 330B accesses the data 312 stored in memory...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     988,
+     1160
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 4,
+    "suggested": 1,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 11
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The logic space consumed by the hardware accelerators 130 may be implemented in a variety ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "programmable integrated circuit",
+      "found": true,
+      "quote": "may be implemented in a variety of methods, including Field Programmable Gate Arrays (FPGAs)",
+      "grounded": true
+     },
+     {
+      "part": "comprising (hardware accelerators implemented in its logic)",
+      "found": true,
+      "quote": "The circuit card assembly 125 comprises multiple hardware accelerators 130 all occupying a fraction of the logic space",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The operation can correspond to an operation that is performed by one of the hardware acce",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "first hardware accelerator",
+      "found": true,
+      "quote": "the data 310A is accessed by a first accelerator 330A",
+      "grounded": true
+     },
+     {
+      "part": "corresponding to a first software function",
+      "found": true,
+      "quote": "The operation can correspond to an operation that is performed by one of the hardware accelerators 130.",
+      "grounded": true
+     },
+     {
+      "part": "configured to perform the function on data received from a host processor",
+      "found": true,
+      "quote": "software executing on the computing device 120 initiates copying of data (using a DMAC or some other means) from the software domain into the hardware domain",
+      "grounded": true
+     },
+     {
+      "part": "host processor is external and coupled to the programmable IC",
+      "found": true,
+      "quote": "a command to perform the operation is transmitted to the circuit card assembly 125 via the I/O bus 132",
+      "grounded": true
+     },
+     {
+      "part": "in response to a set of conditions being satisfied",
+      "found": true,
+      "quote": "Once the synchronization data is provided, the hardware accelerator 130 may process the data",
+      "grounded": true
+     },
+     {
+      "part": "generate corresponding first output data",
+      "found": true,
+      "quote": "The first hardware accelerator 330A then processes the input data 310A and produces output data or an output file.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The cited passage only suggests cited paragraphs [0029] and [0043] do not tie the second accelerator's operation to a software function; that link appears only in [0031], which is cited for 1[a].",
+   "evidence": "In one embodiment, each of the hardware accelerators 130 performs a different operation on",
+   "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "suggested",
+    "missing": "cited paragraphs [0029] and [0043] do not tie the second accelerator's operation to a software function; that link appears only in [0031], which is cited for 1[a]",
+    "parts": [
+     {
+      "part": "second hardware accelerator",
+      "found": true,
+      "quote": "the data 312 is accessed by a second accelerator 330B",
+      "grounded": true
+     },
+     {
+      "part": "corresponding to a second software function",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "second function different than the first function",
+      "found": true,
+      "quote": "each of the hardware accelerators 130 performs a different operation on data",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The table of commands, also referred to herein as a playlist, lists one or more of the acc",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "external host processor",
+      "found": true,
+      "quote": "The processors 122 running software in the computing device 320 can generate the table of commands and store the table in memory 126.",
+      "grounded": true
+     },
+     {
+      "part": "first and second software functions called by the host processor",
+      "found": true,
+      "quote": "lists one or more of the accelerators 330A-330N and available acceleration command options for particular accelerators",
+      "grounded": true
+     },
+     {
+      "part": "call issued from the host to the hardware",
+      "found": true,
+      "quote": "the computing device 320 transmits the playlist to the TMU 355 in the hardware domain",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The current accelerator then sends a synchronizing command to the next accelerator using t",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "D1 only avoids the I/O bus ('without an intervening trip across the I/O bus 332') and stores intermediate data in memory 340 on the card; it does not say the data stays on a single programmable IC",
+    "parts": [
+     {
+      "part": "second accelerator receives first output data from first accelerator",
+      "found": true,
+      "quote": "each hardware accelerator 330 passing its output data to the next hardware accelerator 330 in succession",
+      "grounded": true
+     },
+     {
+      "part": "in accordance with a chaining signal",
+      "found": true,
+      "quote": "The current accelerator then sends a synchronizing command to the next accelerator using the accelerator ID supplied.",
+      "grounded": true
+     },
+     {
+      "part": "chaining signal is predetermined",
+      "found": true,
+      "quote": "edits the playlist for the next hardware accelerator in the chain by moving the next accelerator ID into the current accelerator ID",
+      "grounded": true
+     },
+     {
+      "part": "perform the second function on the first output data",
+      "found": true,
+      "quote": "The second accelerator 330B operates on the data 312 output from the first accelerator 330A.",
+      "grounded": true
+     },
+     {
+      "part": "without routing the first output data off of the programmable integrated circuit",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "generate corresponding second output data",
+      "found": true,
+      "quote": "performs the acceleration process on the data 312 to produce an output file or output data",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "programmable integrated circuit",
+     "found": true,
+     "quote": "may be implemented in a variety of methods, including Field Programmable Gate Arrays (FPGAs)",
+     "grounded": true
+    },
+    {
+     "part": "comprising (hardware accelerators implemented in its logic)",
+     "found": true,
+     "quote": "The circuit card assembly 125 comprises multiple hardware accelerators 130 all occupying a fraction of the logic space",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "first hardware accelerator",
+     "found": true,
+     "quote": "the data 310A is accessed by a first accelerator 330A",
+     "grounded": true
+    },
+    {
+     "part": "corresponding to a first software function",
+     "found": true,
+     "quote": "The operation can correspond to an operation that is performed by one of the hardware accelerators 130.",
+     "grounded": true
+    },
+    {
+     "part": "configured to perform the function on data received from a host processor",
+     "found": true,
+     "quote": "software executing on the computing device 120 initiates copying of data (using a DMAC or some other means) from the software domain into the hardware domain",
+     "grounded": true
+    },
+    {
+     "part": "host processor is external and coupled to the programmable IC",
+     "found": true,
+     "quote": "a command to perform the operation is transmitted to the circuit card assembly 125 via the I/O bus 132",
+     "grounded": true
+    },
+    {
+     "part": "in response to a set of conditions being satisfied",
+     "found": true,
+     "quote": "Once the synchronization data is provided, the hardware accelerator 130 may process the data",
+     "grounded": true
+    },
+    {
+     "part": "generate corresponding first output data",
+     "found": true,
+     "quote": "The first hardware accelerator 330A then processes the input data 310A and produces output data or an output file.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "cited paragraphs [0029] and [0043] do not tie the second accelerator's operation to a software function; that link appears only in [0031], which is cited for 1[a]",
+   "parts": [
+    {
+     "part": "second hardware accelerator",
+     "found": true,
+     "quote": "the data 312 is accessed by a second accelerator 330B",
+     "grounded": true
+    },
+    {
+     "part": "corresponding to a second software function",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "second function different than the first function",
+     "found": true,
+     "quote": "each of the hardware accelerators 130 performs a different operation on data",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "external host processor",
+     "found": true,
+     "quote": "The processors 122 running software in the computing device 320 can generate the table of commands and store the table in memory 126.",
+     "grounded": true
+    },
+    {
+     "part": "first and second software functions called by the host processor",
+     "found": true,
+     "quote": "lists one or more of the accelerators 330A-330N and available acceleration command options for particular accelerators",
+     "grounded": true
+    },
+    {
+     "part": "call issued from the host to the hardware",
+     "found": true,
+     "quote": "the computing device 320 transmits the playlist to the TMU 355 in the hardware domain",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "suggested",
+   "missing": "D1 only avoids the I/O bus ('without an intervening trip across the I/O bus 332') and stores intermediate data in memory 340 on the card; it does not say the data stays on a single programmable IC",
+   "parts": [
+    {
+     "part": "second accelerator receives first output data from first accelerator",
+     "found": true,
+     "quote": "each hardware accelerator 330 passing its output data to the next hardware accelerator 330 in succession",
+     "grounded": true
+    },
+    {
+     "part": "in accordance with a chaining signal",
+     "found": true,
+     "quote": "The current accelerator then sends a synchronizing command to the next accelerator using the accelerator ID supplied.",
+     "grounded": true
+    },
+    {
+     "part": "chaining signal is predetermined",
+     "found": true,
+     "quote": "edits the playlist for the next hardware accelerator in the chain by moving the next accelerator ID into the current accelerator ID",
+     "grounded": true
+    },
+    {
+     "part": "perform the second function on the first output data",
+     "found": true,
+     "quote": "The second accelerator 330B operates on the data 312 output from the first accelerator 330A.",
+     "grounded": true
+    },
+    {
+     "part": "without routing the first output data off of the programmable integrated circuit",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "generate corresponding second output data",
+     "found": true,
+     "quote": "performs the acceleration process on the data 312 to produce an output file or output data",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "suggested",
+   "1[c]": "disclosed",
+   "1[d]": "suggested"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 21746,
+   "output_tokens": 4021,
+   "cost_usd": 0.24851199999999998,
+   "latency_ms": 34939,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 5432,
+   "output_tokens": 5109,
+   "cost_usd": 0.1404986,
+   "latency_ms": 47018,
+   "cached": false
+  }
+ }
+}

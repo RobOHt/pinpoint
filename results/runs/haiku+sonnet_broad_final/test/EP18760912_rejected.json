@@ -1,0 +1,970 @@
+{
+ "case": "EP18760912",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   1,
+   13,
+   112,
+   119,
+   127,
+   136,
+   150,
+   76
+  ],
+  "1[a]": [
+   109,
+   116,
+   124,
+   133,
+   110,
+   117,
+   125,
+   134
+  ],
+  "1[b]": [
+   109,
+   116,
+   124,
+   133,
+   110,
+   117,
+   125,
+   134
+  ],
+  "1[c]": [
+   142,
+   110,
+   117,
+   125,
+   134,
+   111,
+   118,
+   126
+  ],
+  "1[d]": [
+   76,
+   142,
+   111,
+   118,
+   126,
+   135,
+   26,
+   110
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP18760912",
+  "claim": "rejected",
+  "reference": "EP2669893A2",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.010893340000000001,
+   "latency_ms": 30658,
+   "input_tokens": 28149,
+   "output_tokens": 5404,
+   "contract_repairs": []
+  },
+  "read": "anticipated",
+  "summary": "D1 discloses every element of claim 1: its method of processing an audio stream reads frames, extracts global gain metadata from frame header side information without fully decoding the data, and derives filtered waveform and section information from that metadata, so the claim is anticipated.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 1,
+      "quote": "The present invention relates to a method of processing an audio stream and an electronic device thereof.",
+      "start": 0,
+      "end": 105
+     }
+    ],
+    "analysis": "D1 describes a method of processing audio stream data, the same kind of method as the claimed method of processing multimedia data. Audio is a species of multimedia data.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 70,
+      "quote": "Referring to FIGs. 2A and 2B, the audio file includes a file header 201 and at least one frame 202.",
+      "start": 0,
+      "end": 99
+     },
+     {
+      "paragraph": 73,
+      "quote": "the electronic device extracts only information of the header 203 of each frame among at least one frame 202 included in the audio file",
+      "start": 240,
+      "end": 375
+     }
+    ],
+    "analysis": "D1 divides the audio file into a file header and at least one frame and handles each frame's header separately, which is parsing the multimedia data into frames. The frame-by-frame extraction of headers requires that the frames be separated out.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 109,
+      "quote": "the electronic device extracts only each piece of header information from at least one frame included in the audio file instead of decoding the entire data of the specific audio file",
+      "start": 435,
+      "end": 617
+     },
+     {
+      "paragraph": 72,
+      "quote": "the header 203 of the specific frame includes the data size, an encoding compression option, bit rate information, side information, and the like.",
+      "start": 386,
+      "end": 532
+     }
+    ],
+    "analysis": "D1 decodes only the compression-related header and side information of each frame and leaves the frame data undecoded, which is partial decompression of the frame. Under the broadest reading, processing only part of the compressed frame counts as partially decompressing it. This is an interpretive reading, since D1 never describes decompressing the frame data itself.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 110,
+      "quote": "After extracting only each piece of header information from the at least one frame included in the specific audio file, the electronic device extracts side information from the extracted header information in step 1103.",
+      "start": 0,
+      "end": 219
+     },
+     {
+      "paragraph": 111,
+      "quote": "a global gain value which is an average volume of the respective frames is extracted by extracting the side information from the information included in the frame header.",
+      "start": 215,
+      "end": 385
+     }
+    ],
+    "analysis": "D1 extracts side information from the partially read frame header and then extracts a global gain value from that side information. The global gain value is a metadata parameter taken from the header-level data of each frame.",
+    "missing": ""
+   },
+   {
+    "element": "1[d]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 82,
+      "quote": "an electronic device filters each extracted global gain value, confirms each peak value of the filtered value, and matches the confirmed peak value to any one of three pre-set areas.",
+      "start": 22,
+      "end": 204
+     },
+     {
+      "paragraph": 113,
+      "quote": "the electronic device confirms a peak value of the filtered value and displays the entire audio file so that the user can easily identify a specific part among the verse, the intro, the bridge, and the highlight parts.",
+      "start": 163,
+      "end": 381
+     }
+    ],
+    "analysis": "D1 uses the extracted global gain values to produce filtered values and then derives per-section information (verse, intro, bridge, highlight) and a waveform or colour display of the whole file. That section and waveform information is feature information about the multimedia data obtained from the metadata parameter.",
+    "missing": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to a method of processing an audio stream...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     105
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     99
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only information of the header 203 of each...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     240,
+     375
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only each piece of header information from at...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     435,
+     617
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the header 203 of the specific frame includes the data size, an...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     386,
+     532
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After extracting only each piece of header information from the at least...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     219
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a global gain value which is an average volume of the respective...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     215,
+     385
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "an electronic device filters each extracted global gain value, confirms each peak...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     22,
+     204
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device confirms a peak value of the filtered value and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     163,
+     381
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to a method of processing an audio stream...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     70
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only information of the header 203 of each...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     73
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only each piece of header information from at...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     109
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the header 203 of the specific frame includes the data size, an...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     72
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After extracting only each piece of header information from the at least...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     110
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a global gain value which is an average volume of the respective...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     111
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "an electronic device filters each extracted global gain value, confirms each peak...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     82
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device confirms a peak value of the filtered value and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     113
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to a method of processing an audio stream...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     105
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     99
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only information of the header 203 of each...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     240,
+     375
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only each piece of header information from at...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     435,
+     617
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the header 203 of the specific frame includes the data size, an...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     386,
+     532
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After extracting only each piece of header information from the at least...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     219
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a global gain value which is an average volume of the respective...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     215,
+     385
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "an electronic device filters each extracted global gain value, confirms each peak...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     22,
+     204
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device confirms a peak value of the filtered value and...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     163,
+     381
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "anticipated",
+   "fix": "",
+   "details": {
+    "read": "anticipated",
+    "disclosed": 5,
+    "suggested": 0,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 9
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to a method of processing an audio stream and an electronic ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A method of processing multimedia data (audio stream/file)",
+      "found": true,
+      "quote": "relates to a method of processing an audio stream and an electronic device thereof",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file header 201 and at least one f",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "parsing the multimedia data into at least one frame",
+      "found": true,
+      "quote": "the audio file includes a file header 201 and at least one frame 202. In addition, each frame includes a frame header 203 and data 204.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The cited passage only suggests Partial decompression is not described. D1 only reads the header and expressly avoids decoding the data, so treating that as partial decompression would be an assumption..",
+   "evidence": "the electronic device extracts only each piece of header information from at least one fra",
+   "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "suggested",
+    "missing": "Partial decompression is not described. D1 only reads the header and expressly avoids decoding the data, so treating that as partial decompression would be an assumption.",
+    "parts": [
+     {
+      "part": "frame",
+      "found": true,
+      "quote": "extracts only each piece of header information from at least one frame included in the specific audio file",
+      "grounded": true
+     },
+     {
+      "part": "partially decompressing (partially decoding) the frame",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The cited passage only suggests The frame is not described as partially decompressed. The parameter is read from the header, with no decoding of the frame..",
+   "evidence": "After extracting only each piece of header information from the at least one frame include",
+   "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "suggested",
+    "missing": "The frame is not described as partially decompressed. The parameter is read from the header, with no decoding of the frame.",
+    "parts": [
+     {
+      "part": "extracting at least one metadata parameter",
+      "found": true,
+      "quote": "the electronic device extracts a global gain value by using information included in the side information",
+      "grounded": true
+     },
+     {
+      "part": "from the at least one partially decompressed frame",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "an electronic device filters each extracted global gain value, confirms each peak value of",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "obtaining feature information related to the multimedia data",
+      "found": true,
+      "quote": "can divide the entire audio file into the verse, the intro, the bridge, and the highlight parts",
+      "grounded": true
+     },
+     {
+      "part": "by using the at least one metadata parameter",
+      "found": true,
+      "quote": "filters each extracted global gain value, confirms each peak value of the filtered value, and matches the confirmed peak value to any one of three pre-set areas",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A method of processing multimedia data (audio stream/file)",
+     "found": true,
+     "quote": "relates to a method of processing an audio stream and an electronic device thereof",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "parsing the multimedia data into at least one frame",
+     "found": true,
+     "quote": "the audio file includes a file header 201 and at least one frame 202. In addition, each frame includes a frame header 203 and data 204.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "Partial decompression is not described. D1 only reads the header and expressly avoids decoding the data, so treating that as partial decompression would be an assumption.",
+   "parts": [
+    {
+     "part": "frame",
+     "found": true,
+     "quote": "extracts only each piece of header information from at least one frame included in the specific audio file",
+     "grounded": true
+    },
+    {
+     "part": "partially decompressing (partially decoding) the frame",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "suggested",
+   "missing": "The frame is not described as partially decompressed. The parameter is read from the header, with no decoding of the frame.",
+   "parts": [
+    {
+     "part": "extracting at least one metadata parameter",
+     "found": true,
+     "quote": "the electronic device extracts a global gain value by using information included in the side information",
+     "grounded": true
+    },
+    {
+     "part": "from the at least one partially decompressed frame",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "obtaining feature information related to the multimedia data",
+     "found": true,
+     "quote": "can divide the entire audio file into the verse, the intro, the bridge, and the highlight parts",
+     "grounded": true
+    },
+    {
+     "part": "by using the at least one metadata parameter",
+     "found": true,
+     "quote": "filters each extracted global gain value, confirms each peak value of the filtered value, and matches the confirmed peak value to any one of three pre-set areas",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "suggested",
+   "1[c]": "suggested",
+   "1[d]": "disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 28149,
+   "output_tokens": 5404,
+   "cost_usd": 0.010893340000000001,
+   "latency_ms": 30658,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 4153,
+   "output_tokens": 1328,
+   "cost_usd": 0.027636700000000004,
+   "latency_ms": 16211,
+   "cached": false
+  }
+ }
+}

@@ -1,0 +1,1030 @@
+{
+ "case": "EP21181694",
+ "claim": "granted",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   110,
+   3,
+   58,
+   115,
+   77,
+   61,
+   92,
+   82
+  ],
+  "1[a]": [
+   69,
+   71,
+   64,
+   112,
+   24,
+   34,
+   93,
+   59
+  ],
+  "1[b]": [
+   69,
+   13,
+   21,
+   55,
+   75,
+   71,
+   61,
+   6
+  ],
+  "1[c]": [
+   99,
+   98,
+   14,
+   71,
+   37,
+   86,
+   84,
+   13
+  ],
+  "1[d]": [
+   92,
+   115,
+   3,
+   94,
+   77,
+   61,
+   19,
+   29
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP21181694",
+  "claim": "granted",
+  "reference": "US20200177387A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.01171804,
+   "latency_ms": 41301,
+   "input_tokens": 26069,
+   "output_tokens": 8300,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses the preamble and forwarding to a target blockchain, but not receiving a plurality of message packets that each carry partial content (1[a]) or determining whether a message is a block synchronization message (1[c]); 1[b] and 1[d] are only suggested.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 78,
+      "quote": "The method is performed by a relay, the relay is connected to at least two blockchains",
+      "start": 166,
+      "end": 252
+     },
+     {
+      "paragraph": 55,
+      "quote": "As shown in FIG. 1, the inter-blockchain system includes a first blockchain 11, a relay 12, and a second blockchain 13.",
+      "start": 132,
+      "end": 251
+     }
+    ],
+    "analysis": "D1 describes a method performed by a relay that connects multiple blockchains for inter-blockchain message forwarding, which is the same kind of method as the claimed message transmission method applied to a relay node in a blockchain relay network.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 86,
+      "quote": "and obtains the authenticable message from a data field of the specific log",
+      "start": 299,
+      "end": 374
+     }
+    ],
+    "analysis": "D1's relay receives a single unit of first data and first location information, and nothing describes a plurality of message packets, each recording only partial message content. The closest passage shows the whole authenticable message being obtained from one data field.",
+    "missing": "receiving a plurality of message packets, each recording only partial message content of the message"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 71,
+      "quote": "the layer 3 protocol further includes a type field used to indicate a usage scenario type of the authenticable message",
+      "start": 22,
+      "end": 140
+     },
+     {
+      "paragraph": 96,
+      "quote": "only the sending blockchain identifier field in the layer 1 protocol is read",
+      "start": 586,
+      "end": 662
+     }
+    ],
+    "analysis": "D1 has nested protocol layers in which the relay reads an outer layer-1 field, and an inner layer-3 type field indicates the message's usage type. D1 does not say that the parsed encapsulation information itself indicates the type of the inner message, nor that the relay parses a received packet to obtain it.",
+    "missing": "parsing a received packet to obtain encapsulation information that itself indicates the type of the message behind it"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 71,
+      "quote": "The type is any one of a message type, a remote procedure call type, a publish/subscribe type, etc.",
+      "start": 408,
+      "end": 507
+     },
+     {
+      "paragraph": 92,
+      "quote": "the verification node is synchronized, by using the relay, with second data related to each other blockchain",
+      "start": 284,
+      "end": 392
+     }
+    ],
+    "analysis": "D1's message type options are message, remote procedure call, and publish/subscribe, and none is a block synchronization message. D1 describes block-header synchronization through the relay but never determines whether a message type is block synchronization.",
+    "missing": "determining whether the message type is a block synchronization message"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 80,
+      "quote": "Send the first data and the first location information to the second blockchain based on the second blockchain identifier in the authenticable message.",
+      "start": 11,
+      "end": 162
+     },
+     {
+      "paragraph": 86,
+      "quote": "the relay performs data sending based on the second blockchain identifier, namely, an addressing process of a receiving blockchain based on the receiving blockchain identifier",
+      "start": 940,
+      "end": 1115
+     }
+    ],
+    "analysis": "D1's relay forwards received data to a target blockchain based on an identifier in the message, which corresponds to forwarding to a target node. D1 does not condition forwarding on the message being a block synchronization message, and it forwards a complete data unit rather than a received packet before all packets arrive.",
+    "missing": "forwarding conditioned on the message being a block synchronization message, and forwarding a packet before all packets are received"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The method is performed by a relay, the relay is connected to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     166,
+     252
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 1, the inter-blockchain system includes a first blockchain...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     132,
+     251
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and obtains the authenticable message from a data field of the specific...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     299,
+     374
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the layer 3 protocol further includes a type field used to indicate...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     22,
+     140
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "only the sending blockchain identifier field in the layer 1 protocol is...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     586,
+     662
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     408,
+     507
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the verification node is synchronized, by using the relay, with second data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     284,
+     392
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Send the first data and the first location information to the second...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     11,
+     162
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the relay performs data sending based on the second blockchain identifier, namely,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     940,
+     1115
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The method is performed by a relay, the relay is connected to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     78
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 1, the inter-blockchain system includes a first blockchain...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     55
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and obtains the authenticable message from a data field of the specific...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     86
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the layer 3 protocol further includes a type field used to indicate...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     71
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "only the sending blockchain identifier field in the layer 1 protocol is...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     96
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     71
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the verification node is synchronized, by using the relay, with second data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     92
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Send the first data and the first location information to the second...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     80
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the relay performs data sending based on the second blockchain identifier, namely,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     86
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The method is performed by a relay, the relay is connected to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     166,
+     252
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 1, the inter-blockchain system includes a first blockchain...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     132,
+     251
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and obtains the authenticable message from a data field of the specific...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     299,
+     374
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the layer 3 protocol further includes a type field used to indicate...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     22,
+     140
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "only the sending blockchain identifier field in the layer 1 protocol is...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     586,
+     662
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     408,
+     507
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the verification node is synchronized, by using the relay, with second data...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     284,
+     392
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Send the first data and the first location information to the second...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     11,
+     162
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the relay performs data sending based on the second blockchain identifier, namely,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     940,
+     1115
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 1,
+    "suggested": 2,
+    "not_disclosed": 2
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 9
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The method is performed by a relay, the relay is connected to at least two blockchains",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "message transmission method",
+      "found": true,
+      "quote": "FIG. 7 is a flowchart illustrating a method for inter-blockchain forwarding of an authenticable message",
+      "grounded": true
+     },
+     {
+      "part": "applied to a relay node",
+      "found": true,
+      "quote": "The method is performed by a relay, the relay is connected to at least two blockchains",
+      "grounded": true
+     },
+     {
+      "part": "in a blockchain relay communication network",
+      "found": true,
+      "quote": "the inter-blockchain system includes a first blockchain 11, a relay 12, and a second blockchain 13",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and obtains the authenticable message from a data field of the specific log",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "plurality of message packets each carrying partial message content; receiving of such packets",
+    "parts": [
+     {
+      "part": "receiving a plurality of message packets corresponding to a message to be transmitted",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "each packet records a partial message content of the message",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the layer 3 protocol further includes a type field used to indicate a usage scenario type ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "parsing of a received packet among a plurality of packets",
+    "parts": [
+     {
+      "part": "parsing a received message packet among the plurality of packets",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "obtaining encapsulation information of the message",
+      "found": true,
+      "quote": "the layer 3 protocol further includes a type field used to indicate a usage scenario type of the authenticable message",
+      "grounded": true
+     },
+     {
+      "part": "encapsulation information indicates a type of blockchain message located behind it in the message",
+      "found": true,
+      "quote": "The type is any one of a message type, a remote procedure call type, a publish/subscribe type, etc.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure call type, a publish/subscribe t",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "determining step; block synchronization message type (D1's types are message, RPC, publish/subscribe; block header synchronization is of verification nodes, not a message type determination)",
+    "parts": [
+     {
+      "part": "determining whether the type of the blockchain message is a particular type",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "the type is a block synchronization message",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Send the first data and the first location information to the second blockchain based on t",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "conditional forwarding on block synchronization type; forwarding packets before receiving all packets",
+    "parts": [
+     {
+      "part": "if encapsulation information indicates block synchronization message, forwarding",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "forwarding the received packet without receiving all packets of the message",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "to a target blockchain node or target relay node connected to target blockchain node",
+      "found": true,
+      "quote": "Send the first data and the first location information to the second blockchain based on the second blockchain identifier in the authenticable message.",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "message transmission method",
+     "found": true,
+     "quote": "FIG. 7 is a flowchart illustrating a method for inter-blockchain forwarding of an authenticable message",
+     "grounded": true
+    },
+    {
+     "part": "applied to a relay node",
+     "found": true,
+     "quote": "The method is performed by a relay, the relay is connected to at least two blockchains",
+     "grounded": true
+    },
+    {
+     "part": "in a blockchain relay communication network",
+     "found": true,
+     "quote": "the inter-blockchain system includes a first blockchain 11, a relay 12, and a second blockchain 13",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "plurality of message packets each carrying partial message content; receiving of such packets",
+   "parts": [
+    {
+     "part": "receiving a plurality of message packets corresponding to a message to be transmitted",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "each packet records a partial message content of the message",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "parsing of a received packet among a plurality of packets",
+   "parts": [
+    {
+     "part": "parsing a received message packet among the plurality of packets",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "obtaining encapsulation information of the message",
+     "found": true,
+     "quote": "the layer 3 protocol further includes a type field used to indicate a usage scenario type of the authenticable message",
+     "grounded": true
+    },
+    {
+     "part": "encapsulation information indicates a type of blockchain message located behind it in the message",
+     "found": true,
+     "quote": "The type is any one of a message type, a remote procedure call type, a publish/subscribe type, etc.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "determining step; block synchronization message type (D1's types are message, RPC, publish/subscribe; block header synchronization is of verification nodes, not a message type determination)",
+   "parts": [
+    {
+     "part": "determining whether the type of the blockchain message is a particular type",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "the type is a block synchronization message",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "conditional forwarding on block synchronization type; forwarding packets before receiving all packets",
+   "parts": [
+    {
+     "part": "if encapsulation information indicates block synchronization message, forwarding",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "forwarding the received packet without receiving all packets of the message",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "to a target blockchain node or target relay node connected to target blockchain node",
+     "found": true,
+     "quote": "Send the first data and the first location information to the second blockchain based on the second blockchain identifier in the authenticable message.",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "not_disclosed",
+   "1[d]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 26069,
+   "output_tokens": 8300,
+   "cost_usd": 0.01171804,
+   "latency_ms": 41301,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 4475,
+   "output_tokens": 909,
+   "cost_usd": 0.0245812,
+   "latency_ms": 12087,
+   "cached": false
+  }
+ }
+}

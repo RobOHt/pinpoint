@@ -1,0 +1,939 @@
+{
+ "case": "EP14180539",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   44,
+   34,
+   38,
+   15,
+   3,
+   43,
+   14,
+   45
+  ],
+  "1[a]": [
+   44,
+   23,
+   34,
+   11,
+   13,
+   47,
+   19,
+   22
+  ],
+  "1[b]": [
+   24,
+   38,
+   11,
+   36,
+   34,
+   14,
+   46,
+   33
+  ],
+  "1[c]": [
+   2,
+   35,
+   1,
+   36,
+   25,
+   26,
+   33,
+   3
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP14180539",
+  "claim": "rejected",
+  "reference": "US20120079290A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.00744654,
+   "latency_ms": 39463,
+   "input_tokens": 11357,
+   "output_tokens": 8314,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Elements 1[pre], 1[a] and 1[b] are disclosed, but 1[c] is only suggested: D1 discloses a power control unit that independently changes core voltage/frequency and ACPI P-states, but not a PCU-caused entry into a low-power state of the OS scheme during thread execution.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 34,
+      "quote": "Referring now to FIG. 4, shown is a block diagram of a processor in accordance with an embodiment of the present invention.",
+      "start": 0,
+      "end": 123
+     }
+    ],
+    "analysis": "D1 describes a processor, which is the same kind of apparatus as the claimed processor. Processor 400 is a multicore processor with cores, a power control unit and an uncore.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 34,
+      "quote": "As shown in FIG. 4, processor 400 may be a multicore processor including a plurality of cores 410a-410n.",
+      "start": 124,
+      "end": 228
+     },
+     {
+      "paragraph": 11,
+      "quote": "In this way, asymmetric workloads may be executed on the multiple cores to provide for deterministic performance.",
+      "start": 141,
+      "end": 254
+     }
+    ],
+    "analysis": "The plurality of cores 410a-410n is expressly disclosed. Each core is an execution unit, and asymmetric workloads executed on multiple cores, with each core independently controlled, read on each core independently executing instructions under the broadest reasonable interpretation.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 34,
+      "quote": "To this end, each core may be associated with a corresponding voltage regulator 412a-412n.",
+      "start": 459,
+      "end": 549
+     },
+     {
+      "paragraph": 21,
+      "quote": "Accordingly, the FIVR associated with the core(s) may be adjusted to thus output an updated voltage to the core.",
+      "start": 359,
+      "end": 471
+     },
+     {
+      "paragraph": 24,
+      "quote": "to a voltage transmission logic of the processor which can further receive control signals from the power control unit to thus enable selected voltages to be provided to the corresponding cores",
+      "start": 958,
+      "end": 1151
+     }
+    ],
+    "analysis": "The per-core voltage regulators and the voltage transmission logic deliver power to the cores, which is a power delivery logic coupled to the plurality of cores. D1 uses different names for this logic, which the broad construction accepts.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 26,
+      "quote": "In some embodiments, for dynamic control of core V/F, the PCU can, independently of the OS, monitor micro-architectural activities and determine if one or more core's V/F can be dynamically changed to reduce/increase power, depending on the required load demand.",
+      "start": 0,
+      "end": 262
+     },
+     {
+      "paragraph": 3,
+      "quote": "In addition to power-saving states, performance states or so-called P-states are also provided in ACPI.",
+      "start": 0,
+      "end": 103
+     },
+     {
+      "paragraph": 2,
+      "quote": "When a core is active, it runs at a so-called C0 state, and when the core is idle, it may be placed in a core low power state, a so-called core non-zero C-state.",
+      "start": 0,
+      "end": 161
+     }
+    ],
+    "analysis": "The PCU operates independently of the OS to change core voltage/frequency for power reduction during load, and P-states are part of the ACPI OS scheme. However, D1 calls P-states performance states, and it describes low-power C-states as entered only when a core is idle, so reading a PCU-caused low-power state entry during thread execution onto D1 requires an assumption D1 does not state.",
+    "missing": "PCU-caused entry into a low-power state of the OS scheme during thread execution; D1 describes independent V/F changes (P-states) and low-power C-states entered only when idle"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring now to FIG. 4, shown is a block diagram of a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     123
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     124,
+     228
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this way, asymmetric workloads may be executed on the multiple cores...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     141,
+     254
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To this end, each core may be associated with a corresponding voltage...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     459,
+     549
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Accordingly, the FIVR associated with the core(s) may be adjusted to thus...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     359,
+     471
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "to a voltage transmission logic of the processor which can further receive...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     958,
+     1151
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, for dynamic control of core V/F, the PCU can,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     262
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In addition to power-saving states, performance states or so-called P-states are also...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     103
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a core is active, it runs at a so-called C0 state,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     161
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring now to FIG. 4, shown is a block diagram of a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this way, asymmetric workloads may be executed on the multiple cores...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     11
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To this end, each core may be associated with a corresponding voltage...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Accordingly, the FIVR associated with the core(s) may be adjusted to thus...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     21
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "to a voltage transmission logic of the processor which can further receive...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     24
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, for dynamic control of core V/F, the PCU can,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     26
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In addition to power-saving states, performance states or so-called P-states are also...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a core is active, it runs at a so-called C0 state,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring now to FIG. 4, shown is a block diagram of a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     123
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     124,
+     228
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this way, asymmetric workloads may be executed on the multiple cores...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     141,
+     254
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To this end, each core may be associated with a corresponding voltage...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     459,
+     549
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Accordingly, the FIVR associated with the core(s) may be adjusted to thus...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     359,
+     471
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "to a voltage transmission logic of the processor which can further receive...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     958,
+     1151
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, for dynamic control of core V/F, the PCU can,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     262
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In addition to power-saving states, performance states or so-called P-states are also...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     103
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a core is active, it runs at a so-called C0 state,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     161
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 3,
+    "suggested": 1,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 9
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring now to FIG. 4, shown is a block diagram of a processor in accordance with an emb",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A processor",
+      "found": true,
+      "quote": "processor 400 may be a multicore processor including a plurality of cores 410a-410n",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor including a plurality of co",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "a plurality of cores",
+      "found": true,
+      "quote": "a multicore processor including a plurality of cores 410a-410n",
+      "grounded": true
+     },
+     {
+      "part": "each core independently executes instructions",
+      "found": true,
+      "quote": "each core may be independently controlled to operate at a selected voltage and/or frequency",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To this end, each core may be associated with a corresponding voltage regulator 412a-412n.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "power delivery logic",
+      "found": true,
+      "quote": "each core may be associated with a corresponding voltage regulator 412a-412n",
+      "grounded": true
+     },
+     {
+      "part": "coupled to the plurality of cores",
+      "found": true,
+      "quote": "a voltage transmission logic of the processor which can further receive control signals from the power control unit to thus enable selected voltages to be provided to the corresponding cores",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, for dynamic control of core V/F, the PCU can, independently of the OS",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "PCU entering an ACPI low power state independently of the OS during thread execution; the OS-independence applies only to V/F changes, and the C-state passage covers idle cores",
+    "parts": [
+     {
+      "part": "power controller including a first logic",
+      "found": true,
+      "quote": "the PCU can, independently of the OS, monitor micro-architectural activities and determine if one or more core's V/F can be dynamically changed",
+      "grounded": true
+     },
+     {
+      "part": "causes a first core of the plurality to enter a low power state of an OS power management scheme",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "independently of the OS",
+      "found": true,
+      "quote": "the PCU can, independently of the OS, monitor micro-architectural activities",
+      "grounded": true
+     },
+     {
+      "part": "during execution of at least one thread on the first core",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A processor",
+     "found": true,
+     "quote": "processor 400 may be a multicore processor including a plurality of cores 410a-410n",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "a plurality of cores",
+     "found": true,
+     "quote": "a multicore processor including a plurality of cores 410a-410n",
+     "grounded": true
+    },
+    {
+     "part": "each core independently executes instructions",
+     "found": true,
+     "quote": "each core may be independently controlled to operate at a selected voltage and/or frequency",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "power delivery logic",
+     "found": true,
+     "quote": "each core may be associated with a corresponding voltage regulator 412a-412n",
+     "grounded": true
+    },
+    {
+     "part": "coupled to the plurality of cores",
+     "found": true,
+     "quote": "a voltage transmission logic of the processor which can further receive control signals from the power control unit to thus enable selected voltages to be provided to the corresponding cores",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "suggested",
+   "missing": "PCU entering an ACPI low power state independently of the OS during thread execution; the OS-independence applies only to V/F changes, and the C-state passage covers idle cores",
+   "parts": [
+    {
+     "part": "power controller including a first logic",
+     "found": true,
+     "quote": "the PCU can, independently of the OS, monitor micro-architectural activities and determine if one or more core's V/F can be dynamically changed",
+     "grounded": true
+    },
+    {
+     "part": "causes a first core of the plurality to enter a low power state of an OS power management scheme",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "independently of the OS",
+     "found": true,
+     "quote": "the PCU can, independently of the OS, monitor micro-architectural activities",
+     "grounded": true
+    },
+    {
+     "part": "during execution of at least one thread on the first core",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "disclosed",
+   "1[c]": "suggested"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 11357,
+   "output_tokens": 8314,
+   "cost_usd": 0.00744654,
+   "latency_ms": 39463,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 4325,
+   "output_tokens": 1497,
+   "cost_usd": 0.029844100000000002,
+   "latency_ms": 15747,
+   "cached": false
+  }
+ }
+}

@@ -1,0 +1,823 @@
+{
+ "case": "EP17810134",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   7,
+   25,
+   22,
+   4,
+   1,
+   2,
+   3,
+   5
+  ],
+  "1[a]": [
+   25,
+   32,
+   3,
+   29,
+   7,
+   18,
+   19,
+   20
+  ],
+  "1[b]": [
+   7,
+   25,
+   3,
+   18,
+   32,
+   19,
+   33,
+   29
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP17810134",
+  "claim": "rejected",
+  "reference": "US20090225189A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.004346340000000001,
+   "latency_ms": 19533,
+   "input_tokens": 8753,
+   "output_tokens": 3693,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "The preamble and the controller and processor functions are reasonably close to D1, but element 1[a] is only suggested and element 1[b] is only suggested, because D1 never describes a short accumulation signal being made to correspond across frames or being used to process the succeeding frame's signal.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 18,
+      "quote": "FIG. 1 illustrates an exemplary image sensing system 100 in accordance with one embodiment of the present invention.",
+      "start": 0,
+      "end": 116
+     },
+     {
+      "paragraph": 20,
+      "quote": "In one embodiment image sensor 105 has a sensor controller 110 that includes a region of interest (ROI) configuration controller 112.",
+      "start": 0,
+      "end": 133
+     }
+    ],
+    "analysis": "D1 describes an image sensing system with a sensor controller that sets exposure, gain and resolution parameters, which is the same kind of imaging control apparatus as the preamble.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 22,
+      "quote": "A ROI analyzer 160 identifies ROIs within an image and generates control parameters for each ROI that are sent to sensor controller 110 via bus 135 to adjust sensor parameters in ROIs in subsequent frames.",
+      "start": 124,
+      "end": 329
+     },
+     {
+      "paragraph": 20,
+      "quote": "This permits, for example, exposure time and gain to be independently set for each ROI.",
+      "start": 521,
+      "end": 608
+     },
+     {
+      "paragraph": 7,
+      "quote": "One embodiment of an image sensing system includes an image sensor having an array of pixels to capture images.",
+      "start": 0,
+      "end": 111
+     }
+    ],
+    "analysis": "D1's controller sets exposure time, which is an accumulation parameter, and adjusts it in subsequent frames based on prior-frame ROI statistics, which is the closest disclosure to a controller acting across frames. However, D1 does not describe a short accumulation signal, and it does not describe making a preceding frame's short accumulation signal correspond to the succeeding frame's; it describes setting new exposure values from illumination statistics.",
+    "missing": "a short accumulation signal and making that signal of the preceding frame correspond to the succeeding frame's signal"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 22,
+      "quote": "For example, the statistical characteristics of the pixel data within a ROI may be analyzed to determine an adjustment to exposure time and gain to improve image recognition for a particular application.",
+      "start": 330,
+      "end": 533
+     },
+     {
+      "paragraph": 22,
+      "quote": "In one embodiment, image processor 150 includes an image analyzer 155 to analyze image data received from image sensor 105.",
+      "start": 0,
+      "end": 123
+     },
+     {
+      "paragraph": 24,
+      "quote": "ROI analyzer 160 then determines image sensor parameter adjustments in each ROI that are required to reliably complete a desired image recognition task, such as adjusting a pixel exposure time, pixel gain, and a minimum resolution in the ROI.",
+      "start": 331,
+      "end": 573
+     }
+    ],
+    "analysis": "D1's image processor analyzes pixel data from earlier frames to determine exposure settings, so it uses prior-frame data in the imaging loop. But that data drives sensor parameter adjustments for later captures; D1 does not say the processor uses a short accumulation signal of the preceding frame to process the signal of the succeeding frame.",
+    "missing": "a short accumulation signal, and use of the preceding frame's signal to process the succeeding frame's signal rather than to set later capture parameters"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 3,
+    "rows": 3
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 1 illustrates an exemplary image sensing system 100 in accordance with...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     116
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment image sensor 105 has a sensor controller 110 that...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     133
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     124,
+     329
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This permits, for example, exposure time and gain to be independently set...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     521,
+     608
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     111
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     330,
+     533
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment, image processor 150 includes an image analyzer 155 to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     123
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "ROI analyzer 160 then determines image sensor parameter adjustments in each ROI...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     331,
+     573
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 1 illustrates an exemplary image sensing system 100 in accordance with...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     18
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment image sensor 105 has a sensor controller 110 that...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     20
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     22
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This permits, for example, exposure time and gain to be independently set...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     20
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     22
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment, image processor 150 includes an image analyzer 155 to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     22
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "ROI analyzer 160 then determines image sensor parameter adjustments in each ROI...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     24
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 1 illustrates an exemplary image sensing system 100 in accordance with...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     116
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment image sensor 105 has a sensor controller 110 that...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     133
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     124,
+     329
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This permits, for example, exposure time and gain to be independently set...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     521,
+     608
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "One embodiment of an image sensing system includes an image sensor having...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     111
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the statistical characteristics of the pixel data within a ROI...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     330,
+     533
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In one embodiment, image processor 150 includes an image analyzer 155 to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     123
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "ROI analyzer 160 then determines image sensor parameter adjustments in each ROI...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     331,
+     573
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 1,
+    "suggested": 2,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 8
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 1 illustrates an exemplary image sensing system 100 in accordance with one embodiment",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "An imaging control apparatus",
+      "found": true,
+      "quote": "FIG. 1 illustrates an exemplary image sensing system 100 in accordance with one embodiment of the present invention.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A ROI analyzer 160 identifies ROIs within an image and generates control parameters for ea",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "short accumulation signals of preceding and succeeding frames; causing them to correspond",
+    "parts": [
+     {
+      "part": "a controller",
+      "found": true,
+      "quote": "image sensor 105 has a sensor controller 110 that includes a region of interest (ROI) configuration controller 112",
+      "grounded": true
+     },
+     {
+      "part": "short accumulation signal (short exposure signal) of a preceding frame",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "short accumulation signal of a succeeding frame",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "controller causes the preceding frame's short accumulation signal to correspond to that of the succeeding frame",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the statistical characteristics of the pixel data within a ROI may be analyze",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "short accumulation signal of preceding frame; using it to process the succeeding frame's signal",
+    "parts": [
+     {
+      "part": "a processor",
+      "found": true,
+      "quote": "image processor 150 includes an image analyzer 155 to analyze image data received from image sensor 105",
+      "grounded": true
+     },
+     {
+      "part": "uses the short accumulation signal of the preceding frame",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "to process the signal of the succeeding frame",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "An imaging control apparatus",
+     "found": true,
+     "quote": "FIG. 1 illustrates an exemplary image sensing system 100 in accordance with one embodiment of the present invention.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "short accumulation signals of preceding and succeeding frames; causing them to correspond",
+   "parts": [
+    {
+     "part": "a controller",
+     "found": true,
+     "quote": "image sensor 105 has a sensor controller 110 that includes a region of interest (ROI) configuration controller 112",
+     "grounded": true
+    },
+    {
+     "part": "short accumulation signal (short exposure signal) of a preceding frame",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "short accumulation signal of a succeeding frame",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "controller causes the preceding frame's short accumulation signal to correspond to that of the succeeding frame",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "short accumulation signal of preceding frame; using it to process the succeeding frame's signal",
+   "parts": [
+    {
+     "part": "a processor",
+     "found": true,
+     "quote": "image processor 150 includes an image analyzer 155 to analyze image data received from image sensor 105",
+     "grounded": true
+    },
+    {
+     "part": "uses the short accumulation signal of the preceding frame",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "to process the signal of the succeeding frame",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 8753,
+   "output_tokens": 3693,
+   "cost_usd": 0.004346340000000001,
+   "latency_ms": 19533,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3928,
+   "output_tokens": 516,
+   "cost_usd": 0.0184071,
+   "latency_ms": 9081,
+   "cached": false
+  }
+ }
+}

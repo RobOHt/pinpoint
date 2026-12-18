@@ -1,0 +1,1256 @@
+{
+ "case": "EP18760912",
+ "claim": "granted",
+ "config": "sonnet+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   1,
+   112,
+   119,
+   127,
+   136,
+   76,
+   7,
+   150
+  ],
+  "1[a]": [
+   73,
+   149,
+   109,
+   116,
+   124,
+   133,
+   143,
+   112
+  ],
+  "1[b]": [
+   10,
+   147,
+   41,
+   64,
+   111,
+   118,
+   126,
+   135
+  ],
+  "1[c]": [
+   10,
+   147,
+   41,
+   75,
+   111,
+   118,
+   126,
+   135
+  ],
+  "1[d]": [
+   80,
+   76,
+   12,
+   82,
+   86,
+   5,
+   73,
+   68
+  ],
+  "1[e]": [
+   86,
+   82,
+   101,
+   113,
+   128,
+   120,
+   137,
+   83
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP18760912",
+  "claim": "granted",
+  "reference": "EP2669893A2",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.1460758,
+   "latency_ms": 25254,
+   "input_tokens": 28444,
+   "output_tokens": 3351,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 does not anticipate claim 1 because elements 1[b] to 1[e] are only suggested: D1 has no scale factors, no RMS value, no per-window sum and no maximum-sum sliding window.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 10,
+      "quote": "a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file",
+      "start": 99,
+      "end": 241
+     },
+     {
+      "paragraph": 72,
+      "quote": "For example, the header 203 of the specific frame includes the data size, an encoding compression option, bit rate information, side information, and the like.",
+      "start": 373,
+      "end": 532
+     }
+    ],
+    "analysis": "D1 describes a method of processing an audio file made of frames with an encoding compression option, which is a method of processing multimedia data comprising compressed audio data.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 70,
+      "quote": "Referring to FIGs. 2A and 2B, the audio file includes a file header 201 and at least one frame 202.",
+      "start": 0,
+      "end": 99
+     },
+     {
+      "paragraph": 73,
+      "quote": "the electronic device extracts only information of the header 203 of each frame among at least one frame 202 included in the audio file",
+      "start": 240,
+      "end": 375
+     }
+    ],
+    "analysis": "D1 divides the audio file into frames and reads each frame's header, which is parsing the compressed audio data into compressed audio frames.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 110,
+      "quote": "Herein, the electronic device extracts the side information included in the frame header.",
+      "start": 578,
+      "end": 667
+     },
+     {
+      "paragraph": 111,
+      "quote": "the electronic device extracts a global gain value by using information included in the side information in step 1104",
+      "start": 77,
+      "end": 194
+     }
+    ],
+    "analysis": "D1 extracts side information and a global gain value from each frame header, which gives two metadata parameters including side information. D1 never mentions scale factors, and reading the global gain as a scale factor would need an assumption D1 does not support.",
+    "missing": "scale factors as a second extracted metadata parameter"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 73,
+      "quote": "Herein, the average volume of the frames indicates an average signal size of a plurality of pieces of data included in the frame.",
+      "start": 1196,
+      "end": 1325
+     },
+     {
+      "paragraph": 111,
+      "quote": "a global gain value which is an average volume of the respective frames is extracted by extracting the side information from the information included in the frame header.",
+      "start": 215,
+      "end": 385
+     }
+    ],
+    "analysis": "D1 derives a per-frame average volume (average signal size) from the extracted side information, which is a per-frame level value. D1 does not say this value is an RMS value, and it is not based on side information plus scale factors.",
+    "missing": "RMS value specifically, and derivation from both side information and scale factors"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 80,
+      "quote": "The moving average is an average of a specific number of only recently measured values, and can be defined as an average of only recent values without considering previous data.",
+      "start": 925,
+      "end": 1102
+     },
+     {
+      "paragraph": 112,
+      "quote": "the electronic device connects the extracted global gain values, normalizes the connected global gain values, and smoothes the normalized values.",
+      "start": 224,
+      "end": 369
+     }
+    ],
+    "analysis": "D1 smooths the time series of per-frame gain values with a moving average over a specific number of recent values, which is a sliding window. It does not describe a sum of RMS values per window or a predetermined time interval.",
+    "missing": "sum of RMS values for each sliding window of a predetermined time interval"
+   },
+   {
+    "element": "1[e]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 82,
+      "quote": "if a filtered peak value 503 is greater than or equal to the 2nd threshold, the corresponding part may be a highlight (e.g., a chorus) part in the entire audio file.",
+      "start": 1127,
+      "end": 1292
+     },
+     {
+      "paragraph": 113,
+      "quote": "can confirm that a part which shows a highest peak value is a highlight part of the audio file.",
+      "start": 649,
+      "end": 744
+     }
+    ],
+    "analysis": "D1 identifies a highlight part from the filtered frame values, using a threshold on peak values and the part with the highest peak. It does not select the frames of the sliding window with the maximum sum.",
+    "missing": "highlight chosen as the frames of the sliding window having the maximum sum"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 6,
+    "rows": 6
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a method of operating an electronic device comprising extracting header information from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     99,
+     241
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the header 203 of the specific frame includes the data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     373,
+     532
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     99
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only information of the header 203 of each...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     240,
+     375
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Herein, the electronic device extracts the side information included in the frame...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     578,
+     667
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts a global gain value by using information included...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     77,
+     194
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Herein, the average volume of the frames indicates an average signal size...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1196,
+     1325
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a global gain value which is an average volume of the respective...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     215,
+     385
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The moving average is an average of a specific number of only...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     925,
+     1102
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device connects the extracted global gain values, normalizes the connected...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     224,
+     369
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "if a filtered peak value 503 is greater than or equal to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1127,
+     1292
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-12",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "can confirm that a part which shows a highest peak value is...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     649,
+     744
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a method of operating an electronic device comprising extracting header information from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     10
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the header 203 of the specific frame includes the data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     72
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     70
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only information of the header 203 of each...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     73
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Herein, the electronic device extracts the side information included in the frame...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     110
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts a global gain value by using information included...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     111
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Herein, the average volume of the frames indicates an average signal size...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     73
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a global gain value which is an average volume of the respective...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     111
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The moving average is an average of a specific number of only...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     80
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device connects the extracted global gain values, normalizes the connected...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     112
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "if a filtered peak value 503 is greater than or equal to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     82
+    ]
+   }
+  },
+  {
+   "id": "L-12",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "can confirm that a part which shows a highest peak value is...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     113
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a method of operating an electronic device comprising extracting header information from...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     99,
+     241
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the header 203 of the specific frame includes the data...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     373,
+     532
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     99
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts only information of the header 203 of each...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     240,
+     375
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Herein, the electronic device extracts the side information included in the frame...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     578,
+     667
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device extracts a global gain value by using information included...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     77,
+     194
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Herein, the average volume of the frames indicates an average signal size...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1196,
+     1325
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a global gain value which is an average volume of the respective...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     215,
+     385
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The moving average is an average of a specific number of only...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     925,
+     1102
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the electronic device connects the extracted global gain values, normalizes the connected...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     224,
+     369
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "if a filtered peak value 503 is greater than or equal to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1127,
+     1292
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-12",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "can confirm that a part which shows a highest peak value is...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     649,
+     744
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 2,
+    "suggested": 4,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 12
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a method of operating an electronic device comprising extracting header information from a",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A method of processing multimedia data comprising compressed audio data",
+      "found": true,
+      "quote": "a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Referring to FIGs. 2A and 2B, the audio file includes a file header 201 and at least one f",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "parsing the compressed audio data into compressed audio frames",
+      "found": true,
+      "quote": "the audio file includes a file header 201 and at least one frame 202. In addition, each frame includes a frame header 203 and data 204.",
+      "grounded": true
+     },
+     {
+      "part": "of the multimedia data",
+      "found": true,
+      "quote": "the electronic device extracts only information of the header 203 of each frame among at least one frame 202 included in the audio file",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Herein, the electronic device extracts the side information included in the frame header.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "scale factors; no second metadata parameter beyond side information (global gain is derived from side information)",
+    "parts": [
+     {
+      "part": "extracting metadata parameters from each compressed audio frame",
+      "found": true,
+      "quote": "the electronic device extracts the side information included in the frame header.",
+      "grounded": true
+     },
+     {
+      "part": "side information",
+      "found": true,
+      "quote": "the electronic device extracts side information from the extracted header information in step 1103",
+      "grounded": true
+     },
+     {
+      "part": "scale factors (second metadata parameter)",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Herein, the average volume of the frames indicates an average signal size of a plurality o",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "RMS based on at least two metadata parameters including scale factors; global gain is derived from side information only",
+    "parts": [
+     {
+      "part": "identifying an RMS value for each compressed audio frame",
+      "found": true,
+      "quote": "the global gain value is a representative value for each frame which represents an average signal size of audio signals included in each frame.",
+      "grounded": true
+     },
+     {
+      "part": "based on the extracted at least two metadata parameters (side information and scale factors)",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The moving average is an average of a specific number of only recently measured values, an",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "RMS values as the quantity summed; moving average (a sum divided by count) is applied to global gain values, which are not RMS values as disclosed",
+    "parts": [
+     {
+      "part": "sliding window having a predetermined time interval over a time series of values",
+      "found": true,
+      "quote": "an average of a specific number of only recently measured values",
+      "grounded": true
+     },
+     {
+      "part": "determining a sum of RMS values for frames in each window",
+      "found": true,
+      "quote": "obtaining an tangent line by connecting average values of a specific number of measured values prior or next to a certain measured value, with respect to each measured value of a time series",
+      "grounded": true
+     },
+     {
+      "part": "RMS values (as the summed quantity)",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "if a filtered peak value 503 is greater than or equal to the 2nd threshold, the correspond",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "selection based on the maximum windowed sum; D1 uses peak values of the filtered curve compared to thresholds",
+    "parts": [
+     {
+      "part": "determining a highlighted part",
+      "found": true,
+      "quote": "a part which shows a highest peak value is a highlight part of the audio file",
+      "grounded": true
+     },
+     {
+      "part": "at least one frame corresponding to a sliding window having the maximum sum among the sums for each window",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A method of processing multimedia data comprising compressed audio data",
+     "found": true,
+     "quote": "a method of operating an electronic device comprising extracting header information from at least two frames included in a specific audio file",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "parsing the compressed audio data into compressed audio frames",
+     "found": true,
+     "quote": "the audio file includes a file header 201 and at least one frame 202. In addition, each frame includes a frame header 203 and data 204.",
+     "grounded": true
+    },
+    {
+     "part": "of the multimedia data",
+     "found": true,
+     "quote": "the electronic device extracts only information of the header 203 of each frame among at least one frame 202 included in the audio file",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "scale factors; no second metadata parameter beyond side information (global gain is derived from side information)",
+   "parts": [
+    {
+     "part": "extracting metadata parameters from each compressed audio frame",
+     "found": true,
+     "quote": "the electronic device extracts the side information included in the frame header.",
+     "grounded": true
+    },
+    {
+     "part": "side information",
+     "found": true,
+     "quote": "the electronic device extracts side information from the extracted header information in step 1103",
+     "grounded": true
+    },
+    {
+     "part": "scale factors (second metadata parameter)",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "RMS based on at least two metadata parameters including scale factors; global gain is derived from side information only",
+   "parts": [
+    {
+     "part": "identifying an RMS value for each compressed audio frame",
+     "found": true,
+     "quote": "the global gain value is a representative value for each frame which represents an average signal size of audio signals included in each frame.",
+     "grounded": true
+    },
+    {
+     "part": "based on the extracted at least two metadata parameters (side information and scale factors)",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "suggested",
+   "missing": "RMS values as the quantity summed; moving average (a sum divided by count) is applied to global gain values, which are not RMS values as disclosed",
+   "parts": [
+    {
+     "part": "sliding window having a predetermined time interval over a time series of values",
+     "found": true,
+     "quote": "an average of a specific number of only recently measured values",
+     "grounded": true
+    },
+    {
+     "part": "determining a sum of RMS values for frames in each window",
+     "found": true,
+     "quote": "obtaining an tangent line by connecting average values of a specific number of measured values prior or next to a certain measured value, with respect to each measured value of a time series",
+     "grounded": true
+    },
+    {
+     "part": "RMS values (as the summed quantity)",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "suggested",
+   "missing": "selection based on the maximum windowed sum; D1 uses peak values of the filtered curve compared to thresholds",
+   "parts": [
+    {
+     "part": "determining a highlighted part",
+     "found": true,
+     "quote": "a part which shows a highest peak value is a highlight part of the audio file",
+     "grounded": true
+    },
+    {
+     "part": "at least one frame corresponding to a sliding window having the maximum sum among the sums for each window",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "not_disclosed",
+   "1[d]": "suggested",
+   "1[e]": "suggested"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 28444,
+   "output_tokens": 3351,
+   "cost_usd": 0.1460758,
+   "latency_ms": 25254,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 5544,
+   "output_tokens": 1069,
+   "cost_usd": 0.030565100000000005,
+   "latency_ms": 8683,
+   "cached": false
+  }
+ }
+}

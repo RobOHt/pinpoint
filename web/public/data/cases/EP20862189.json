@@ -1,0 +1,2905 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP20862189",
+ "title": "INFORMATION PROCESSING DEVICE, OPERATION SUPPORT SYSTEM, INFORMATION PROCESSING METHOD, AND INFORMATION PROCESSING PROGRAM",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "EP3441828A2",
+  "cited_as": "EP 3 441 828 A2",
+  "title": "PLANT OPERATION SUPPORT SYSTEM AND PLANT OPERATION SUPPORT METHOD",
+  "url": "https://patents.google.com/patent/EP3441828A2/en"
+ },
+ "document": {
+  "pub": "EP3441828A2",
+  "title": "PLANT OPERATION SUPPORT SYSTEM AND PLANT OPERATION SUPPORT METHOD",
+  "source_url": "https://patents.google.com/patent/EP3441828A2/en",
+  "numbering": "eps",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The current application claims priority under 35 U.S.C §119 to Japanese patent Application No.2017-133806, filed on July 7, 2017, entitled \"PLANT OPERATION SUPPORT SYSTEM AND PLANT OPERATION SUPPORT METHOD\". The contents of this application are incorporated herein by reference in their entirely."
+   },
+   {
+    "n": 2,
+    "text": "The present invention relates to a plant operation support system and a plant operation support method."
+   },
+   {
+    "n": 3,
+    "text": "Plant control devices of power generation plants and chemical plants or the like have various functions for manufacturing target products efficiently integrated thereinto. The most common control function is PID (Proportional-Integral-Differential) control that is capable of controlling a state quantity of a plant in such a way that the state quantity of the plant satisfies a target value. The PID control is implemented on the control devices of various plants."
+   },
+   {
+    "n": 4,
+    "text": "Further, a model predictive control that predicts a future value for an operation state of the plant and then determines manipulated variables in such a way that the operation state from the current to the future is optimal to the control target value has recently been applied to respond to an operation state of the plant and environmental change. However, when the number of the manipulated variables increases, a desired control effect may not be obtained for the influence of interaction among the manipulated variables. Therefore, Japanese Published Unexamined Patent Application Publication No.2013-37436 discloses a plant control device in consideration of the interaction among the manipulated variables resulting from time factor of a process of the plant."
+   },
+   {
+    "n": 5,
+    "text": "Aged plants and plants with a comparatively new process may be changed in a plant state and deteriorated in plant efficiency and product yield by some disturbance. In this case, how to set a target plant state appropriately rather than improvement of a control characteristic up to the target value has become a problem to be solved."
+   },
+   {
+    "n": 6,
+    "text": "Further, traditional technologies such as Japanese Published Unexamined Patent Application Publication No.2013-37436 haven't provided means for determining what kind of operation state should be the target starting from a current operation state of the plant."
+   },
+   {
+    "n": 7,
+    "text": "Accordingly, it is a main object of the present invention to present the target of the operation state for operating the plant appropriately starting from the current operation state of the plant."
+   },
+   {
+    "n": 8,
+    "text": "In order to solve the above problem, the plant operation support system of the present invention has the following characteristics."
+   },
+   {
+    "n": 9,
+    "text": "The present invention includes: a target extraction unit configured to calculate, for each of operation data that is at least one of data measured on a plant to be controlled and input data for controlling the plant, respective evaluation values for the plant that is operated according to each of the operation data, and respective spatial distances from a first position in a n-dimensional space (n≧2) to which current operation data is mapped to a second position in the n-dimensional space to which each of the operation data is mapped, to extract candidates for target operation data according to the respective evaluation values and the respective spatial distances that are calculated respectively; a route determination unit configured to evaluate, for each of the extracted candidates for the target operation data, with operation content from the current operation data to the target operation data as an operation route, the operation route for each of the candidates, to determine the operation route to be adopted and the target operation data that is an end point of the operation route to be adopted; and/or a display unit configured to display on map data the operation route from the operation data that is a start point of the operation route to the target operation data."
+   },
+   {
+    "n": 10,
+    "text": "Other units will be described below."
+   },
+   {
+    "n": 11,
+    "text": "According to the present invention, it is possible to present the target of the operation state for operating the plant appropriately, with the current operation state of the plant as a start point."
+   },
+   {
+    "n": 12,
+    "text": "The present invention is described in detail below with reference to the attached drawing figures, wherein:"
+   },
+   {
+    "n": 13,
+    "text": "FIG.1 is a block diagram of a plant system according to an embodiment of the present invention."
+   },
+   {
+    "n": 14,
+    "text": "FIG.2 is an example of a system diagram of a chemical plant displayed on a screen of a display operation unit according to the embodiment of the present invention."
+   },
+   {
+    "n": 15,
+    "text": "FIG.3 is a table that shows an example of operation data that is stored in an operation data database according to the embodiment of the present invention."
+   },
+   {
+    "n": 16,
+    "text": "FIG.4 is an explanatory drawing that shows an example in which the operation data is classified into categories by a classifier according to the embodiment of the present invention."
+   },
+   {
+    "n": 17,
+    "text": "FIG.5 is an explanatory drawing that shows category map data obtained by mapping 15 categories to a two-dimensional plane (XY plane) according to the embodiment of the present invention."
+   },
+   {
+    "n": 18,
+    "text": "FIG.6 is an explanatory drawing that shows an operation route set on the category map data according to the embodiment of the present invention."
+   },
+   {
+    "n": 19,
+    "text": "FIG.7 is a flowchart that shows a processing performed by a target state candidate extraction unit according to the embodiment of the present invention."
+   },
+   {
+    "n": 20,
+    "text": "FIG.8 is a table that shows a calculation result of plant performance according to the embodiment of the present invention."
+   },
+   {
+    "n": 21,
+    "text": "FIG.9 is a table that shows a result obtained by extracting categories (N=5) in a descending order of the plant performance from the table of the plant performance of FIG.8 according to the embodiment of the present invention."
+   },
+   {
+    "n": 22,
+    "text": "FIG.10 is a table that shows a result obtained by sorting entries in the table of FIG.9 in an ascending order of distance from an initial category according to the embodiment of the present invention."
+   },
+   {
+    "n": 23,
+    "text": "FIG.11 is a table that shows combinations of the operation routes starting from an initial category toward each candidate for a target category according to the embodiment of the present invention."
+   },
+   {
+    "n": 24,
+    "text": "FIG.12 a graph that shows a transient state between two categories in a simulation result of a plant simulator according to the embodiment of the present invention."
+   },
+   {
+    "n": 25,
+    "text": "FIG.13 is a table that shows a result obtained by determining the operation routes according to the embodiment of the present invention."
+   },
+   {
+    "n": 26,
+    "text": "FIG.14 is a block diagram obtained by adding an operation monitoring unit to the plant system of FIG.1 according to the embodiment of the present invention."
+   },
+   {
+    "n": 27,
+    "text": "FIG.15 is a display screen view that shows an extended example obtained by extending the category map data to a spatial coordinate (XYZ axes) according to the embodiment of the present invention."
+   },
+   {
+    "n": 28,
+    "text": "FIG.16 is a display screen view obtained by adding the operation routes to the category map data of FIG.15."
+   },
+   {
+    "n": 29,
+    "text": "FIG.17 is a display screen view obtained by adding guidance for the current category that is not deviated from the operation route, to the category map data of FIG.16."
+   },
+   {
+    "n": 30,
+    "text": "FIG.18 is a display screen view obtained by adding guidance for the current category that is deviated from the operation route, to the category map data of FIG.16."
+   },
+   {
+    "n": 31,
+    "text": "An embodiment of the present invention will be described with reference to the drawings hereinafter."
+   },
+   {
+    "n": 32,
+    "text": "FIG.1 is a block diagram of a plant system. The plant system includes a plant 21 as shown in FIG.2, a plant control device 22, an operation unit 23, a plant operation support system 1, and a display operation unit 24. The plant 21 is controlled by the plant control device 22 mainly on the basis of set value data to be input from the operation unit 23. The plant operation support system 1 displays guidance of various operations for supporting an operator who operates the operation unit 23 to understand operation contents of the plant 21, on the display operation unit 24. The display operation unit 24 further receives data to be input to the plant operation support system 1 from the operator."
+   },
+   {
+    "n": 33,
+    "text": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface."
+   },
+   {
+    "n": 34,
+    "text": "In the computer, the CPU executes a program loaded on the memory (called application and sometimes called app as an abbreviation for application) to operate a control unit configured with each processing unit."
+   },
+   {
+    "n": 35,
+    "text": "The plant operation support system 1 includes an operation data database 11, a target state candidate extraction unit 12, a plant simulator 13, an operation route evaluation unit 14, an operation route determination unit 15, and an operation route display unit 16. Each of these components of the plant operation support system 1 will be illustrated in details after FIG.3."
+   },
+   {
+    "n": 36,
+    "text": "FIG.2 is an example of a system diagram of a chemical plant as the plant 21 that is displayed on a screen of the display operation unit 24. Further, though the chemical plant will be exemplified hereinafter, a power generation plant and a medicine plant or the like may be employed."
+   },
+   {
+    "n": 37,
+    "text": "The system diagram is an electronic file prepared by, for example, CAD software for preparing a system diagram. The system diagram describes equipments, connecting piping, and major measurement instruments. The system diagram is called piping and instrumentation diagram or P&ID (Piping & Instrument Flow Diagram). The system diagram describes information on reactors R1 to R4 as the equipment, the piping that connects among the equipments, the measurement instruments. Further, 28 measurement instruments exemplified in FIG.2 have tags such as F1, P1, and T1 thereon. Here, F, P, and T represent a flow meter, a pressure gauge, and thermometer, respectively."
+   },
+   {
+    "n": 38,
+    "text": "FIG.3 shows an example of operation data that is stored in an operation data database 11. The plant control device 22 collects the operation data of the plant 21 to store the collected operation data in the operation data database 11."
+   },
+   {
+    "n": 39,
+    "text": "\"Operation data\" is a parameter set of time series data (data every date and time) on the plant 21. The \"operation data\" is composed of, for example, at least one parameter of parameters to be exemplified hereinafter."
+   },
+   {
+    "n": 40,
+    "text": "As an example of the operation data, measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data on the components of the plant. In the example of FIG.3, the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute."
+   },
+   {
+    "n": 41,
+    "text": "Additionally, the measurement data may be observed not only when an operator of the plant 21 explicitly controls the plant 21, but also when a state of the plant 21 is changed by some disturbance. In other words, the operation data may shift to the operation data that shows deterioration of the plant performance without intension of the operator."
+   },
+   {
+    "n": 42,
+    "text": "As another example of the operation data, the data to be input to components of the plant 21 includes operation amount data such as valve opening, set value data of control signal, and various kinds of condition data such as running condition, operating condition, and setting condition. These input data may be either input remotely to the components of the plant 21 from the operation unit 23 through the plant control device 22, or input directly to the components of the plant 21 by the operator of the plant 21."
+   },
+   {
+    "n": 43,
+    "text": "Further, each of the operation data of the operation data database 11 is given an individual category number to be categorized. In other words, \"category\" may also be defined as operation data obtained from the plant 21 at a certain point in time."
+   },
+   {
+    "n": 44,
+    "text": "FIG.4 is an explanatory drawing that shows an example in which the operation data is classified into categories (category numbers, an initial letter \"C\" is not shown) by a classifier. Here, Adaptive Resonance Theory (ART) that is one of data clustering technologies is employed as the classifier. The operation data to be input to the classifier is data that is normally four dimension and more. FIG.3 shows data composed of 28 items (dimensions). In contrast, in FIG.4, the operation data is simplified for explanation, and a case in which two-dimensional time series data composed of data 1 and data 2 is classified is exemplified."
+   },
+   {
+    "n": 45,
+    "text": "The classifier classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2. Category C1: a value for data 1: large, a value for data 2: small Category C2: a value for data 1: middle, a value for data 2: small Category C3: a value for data 1: middle, a value for data 2: large Category C4: a value for data 1: small, a value for data 2: large"
+   },
+   {
+    "n": 46,
+    "text": "FIG.5 is an example that shows an example in which 15 categories are mapped to a two-dimensional plane (XY plane). A result obtained by mapping the categories to the two-dimensional plane will be called \"category map data (map data)\" hereinafter. The result allows a positional relation among the categories to be easily understood. The category map data is used like a map in a navigation system."
+   },
+   {
+    "n": 47,
+    "text": "Herein, Multi Dimensional Scaling (MDS) is employed for mapping. MDS is a method in which, if a plurality of p-dimensional data is given distance information among the data, coordinates of the data are determined in such a way that the distance information is reproduced in a q-dimensional space. When p is larger than q, the distance information cannot necessarily be reproduced accurately. However, MDS is effective for understanding the approximate positional relation. Especially if q is equal to 2, the data in a multi-dimensional space can be mapped to a plane to be used for visualizing the multi-dimensional data."
+   },
+   {
+    "n": 48,
+    "text": "FIG.6 is an explanatory drawing of an \"operation route\" that is set on the category map data. For an enlarged view of a dashed-line square part in FIG.5, the operation route that passes through the categories 4, 3, and 1 in order is indicated by arrows. The operation route corresponds to a guide route in the navigation system."
+   },
+   {
+    "n": 49,
+    "text": "Hereinafter, how to call the categories with a focus on the operation route will be defined as follows. An \"initial category\" represents a state of the operation data at the time when the operation route is determined (of a departure place). In FIG.6, the initial category is equal to 4. A \"current category\" represents a state of the operation data of a current place that is located after the initial category. In FIG.6, the current category is equal to 3. A \"target category\" represents a state of the operation data to be target (at a target place) in the determined operation route. In FIG.6, the target category is equal to 1."
+   },
+   {
+    "n": 50,
+    "text": "Next, a shifting degree and a deviation state of the current category relative to the operation route will be defined by the positional relation between the current category and the operation route."
+   },
+   {
+    "n": 51,
+    "text": "A state that the current category is in the \"deviation state\" relative to the operation route refers to a state that the current category is deviated from an arrow line that indicates the operation route, including, for example, the current category is located in the category 2 in FIG.6. In contrast, a state that the current category is in a non-deviation state refers to a state (the category 3 or the like) in which the current category is located on the arrow line that indicates the operation route."
+   },
+   {
+    "n": 52,
+    "text": "The \"shifting degree\" of the current category is determined, for example, by the positional relation of the current category relative to a distance of the operation route. For example, while the current category is in progress by 70 % on the arrow line between category 3 and category 4 from the category 3 toward the category 4, the current category is shifting by 70 % from the category 3 toward the category 4. In such a case, on the basis of a shifting time taken to shift from the initial category (the category 4) to the current category (shifting by 70 % toward the category 3), an estimated time at which the current category will complete shifting toward the category 3 can be obtained."
+   },
+   {
+    "n": 53,
+    "text": "Further, \"shifting the current category to the next category\" refers to various operations to the plant 21 to change the current category from a state indicated by the current category to a state indicated by the next category."
+   },
+   {
+    "n": 54,
+    "text": "For example, when the operation data includes the valve opening, the operator of the plant 21 changes the valve opening to shift the operation data from the current category (opening: 40%) to the next category (opening: 60%). When changing work of the valve opening is completed, the shifting to the next category is completed."
+   },
+   {
+    "n": 55,
+    "text": "In contrast, when the operation data includes temperature data, in order to shift the operation data from the current category (temperature 248 degrees F) to the next category (temperature 302 degrees F), a set value for the temperature is changed to be 302 degrees F from the operation unit 23, and then the control signal is transmitted to the plant 21, and then the control signal is transmitted to the plant 21. As a result, when the amount of heating vapor is increased to make the temperature data indicate 302 degrees F actually, the shifting to the next category is completed."
+   },
+   {
+    "n": 56,
+    "text": "Returning to FIG.1, the target state candidate extraction unit 12 extracts the target category according to the plant performance value for each of the categories and the distance to each of the categories starting from the initial category. If there exist a plurality of the extracted candidates for the target category exist, the target state candidate extraction unit 12 determines one to be adopted from among the candidates."
+   },
+   {
+    "n": 57,
+    "text": "FIG.7 is a flowchart that shows a processing performed by the target state candidate extraction unit 12."
+   },
+   {
+    "n": 58,
+    "text": "S10 (S11 to S14) is a processing of preparing in advance the category map data as FIG.5, and the processing is performed every time the category of the operation data is updated."
+   },
+   {
+    "n": 59,
+    "text": "In S11, the target state candidate extraction unit 12 categorizes the operation data in FIG.3 according to the similarity as described in FIG.4."
+   },
+   {
+    "n": 60,
+    "text": "In S12, the target state candidate extraction unit 12 calculates a representative value for the operation data for each of the categories. Here, a mean value for each of the operation data is determined to be the representative value. The operation data used in the present embodiment is 28 items as shown in FIG.3. For example, if the number of data included in the category C1 is 100, the mean value for 100 pieces of data for each of the items such as the reactor 1 inlet flow rate and the reactor 1 inlet pressure is calculated. Further, the mean value is employed as the representative value in the present embodiment, but other representative values such as a median may be employed."
+   },
+   {
+    "n": 61,
+    "text": "In S13, the target state candidate extraction unit 12 maps the representative value for the operation data of S12 to the two dimensional plane (the category map data) as described in FIG.5."
+   },
+   {
+    "n": 62,
+    "text": "In S14, the target state candidate extraction unit 12 calculates a mean value for the plant performance of the operation data classified into each of the categories. In the present embodiment, the plant performance is obtained as product yield by a formula \"product yield=K*F12/F1\". Here, F12 represents a reactor 4 outlet flow rate that is flow rate of the product, and F1 represents the reactor 1 inlet flow rate. Additionally, K is a coefficient obtained by a theoretical formula. Given ideal operation data, the product yield K is 100%."
+   },
+   {
+    "n": 63,
+    "text": "FIG.8 is a table that shows a calculation result of the plant performance in S14. The product yield representing the plant performance is calculated as an evaluation value for each of the categories for each of the operation data classified into 15 categories C1 to C15."
+   },
+   {
+    "n": 64,
+    "text": "Further, the target state candidate extraction unit 12 maps the evaluation value as shown in FIG.8 to each of the categories scattered in the category map data."
+   },
+   {
+    "n": 65,
+    "text": "Turning to FIG.7, S20 (S21-S23) represents a processing of newly setting a target category of the operation route on the category map data prepared in S10. In other words, since the new target category of the operation route is set with a state of the current operation data as a reference (the initial category), a processing of S20 is performed when a user desires to set the target category."
+   },
+   {
+    "n": 66,
+    "text": "In S21, the target state candidate extraction unit 12 categorizes the current operation data using the classifier described in FIG.4. As a result, the initial category is determined to be the category 4."
+   },
+   {
+    "n": 67,
+    "text": "In S22, the target state candidate extraction unit 12 extracts N categories that are high in the plant performance."
+   },
+   {
+    "n": 68,
+    "text": "FIG.9 is a table obtained by extracting categories (N=5) in a descending order of the plant performance from the table of the plant performance of FIG.8"
+   },
+   {
+    "n": 69,
+    "text": "In S23, the target state candidate extraction unit 1 selects M categories that are close in distance (a distance between the representative values of the categories) to the initial category set in S21 from among the categories (N=5) extracted in S22 with reference to a disposition of each of the categories in the category map data."
+   },
+   {
+    "n": 70,
+    "text": "The \"Distance\" here represents a spatial distance between a first position in the multi-dimensional space to which the operation data of a category A is mapped and a second position in the multi-dimensional space to which the operation data of a category B is mapped. If a straight-line distance between positions of each of the categories in the category map data as shown in FIG.5 is used as the distance between the categories, a small error from the distance in the multi-dimensional space may be caused. However, the tendencies of both of the cases are approximately the same, thus there is little influence (The order of the categories may seldom change) on a selection result of the target category."
+   },
+   {
+    "n": 71,
+    "text": "FIG.10 is a table that shows a result obtained by sorting entries in the table of FIG.9 in an ascending order of distance from the initial category (the category C4). If M is equal to 3, the target state candidate extraction unit 12 selects categories C14, C11, and C15 as the candidate for the target category."
+   },
+   {
+    "n": 72,
+    "text": "As described as above, the target state candidate extraction unit 12 selects the categories that are high in the plant performance in S22, and further selects the category that is close to the initial category in S23. Thereby, it is possible not only to operate the plant 21 in high performance but also to select appropriately a well-balanced target category that allows a time required for changing an operation state to be shortened."
+   },
+   {
+    "n": 73,
+    "text": "Turning to FIG.1, the operation route evaluation unit 14 evaluates the operation route starting from the initial category to the target category extracted by the target state candidate extraction unit 12 on the basis of a predetermined evaluation index. Further, as long as the evaluation index is calculable ones such as an operating cost and the product yield, the evaluation index can be set arbitrarily. Furthermore, a plurality of the evaluation indexes may be calculated. Either the data of the operation data database 11 or the plant simulator 13 may be used for calculating the evaluation of the operation route."
+   },
+   {
+    "n": 74,
+    "text": "An example will be described below, in which, starting from a state that the candidate for the target category is limited to be three categories of C1, 12, and C15 in S23, the operation route evaluation unit 14 evaluates the product yield for each of the operation routes by the plant simulator 13, so that the operation route determination unit 15 can determine the operation route (C4→C3→C1) in FIG.6."
+   },
+   {
+    "n": 75,
+    "text": "FIG.11 is a table that shows combinations of the operation routes starting from the initial category (the category 4) toward each of the candidates (C1, C12, and C15) for the target category. For example, there are two cases for a route from the category C4 to the category C1; one is a case (R1) that is directly heading to the category C1, and another is a case (R2) that is heading to the category C2 through the category C3. Similarly, there are two cases (R3, R4) for a route from the category C4 to the category C12. Accordingly, the number of the combinations is 6 in total."
+   },
+   {
+    "n": 76,
+    "text": "The plant simulator 13 is a dynamic characteristic simulator that simulates the plant performance value such as the product yield for each of the operation routes according to the operation data of the plant 21, as characteristic of the plant 21. The plant simulator 13 firstly stabilizes the operation data in the category C4 of the initial category. The plant simulator 13 then shifts the operation data on each of the operation routes from the category C4 to the next category that is connected thereto by the arrow. The plant simulator 13 finishes the simulation stabilizes when the operation data of the current category is stabilized in the target category of an end point on each of the operation routes."
+   },
+   {
+    "n": 77,
+    "text": "Further, since the plant simulator 13 is implemented with control logic of a real plant, the plant simulator 13 can simulate behavior of the real plant, as a transient state between the categories."
+   },
+   {
+    "n": 78,
+    "text": "For example, in the operation route R1, when the shifting of the operation data from the category C4 of the initial category to the category C1 of the next category is stabilized, the simulation is finished. In contrast, in the operation route R2, the operation data shifts in two stages; firstly the operation data is stabilized in the category C3 starting from the category C4 of the initial category, and then the operation data is changed to be in the category C1."
+   },
+   {
+    "n": 79,
+    "text": "FIG.12 is a graph that shows a transient state between two categories in a simulation result of the plant simulator 13. When the operation data is made to change, the product yield is not necessarily changed linearly from the category before the change to the category after the change. There is a case (a solid line graph) in which the product yield is deteriorated temporarily, to the contrary, there is a case (a dash line graph) in which the product yield is improved from a comparatively earlier stage."
+   },
+   {
+    "n": 80,
+    "text": "The product yield for each of the routes can be calculated by the plant simulator 13 in such a way. Further, though the product yield was calculated as the evaluation index, the operating cost may be calculated. Furthermore, two evaluation indexes of the product yield and the operating cost are calculated separately, and then a weighed mean of the two evaluation indexes is calculated, so that a composite index of the weighed mean obtained by considering in a complex manner may be used as the evaluation index."
+   },
+   {
+    "n": 81,
+    "text": "The operation route evaluation unit 14 may evaluate the operation route by using the past operation data stored in the operation data database 11 instead of using the plant simulator 13. For example, when evaluating the operation route R1 (C4-C1), the calculation is performed as follows. (Step 1) From among the operation data within a predetermined period (for example, for the past six months) out of the operation data in the operation data database 11, all data that shifted from the category C4 to the category C1 is extracted. Since the operation data database 11 had been categorized in advance as shown in FIG.3, it is possible to extract rapidly four cases in which the operation data shifted from the category C4 to the category C1. (Step 2) The evaluation index of the extracted four data is calculated, and the mean value is determined. In the present embodiment, the operation route evaluation unit 14 calculates the product yield for the actual operation data to determine the mean value."
+   },
+   {
+    "n": 82,
+    "text": "The operation route evaluation unit 14 calculates the evaluation value by using the past actual operation data in such a way, to determine the evaluation value in higher accuracy than in a case in which the plant simulator 13 is used. However, the candidate for the operation route is not necessarily included in the past result operation data. In such a case, the plant simulator 13 may be used concurrently."
+   },
+   {
+    "n": 83,
+    "text": "FIG.13 is a table that shows a result in which the operation route determination unit 15 determines the operation route according to the evaluation value (FIG.11) calculated in the operation route evaluation unit 14. The operation route determined by the operation route determination unit 15 is not limited to one operation route that is optimal, but a plurality of the operation routes may be determined in a descending order of the evaluation value. Further, the candidates for the operation route may be displayed in a descending order of the evaluation value to cause the operator to select one operation route."
+   },
+   {
+    "n": 84,
+    "text": "Here, since the evaluation value includes only the product yield, the operation route determination unit 15 is only required to select basically the candidate that is highest in the product yield. In contrast, when there is no big difference in the product yield, the operation route determination unit 15 may search for the operation route in consideration of, for example, recent operation history and maintenance information of the components. Further, when there are a plurality of the evaluation indexes such as the product yield and the operation cost, the operation route determination unit 15 may select the operation route not only by judging only with the composite index of the plurality of the evaluation indexes but also by judging with importance placed on, for example, the operation cost."
+   },
+   {
+    "n": 85,
+    "text": "The operation route display unit 16 displays the operation route determined by the operation route determination unit 15 on the display operation unit 24, as guidance. A display screen of the operation route displays on a part of the category map data the selected route indicated by the arrow, as shown in FIG.6. The operator of the plant 21 inputs the operation data along the operation route from the current category toward the target category in the operation unit 23 according to the display screen of the operation route."
+   },
+   {
+    "n": 86,
+    "text": "This allows the plant control device 22 to control the plant 21 optimally to operate the plant 21 by the operation data that improves the plant performance."
+   },
+   {
+    "n": 87,
+    "text": "FIG.14 is a block diagram obtained by adding an operation monitoring unit 17 to the plant system of FIG.1."
+   },
+   {
+    "n": 88,
+    "text": "The operation monitoring unit 17 monitors whether the operation data is shifting from the current category to the target category along the operation route determined by the operation route determination unit 15. While the current category is shifting smoothly without being deviated from the operation route, the operation monitoring unit 17 displays on the display operation unit 24 the degree of the shifting, as the guidance information to the current category. Alternatively, when the current category has been deviated from the operation route on which the current category is heading to the target category, the operation monitoring unit 17 displays on the display operation unit 24 the message."
+   },
+   {
+    "n": 89,
+    "text": "FIG.15 is an extended example obtained by representing the category map data in spatial coordinates (XYZ axes). The target state candidate extraction unit 12 maps the evaluation value calculated in S14 to a Z axis (in a height direction) to the XY plane of the category map data. Specifically, if, for a category j, a coordinate of the mean value that is mapped to the XY plane is (Xj, Yj), and the mean value for the plant performance is Kj, a relation between the category and KPI is represented by a coordinate (Xj,Yj,Kj)."
+   },
+   {
+    "n": 90,
+    "text": "By visualization in such a way, it is possible to understand intuitively not only the positional relation between the categories but also the plant performance of each of the categories."
+   },
+   {
+    "n": 91,
+    "text": "FIG.16 is a display screen view on which the operation route R2 (the categories C4→C3→C1) indicated by the arrows is added to the category map data of FIG.15 as in FIG.6. In the category map data of FIG.16, the higher a position of the Z axis is, the more the plant performance improves, so that it is possible to understand intuitively what degree the plant performance is improving, even while the operation data is shifting to the current category."
+   },
+   {
+    "n": 92,
+    "text": "FIG.17 is a display screen view obtained by adding position information CP1 of the current category that is not deviated from the operation route and guidance G1 for a future operation, to the category map data of FIG.16."
+   },
+   {
+    "n": 93,
+    "text": "In the present embodiment, the operation is performed so as to cause the current category to shift to the category C3 for the moment, and further the operation is performed to cause the current category to shift to the operation C1. Accordingly, at a stage when the current category comes close to the category C3, the guidance G1 informs the operator that the current category will be then operated so as to shift to the category C1. As described above, an expected time (X minutes) taken for the current category to reach the next category C3 is obtained by the degree of the shifting on the operation route of the current category. Accordingly, the operation monitoring unit 17 causes the display operation unit 24 to display that the operation will be changed in X minutes so as to cause the current category to shift from the category C3 to the category C1, as the guidance G1."
+   },
+   {
+    "n": 94,
+    "text": "Displaying the guidance in such a way makes it possible to prevent an operational mistake caused by the operator. Further, it is preferable that an icon that indicates the position information CP1 should be displayed in a display form (emphasized, for example, by using different colors) different from that of nodes of each of the categories and a line between the nodes, so as to be noticeable."
+   },
+   {
+    "n": 95,
+    "text": "FIG.18 is a display screen view obtained by adding position information CP2 of the current category that has been deviated from the operation route and guidance G2 for the future operation, to the category map data of FIG.16. First, the operation monitoring unit 17 informs the operator that the current category has been deviated by changing the display form depending on presence/absence of the deviation in such a way that an icon of the position information CP1 that hasn't been deviated is displayed in a green circle mark, and an icon of the position information CP2 that has been deviated is displayed in a red star mark."
+   },
+   {
+    "n": 96,
+    "text": "Next, the operation monitoring unit 17 displays on the display operation unit 24 the guidance G2 of a warning that \"The current category is deviated from a scheduled route. Please confirm.\" In FIG.17 and FIG.18, the guidance is displayed on the display screen, but voice guidance or both voice guidance and display guidance may be used."
+   },
+   {
+    "n": 97,
+    "text": "Here, the operation monitoring unit 17 may instruct the operator to return the current category that has been deviated to the operation route, or may cause the target state candidate extraction unit 12 to recalculate (reroute in the navigation system) a new target category and an operation route with the current category as the start point (the initial category) (recalculation from S20). This allows the plant 21 to be operated more optimally on the basis of the current time regardless of the previous operation route from which the operation data has been deviated."
+   },
+   {
+    "n": 98,
+    "text": "In the present embodiment as described above, in such a case as when the plant performance deteriorates, it is possible to set the operation data of the target as the target category, to determine the optimal operation route that reaches the target category, resulting in operating the plant in high performance. Further, on the display screen of the category map data as in FIG.17, which position the current category is shifting up to on the operation routes reaching the target category is visualized. This allows the operator to understand how to update the current operation data."
+   },
+   {
+    "n": 99,
+    "text": "The present invention is not limited to the embodiment as described above, but various modifications are included. For example, the foregoing embodiment was described in details for easily understanding the present invention. However, the present invention is not necessarily limited to an embodiment provided with all of the configurations described."
+   },
+   {
+    "n": 100,
+    "text": "Further, it is possible to replace a part of configuration of one embodiment by a part of configuration of the other embodiment, and also possible to add the configuration of the one embodiment to the configuration of the other embodiment."
+   },
+   {
+    "n": 101,
+    "text": "Furthermore, it is possible to perform addition/deletion/replacement of the other configuration for a part of the configuration of each of the embodiments. Additionally, a part or all of each of the above configurations, functions, units, and processing units may be implemented in hardware, for example, by being designed as an integrated circuit."
+   },
+   {
+    "n": 102,
+    "text": "Additionally, each of the above configurations and functions may be implemented in software in such a way that a unit interprets a program for realizing each of the functions to execute the program."
+   },
+   {
+    "n": 103,
+    "text": "Information such as program, table, and file for realizing each of the functions can stored in recorders such as a memory, hard disk, SSD (Solid State Drive), or recording media such as IC (Integrated Circuit) card, SD card, and DVD (Digital Versatile Disc)."
+   },
+   {
+    "n": 104,
+    "text": "Further, control lines and information lines that are needed for explanation are indicated, thus all control lines and information on a product are not necessarily shown. It may be assumed that almost all of the configurations are actually connected with each other."
+   },
+   {
+    "n": 105,
+    "text": "Further, communication means for connecting each of the devices is not limited to a wireless LAN, but wireless LAN may be replaced by a wired LAN and other communication means."
+   },
+   {
+    "n": 106,
+    "text": "1 Plant operation support system 11 Operation data database 12 Target state candidate extraction unit (Target extraction unit) 13 Plant simulator 14 Operation route evaluation unit (Route determination unit) 15 Operation route determination unit (Route determination unit) 16 Operation route display unit 17 Operation monitoring unit 21 Plant 22 Plant control device 23 Operation unit 24 Display operation unit (Display unit)"
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. An information processing device, comprising:\na data obtaining section configured to obtain sensor data, the sensor data being output values of a plurality of sensors in a predetermined period or numerical values calculated with use of the output values, the plurality of sensors being provided in mechanical equipment;\na relationship index calculating section configured to calculate a relationship index indicative of a relationship of a group of two sensors among the plurality of sensors, on the basis of a state of distribution of pieces of the sensor data which pieces are obtained from the two sensors of the group; and\na state information generating section configured to generate information indicative of a state of the mechanical equipment in the predetermined period, with use of the relationship index calculated with respect to each group of sensors among the plurality of sensors.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An information processing device, comprising",
+     "start": 3,
+     "end": 47,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a data obtaining section configured to obtain sensor data, the sensor data being output values of a plurality of sensors in a predetermined period or numerical values calculated with use of the output values, the plurality of sensors being provided in mechanical equipment",
+     "start": 49,
+     "end": 321,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a relationship index calculating section configured to calculate a relationship index indicative of a relationship of a group of two sensors among the plurality of sensors, on the basis of a state of distribution of pieces of the sensor data which pieces are obtained from the two sensors of the group",
+     "start": 323,
+     "end": 624,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a state information generating section configured to generate information indicative of a state of the mechanical equipment in the predetermined period, with use of the relationship index calculated with respect to each group of sensors among the plurality of sensors",
+     "start": 630,
+     "end": 897,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       34
+      ],
+      "quotes": [],
+      "figures": [
+       "1",
+       "3-7",
+       "14"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       43,
+       44,
+       45,
+       62,
+       63
+      ],
+      "quotes": [],
+      "figures": [
+       "7",
+       "8"
+      ]
+     },
+     "1[c]": {
+      "paragraphs": [
+       81,
+       82,
+       88,
+       89,
+       90,
+       91
+      ],
+      "quotes": [],
+      "figures": [
+       "15",
+       "16",
+       "17",
+       "18",
+       "19"
+      ]
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. An information processing device, comprising:\na data obtaining section configured to obtain sensor data, the sensor data being output values of a plurality of sensors in a predetermined period or numerical values calculated with use of the output values, the plurality of sensors being provided in mechanical equipment;\na classification section configured to classify the pieces of the sensor data into each of a plurality of sets according to a size of a value of each piece of the sensor data;\na relationship index calculating section configured to calculate a relationship index indicative of a relationship of a group of two sensors among the plurality of sensors, on the basis of a state of distribution of pieces of the sensor data which pieces are obtained from the two sensors of the group, wherein the relationship index calculating section is further configured to calculate each of a plurality of relationship indices for each of the plurality of sets of each combination of two sensors among the plurality of sensors, on the basis of a frequency of the classified pieces of the sensor data in the respective set;\na state information generating section configured to generate information indicative of a state of the mechanical equipment in the predetermined period, with use of the plurality of relationship indices.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An information processing device, comprising",
+     "start": 3,
+     "end": 47,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a data obtaining section configured to obtain sensor data, the sensor data being output values of a plurality of sensors in a predetermined period or numerical values calculated with use of the output values, the plurality of sensors being provided in mechanical equipment",
+     "start": 49,
+     "end": 321,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a classification section configured to classify the pieces of the sensor data into each of a plurality of sets according to a size of a value of each piece of the sensor data",
+     "start": 323,
+     "end": 497,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a relationship index calculating section configured to calculate a relationship index indicative of a relationship of a group of two sensors among the plurality of sensors, on the basis of a state of distribution of pieces of the sensor data which pieces are obtained from the two sensors of the group, wherein the relationship index calculating section is further configured to calculate each of a plurality of relationship indices for each of the plurality of sets of each combination of two sensors among the plurality of sensors, on the basis of a frequency of the classified pieces of the sensor data in the respective set",
+     "start": 499,
+     "end": 1126,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "a state information generating section configured to generate information indicative of a state of the mechanical equipment in the predetermined period, with use of the plurality of relationship indices",
+     "start": 1128,
+     "end": 1330,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[b]": {
+     "status": "new",
+     "added_words": [
+      "accord",
+      "classificat",
+      "classify",
+      "configur",
+      "data",
+      "piec",
+      "piece",
+      "plurality",
+      "sect",
+      "sensor",
+      "sets",
+      "size",
+      "value"
+     ]
+    },
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "classifi",
+      "combinat",
+      "frequency",
+      "indic",
+      "respective",
+      "set",
+      "sets"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[b]",
+     "1[c]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       34
+      ],
+      "quotes": [],
+      "figures": [
+       "1",
+       "3-7",
+       "14"
+      ],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[d]": {
+      "paragraphs": [
+       81,
+       82,
+       88,
+       89,
+       90,
+       91
+      ],
+      "quotes": [],
+      "figures": [
+       "15",
+       "16",
+       "17",
+       "18",
+       "19"
+      ],
+      "from_rejected_element": "1[c]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20862189",
+   "claim": "rejected",
+   "reference": "EP3441828A2",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.079223,
+    "latency_ms": 17524,
+    "input_tokens": 13970,
+    "output_tokens": 2600,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses the information processing device and the sensor-data obtaining element, but not a relationship index calculated for each group of two sensors and used to generate equipment state information, so elements 1[b] and 1[c] are not fully disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface.",
+       "start": 0,
+       "end": 173
+      }
+     ],
+     "analysis": "D1's plant operation support system is a computer-based device that processes plant data, which is an information processing device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 38,
+       "quote": "The plant control device 22 collects the operation data of the plant 21 to store the collected operation data in the operation data database 11.",
+       "start": 90,
+       "end": 234
+      },
+      {
+       "paragraph": 40,
+       "quote": "In the example of FIG.3, the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute.",
+       "start": 198,
+       "end": 426
+      },
+      {
+       "paragraph": 81,
+       "quote": "From among the operation data within a predetermined period (for example, for the past six months) out of the operation data in the operation data database 11",
+       "start": 298,
+       "end": 456
+      }
+     ],
+     "analysis": "Collecting and storing the measurement data from the plant's many measurement instruments (sensors) in the reactors and piping is obtaining sensor data from a plurality of sensors in mechanical equipment. The data is time series data taken over a predetermined period.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 45,
+       "quote": "The classifier classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2.",
+       "start": 0,
+       "end": 182
+      },
+      {
+       "paragraph": 44,
+       "quote": "the operation data is simplified for explanation, and a case in which two-dimensional time series data composed of data 1 and data 2 is classified is exemplified.",
+       "start": 471,
+       "end": 633
+      }
+     ],
+     "analysis": "The simplified example classifies two-parameter data according to a relationship of data values, which resembles a relationship of two sensors judged from how their data is distributed. However, the resulting category covers all of the (e.g. 28) dimensions, not a pair of sensors.",
+     "missing": "relationship index calculated for a group of two sensors from the distribution of their data"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 49,
+       "quote": "An \"initial category\" represents a state of the operation data at the time when the operation route is determined (of a departure place).",
+       "start": 104,
+       "end": 241
+      },
+      {
+       "paragraph": 90,
+       "quote": "By visualization in such a way, it is possible to understand intuitively not only the positional relation between the categories but also the plant performance of each of the categories.",
+       "start": 0,
+       "end": 186
+      }
+     ],
+     "analysis": "D1 generates and displays state information about the plant, namely the current category and its performance. This information is built from categories of the whole operation data, not from a relationship index calculated for each group of sensors.",
+     "missing": "state information generated from a relationship index calculated for each group of sensors"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20862189",
+   "claim": "granted",
+   "reference": "EP3441828A2",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0819946,
+    "latency_ms": 18153,
+    "input_tokens": 14253,
+    "output_tokens": 2761,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because elements 1[c] (pairwise sensor relationship indices computed from the frequency of classified data per set) and 1[d] (state information generated from those indices) are not disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface.",
+       "start": 0,
+       "end": 173
+      }
+     ],
+     "analysis": "D1's plant operation support system is a computer-based device that processes plant operation data, which is an information processing device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 40,
+       "quote": "In the example of FIG.3, the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute.",
+       "start": 198,
+       "end": 426
+      },
+      {
+       "paragraph": 81,
+       "quote": "From among the operation data within a predetermined period (for example, for the past six months) out of the operation data in the operation data database 11, all data that shifted from the category C4 to the category C1 is extracted.",
+       "start": 298,
+       "end": 533
+      }
+     ],
+     "analysis": "Measurement data from the plant's sensors and measurement instruments is collected and stored, and data within a predetermined period is extracted. The plant, with its reactors and equipment, is the mechanical equipment.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 45,
+       "quote": "The classifier classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2.",
+       "start": 0,
+       "end": 182
+      },
+      {
+       "paragraph": 45,
+       "quote": "Category C1: a value for data 1: large, a value for data 2: small",
+       "start": 183,
+       "end": 248
+      }
+     ],
+     "analysis": "The classifier sorts the operation data into categories (sets) according to whether each value is large, middle or small, which corresponds to classifying by the size of each value.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 45,
+       "quote": "The classifier classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2.",
+       "start": 0,
+       "end": 182
+      }
+     ],
+     "analysis": "D1 classifies data by value relationships and computes category means, distances and plant-performance values. It does not calculate a relationship index for a pair of sensors from the distribution of their data, nor a plurality of such indices per set from the frequency of the classified data.",
+     "missing": "relationship index per sensor pair, per set, based on distribution and frequency of classified sensor data"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "In S21, the target state candidate extraction unit 12 categorizes the current operation data using the classifier described in FIG.4.",
+       "start": 0,
+       "end": 133
+      },
+      {
+       "paragraph": 49,
+       "quote": "An \"initial category\" represents a state of the operation data at the time when the operation route is determined (of a departure place).",
+       "start": 104,
+       "end": 241
+      }
+     ],
+     "analysis": "D1 identifies the current category of the plant's operation data and displays it on the map. That state information is not generated using any plurality of sensor-pair relationship indices.",
+     "missing": "state information generated with use of the plurality of relationship indices"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20862189",
+   "claim": "granted",
+   "reference": "EP3441828A2",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0819946,
+    "latency_ms": 18153,
+    "input_tokens": 14253,
+    "output_tokens": 2761,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[b]",
+     "1[c]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 33,
+       "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface.",
+       "start": 0,
+       "end": 173
+      }
+     ],
+     "analysis": "D1's plant operation support system is a computer-based device that processes plant operation data, which is an information processing device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 40,
+       "quote": "In the example of FIG.3, the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute.",
+       "start": 198,
+       "end": 426
+      },
+      {
+       "paragraph": 81,
+       "quote": "From among the operation data within a predetermined period (for example, for the past six months) out of the operation data in the operation data database 11, all data that shifted from the category C4 to the category C1 is extracted.",
+       "start": 298,
+       "end": 533
+      }
+     ],
+     "analysis": "Measurement data from the plant's sensors and measurement instruments is collected and stored, and data within a predetermined period is extracted. The plant, with its reactors and equipment, is the mechanical equipment.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 40,
+       "quote": "As an example of the operation data, measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data on the components of the plant.",
+       "start": 0,
+       "end": 197
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 40,
+       "quote": "As an example of the operation data, measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data on the components of the plant.",
+       "start": 0,
+       "end": 197
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "In S21, the target state candidate extraction unit 12 categorizes the current operation data using the classifier described in FIG.4.",
+       "start": 0,
+       "end": 133
+      },
+      {
+       "paragraph": 49,
+       "quote": "An \"initial category\" represents a state of the operation data at the time when the operation route is determined (of a departure place).",
+       "start": 104,
+       "end": 241
+      }
+     ],
+     "analysis": "D1 identifies the current category of the plant's operation data and displays it on the map. That state information is not generated using any plurality of sensor-pair relationship indices.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      173
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant control device 22 collects the operation data of the plant...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      90,
+      234
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      198,
+      426
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      298,
+      456
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      182
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the operation data is simplified for explanation, and a case in which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      471,
+      633
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      104,
+      241
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "By visualization in such a way, it is possible to understand intuitively...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      186
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant control device 22 collects the operation data of the plant...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      40
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      81
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the operation data is simplified for explanation, and a case in which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      44
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "By visualization in such a way, it is possible to understand intuitively...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      90
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      173
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant control device 22 collects the operation data of the plant...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      90,
+      234
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      198,
+      426
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      298,
+      456
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      182
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the operation data is simplified for explanation, and a case in which...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      471,
+      633
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      104,
+      241
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "By visualization in such a way, it is possible to understand intuitively...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      186
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 2,
+     "suggested": 2,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having CPU (Central Proce",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An information processing device",
+       "found": true,
+       "quote": "configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant control device 22 collects the operation data of the plant 21 to store the colle",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "data obtaining section obtaining sensor data",
+       "found": true,
+       "quote": "The plant control device 22 collects the operation data of the plant 21 to store the collected operation data in the operation data database 11.",
+       "grounded": true
+      },
+      {
+       "part": "sensor data are output values of a plurality of sensors (or values calculated from them)",
+       "found": true,
+       "quote": "measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21",
+       "grounded": true
+      },
+      {
+       "part": "in a predetermined period",
+       "found": true,
+       "quote": "the operation data within a predetermined period (for example, for the past six months)",
+       "grounded": true
+      },
+      {
+       "part": "sensors provided in mechanical equipment",
+       "found": true,
+       "quote": "measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The judge found every part of the element in the cited passage, but the chart says it is not disclosed.",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, i",
+    "fix": "Review the element and upgrade the verdict if the passage discloses it.",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "relationship index indicative of a relationship of a group of two sensors",
+       "found": true,
+       "quote": "classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2",
+       "grounded": true
+      },
+      {
+       "part": "calculated on the basis of a state of distribution of sensor data obtained from the two sensors",
+       "found": true,
+       "quote": "Adaptive Resonance Theory (ART) that is one of data clustering technologies is employed as the classifier",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the time when the operat",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "state information built from per-sensor-pair relationship indices; predetermined period",
+     "parts": [
+      {
+       "part": "generating information indicative of a state of the mechanical equipment",
+       "found": true,
+       "quote": "A \"current category\" represents a state of the operation data of a current place",
+       "grounded": true
+      },
+      {
+       "part": "in the predetermined period",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "using the relationship index calculated for each group of sensors among the plurality of sensors",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      173
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      198,
+      426
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      298,
+      533
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      182
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Category C1: a value for data 1: large, a value for data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      183,
+      248
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      182
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S21, the target state candidate extraction unit 12 categorizes the current...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      133
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      104,
+      241
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      40
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      81
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Category C1: a value for data 1: large, a value for data...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      45
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S21, the target state candidate extraction unit 12 categorizes the current...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      173
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      198,
+      426
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      298,
+      533
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      182
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Category C1: a value for data 1: large, a value for data...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      183,
+      248
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      182
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S21, the target state candidate extraction unit 12 categorizes the current...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      133
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      104,
+      241
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 0,
+     "not_disclosed": 2
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having CPU (Central Proce",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An information processing device",
+       "found": true,
+       "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor 1 inlet flow rate and a re",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "data obtaining section that obtains sensor data",
+       "found": true,
+       "quote": "measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data",
+       "grounded": true
+      },
+      {
+       "part": "sensor data being output values of a plurality of sensors in a predetermined period",
+       "found": true,
+       "quote": "operation data within a predetermined period (for example, for the past six months)",
+       "grounded": true
+      },
+      {
+       "part": "plurality of sensors provided in mechanical equipment",
+       "found": true,
+       "quote": "measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, i",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "classification section classifying sensor data into a plurality of sets",
+       "found": true,
+       "quote": "The classifier classifies (categorizes) the operation data into categories",
+       "grounded": true
+      },
+      {
+       "part": "classification according to size of value of each piece of sensor data",
+       "found": true,
+       "quote": "Category C1: a value for data 1: large, a value for data 2: small Category C2: a value for data 1: middle",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, i",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "relationship index calculation; distribution state; per-set indices for each sensor pair; frequency of classified data",
+     "parts": [
+      {
+       "part": "relationship index indicative of a relationship of a group of two sensors",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "based on a state of distribution of sensor data obtained from the two sensors",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "plurality of relationship indices for each set of each combination of two sensors",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "based on a frequency of the classified pieces of sensor data in the respective set",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S21, the target state candidate extraction unit 12 categorizes the current operation da",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "use of the plurality of relationship indices",
+     "parts": [
+      {
+       "part": "state information generating section generating information indicative of a state of the mechanical equipment in the predetermined period",
+       "found": true,
+       "quote": "An \"initial category\" represents a state of the operation data at the time when the operation route is determined (of a departure place).",
+       "grounded": true
+      },
+      {
+       "part": "with use of the plurality of relationship indices",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      173
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      198,
+      426
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      298,
+      533
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As an example of the operation data, measurement data measured by a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      197
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As an example of the operation data, measurement data measured by a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      197
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S21, the target state candidate extraction unit 12 categorizes the current...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      133
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      104,
+      241
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      40
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      81
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As an example of the operation data, measurement data measured by a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      40
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As an example of the operation data, measurement data measured by a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      40
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S21, the target state candidate extraction unit 12 categorizes the current...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      173
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      198,
+      426
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "From among the operation data within a predetermined period (for example, for...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      298,
+      533
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As an example of the operation data, measurement data measured by a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      197
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As an example of the operation data, measurement data measured by a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      197
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S21, the target state candidate extraction unit 12 categorizes the current...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      133
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An \"initial category\" represents a state of the operation data at the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      104,
+      241
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The plant operation support system 1 is configured as a computer having CPU (Central Proce",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An information processing device (computer-based device)",
+       "found": true,
+       "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the example of FIG.3, the measurement data such as a reactor 1 inlet flow rate and a re",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "data obtaining section that obtains sensor data",
+       "found": true,
+       "quote": "measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data",
+       "grounded": true
+      },
+      {
+       "part": "sensor data being output values of a plurality of sensors",
+       "found": true,
+       "quote": "the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21",
+       "grounded": true
+      },
+      {
+       "part": "in a predetermined period",
+       "found": true,
+       "quote": "the operation data within a predetermined period (for example, for the past six months)",
+       "grounded": true
+      },
+      {
+       "part": "sensors provided in mechanical equipment",
+       "found": true,
+       "quote": "measured by each of the measurement instruments of the plant 21",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Classification of sensor data into sets by value size; paragraph [0040] only describes measurement data being stored at intervals..",
+    "evidence": "As an example of the operation data, measurement data measured by a sensor of the plant 21",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Classification of sensor data into sets by value size; paragraph [0040] only describes measurement data being stored at intervals.",
+     "parts": [
+      {
+       "part": "classification section classifying the sensor data into a plurality of sets",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "classification according to the size of the value of each piece of sensor data",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Relationship index, sensor pair combinations, distribution state, and frequency per set are all absent; the cited paragraph only describes measurement data storage..",
+    "evidence": "As an example of the operation data, measurement data measured by a sensor of the plant 21",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Relationship index, sensor pair combinations, distribution state, and frequency per set are all absent; the cited paragraph only describes measurement data storage.",
+     "parts": [
+      {
+       "part": "relationship index indicative of a relationship of a pair of sensors",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "based on distribution of sensor data from the two sensors",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "plurality of relationship indices for each set of each combination of two sensors",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "based on frequency of classified sensor data in each set",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Use of the plurality of relationship indices; state information tied to the predetermined period.",
+    "evidence": "In S21, the target state candidate extraction unit 12 categorizes the current operation da",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Use of the plurality of relationship indices; state information tied to the predetermined period",
+     "parts": [
+      {
+       "part": "state information generating section generating information indicative of a state of the mechanical equipment",
+       "found": true,
+       "quote": "An \"initial category\" represents a state of the operation data at the time when the operation route is determined",
+       "grounded": true
+      },
+      {
+       "part": "in the predetermined period",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "with use of the plurality of relationship indices",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "suggested",
+    "1[c]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

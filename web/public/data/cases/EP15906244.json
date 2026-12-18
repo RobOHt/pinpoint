@@ -1,0 +1,5508 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP15906244",
+ "title": "FILE ENCRYPTION DEVICE, FILE DECRYPTION DEVICE, SYSTEM, AND PROGRAM",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20140032900A1",
+  "cited_as": "US 2014/032900 A1",
+  "title": "VERSIONING OF MODIFIABLE ENCRYPTED DOCUMENTS",
+  "url": "https://patents.google.com/patent/US20140032900A1/en"
+ },
+ "document": {
+  "pub": "US20140032900A1",
+  "title": "VERSIONING OF MODIFIABLE ENCRYPTED DOCUMENTS",
+  "source_url": "https://patents.google.com/patent/US20140032900A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "A portion of the disclosure of this document contains material that is subject to copyright protection. The copyright owner has no objection to the facsimile reproduction by anyone of the patent document or the patent disclosure, as it appears in the Patent and Trademark Office patent files or records, but otherwise reserves all copyright rights whatsoever. The following notice applies to the software, data, and/or screenshots which may be described below and in the drawings that form a part of this document: Copyright©2007, Adobe Systems Incorporated. All Rights Reserved."
+   },
+   {
+    "n": 2,
+    "text": "The approaches described in this section could be pursued, but are not necessarily approaches that have been previously conceived or pursued. Therefore, unless otherwise indicated herein, the approaches described in this section are not prior art to the claims in this application and are not admitted to be prior art by inclusion in this section."
+   },
+   {
+    "n": 3,
+    "text": "Electronic documents may be protected. An electronic document may be accessible by use of a communications network (such as the Internet). The accessibility may be controlled, such as by controlling the capability to open, edit, save and/or print the electronic document, for example. Access to an electronic document may be controlled by applying a document control policy to the electronic document. A policy may comprise a set of document control rules that may define rights associated with an electronic document. The rights may include rights granted to particular users, such as the right to access, edit, save and/or print the electronic document. Additionally, the set of document control rules may include a list of users that may be granted the rights, and/or may include a set of restrictions on how and/or when one or more rules may apply to an electronic document."
+   },
+   {
+    "n": 12,
+    "text": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are described. In the following description, numerous specific details are set forth. However, it is understood that embodiments of the invention may be practiced without these specific details. In other instances, structures and techniques have not been shown in detail in order not to obscure the understanding of this description."
+   },
+   {
+    "n": 13,
+    "text": "As used herein, the term “a document control policy” may comprise a set of document control rules that may be applied to an electronic document. In example embodiments, the policy may be at least partially represented by a language such as the Portable Document Rights Language (PDRL), for example. PDRL, in at least one embodiment comprises a language that may be utilized for expressing the rights and conditions of a document control policy. Although PDRL may utilize one or more syntax formats, in at least one embodiment, PDRL may be expressed and/or represented in an Extensible Markup Language (XML). A document control policy may be associated with one or more electronic documents, and, as mentioned previously, may include a set of document control rules that may define rights associated with an electronic document, such as the right to access the electronic document by opening, editing, saving and/or printing the document, for example."
+   },
+   {
+    "n": 14,
+    "text": "A document control policy may be associated with an electronic document by use of a license. A license may include identifying data for a user and/or an electronic document, and may associate an electronic document with a document control policy. A license may be granted to a user, and may associate the user with an electronic document, such that the user may perform functions with the electronic document in accordance with a policy. It may be desirable to enhance a document control policy to include additional data, such as a history of actions taken with the document, as one example. The additional data may further include archiving rules for an electronic document, and/or how and when the archiving rules were applied to the electronic document; indexing rules, metadata capture rules, and/or auditing rules, and/or how and when the rules were applied to the electronic document, to name a few examples. An enhanced document control policy such as this may provide a resource for determining how access to a particular electronic document is managed, and may additionally be utilized to audit the policy to determine whether particular rules were applied, how they were applied and/or when the rules may have been applied."
+   },
+   {
+    "n": 15,
+    "text": "As used herein, the term “revocation”, “revoke”, “revoking”, etc. may refer to any type of a reversible operation that precludes access to an electronic document. In some embodiments, the electronic document is encrypted with an encryption key. In some embodiments, if an electronic document that has been revoked, a server does not provide the encryption key to a client, regardless of the document control policy for the document. Accordingly, such client cannot open the electronic document. However, the encryption key remains stored on the server. Thus, the electronic document may be unrevoked so that subsequent requests for the encryption key may be honored (because the encryption key is not deleted)."
+   },
+   {
+    "n": 16,
+    "text": "As used herein, the term “shred”, “shredding”, etc. may refer to any type of irreversible operation that precludes access to an electronic document. The operation is considered irreversible because the copies of the encryption key (including those stored on a server) for opening the electronic document are deleted and cannot be reconstructed. Thus, the electronic document cannot be opened again."
+   },
+   {
+    "n": 17,
+    "text": "As used herein, the term “client device” refers to any type of device that may execute a software application. The client device may be a thin client, fat client, or a hybrid client. For example, client devices may include desktop computer, notebook computers, wireless/wired devices, mobile devices (such as cellular telephones, Personal Digital Assistants (PDAs)), media players (such as MP-3 devices), gaming consoles, set-top boxes, etc."
+   },
+   {
+    "n": 18,
+    "text": "As used herein, the term “encryption key” refers to any type and number of characters used by an encryption operation to encrypt data into encrypted data. The encryption keys may be symmetric or asymmetric. The encryption keys may be public or private. Examples of the type of encryption includes public key cryptography (such as Rivest, Shamir and Adleman (RSA), Diffie-Hellman, Digital Signature Algorithm (DSA), Fortezza, etc.). Another example of the type of encryption includes symmetric ciphers (such as Rivest Cipher (RC)2, RC4, International Data Encryption Algorithm (IDEA), Data Encryption Standard (DES), Triple DES, AES, Camellia, etc."
+   },
+   {
+    "n": 19,
+    "text": "As used herein, the term “Digital Rights Management” (DRM) refers to any type of technology to protect digital content. In example embodiments, DRM is used to protect modifiable documents. In example embodiments, users of documents acquire a license in order to access the documents. Example embodiments incorporate various types of encryption for protection of the documents."
+   },
+   {
+    "n": 20,
+    "text": "Example embodiments include an architecture for managing versioning of modifiable (editable) documents that are protected by some type of encryption. For example, in some embodiments, DRM may be used to protect the documents. Some embodiments track the different versions of a document. In example embodiments, a same encryption key is used for protection of the different versions of a document. In example embodiments, a given version is assigned a unique document identification. Further, a given version may maintain the identification of the parent document and the identification of the root document. Separate document identifications for the different versions enable the different versions to be separately identified. Moreover as further described later in this document, because versions maintain a parent identification and a root identification, a document control policy (e.g., revocation of the document) for versions of a document may be easily be updated."
+   },
+   {
+    "n": 21,
+    "text": "Two systems configurations are now described. FIG. 1 illustrates a system wherein a shared encryption key for different versions of a document is distributed for storage on local client devices. FIG. 2 illustrates a system wherein this shared encryption key is only stored on a document control server. As further described later in this document, the system of FIG. 2 enables shredding of all versions of a document by deletion of the shared encryption key stored on the document control server."
+   },
+   {
+    "n": 22,
+    "text": "FIG. 1 is a network diagram of a system for performing versioning of modifiable encrypted documents, according to example embodiments. A system 100 comprises a network 102 that couples together one to a number of client devices 106A-106N and a document control server 104. The document control server 104 hosts a document control module 105 for controlling distribution of different versions of a document that may be encrypted. The document control module 105 may control the updates and distribution of the document control policy associated with a document. The document control server 104 comprises a machine-readable medium for storage of a document A 110 and a version tree 108 for the document A 110. For sake of clarity, FIG. 1 illustrates the storage one document (the document A 110) in the document control server 104. However, the document control server 104 may store one to any number of documents therein. The document control server 104 stores the document A 110 that includes an encryption key 112 and a document control policy 114 for document A. The encryption key 112 and the document control policy 114 may be stored in the metadata for the document. As further described later in this document, the encryption key 112 is used for encryption of the document A 110 and any versions thereof. The encryption key 112 may be used to encrypt the document A 110 on the document control server 104. Further, copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106. As described above, the document control policy 112 may comprise a set of rules to provide document control for the document A 110. The document control server 104 also stores a version tree 108 for document A. The version tree 108 comprises a data structure that tracks the different versions and relationships (parent, child, sibling, etc.) among such versions for a given document. An example of the version tree 108 is illustrated in FIG. 3, which is described in more detail later in this document."
+   },
+   {
+    "n": 23,
+    "text": "The client device 106A includes a machine-readable medium for storage of a copy of document A (parent) 116 and an encryption key 118 associated with an owner A. The document A 116 may be a copy or a version of the document A 112. The document A 116 includes a copy of the encryption key 112 and the document control policy 114. The encryptionkey 118 maybe akeythat is specific to a user that is editing the document A 116. The client device 106A also comprises an application 120 that may be used to edit the document A 116."
+   },
+   {
+    "n": 24,
+    "text": "The client device 106B includes a machine-readable medium for storage of a copy of document A (version A) 122 and an encryption key 124 associated with an owner B. The document A (version A) 122 is a version of the document A (parent) 116. The document A (version A) 122 includes a copy of the encryption key 112 and the document control policy 114. The encryption key 124 may be a key that is specific to a user that is editing the document A (version A) 122. The client device 106B also comprises an application 126 that may be used to edit the document A (version A) 122. The owner A may transmit a copy of the document A (parent) 116 to the owner B. The owner B may modify and create a new version (version A). As shown, the encryption key 112 and the document control policy 114 are distributed with the document A (version A) 122."
+   },
+   {
+    "n": 25,
+    "text": "The client device 106N includes a machine-readable medium for storage of a copy of document A (version N) 128 and an encryption key 130 associated with an owner N. The document A (version N) 128 is a version of the document A (parent) 116. The document A (version N) 128 includes a copy of the encryption key 112 and the document control policy 114. The encryption key 130 may be a key that is specific to a user that is editing the document A (version N) 128. The client device 106N also comprises an application 132 that may be used to edit the document A (version N) 128. The owner A may transmit a copy of the document A (parent) 116 to the owner N. The owner N may modify and create a new version (version N). As shown, the encryption key 112 and the document control policy 114 are distributed with the document A (version N) 128."
+   },
+   {
+    "n": 26,
+    "text": "In some embodiments, each version of a document is assigned a unique document identification. Moreover, in some embodiments, each version is assigned a parent identification (which is the identification of the parent document for this version) and a root identification (which is the identification of the root document for this version). An example of the parent document and the root document relative to a given document is illustrated in FIG. 3, which is described in more detail later in this document. In some embodiments, the unique document identification, the parent identification and the root identification for a document are stored in the metadata for the document."
+   },
+   {
+    "n": 27,
+    "text": "The system 100 may comprise any number of client devices 106. Further, multiple versions may be on a same client device 106 from the same or different owners. As shown, a same encryption key is used for encryption across the different versions of document A. While described such that the document and associated data are stored in a same server as the document control module 105. Alternatively or in addition, the location of the documents, associated data and document control module 105 may be distributed across any number of network storage devices/servers."
+   },
+   {
+    "n": 28,
+    "text": "The network communication may be any combination of wired and wireless communication. In some embodiments, the network communication may be based on one or more communication protocols (e.g., HyperText Transfer Protocol (HTTP), HTTP Secured (HTTPS), etc.). While the system 100 shown in FIG. 1 employs a client-server architecture, embodiments are not limited to such an architecture, and could equally well find application in a distributed, or peer-to-peer, architecture system."
+   },
+   {
+    "n": 29,
+    "text": "The document control module 105 and the application 120, 126 and 132 may be software, hardware, firmware or a combination thereof for executing operations, according to some embodiments. In some embodiments, the document control module 105 may host web pages or perform other services, such as one or more document control functions, for example. In some embodiments, the document control module 105 may be an Adobe® LifeCycle™ Policy Server, for example, and may be capable of implementing a document management policy for one or more resources, such as one or more electronic documents."
+   },
+   {
+    "n": 30,
+    "text": "FIG. 2 is a network diagram of a system for performing versioning of modifiable encrypted documents, according to some other example embodiments. In particular, FIG. 2 illustrates a system 200, wherein the encryption key used across the different versions of a document is stored in a central repository. Copies of the encryption key are not distributed to the client devices."
+   },
+   {
+    "n": 31,
+    "text": "A system 200 comprises a network 202 that couples together one to a number of client devices 206A-206N and a document control server 204. The document control server 204 hosts a document control module 205 for controlling distribution of different versions of a document that may be encrypted. The document control module 205 may control the updates and distribution of the document control policy associated with a document. The document control server 204 comprises a machine-readable medium for storage of a document A 210 and a version tree 208 for the document A 210. For sake of clarity, FIG. 2 illustrates the storage one document (the document A 210) in the document control server 204. However, the document control server 204 may store one to any number of documents therein. The document control server 204 stores the document A 210 that includes an encryption key 212 and a document control policy 214 for document A. The encryption key 212 and the document control policy 214 may be stored in the metadata for the document. As further described later in this document, the encryption key 212 is used for encryption of the document A 210 and any versions thereof. The encryption key 212 may be used to encrypt the document A 210 on the document control server 204. As described above, the document control policy 212 may comprise a set of rules to provide document control for the document A 210. The document control server 204 also stores a version tree 208 for document A. The version tree 208 comprises a data structure that tracks the different versions and relationships (parent, child, sibling, etc.) among such versions for a given document. An example of the version tree 208 is illustrated in FIG. 3, which is described in more detail later in this document."
+   },
+   {
+    "n": 32,
+    "text": "The client device 206A comprises a machine-readable medium for storage of a copy of document A (parent) 216 and an encryption key 218 associated with an owner A. The document A 216 may be a copy or a version of the document A 212. The document A 216 includes a copy of the document control policy 214. The encryption key 218 may be a key that is specific to a user that is editing the document A 216. The client device 206A also comprises an application 220 that may be used to edit the document A 216."
+   },
+   {
+    "n": 33,
+    "text": "The client device 206B comprises a machine-readable medium for storage of a copy of document A (version A) 222 and an encryption key 224 associated with an owner B. The document A (version A) 222 is a version of the document A (parent) 216. The document A (version A) 222 includes a copy of the document control policy 214. The encryption key 224 may be a key that is specific to a user that is editing the document A (version A) 222. The client device 206B also comprises an application 226 that may be used to edit the document A (version A) 222. The owner A may transmit a copy of the document A (parent) 216 to the owner B. The owner B may modify and create a new version (version A). As shown, the document control policy 214 is distributed with the document A (version A) 222."
+   },
+   {
+    "n": 34,
+    "text": "The client device 206N comprises a machine-readable medium for storage of a copy of document A (version N) 228 and an encryption key 230 associated with an owner N. The document A (version N) 228 is a version of the document A (parent) 216. The document A (version N) 228 includes a copy of the document control policy 214. The encryption key 230 may be a key that is specific to a user that is editing the document A (version N) 228. The client device 206N also comprises an application 232 that may be used to edit the document A (version N) 228. The owner A may transmit a copy of the document A (parent) 216 to the owner N. The owner N may modify and create a new version (version N). As shown, the document control policy 214 are distributed with the document A (version N) 228."
+   },
+   {
+    "n": 35,
+    "text": "In some embodiments, each version of a document is assigned a unique document identification. Moreover, in some embodiments, each version is assigned a parent identification (which is the identification of the parent document for this version) and a root identification (which is the identification of the root document for this version). An example of the parent document and the root document relative to a given document is illustrated in FIG. 3, which is described in more detail later in this document. In some embodiments, the unique document identification, the parent identification and the root identification for a document are stored in the metadata for the document."
+   },
+   {
+    "n": 36,
+    "text": "The system 200 may comprise any number of client devices 206. Further, multiple versions may be on a same client device 206 from the same or different owners. As shown, a same encryption key is used for encryption across the different versions of document A. While described such that the document and associated data are stored in a same server as the document control module 205. Alternatively or in addition, the location of the documents, associated data and document control module 205 may be distributed across any number of network storage devices/servers."
+   },
+   {
+    "n": 37,
+    "text": "The network communication may be any combination of wired and wireless communication. In some embodiments, the network communication may be based on one or more communication protocols (e.g., HyperText Transfer Protocol (HTTP), HTTP Secured (HTTPS), etc.). While the system 200 shown in FIG. 2 employs a client-server architecture, embodiments are not limited to such an architecture, and could equally well find application in a distributed, or peer-to-peer, architecture system."
+   },
+   {
+    "n": 38,
+    "text": "The document control module 205 and the application 220, 226 and 232 may be software, hardware, firmware or a combination thereof for executing operations, according to some embodiments. In some embodiments, the document control module 205 may host web pages or perform other services, such as one or more document control functions, for example. In some embodiments, the document control module 205 may be an Adobe® LifeCycle™ Policy Server, for example, and may be capable of implementing a document management policy for one or more resources, such as one or more electronic documents."
+   },
+   {
+    "n": 39,
+    "text": "FIG. 3 illustrates a version tree for a document, according to example embodiments. A version tree 300 is a data structure that tracks the different versions of a document and the relationships among the different versions. Version A 302 is the original document that is considered the root document. Version B 304 is a child of the version A 302 and is considered parent A (parent to a number of children documents) (described later in this document). Version C 306 is a child of the version A 302 and is considered parent N (parent to a number of children documents) (described later in this document). Version D 308 and version E 310 are children of the version B (parent A) 304. Versiori F 312 and version G 314 are children of the version C (parent B) 306. In some embodiments, a given version maintains a unique identification, an identification of its parent (parent identification) and an identification of the root (root identification). For example, version D 308 maintains a unique document identification, the identification of version B 304 (the parent identification) and the identification of version A 302 (the root identification)."
+   },
+   {
+    "n": 40,
+    "text": "Operations, according to example embodiments, are now described. In certain embodiments, the operations are performed by instructions residing on machine-readable media (e.g., software), while in other embodiments, the methods are performed by hardware or other logic (e.g., digital logic). FIG. 4 is a diagram of a method for performing versioning of modifiable encrypted documents, according to example embodiments. In particular, a flow diagram 400 illustrates the operations wherein the encryption key for the different versions of a document is distributed to the local client devices. The flow diagram 400 is described with reference to FIGS. 1 and 3. In some embodiments, the flow diagram 400 is performed by the application 126. The operations of the flow diagram 400 may be performed by any application that edits documents. Alternatively or in addition, in example embodiments, the application 126 may be separate from the application performing the edits. The flow diagram 400 commences at block 402."
+   },
+   {
+    "n": 41,
+    "text": "At block 402, the application 126 receives a command to save a modifiable electronic document onto a machine-readable medium. As further described later in this document, the command may perform different types of saves. For example, the command may be to save as a new document, a different version of a current document, a new document of a current document, etc. The flow continues at block 404."
+   },
+   {
+    "n": 42,
+    "text": "At block 404, the application 126 determines whether the save command is to create a new version of the modifiable electronic document. This determination may be based on user input. With reference to FIG. 1, after modifying version A of the document, owner B of version A of this document may select an option on the type of save. For example, the options may include “save as a new version”, “save as a new document”, or “save as a same version.” In response to a determination that the save command is to not create a new version, the flow continues at block 416 (which is described in more detail later in this document). Otherwise, the flow continues at block 406."
+   },
+   {
+    "n": 43,
+    "text": "At block 406, the application 126 assigns a unique document identification to the new version of the modifiable electronic document. The document identification may be unique relative to other versions of the document. In some embodiments, the application 126 may request and receive the unique document identification from the document control module 105 on the document control server 104. The application 126 may also request and receive the identification from a different server/computer that is coupled to the network 102. The flow continues at block 408."
+   },
+   {
+    "n": 44,
+    "text": "At block 408, the application 126 assigns the unique document identification of the parent of the document as the parent identification for the new version. In some embodiments, the parent identification is stored in the metadata of the parent document. Such metadata may be transmitted as part of the parent document to the client device 106B. For example, owner A (at client device 106A) may transmit (over the network 102) the parent document to owner B (at client device 106B). Using the application 126, owner B may edit the parent document and then perform a “save as a new version.” Accordingly, the application 126 may extract the parent identification from the metadata of the parent document (which was sent by the owner A). The flow continues at block 410."
+   },
+   {
+    "n": 45,
+    "text": "At block 410, the application 126 assigns the unique document identification of the root of the document as the root identification for the new version. In some embodiments, the root identification is stored in the metadata of the parent document. Such metadata may be transmitted as part of the parent document to the client device 106B. For example, owner A (at client device 106A) may transmit (over the network 102) the parent document to owner B (at client device 106B). Using the application 126, owner B may edit the parent document and then perform a “save as a new version.” Accordingly, the application 126 may extract the root identification from the metadata of the parent document (which was sent by the owner A). The flow continues at block 412."
+   },
+   {
+    "n": 46,
+    "text": "At block 412, the application 126 stores the unique document identification, the parent identification and the root identification into the metadata of the new version of the document. The flow continues at block 414."
+   },
+   {
+    "n": 47,
+    "text": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document. For the encryption, the application 126 uses the encrypted key shared across the different versions of the document (the encryption key 112). As shown, the encrypted key 112 is stored in the metadata for the parent document. The application 126 may encrypt the version A 122 and the metadata (that includes the encryption key 112 and the document control policy 114). In some embodiments, the application 126 may encrypt the version A 122 and the metadata (except for the encryption key 112) using the encryption key 112. Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B). The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122. The operations of the flow diagram 400 are complete (following this decision branch from the decision block 404)."
+   },
+   {
+    "n": 48,
+    "text": "At block 416 (if the save command is not to create a new version of the modifiable electronic document at decision block 404), the application 126 determines whether the save command is to create a first version of the modifiable electronic document. The first version may be considered the root document from which other versions branch. This determination may be based on user input. In response to a determination that the save command is to not create a first version of the document, the flow continues at block 422 (which is described in more detail later in this document). Otherwise, the flow continues at block 418. In particular, this branch of the flow diagram 400 is representative of a command to save wherein the document is saved for a first time (the root document)."
+   },
+   {
+    "n": 49,
+    "text": "At block 418, the application 126 assigns a unique document identification to the first version of the modifiable electronic document. The document identification may be unique relative to other subsequent versions of the document. In some embodiments, the application 126 may request and receive the unique document identification from the document control module 105 on the document control server 104. The application 126 may also request and receive the identification from a different server/computer that is coupled to the network 102. The flow continues at block 420."
+   },
+   {
+    "n": 50,
+    "text": "At block 420, the application 126 encrypts and saves the first version of the modifiable electronic document. For the encryption, the application 126 uses the encrypted key that is to be shared across the different versions of the document (the encryption key 112). As shown, the encrypted key 112 is stored in the metadata. The application 126 may encrypt the version A 122 and the metadata (that includes the encryption key 112 and the document control policy 114). In some embodiments, the application 126 may encrypt the version A 122 and the metadata (except for the encryption key 112) using the encryption key 112. Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B). The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122. The operations of the flow diagram 400 are complete (following this decision branch from the decision block 416)."
+   },
+   {
+    "n": 51,
+    "text": "Returning to decision block 416, in response to a determination that the save command is to not create a first version of the document, the flow continues at block 422. In particular, this branch of the flow diagram 400 is representative of a command to save wherein the current version is resaved."
+   },
+   {
+    "n": 52,
+    "text": "At block 422, the application 126 encrypts and saves the current version of the modifiable electronic document. For the encryption, the application 126 uses the encrypted key that is to be shared across the different versions of the document (the encryption key 112). As shown, the encrypted key 112 is stored in the metadata. The application 126 may encrypt the version A 122 and the metadata (that includes the encryption key 112 and the document control policy 114). In some embodiments, the application 126 may encrypt the version A 122 and the metadata (except for the encryption key 112) using the encryption key 112. Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B). The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122. The operations of the flow diagram 400 are complete (following this decision branch from the decision block 416)."
+   },
+   {
+    "n": 53,
+    "text": "Operations, according to example embodiments, for updating a document control policy are now described. In certain embodiments, the operations are performed by instructions residing on machine-readable media (e.g., software), while in other embodiments, the methods are performed by hardware or other logic (e.g., digital logic). FIG. 5 is a diagram of a method for updating a document control policy of modifiable encrypted documents, according to example embodiments. The flow diagram 500 is described with reference to FIGS. 1 and 3. The operations of the flow diagram 500 may also be performed in the system 200 of FIG. 2. In some embodiments, the flow diagram 500 is performed by the document control module 105 of FIG. 1 or the document control module of FIG. 2. The flow diagram 500 commences at block 502."
+   },
+   {
+    "n": 54,
+    "text": "At block 502, the document control module 105 receives, from an owner of a modifiable electronic document, a command to modify a document control policy of versions of the versions of the modifiable electronic document (that shares a same encryption key). In example embodiments, the owner of the modifiable electronic document is considered the one that created the root document. With reference to FIG. 1, the owner A could transmit a change in the document control policy for all versions of document A. The change could be received at the document control server 104. As described above, examples of modifications in the document control policy may include updates in rights to access the document. For example, the modification may revoke various levels of access, add different types of access, etc. The flow continues at block 504."
+   },
+   {
+    "n": 55,
+    "text": "At block 504, the document control module 105 determines the versions of the modifiable electronic document. The document control module 105 may make this determination using at least one of the identification of the parent document and the identification of the root document. In some embodiments, the document control module 105 may traverse the versioning tree 108 to locate the different versions of the modifiable electronic document. The flow continues at block 506."
+   },
+   {
+    "n": 56,
+    "text": "At block 506, the document control module 105 transmits the modified document control policy to the client devices that have stored version(s) of the modifiable electronic document. In some embodiments, the client devices 106 are required to periodically ping the document control server 104 to check for updates to document control policies for documents stored therein. In some embodiments, if the client devices 106 do not ping within given periods, the document is no longer accessible on the client devices 106. Accordingly, the document control module 105 may transmit the modified control policy to the client device 106 after the next ping. In some embodiments, the document control module 105 may transmit the modified policy after receiving the modification at the document control server 104. The operations of the flow diagram 500 are complete."
+   },
+   {
+    "n": 57,
+    "text": "Operations, according to example embodiments, for shredding access to a document are now described. In certain embodiments, the operations are performed by instructions residing on machine-readable media (e.g., software), while in other embodiments, the methods are performed by hardware or other logic (e.g., digital logic). FIG. 6 is a diagram of a method for shredding access to modifiable encrypted documents, according to example embodiments. The flow diagram 600 is described with reference to FIGS. 2 and 3. In some embodiments, the flow diagram 600 is performed by the document control module 205 of FIG. 2. The flow diagram 600 commences at block 602."
+   },
+   {
+    "n": 58,
+    "text": "At block 602, the document control module 205 receives from an owner of a modifiable electronic document, a command to shred access to any versions of the modifiable electronic document. A command to shred is in effect deleting the document without requiring access to the document. Such documents may have been copied and stored on devices that may never connect to the document control server 104. For example, the client devices 106 may be taken offline to prevent changes in the document control policy. The flow continues at block 604."
+   },
+   {
+    "n": 59,
+    "text": "At block 604, the document control module 205 deletes an encryption key (stored on the document control server 104) that is shared for encryption across the different versions of the modifiable electronic document. As described in reference to the system of FIG. 2, a copy of the shared encryption key is not stored on the client devices 106. Accordingly, after the encryption key is deleted from the document control server 104, the document can no longer be accessed. Thus, the document and any versions thereof are in effect deleted. The operations of the flow diagram 600 are complete."
+   },
+   {
+    "n": 60,
+    "text": "A detailed block diagram of an example computer environment, according to some embodiments, is now described. In particular, FIG. 7 illustrates a computer that may be used for versioning of modifiable electronic documents, according to example embodiments. A computer system 700 may be representative of one of the client devices, the servers, etc."
+   },
+   {
+    "n": 61,
+    "text": "As illustrated in FIG. 7, the computer system 700 comprises processor(s) 702. The computer system 700 also includes a memory unit 730, processor bus 722, and Input/Output controller hub (ICH) 724. The processor(s) 702, memory unit 730, and ICH 724 are coupled to the processor bus 722. The processor(s) 702 may comprise any suitable processor architecture. The computer system 700 may comprise one, two, three, or more processors, any of which may execute a set of instructions in accordance with embodiments of the invention."
+   },
+   {
+    "n": 62,
+    "text": "The memory unit 730 may store data and/or instructions, and may comprise any suitable memory, such as a dynamic random access memory (DRAM). The computer system 700 also includes IDE drive(s) 708 and/or other suitable storage devices. A graphics controller 704 controls the display of information on a display device 706, according to some embodiments of the invention."
+   },
+   {
+    "n": 63,
+    "text": "The input/output controller hub (ICH) 724 provides an interface to I/O devices or peripheral components for the computer system 700. The ICH 724 may comprise any suitable interface controller to provide for any suitable communication link to the processor(s) 702, memory unit 730 and/or to any suitable device or component in communication with the ICH 724. For one embodiment of the invention, the ICH 724 provides suitable arbitration and buffering for each interface."
+   },
+   {
+    "n": 64,
+    "text": "For some embodiments of the invention, the ICH 724 provides an interface to one or more suitable integrated drive electronics (IDE) drives 708, such as a hard disk drive (HDD) or compact disc read only memory (CD ROM) drive, or to suitable universal serial bus (USB) devices through one or more USB ports 710. For one embodiment, the ICH 724 also provides an interface to a keyboard 712, a mouse 714, a CD-ROM drive 718, one or more suitable devices through one or more firewire ports 716. For one embodiment of the invention, the ICH 724 also provides a network interface 720 though which the computer system 700 can communicate with other computers and/or devices."
+   },
+   {
+    "n": 65,
+    "text": "In some embodiments, the computer system 700 includes a machine-readable medium that stores a set of instructions (e.g., software) embodying any one, or all, of the methodologies for described herein. Furthermore, software may reside, completely or at least partially, within memory unit 730 and/or within the processor(s) 702."
+   },
+   {
+    "n": 66,
+    "text": "In the description, numerous specific details such as logic implementations, opcodes, means to specify operands, resource partitioning/sharing/duplication implementations, types and interrelationships of system components, and logic partitioning/integration choices are set forth in order to provide a more thorough understanding of the present invention. It will be appreciated, however, by one skilled in the art that embodiments of the invention may be practiced without such specific details. In other instances, control structures, gate level circuits and full software instruction sequences have not been shown in detail in order not to obscure the embodiments of the invention. Those of ordinary skill in the art, with the included descriptions will be able to implement appropriate functionality without undue experimentation."
+   },
+   {
+    "n": 67,
+    "text": "References in the specification to “one embodiment”, “an embodiment”, “an example embodiment”, etc., indicate that the embodiment described may include a particular feature, structure, or characteristic, but every embodiment may not necessarily include the particular feature, structure, or characteristic. Moreover, such phrases are not necessarily referring to the same embodiment. Further, when a particular feature, structure, or characteristic is described in connection with an embodiment, it is submitted that it is within the knowledge of one skilled in the art to affect such feature, structure, or characteristic in connection with other embodiments whether or not explicitly described."
+   },
+   {
+    "n": 68,
+    "text": "Embodiments of the invention include features, methods or processes that may be embodied within machine-executable instructions provided by a machine-readable medium. A machine-readable medium includes any mechanism which provides (i.e., stores and/or transmits) information in a form accessible by a machine (e.g., a computer, a network device, a personal digital assistant, manufacturing tool, any device with a set of one or more processors, etc.). In an exemplary embodiment, a machine-readable medium includes volatile and/or non-volatile media (e.g., read only memory (ROM), random access memory (RAM), magnetic disk storage media, optical storage media, flash memory devices, etc.), as well as electrical, optical, acoustical or other form of propagated signals (e.g., carrier waves, infrared signals, digital signals, etc.)."
+   },
+   {
+    "n": 69,
+    "text": "Such instructions are utilized to cause a general or special purpose processor, programmed with the instructions, to perform methods or processes of the embodiments of the invention. Alternatively, the features or operations of embodiments of the invention are performed by specific hardware components which contain hard-wired logic for performing the operations, or by any combination of programmed data processing components and specific hardware components. Embodiments of the invention include software, data processing hardware, data processing system-implemented methods, and various processing operations, further described herein."
+   },
+   {
+    "n": 70,
+    "text": "In view of the wide variety of permutations to the embodiments described herein, this detailed description is intended to be illustrative only, and should not be taken as limiting the scope of the invention. What is claimed as the invention, therefore, is all such modifications as may come within the scope and spirit of the following claims and equivalents thereto. Therefore, the specification and drawings are to be regarded in an illustrative rather than a restrictive sense."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A file encrypting apparatus comprising:\nan encryption key acquiring unit that acquires one or more encryption keys determined for respective ones of one or more users permitted to access an electronic file;\na file encrypting unit that encrypts the electronic file;\na supplementary information encrypting unit that encrypts, by using the one or more encryption keys, supplementary information including a file decryption key required for decryption of the encrypted electronic file; and\nan output unit that outputs the encrypted supplementary information in association with the encrypted electronic file.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A file encrypting apparatus comprising",
+     "start": 3,
+     "end": 41,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "an encryption key acquiring unit that acquires one or more encryption keys determined for respective ones of one or more users permitted to access an electronic file",
+     "start": 43,
+     "end": 208,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a file encrypting unit that encrypts the electronic file",
+     "start": 210,
+     "end": 266,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a supplementary information encrypting unit that encrypts, by using the one or more encryption keys, supplementary information including a file decryption key required for decryption of the encrypted electronic file",
+     "start": 268,
+     "end": 483,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "an output unit that outputs the encrypted supplementary information in association with the encrypted electronic file",
+     "start": 489,
+     "end": 606,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": [
+       "1"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [
+       22,
+       47,
+       50,
+       52
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       52
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       22,
+       47,
+       50,
+       52
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[d]": {
+      "paragraphs": [
+       47,
+       50,
+       52
+      ],
+      "quotes": [],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A system comprising:\na file encrypting apparatus; and\na file decrypting apparatus that decrypts an encrypted electronic file, wherein\nthe file encrypting apparatus has:\nan encryption key acquiring unit that acquires one or more encryption keys determined for respective ones of one or more users permitted to access an electronic file;\na file encrypting unit that encrypts the electronic file;\na supplementary information encrypting unit that encrypts, by using the one or more encryption keys, supplementary information; and\nan output unit that embeds the encrypted supplementary information in the encrypted electronic file, and\nthe supplementary information includes a file decryption key required for decryption of the encrypted electronic file and information indicating operation on the electronic file that respective ones of the one or more users should be permitted to perform or prohibited from performing, and\nthe output unit embeds, in the encrypted electronic file, user identification information identifying respective ones of the one or more users; and\nthe file decrypting apparatus has:\na supplementary information decrypting unit that decrypts the encrypted supplementary information;\na file decrypting unit that decrypts the encrypted electronic file;\nand characterized in that it further comprises a communication determining unit that determines whether or not it is possible to communicate with a management server that manages the file decryption key, and Z further characterized in that:\nif it is determined that it is not possible to communicate with the management server, the supplementary information decrypting unit decrypts the encrypted supplementary information, and the file decrypting unit decrypts the encrypted electronic file using the file decryption key included in the decrypted supplementary information and\nif it is determined that it is possible to communicate with the management server, the file decrypting unit decrypts the encrypted electronic file using the file decryption key received from the management server.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A system comprising",
+     "start": 3,
+     "end": 22,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a file encrypting apparatus",
+     "start": 24,
+     "end": 51,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a file decrypting apparatus that decrypts an encrypted electronic file, wherein",
+     "start": 57,
+     "end": 136,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "the file encrypting apparatus has",
+     "start": 137,
+     "end": 170,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "an encryption key acquiring unit that acquires one or more encryption keys determined for respective ones of one or more users permitted to access an electronic file",
+     "start": 172,
+     "end": 337,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "a file encrypting unit that encrypts the electronic file",
+     "start": 339,
+     "end": 395,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "a supplementary information encrypting unit that encrypts, by using the one or more encryption keys, supplementary information",
+     "start": 397,
+     "end": 523,
+     "part": "body"
+    },
+    {
+     "id": "1[g]",
+     "label": "g",
+     "text": "an output unit that embeds the encrypted supplementary information in the encrypted electronic file",
+     "start": 529,
+     "end": 628,
+     "part": "body"
+    },
+    {
+     "id": "1[h]",
+     "label": "h",
+     "text": "the supplementary information includes a file decryption key required for decryption of the encrypted electronic file and information indicating operation on the electronic file that respective ones of the one or more users should be permitted to perform or prohibited from performing",
+     "start": 634,
+     "end": 918,
+     "part": "body"
+    },
+    {
+     "id": "1[i]",
+     "label": "i",
+     "text": "the output unit embeds, in the encrypted electronic file, user identification information identifying respective ones of the one or more users",
+     "start": 924,
+     "end": 1066,
+     "part": "body"
+    },
+    {
+     "id": "1[j]",
+     "label": "j",
+     "text": "the file decrypting apparatus has",
+     "start": 1072,
+     "end": 1105,
+     "part": "body"
+    },
+    {
+     "id": "1[k]",
+     "label": "k",
+     "text": "a supplementary information decrypting unit that decrypts the encrypted supplementary information",
+     "start": 1107,
+     "end": 1204,
+     "part": "body"
+    },
+    {
+     "id": "1[l]",
+     "label": "l",
+     "text": "a file decrypting unit that decrypts the encrypted electronic file",
+     "start": 1206,
+     "end": 1272,
+     "part": "body"
+    },
+    {
+     "id": "1[m]",
+     "label": "m",
+     "text": "it further comprises a communication determining unit that determines whether or not it is possible to communicate with a management server that manages the file decryption key, and Z further characterized in that",
+     "start": 1300,
+     "end": 1513,
+     "part": "characterizing"
+    },
+    {
+     "id": "1[n]",
+     "label": "n",
+     "text": "if it is determined that it is not possible to communicate with the management server, the supplementary information decrypting unit decrypts the encrypted supplementary information, and the file decrypting unit decrypts the encrypted electronic file using the file decryption key included in the decrypted supplementary information",
+     "start": 1515,
+     "end": 1847,
+     "part": "characterizing"
+    },
+    {
+     "id": "1[o]",
+     "label": "o",
+     "text": "if it is determined that it is possible to communicate with the management server, the file decrypting unit decrypts the encrypted electronic file using the file decryption key received from the management server",
+     "start": 1852,
+     "end": 2064,
+     "part": "characterizing"
+    }
+   ],
+   "amendment": {
+    "1[pre]": {
+     "status": "changed",
+     "added_words": [
+      "system"
+     ]
+    },
+    "1[b]": {
+     "status": "changed",
+     "added_words": [
+      "apparatu",
+      "decrypt"
+     ]
+    },
+    "1[h]": {
+     "status": "changed",
+     "added_words": [
+      "indicat",
+      "ones",
+      "operat",
+      "perform",
+      "permitt",
+      "prohibit",
+      "respective",
+      "should",
+      "user"
+     ]
+    },
+    "1[i]": {
+     "status": "changed",
+     "added_words": [
+      "embed",
+      "identificat",
+      "identify",
+      "informat",
+      "output"
+     ]
+    },
+    "1[j]": {
+     "status": "new",
+     "added_words": [
+      "apparatu",
+      "decrypt",
+      "file"
+     ]
+    },
+    "1[m]": {
+     "status": "new",
+     "added_words": [
+      "characteriz",
+      "communicat",
+      "communicate",
+      "compris",
+      "decrypt",
+      "determin",
+      "file",
+      "key",
+      "manag",
+      "management",
+      "not",
+      "possible",
+      "server",
+      "unit",
+      "whether",
+      "z"
+     ]
+    },
+    "1[n]": {
+     "status": "changed",
+     "added_words": [
+      "communicate",
+      "determin",
+      "if",
+      "management",
+      "not",
+      "possible",
+      "server"
+     ]
+    },
+    "1[o]": {
+     "status": "changed",
+     "added_words": [
+      "communicate",
+      "determin",
+      "if",
+      "management",
+      "possible",
+      "receiv",
+      "server"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[b]",
+     "1[h]",
+     "1[i]",
+     "1[j]",
+     "1[m]",
+     "1[n]",
+     "1[o]"
+    ],
+    "elements": {
+     "1[d]": {
+      "paragraphs": [
+       22,
+       47,
+       50,
+       52
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     },
+     "1[e]": {
+      "paragraphs": [
+       52
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     },
+     "1[f]": {
+      "paragraphs": [
+       22,
+       47,
+       50,
+       52
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[c]"
+     },
+     "1[g]": {
+      "paragraphs": [
+       47,
+       50,
+       52
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[d]"
+     },
+     "1[l]": {
+      "paragraphs": [
+       52
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15906244",
+   "claim": "rejected",
+   "reference": "US20140032900A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0748446,
+    "latency_ms": 12512,
+    "input_tokens": 14785,
+    "output_tokens": 1828,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1's application 126 encrypts the document with a shared key, encrypts that key with a user-specific key, and stores the result in the document's metadata, so every element of claim 1 is disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 12,
+       "quote": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are described.",
+       "start": 0,
+       "end": 105
+      },
+      {
+       "paragraph": 47,
+       "quote": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 107
+      }
+     ],
+     "analysis": "D1 describes an apparatus, namely the client device with application 126, that encrypts electronic documents. This is the same kind of apparatus as a file encrypting apparatus.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 24,
+       "quote": "The encryption key 124 may be a key that is specific to a user that is editing the document A (version A) 122.",
+       "start": 350,
+       "end": 460
+      },
+      {
+       "paragraph": 14,
+       "quote": "A license may be granted to a user, and may associate the user with an electronic document, such that the user may perform functions with the electronic document in accordance with a policy.",
+       "start": 247,
+       "end": 437
+      }
+     ],
+     "analysis": "Application 126 obtains and uses encryption key 124, which is specific to owner B, a user licensed to access the document. This maps to acquiring an encryption key determined for a user permitted to access the file.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 107
+      }
+     ],
+     "analysis": "Application 126 encrypts the electronic document (the new version) with the shared encryption key 112. This is the file encrypting unit.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B).",
+       "start": 630,
+       "end": 758
+      },
+      {
+       "paragraph": 22,
+       "quote": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106.",
+       "start": 1412,
+       "end": 1600
+      }
+     ],
+     "analysis": "Key 112, the document key that also decrypts the document, is the file decryption key, and it is part of the metadata (the supplementary information). Application 126 encrypts that key using the user-specific key 124.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 50,
+       "quote": "The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122.",
+       "start": 751,
+       "end": 870
+      }
+     ],
+     "analysis": "The encrypted key 112 is stored in the metadata of the encrypted document version, so the encrypted supplementary information is output in association with the encrypted file.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15906244",
+   "claim": "granted",
+   "reference": "US20140032900A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.11628699999999999,
+    "latency_ms": 33355,
+    "input_tokens": 16049,
+    "output_tokens": 5454,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[m], a communication determining unit that determines whether the management server can be reached, is only suggested (the ping requirement), and the conditional decryption paths of 1[n] and 1[o] are likewise only suggested.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 21,
+       "quote": "Two systems configurations are now described.",
+       "start": 0,
+       "end": 45
+      }
+     ],
+     "analysis": "D1 describes systems (FIG. 1 and FIG. 2) of document control servers and client devices that encrypt and decrypt documents, which is the same kind of system.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 107
+      }
+     ],
+     "analysis": "The client device with application 126 that encrypts the document is a file encrypting apparatus.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106.",
+       "start": 1412,
+       "end": 1600
+      }
+     ],
+     "analysis": "Client devices 106 decrypt the encrypted document, so they are a file decrypting apparatus.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 107
+      }
+     ],
+     "analysis": "The encrypting client device has the encrypting components mapped in the following elements, namely application 126 and the keys it uses.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 24,
+       "quote": "The encryption key 124 may be a key that is specific to a user that is editing the document A (version A) 122.",
+       "start": 350,
+       "end": 460
+      },
+      {
+       "paragraph": 14,
+       "quote": "A license may be granted to a user, and may associate the user with an electronic document, such that the user may perform functions with the electronic document in accordance with a policy.",
+       "start": 247,
+       "end": 437
+      }
+     ],
+     "analysis": "The application obtains and uses a per-user encryption key (key 124 for owner B) for a user who is licensed to access the document, which maps to acquiring keys determined for users permitted to access the file.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 107
+      }
+     ],
+     "analysis": "Application 126 encrypting the document with the shared key is the file encrypting unit.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B).",
+       "start": 630,
+       "end": 758
+      },
+      {
+       "paragraph": 47,
+       "quote": "The application 126 may encrypt the version A 122 and the metadata (that includes the encryption key 112 and the document control policy 114).",
+       "start": 333,
+       "end": 475
+      }
+     ],
+     "analysis": "The metadata (key 112 and policy 114) is the supplementary information, and it is encrypted using the user-specific key 124.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122.",
+       "start": 759,
+       "end": 878
+      }
+     ],
+     "analysis": "The application stores the encrypted key into the metadata of the encrypted document, which embeds the encrypted supplementary information in the file.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "The application 126 may encrypt the version A 122 and the metadata (that includes the encryption key 112 and the document control policy 114).",
+       "start": 333,
+       "end": 475
+      },
+      {
+       "paragraph": 3,
+       "quote": "The rights may include rights granted to particular users, such as the right to access, edit, save and/or print the electronic document.",
+       "start": 519,
+       "end": 655
+      }
+     ],
+     "analysis": "The encrypted metadata includes the encryption key 112 (the decryption key) and the policy 114, whose rules define the operations permitted per user.",
+     "missing": ""
+    },
+    {
+     "element": "1[i]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 3,
+       "quote": "the set of document control rules may include a list of users that may be granted the rights",
+       "start": 670,
+       "end": 762
+      },
+      {
+       "paragraph": 22,
+       "quote": "The encryption key 112 and the document control policy 114 may be stored in the metadata for the document.",
+       "start": 1065,
+       "end": 1171
+      }
+     ],
+     "analysis": "The policy, which carries a list of users, is stored in the document metadata, so user identification information is embedded in the encrypted file.",
+     "missing": ""
+    },
+    {
+     "element": "1[j]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106.",
+       "start": 1412,
+       "end": 1600
+      }
+     ],
+     "analysis": "The client devices that decrypt the document have the decrypting components mapped in the following elements.",
+     "missing": ""
+    },
+    {
+     "element": "1[k]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B).",
+       "start": 630,
+       "end": 758
+      },
+      {
+       "paragraph": 22,
+       "quote": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106.",
+       "start": 1412,
+       "end": 1600
+      }
+     ],
+     "analysis": "The key 112 is stored encrypted under user key 124, so a client must necessarily decrypt it with key 124 before it can use key 112 to decrypt the document, which implies a supplementary information decrypting unit.",
+     "missing": ""
+    },
+    {
+     "element": "1[l]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106.",
+       "start": 1412,
+       "end": 1600
+      }
+     ],
+     "analysis": "Client-side decryption of document A and its versions is the file decrypting unit.",
+     "missing": ""
+    },
+    {
+     "element": "1[m]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 56,
+       "quote": "In some embodiments, if the client devices 106 do not ping within given periods, the document is no longer accessible on the client devices 106.",
+       "start": 372,
+       "end": 516
+      },
+      {
+       "paragraph": 56,
+       "quote": "In some embodiments, the client devices 106 are required to periodically ping the document control server 104 to check for updates to document control policies for documents stored therein.",
+       "start": 182,
+       "end": 371
+      }
+     ],
+     "analysis": "Periodic pinging of the server relates to server reachability, but D1 does not describe a unit that determines whether communication with the key-managing server is possible and uses that result to select a decryption path.",
+     "missing": "unit that determines whether communication with the management server is possible"
+    },
+    {
+     "element": "1[n]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 58,
+       "quote": "Such documents may have been copied and stored on devices that may never connect to the document control server 104.",
+       "start": 283,
+       "end": 399
+      },
+      {
+       "paragraph": 47,
+       "quote": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B).",
+       "start": 630,
+       "end": 758
+      }
+     ],
+     "analysis": "In the FIG. 1 embodiment the key 112 travels inside the document metadata and clients hold it locally, so offline decryption is possible, but D1 does not describe decrypting from the embedded key because communication was determined impossible.",
+     "missing": "offline decryption path conditioned on a determination that the server is unreachable"
+    },
+    {
+     "element": "1[o]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 15,
+       "quote": "In some embodiments, if an electronic document that has been revoked, a server does not provide the encryption key to a client, regardless of the document control policy for the document.",
+       "start": 245,
+       "end": 432
+      },
+      {
+       "paragraph": 15,
+       "quote": "Thus, the electronic document may be unrevoked so that subsequent requests for the encryption key may be honored (because the encryption key is not deleted).",
+       "start": 553,
+       "end": 710
+      }
+     ],
+     "analysis": "D1 implies that the server provides the key to a client on request when the document is not revoked, but it does not describe decrypting with the server-supplied key as the branch taken when a communication determination shows the server is reachable.",
+     "missing": "decryption with server-received key conditioned on a determination that the server is reachable"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15906244",
+   "claim": "granted",
+   "reference": "US20140032900A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.11628699999999999,
+    "latency_ms": 33355,
+    "input_tokens": 16049,
+    "output_tokens": 5454,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[b]",
+     "1[h]",
+     "1[i]",
+     "1[j]",
+     "1[m]",
+     "1[n]",
+     "1[o]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 21,
+       "quote": "Two systems configurations are now described.",
+       "start": 0,
+       "end": 45
+      }
+     ],
+     "analysis": "D1 describes systems (FIG. 1 and FIG. 2) of document control servers and client devices that encrypt and decrypt documents, which is the same kind of system.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 107
+      }
+     ],
+     "analysis": "The client device with application 126 that encrypts the document is a file encrypting apparatus.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 12,
+       "quote": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are described.",
+       "start": 0,
+       "end": 105
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 107
+      }
+     ],
+     "analysis": "The encrypting client device has the encrypting components mapped in the following elements, namely application 126 and the keys it uses.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 24,
+       "quote": "The encryption key 124 may be a key that is specific to a user that is editing the document A (version A) 122.",
+       "start": 350,
+       "end": 460
+      },
+      {
+       "paragraph": 14,
+       "quote": "A license may be granted to a user, and may associate the user with an electronic document, such that the user may perform functions with the electronic document in accordance with a policy.",
+       "start": 247,
+       "end": 437
+      }
+     ],
+     "analysis": "The application obtains and uses a per-user encryption key (key 124 for owner B) for a user who is licensed to access the document, which maps to acquiring keys determined for users permitted to access the file.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "At block 414, the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 107
+      }
+     ],
+     "analysis": "Application 126 encrypting the document with the shared key is the file encrypting unit.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B).",
+       "start": 630,
+       "end": 758
+      },
+      {
+       "paragraph": 47,
+       "quote": "The application 126 may encrypt the version A 122 and the metadata (that includes the encryption key 112 and the document control policy 114).",
+       "start": 333,
+       "end": 475
+      }
+     ],
+     "analysis": "The metadata (key 112 and policy 114) is the supplementary information, and it is encrypted using the user-specific key 124.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122.",
+       "start": 759,
+       "end": 878
+      }
+     ],
+     "analysis": "The application stores the encrypted key into the metadata of the encrypted document, which embeds the encrypted supplementary information in the file.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 14,
+       "quote": "A license may be granted to a user, and may associate the user with an electronic document, such that the user may perform functions with the electronic document in accordance with a policy.",
+       "start": 247,
+       "end": 437
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[i]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 14,
+       "quote": "A license may include identifying data for a user and/or an electronic document, and may associate an electronic document with a document control policy.",
+       "start": 93,
+       "end": 246
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[j]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 12,
+       "quote": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are described.",
+       "start": 0,
+       "end": 105
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[k]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B).",
+       "start": 630,
+       "end": 758
+      },
+      {
+       "paragraph": 22,
+       "quote": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106.",
+       "start": 1412,
+       "end": 1600
+      }
+     ],
+     "analysis": "The key 112 is stored encrypted under user key 124, so a client must necessarily decrypt it with key 124 before it can use key 112 to decrypt the document, which implies a supplementary information decrypting unit.",
+     "missing": ""
+    },
+    {
+     "element": "1[l]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 22,
+       "quote": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106.",
+       "start": 1412,
+       "end": 1600
+      }
+     ],
+     "analysis": "Client-side decryption of document A and its versions is the file decrypting unit.",
+     "missing": ""
+    },
+    {
+     "element": "1[m]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 42,
+       "quote": "At block 404, the application 126 determines whether the save command is to create a new version of the modifiable electronic document.",
+       "start": 0,
+       "end": 135
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[n]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 62,
+       "quote": "The memory unit 730 may store data and/or instructions, and may comprise any suitable memory, such as a dynamic random access memory (DRAM).",
+       "start": 0,
+       "end": 140
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[o]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "In some embodiments, the document control module 105 may be an Adobe® LifeCycle™ Policy Server, for example, and may be capable of implementing a document management policy for one or more resources, such as one or more electronic documents.",
+       "start": 347,
+       "end": 588
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      105
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      350,
+      460
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      247,
+      437
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      630,
+      758
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1412,
+      1600
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      751,
+      870
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      12
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      50
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      105
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      350,
+      460
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      247,
+      437
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      630,
+      758
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1412,
+      1600
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      751,
+      870
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 5,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A file encrypting apparatus",
+       "found": true,
+       "quote": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are described.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to a user that is editing the documen",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "an encryption key acquiring unit that acquires encryption keys",
+       "found": true,
+       "quote": "The client device 106B includes a machine-readable medium for storage of a copy of document A (version A) 122 and an encryption key 124 associated with an owner B.",
+       "grounded": true
+      },
+      {
+       "part": "one or more encryption keys determined for respective users (key specific to a user)",
+       "found": true,
+       "quote": "The encryption key 124 may be a key that is specific to a user that is editing the document A (version A) 122.",
+       "grounded": true
+      },
+      {
+       "part": "users permitted to access an electronic file",
+       "found": true,
+       "quote": "A license may be granted to a user, and may associate the user with an electronic document, such that the user may perform functions with the electronic document in accordance with a policy.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version of the modifiable ele",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a file encrypting unit that encrypts the electronic file",
+       "found": true,
+       "quote": "the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a supplementary information encrypting unit that encrypts supplementary information",
+       "found": true,
+       "quote": "The application 126 may encrypt the version A 122 and the metadata (that includes the encryption key 112 and the document control policy 114).",
+       "grounded": true
+      },
+      {
+       "part": "using the one or more (user) encryption keys",
+       "found": true,
+       "quote": "the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B).",
+       "grounded": true
+      },
+      {
+       "part": "supplementary information includes a file decryption key required for decryption of the encrypted file",
+       "found": true,
+       "quote": "copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted key 112 into th",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "an output unit that outputs the encrypted supplementary information",
+       "found": true,
+       "quote": "The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122.",
+       "grounded": true
+      },
+      {
+       "part": "in association with the encrypted electronic file",
+       "found": true,
+       "quote": "stored the encrypted version of the encrypted key 112 into the metadata for version A 122.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 16,
+     "rows": 16
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Two systems configurations are now described.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      45
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1412,
+      1600
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      350,
+      460
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      247,
+      437
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      630,
+      758
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      333,
+      475
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      759,
+      878
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      333,
+      475
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The rights may include rights granted to particular users, such as the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      519,
+      655
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the set of document control rules may include a list of users...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      670,
+      762
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 112 and the document control policy 114 may be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1065,
+      1171
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-15",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1412,
+      1600
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-16",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      630,
+      758
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-17",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1412,
+      1600
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-18",
+    "check": "quote",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1412,
+      1600
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-19",
+    "check": "quote",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, if the client devices 106 do not ping within...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      372,
+      516
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-20",
+    "check": "quote",
+    "element": "1[m]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, the client devices 106 are required to periodically ping...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      182,
+      371
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-21",
+    "check": "quote",
+    "element": "1[n]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Such documents may have been copied and stored on devices that may...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      283,
+      399
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-22",
+    "check": "quote",
+    "element": "1[n]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      630,
+      758
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-23",
+    "check": "quote",
+    "element": "1[o]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, if an electronic document that has been revoked, a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      245,
+      432
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-24",
+    "check": "quote",
+    "element": "1[o]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Thus, the electronic document may be unrevoked so that subsequent requests for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      553,
+      710
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Two systems configurations are now described.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The rights may include rights granted to particular users, such as the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      3
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the set of document control rules may include a list of users...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      3
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 112 and the document control policy 114 may be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-15",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-16",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-17",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-18",
+    "check": "locator",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-19",
+    "check": "locator",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, if the client devices 106 do not ping within...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      56
+     ]
+    }
+   },
+   {
+    "id": "L-20",
+    "check": "locator",
+    "element": "1[m]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, the client devices 106 are required to periodically ping...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      56
+     ]
+    }
+   },
+   {
+    "id": "L-21",
+    "check": "locator",
+    "element": "1[n]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Such documents may have been copied and stored on devices that may...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      58
+     ]
+    }
+   },
+   {
+    "id": "L-22",
+    "check": "locator",
+    "element": "1[n]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-23",
+    "check": "locator",
+    "element": "1[o]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, if an electronic document that has been revoked, a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      15
+     ]
+    }
+   },
+   {
+    "id": "L-24",
+    "check": "locator",
+    "element": "1[o]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Thus, the electronic document may be unrevoked so that subsequent requests for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      15
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Two systems configurations are now described.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      45
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1412,
+      1600
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      350,
+      460
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      247,
+      437
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      630,
+      758
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      333,
+      475
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      759,
+      878
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      333,
+      475
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The rights may include rights granted to particular users, such as the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      519,
+      655
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the set of document control rules may include a list of users...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      670,
+      762
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 112 and the document control policy 114 may be...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1065,
+      1171
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-15",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1412,
+      1600
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-16",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      630,
+      758
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-17",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1412,
+      1600
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-18",
+    "check": "anchor",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1412,
+      1600
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-19",
+    "check": "anchor",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, if the client devices 106 do not ping within...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      372,
+      516
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-20",
+    "check": "anchor",
+    "element": "1[m]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, the client devices 106 are required to periodically ping...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      182,
+      371
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-21",
+    "check": "anchor",
+    "element": "1[n]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Such documents may have been copied and stored on devices that may...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      283,
+      399
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-22",
+    "check": "anchor",
+    "element": "1[n]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      630,
+      758
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-23",
+    "check": "anchor",
+    "element": "1[o]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, if an electronic document that has been revoked, a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      245,
+      432
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-24",
+    "check": "anchor",
+    "element": "1[o]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Thus, the electronic document may be unrevoked so that subsequent requests for...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      553,
+      710
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 13,
+     "suggested": 3,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[a], 1[c] and 1[e].",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "Cite a passage that discloses 1[e] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[a]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[a]",
+       "citation": 0
+      },
+      {
+       "element": "1[c]",
+       "citation": 0
+      },
+      {
+       "element": "1[e]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "D-2",
+    "check": "duplicate",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[b], 1[j], 1[k] and 1[l].",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "Cite a passage that discloses 1[k] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[b]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[b]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 0
+      },
+      {
+       "element": "1[k]",
+       "citation": 1
+      },
+      {
+       "element": "1[l]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "D-3",
+    "check": "duplicate",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[b], 1[j], 1[k] and 1[l].",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "Cite a passage that discloses 1[l] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[b]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[b]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 0
+      },
+      {
+       "element": "1[k]",
+       "citation": 1
+      },
+      {
+       "element": "1[l]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "D-4",
+    "check": "duplicate",
+    "element": "1[n]",
+    "citation": 1,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[f], 1[k] and 1[n].",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "Cite a passage that discloses 1[n] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[f]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[f]",
+       "citation": 0
+      },
+      {
+       "element": "1[k]",
+       "citation": 0
+      },
+      {
+       "element": "1[n]",
+       "citation": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Two systems configurations are now described.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A system",
+       "found": true,
+       "quote": "Two systems configurations are now described.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version of the modifiable ele",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file encrypting apparatus",
+       "found": true,
+       "quote": "the application 126 encrypts and saves the new version of the modifiable electronic document",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file decrypting apparatus",
+       "found": true,
+       "quote": "distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106",
+       "grounded": true
+      },
+      {
+       "part": "decrypts an encrypted electronic file",
+       "found": true,
+       "quote": "encryption and decryption of the document A 110 (and versions thereof)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version of the modifiable ele",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file encrypting apparatus has (the following units)",
+       "found": true,
+       "quote": "the application 126 encrypts and saves the new version of the modifiable electronic document",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to a user that is editing the documen",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "encryption key acquiring unit",
+       "found": true,
+       "quote": "The client device 106B includes a machine-readable medium for storage of a copy of document A (version A) 122 and an encryption key 124",
+       "grounded": true
+      },
+      {
+       "part": "keys determined for respective users permitted to access the file",
+       "found": true,
+       "quote": "The encryption key 124 may be a key that is specific to a user that is editing the document A (version A) 122.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version of the modifiable ele",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file encrypting unit that encrypts the electronic file",
+       "found": true,
+       "quote": "the application 126 may encrypt the version A 122 and the metadata",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "unit that encrypts supplementary information",
+       "found": true,
+       "quote": "the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B)",
+       "grounded": true
+      },
+      {
+       "part": "using the user encryption key(s)",
+       "found": true,
+       "quote": "encrypt the encryption key 112 using the encryption key 124 (associated with the owner B)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted key 112 into th",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "output unit embedding encrypted supplementary information in the encrypted file",
+       "found": true,
+       "quote": "The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata (that includes the encr",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "supplementary information includes file decryption key",
+       "found": true,
+       "quote": "the metadata (that includes the encryption key 112 and the document control policy 114)",
+       "grounded": true
+      },
+      {
+       "part": "information indicating operations users are permitted or prohibited to perform",
+       "found": true,
+       "quote": "A policy may comprise a set of document control rules that may define rights associated with an electronic document.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the set of document control rules may include a list of users that may be granted the righ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "output unit embeds user identification information in the encrypted file",
+       "found": true,
+       "quote": "the set of document control rules may include a list of users that may be granted the rights",
+       "grounded": true
+      },
+      {
+       "part": "embedded in the file (metadata)",
+       "found": true,
+       "quote": "The encryption key 112 and the document control policy 114 may be stored in the metadata for the document.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file decrypting apparatus has (the following units)",
+       "found": true,
+       "quote": "copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-12",
+    "check": "support",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "supplementary information decrypting unit that decrypts the encrypted supplementary information",
+       "found": true,
+       "quote": "the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-13",
+    "check": "support",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file decrypting unit that decrypts the encrypted electronic file",
+       "found": true,
+       "quote": "encryption and decryption of the document A 110 (and versions thereof) on the client devices 106",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-14",
+    "check": "support",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, if the client devices 106 do not ping within given periods, the docum",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "explicit unit determining whether communication with the server is possible (only periodic ping requirement)",
+     "parts": [
+      {
+       "part": "management server that manages the file decryption key",
+       "found": true,
+       "quote": "The document control server 104 stores the document A 110 that includes an encryption key 112",
+       "grounded": false
+      },
+      {
+       "part": "communication determining unit determining whether communication with the server is possible",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-15",
+    "check": "support",
+    "element": "1[n]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Such documents may have been copied and stored on devices that may never connect to the do",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "decryption performed conditionally when communication with the server is not possible",
+     "parts": [
+      {
+       "part": "determination that communication with the management server is not possible",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "decrypting the supplementary information and the file with the key included in the decrypted supplementary information",
+       "found": true,
+       "quote": "The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122.",
+       "grounded": true
+      },
+      {
+       "part": "offline devices that cannot connect to the server",
+       "found": true,
+       "quote": "Such documents may have been copied and stored on devices that may never connect to the document control server 104.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-16",
+    "check": "support",
+    "element": "1[o]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The judge found every part of the element in the cited passage, but the chart says it is not disclosed.",
+    "evidence": "In some embodiments, if an electronic document that has been revoked, a server does not pr",
+    "fix": "Review the element and upgrade the verdict if the passage discloses it.",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file decrypting unit decrypts the file using the key received from the management server when communication is possible",
+       "found": true,
+       "quote": "subsequent requests for the encryption key may be honored",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 16,
+     "rows": 16
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Two systems configurations are now described.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      45
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      105
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      350,
+      460
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      247,
+      437
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      107
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      630,
+      758
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      333,
+      475
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      759,
+      878
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      247,
+      437
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may include identifying data for a user and/or an electronic...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      93,
+      246
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      105
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      630,
+      758
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-15",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1412,
+      1600
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-16",
+    "check": "quote",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1412,
+      1600
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-17",
+    "check": "quote",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 404, the application 126 determines whether the save command is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      135
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-18",
+    "check": "quote",
+    "element": "1[n]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The memory unit 730 may store data and/or instructions, and may comprise...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      140
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-19",
+    "check": "quote",
+    "element": "1[o]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, the document control module 105 may be an Adobe®...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      347,
+      588
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Two systems configurations are now described.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      21
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      12
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may include identifying data for a user and/or an electronic...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      12
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-15",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-16",
+    "check": "locator",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-17",
+    "check": "locator",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 404, the application 126 determines whether the save command is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      42
+     ]
+    }
+   },
+   {
+    "id": "L-18",
+    "check": "locator",
+    "element": "1[n]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The memory unit 730 may store data and/or instructions, and may comprise...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      62
+     ]
+    }
+   },
+   {
+    "id": "L-19",
+    "check": "locator",
+    "element": "1[o]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, the document control module 105 may be an Adobe®...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Two systems configurations are now described.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      45
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      105
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      350,
+      460
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      247,
+      437
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      107
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      630,
+      758
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may encrypt the version A 122 and the metadata...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      333,
+      475
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      759,
+      878
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may be granted to a user, and may associate the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      247,
+      437
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A license may include identifying data for a user and/or an electronic...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      93,
+      246
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents are...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      105
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      630,
+      758
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-15",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1412,
+      1600
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-16",
+    "check": "anchor",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1412,
+      1600
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-17",
+    "check": "anchor",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 404, the application 126 determines whether the save command is...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      135
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-18",
+    "check": "anchor",
+    "element": "1[n]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The memory unit 730 may store data and/or instructions, and may comprise...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      140
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-19",
+    "check": "anchor",
+    "element": "1[o]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, the document control module 105 may be an Adobe®...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      347,
+      588
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 16,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[a], 1[c] and 1[e].",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version...",
+    "fix": "Cite a passage that discloses 1[e] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[a]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[a]",
+       "citation": 0
+      },
+      {
+       "element": "1[c]",
+       "citation": 0
+      },
+      {
+       "element": "1[e]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Two systems configurations are now described.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A system",
+       "found": true,
+       "quote": "FIG. 1 illustrates a system wherein a shared encryption key for different versions of a document is distributed for storage on local client devices.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version of the modifiable ele",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file encrypting apparatus",
+       "found": true,
+       "quote": "the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose file decrypting apparatus; the cited paragraph is only a generic introduction and says nothing about decrypting.",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "file decrypting apparatus; the cited paragraph is only a generic introduction and says nothing about decrypting",
+     "parts": [
+      {
+       "part": "file decrypting apparatus that decrypts an encrypted electronic file",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version of the modifiable ele",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "the file encrypting apparatus has (the following units)",
+       "found": true,
+       "quote": "the application 126 encrypts and saves the new version of the modifiable electronic document.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The encryption key 124 may be a key that is specific to a user that is editing the documen",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "encryption key acquiring unit that acquires one or more encryption keys",
+       "found": true,
+       "quote": "an encryption key 124 associated with an owner B",
+       "grounded": true
+      },
+      {
+       "part": "keys determined for respective users permitted to access the electronic file",
+       "found": true,
+       "quote": "The encryption key 124 may be a key that is specific to a user that is editing the document A (version A) 122.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At block 414, the application 126 encrypts and saves the new version of the modifiable ele",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file encrypting unit that encrypts the electronic file",
+       "found": true,
+       "quote": "The application 126 may encrypt the version A 122 and the metadata",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "supplementary information encrypting unit",
+       "found": true,
+       "quote": "the application 126 may encrypt the encryption key 112 using the encryption key 124 (associated with the owner B)",
+       "grounded": true
+      },
+      {
+       "part": "encrypts supplementary information by using the one or more encryption keys",
+       "found": true,
+       "quote": "encrypt the encryption key 112 using the encryption key 124 (associated with the owner B)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The application 126 may then stored the encrypted version of the encrypted key 112 into th",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "output unit",
+       "found": true,
+       "quote": "The application 126 may then stored the encrypted version of the encrypted key 112 into the metadata for version A 122.",
+       "grounded": true
+      },
+      {
+       "part": "embeds the encrypted supplementary information in the encrypted electronic file",
+       "found": true,
+       "quote": "stored the encrypted version of the encrypted key 112 into the metadata for version A 122",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose file decryption key in supplementary information (paragraph 0014 only covers the policy).",
+    "evidence": "A license may be granted to a user, and may associate the user with an electronic document",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "file decryption key in supplementary information (paragraph 0014 only covers the policy)",
+     "parts": [
+      {
+       "part": "supplementary information includes a file decryption key required for decrypting the file",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "information indicating operations each user should be permitted or prohibited to perform",
+       "found": true,
+       "quote": "such that the user may perform functions with the electronic document in accordance with a policy",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose embedding of user identification information in the encrypted file; a license 'may include identifying data for a user' but nothing says it is embedded in the file.",
+    "evidence": "A license may include identifying data for a user and/or an electronic document, and may a",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "embedding of user identification information in the encrypted file; a license 'may include identifying data for a user' but nothing says it is embedded in the file",
+     "parts": [
+      {
+       "part": "output unit embeds user identification information identifying the users in the encrypted file",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose file decrypting apparatus; the cited paragraph is a generic introduction.",
+    "evidence": "Methods, apparatus and systems for performing versioning of modifiable encrypted documents",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "file decrypting apparatus; the cited paragraph is a generic introduction",
+     "parts": [
+      {
+       "part": "the file decrypting apparatus has (the following units)",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-12",
+    "check": "support",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose decryption of the encrypted supplementary information (the cited paragraphs describe only encryption, and copies of the key being used for 'encryption and decryption' is generic).",
+    "evidence": "Subsequently, the application 126 may encrypt the encryption key 112 using the encryption ",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "decryption of the encrypted supplementary information (the cited paragraphs describe only encryption, and copies of the key being used for 'encryption and decryption' is generic)",
+     "parts": [
+      {
+       "part": "supplementary information decrypting unit that decrypts the encrypted supplementary information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-13",
+    "check": "support",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Further, copies of the encryption key 112 may be distributed to the client devices 106 for",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "file decrypting unit that decrypts the encrypted electronic file",
+       "found": true,
+       "quote": "copies of the encryption key 112 may be distributed to the client devices 106 for encryption and decryption of the document A 110 (and versions thereof) on the client devices 106",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-14",
+    "check": "support",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose communication determining unit; determination of ability to communicate with server (the cited paragraph concerns a save-type determination).",
+    "evidence": "At block 404, the application 126 determines whether the save command is to create a new v",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "communication determining unit; determination of ability to communicate with server (the cited paragraph concerns a save-type determination)",
+     "parts": [
+      {
+       "part": "communication determining unit that determines whether it is possible to communicate with a management server",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "management server that manages the file decryption key",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-15",
+    "check": "support",
+    "element": "1[n]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose all parts; the cited paragraph describes only memory and storage hardware.",
+    "evidence": "The memory unit 730 may store data and/or instructions, and may comprise any suitable memo",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "all parts; the cited paragraph describes only memory and storage hardware",
+     "parts": [
+      {
+       "part": "determination that communication with the management server is not possible",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "supplementary information decrypting unit decrypts the encrypted supplementary information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "file decrypting unit decrypts using the file decryption key included in the decrypted supplementary information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-16",
+    "check": "support",
+    "element": "1[o]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose communication-possible condition; decryption using a key received from the management server.",
+    "evidence": "In some embodiments, the document control module 105 may be an Adobe® LifeCycle™ Policy Se",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "communication-possible condition; decryption using a key received from the management server",
+     "parts": [
+      {
+       "part": "determination that communication with the management server is possible",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "file decrypting unit decrypts using the file decryption key received from the management server",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "disclosed",
+    "1[g]": "disclosed",
+    "1[h]": "disclosed",
+    "1[i]": "disclosed",
+    "1[j]": "disclosed",
+    "1[k]": "disclosed",
+    "1[l]": "disclosed",
+    "1[m]": "suggested",
+    "1[n]": "suggested",
+    "1[o]": "suggested"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "disclosed",
+    "1[g]": "disclosed",
+    "1[h]": "not_disclosed",
+    "1[i]": "not_disclosed",
+    "1[j]": "not_disclosed",
+    "1[k]": "not_disclosed",
+    "1[l]": "disclosed",
+    "1[m]": "not_disclosed",
+    "1[n]": "not_disclosed",
+    "1[o]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": true,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

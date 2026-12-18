@@ -1,0 +1,866 @@
+{
+ "case": "EP17802002",
+ "claim": "granted",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   34,
+   41,
+   14,
+   3,
+   20,
+   33,
+   28,
+   6
+  ],
+  "1[a]": [
+   15,
+   23,
+   18,
+   16,
+   17,
+   28,
+   25,
+   27
+  ],
+  "1[b]": [
+   23,
+   15,
+   18,
+   16,
+   17,
+   20,
+   28,
+   5
+  ],
+  "1[c]": [
+   12,
+   34,
+   7,
+   5,
+   14,
+   6,
+   16,
+   30
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP17802002",
+  "claim": "granted",
+  "reference": "US20060059569A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.0061302399999999995,
+   "latency_ms": 28865,
+   "input_tokens": 11031,
+   "output_tokens": 5880,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses the preamble and elements 1[a] and 1[c], but element 1[b] is only suggested: D1 gates the user action on verification without describing suspension of the target service program.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 1,
+      "quote": "The present invention generally relates to verification of user identity to utilize software applications and computing devices.",
+      "start": 0,
+      "end": 128
+     },
+     {
+      "paragraph": 35,
+      "quote": "FIG. 4 is a flow diagram showing an illustrative routine for utilizing an operating system-based authentication service for verifying a user's authorization",
+      "start": 142,
+      "end": 298
+     }
+    ],
+    "analysis": "D1 describes a method of verifying user identity, as in FIG. 4's routine for verifying a user's authorization.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 29,
+      "quote": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS) 215 along with a parameter identifying an authentication event associated with the desired action",
+      "start": 273,
+      "end": 449
+     },
+     {
+      "paragraph": 25,
+      "quote": "the API call is a VerifyUser( ) call that is utilized to call an operating system-based authentication service 210",
+      "start": 371,
+      "end": 485
+     }
+    ],
+    "analysis": "The LASS, a control program running in the operating system, receives a VerifyUser( ) API call from an application performing a user action, which is a call interface of a target function that reveals the application is running that process. Read broadly, the application's action processes a service interface (the authentication service's VerifyUser( ) API).",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 31,
+      "quote": "The LAP 225 launches a user interface 230 to the user to request authentication credentials from the user.",
+      "start": 393,
+      "end": 499
+     },
+     {
+      "paragraph": 31,
+      "quote": "the user must provide authentication credentials before being allowed to utilize the associated functionality",
+      "start": 138,
+      "end": 247
+     }
+    ],
+    "analysis": "D1 holds the user's requested action until credentials are verified, since the user must authenticate before being allowed to use the functionality. However, D1 never describes suspending the application or its process; it only says the application is later notified whether the user may continue.",
+    "missing": "suspending the target service program (D1 does not describe halting or suspending the application process when the VerifyUser call is detected)"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 31,
+      "quote": "the LASS 215 passes the VerifyUser( ) API call and the identified authentication event parameter to the local authentication plug-in (LAP) 225",
+      "start": 249,
+      "end": 391
+     },
+     {
+      "paragraph": 5,
+      "quote": "operates independently of a computing device or software application requiring verification of a user's identity",
+      "start": 144,
+      "end": 256
+     }
+    ],
+    "analysis": "The LASS calls the local authentication plug-in (LAP), which performs the credential check and returns a verified or not-verified result to the LASS. D1 says the authentication service operates independently of the applications, so the verification program and the application are independent.",
+    "missing": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention generally relates to verification of user identity to utilize...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     128
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 4 is a flow diagram showing an illustrative routine for utilizing...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     142,
+     298
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS)...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     273,
+     449
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the API call is a VerifyUser( ) call that is utilized to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     371,
+     485
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The LAP 225 launches a user interface 230 to the user to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     393,
+     499
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the user must provide authentication credentials before being allowed to utilize the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     138,
+     247
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     249,
+     391
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "operates independently of a computing device or software application requiring verification of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     144,
+     256
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention generally relates to verification of user identity to utilize...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 4 is a flow diagram showing an illustrative routine for utilizing...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS)...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     29
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the API call is a VerifyUser( ) call that is utilized to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     25
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The LAP 225 launches a user interface 230 to the user to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     31
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the user must provide authentication credentials before being allowed to utilize the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     31
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     31
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "operates independently of a computing device or software application requiring verification of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention generally relates to verification of user identity to utilize...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     128
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 4 is a flow diagram showing an illustrative routine for utilizing...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     142,
+     298
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS)...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     273,
+     449
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the API call is a VerifyUser( ) call that is utilized to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     371,
+     485
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The LAP 225 launches a user interface 230 to the user to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     393,
+     499
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the user must provide authentication credentials before being allowed to utilize the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     138,
+     247
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     249,
+     391
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "operates independently of a computing device or software application requiring verification of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     144,
+     256
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 3,
+    "suggested": 1,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 8
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention generally relates to verification of user identity to utilize softwa",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A method for identity verification",
+      "found": true,
+      "quote": "requesting verification of user identity to use functionality of a given application or device from an operating system-based authentication service",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The cited passage only suggests target process processing a service interface is not described; only the VerifyUser() API call received by LASS is shown.",
+   "evidence": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS) 215 along w",
+   "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "suggested",
+    "missing": "target process processing a service interface is not described; only the VerifyUser() API call received by LASS is shown",
+    "parts": [
+     {
+      "part": "detecting, by a control program, a target service program that runs a target process",
+      "found": true,
+      "quote": "When a user action with respect to the application 205 or operating system 16 implicates a VerifyUser( ) call",
+      "grounded": true
+     },
+     {
+      "part": "target process is used to process a service interface",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "detecting comprises detecting a call interface of a target function to learn that the target service program is running the target process",
+      "found": true,
+      "quote": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS) 215 along with a parameter identifying an authentication event",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The LAP 225 launches a user interface 230 to the user to request authentication credential",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "suspending the target service program; the passages only say the application is notified that the user may continue after verification, with no suspension described",
+    "parts": [
+     {
+      "part": "suspending the target service program when it is detected that the target service program is running the target process",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified authentication event par",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "calling an identity verification program to perform identity verification",
+      "found": true,
+      "quote": "the LASS 215 passes the VerifyUser( ) API call and the identified authentication event parameter to the local authentication plug-in (LAP) 225",
+      "grounded": true
+     },
+     {
+      "part": "to obtain an identity verification result",
+      "found": true,
+      "quote": "the LAP 225 passes a user verified value, such as “TRUE,” to the LASS 215",
+      "grounded": true
+     },
+     {
+      "part": "identity verification program and target service program are independent of each other",
+      "found": true,
+      "quote": "an operating system-based user authentication service that operates independently of a computing device or software application requiring verification of a user's identity",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A method for identity verification",
+     "found": true,
+     "quote": "requesting verification of user identity to use functionality of a given application or device from an operating system-based authentication service",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "suggested",
+   "missing": "target process processing a service interface is not described; only the VerifyUser() API call received by LASS is shown",
+   "parts": [
+    {
+     "part": "detecting, by a control program, a target service program that runs a target process",
+     "found": true,
+     "quote": "When a user action with respect to the application 205 or operating system 16 implicates a VerifyUser( ) call",
+     "grounded": true
+    },
+    {
+     "part": "target process is used to process a service interface",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "detecting comprises detecting a call interface of a target function to learn that the target service program is running the target process",
+     "found": true,
+     "quote": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS) 215 along with a parameter identifying an authentication event",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "suspending the target service program; the passages only say the application is notified that the user may continue after verification, with no suspension described",
+   "parts": [
+    {
+     "part": "suspending the target service program when it is detected that the target service program is running the target process",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "calling an identity verification program to perform identity verification",
+     "found": true,
+     "quote": "the LASS 215 passes the VerifyUser( ) API call and the identified authentication event parameter to the local authentication plug-in (LAP) 225",
+     "grounded": true
+    },
+    {
+     "part": "to obtain an identity verification result",
+     "found": true,
+     "quote": "the LAP 225 passes a user verified value, such as “TRUE,” to the LASS 215",
+     "grounded": true
+    },
+    {
+     "part": "identity verification program and target service program are independent of each other",
+     "found": true,
+     "quote": "an operating system-based user authentication service that operates independently of a computing device or software application requiring verification of a user's identity",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "suggested",
+   "1[b]": "not_disclosed",
+   "1[c]": "disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 11031,
+   "output_tokens": 5880,
+   "cost_usd": 0.0061302399999999995,
+   "latency_ms": 28865,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3621,
+   "output_tokens": 718,
+   "cost_usd": 0.0192726,
+   "latency_ms": 19062,
+   "cached": false
+  }
+ }
+}

@@ -1,0 +1,993 @@
+{
+ "case": "EP15150141",
+ "claim": "rejected",
+ "config": "opus+opus/broad",
+ "candidates": {
+  "1[pre]": [
+   7,
+   96,
+   11,
+   83,
+   128,
+   131,
+   101,
+   126
+  ],
+  "1[a]": [
+   131,
+   4,
+   112,
+   122,
+   126,
+   42,
+   101,
+   28
+  ],
+  "1[b]": [
+   127,
+   131,
+   101,
+   112,
+   70,
+   69,
+   28,
+   29
+  ],
+  "1[c]": [
+   4,
+   42,
+   137,
+   131,
+   36,
+   126,
+   101,
+   32
+  ],
+  "1[d]": [
+   131,
+   4,
+   28,
+   41,
+   67,
+   32,
+   126,
+   27
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP15150141",
+  "claim": "rejected",
+  "reference": "US20130148720A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-opus-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.3034806,
+   "latency_ms": 33984,
+   "input_tokens": 31888,
+   "output_tokens": 2662,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 does not anticipate claim 1: it lacks a separate second streaming video carrying change information for the changed partial area (1[b]), a partial screen player (1[c]), and playback of such a second stream in the corresponding area of the sync device's screen (1[d]).",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 100,
+      "quote": "Display processing module 882 may be operable to receive one or more representations of media data, such as video data from source device 810, and operate external display interface 821 to present images consistent with the received media data.",
+      "start": 770,
+      "end": 1014
+     }
+    ],
+    "analysis": "Destination device 814 receives video data from source device 810 and presents it. This is a method of reproducing video received from a source device.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 43,
+      "quote": "For example, as shown in FIG. 2, display interface 220 is operated to present mirrored graphical output 232 comprising substantially similar media as native graphical output 230.",
+      "start": 251,
+      "end": 429
+     },
+     {
+      "paragraph": 126,
+      "quote": "Video decoder 830 may decode the received encoded bit stream, to reconstruct frame 911 in order to output frame 911 via external display 821.",
+      "start": 636,
+      "end": 777
+     },
+     {
+      "paragraph": 121,
+      "quote": "In some examples, frame 901 may correspond to an entire frame of video data to be displayed.",
+      "start": 347,
+      "end": 439
+     }
+    ],
+    "analysis": "The destination (sync) device decodes an encoded bit stream that mirrors the image on the source screen and displays it. Under the broadest reasonable interpretation, decoder 830 reconstructing entire frames for the external display reads on a full screen player.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 124,
+      "quote": "As another example, under normal operation, video encoder 820 may assign one or more blocks where images change a prediction mode of a plurality of other prediction modes that instruct the decoder to apply a residual block to a prediction block to reconstruct the encoded frame.",
+      "start": 523,
+      "end": 801
+     },
+     {
+      "paragraph": 101,
+      "quote": "As one example, video encoder 820 may compress received media to generate an encoded bit stream.",
+      "start": 444,
+      "end": 540
+     }
+    ],
+    "analysis": "D1 encodes residual (change) data for blocks whose images change and sends it inside the single mirrored bit stream. It never describes a second, separate streaming video sent when a partial area changes; for the changed region, D1 freezes it rather than transmitting its changes.",
+    "missing": "separate second streaming video for changed partial area"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 58,
+      "quote": "to cause destination device 214 to modify its operation to process images associated with region 233 differently than portions of mirrored graphical data displayed outside of region 233",
+      "start": 106,
+      "end": 291
+     }
+    ],
+    "analysis": "The closest passage has the destination process one region differently from the rest. It does not determine or select a separate player to reproduce a second streaming video.",
+    "missing": "determining a partial screen player"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 109,
+      "quote": "According to another example, in response to such a command signal, destination device may be configured to freeze media output that corresponds to the identified region by repeatedly reading media data of a previously displayed frame from memory, until a mirroring status of second media element 838 is resolved by source device 810.",
+      "start": 721,
+      "end": 1055
+     }
+    ],
+    "analysis": "D1 handles the region that corresponds to the changed source area by freezing or removing it. It does not reproduce a second streaming video in that area using a partial screen player.",
+    "missing": "reproducing second stream in area via partial player"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Display processing module 882 may be operable to receive one or more...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     770,
+     1014
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, as shown in FIG. 2, display interface 220 is operated...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     251,
+     429
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Video decoder 830 may decode the received encoded bit stream, to reconstruct...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     636,
+     777
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some examples, frame 901 may correspond to an entire frame of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     347,
+     439
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As another example, under normal operation, video encoder 820 may assign one...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     523,
+     801
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As one example, video encoder 820 may compress received media to generate...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     444,
+     540
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "to cause destination device 214 to modify its operation to process images...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     106,
+     291
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to another example, in response to such a command signal, destination...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     721,
+     1055
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Display processing module 882 may be operable to receive one or more...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     100
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, as shown in FIG. 2, display interface 220 is operated...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Video decoder 830 may decode the received encoded bit stream, to reconstruct...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     126
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some examples, frame 901 may correspond to an entire frame of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     121
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As another example, under normal operation, video encoder 820 may assign one...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     124
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As one example, video encoder 820 may compress received media to generate...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     101
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "to cause destination device 214 to modify its operation to process images...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     58
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to another example, in response to such a command signal, destination...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     109
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Display processing module 882 may be operable to receive one or more...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     770,
+     1014
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, as shown in FIG. 2, display interface 220 is operated...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     251,
+     429
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Video decoder 830 may decode the received encoded bit stream, to reconstruct...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     636,
+     777
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some examples, frame 901 may correspond to an entire frame of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     347,
+     439
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As another example, under normal operation, video encoder 820 may assign one...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     523,
+     801
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As one example, video encoder 820 may compress received media to generate...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     444,
+     540
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "to cause destination device 214 to modify its operation to process images...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     106,
+     291
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to another example, in response to such a command signal, destination...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     721,
+     1055
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 2,
+    "suggested": 1,
+    "not_disclosed": 2
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 8
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Display processing module 882 may be operable to receive one or more representations of me",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "method of reproducing a video",
+      "found": true,
+      "quote": "operate external display interface 821 to present images consistent with the received media data",
+      "grounded": true
+     },
+     {
+      "part": "streaming video received from a source device",
+      "found": true,
+      "quote": "receive one or more representations of media data, such as video data from source device 810",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, as shown in FIG. 2, display interface 220 is operated to present mirrored gra",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "reproducing by a sync device (destination device)",
+      "found": true,
+      "quote": "display interface 220 is operated to present mirrored graphical output 232",
+      "grounded": true
+     },
+     {
+      "part": "first streaming video representing an image on a screen of the source device",
+      "found": true,
+      "quote": "mirrored graphical output 232 comprising substantially similar media as native graphical output 230",
+      "grounded": true
+     },
+     {
+      "part": "reproduced using a full screen player",
+      "found": true,
+      "quote": "frame 901 may correspond to an entire frame of video data to be displayed",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As another example, under normal operation, video encoder 820 may assign one or more block",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "separate second streaming video; D1 describes a single encoded bit stream, and reading a later part of it as a second video is an assumption",
+    "parts": [
+     {
+      "part": "when a partial area of the image on the source screen changes",
+      "found": true,
+      "quote": "assign one or more blocks where images change a prediction mode",
+      "grounded": true
+     },
+     {
+      "part": "receiving from the source device",
+      "found": true,
+      "quote": "video encoder 820 may compress media data comprising video data before source device 810 sends the media data to destination device 814",
+      "grounded": true
+     },
+     {
+      "part": "a second streaming video, separate from the first",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "comprising change information about the partial area",
+      "found": true,
+      "quote": "instruct the decoder to apply a residual block to a prediction block to reconstruct the encoded frame",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "to cause destination device 214 to modify its operation to process images associated with ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "determining a partial screen player for reproducing the second streaming video; [0058] says only that region 233 is processed differently",
+    "parts": [
+     {
+      "part": "determining a player",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "partial screen player",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "to reproduce the second streaming video",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to another example, in response to such a command signal, destination device may",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "reproducing a second video in the corresponding area with a partial screen player; [0109] instead freezes or removes output of the identified region and keeps displaying normally outside it",
+    "parts": [
+     {
+      "part": "reproducing the second streaming video",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "in an area of the sync device screen corresponding to the partial area of the source screen",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "using the partial screen player",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "method of reproducing a video",
+     "found": true,
+     "quote": "operate external display interface 821 to present images consistent with the received media data",
+     "grounded": true
+    },
+    {
+     "part": "streaming video received from a source device",
+     "found": true,
+     "quote": "receive one or more representations of media data, such as video data from source device 810",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "reproducing by a sync device (destination device)",
+     "found": true,
+     "quote": "display interface 220 is operated to present mirrored graphical output 232",
+     "grounded": true
+    },
+    {
+     "part": "first streaming video representing an image on a screen of the source device",
+     "found": true,
+     "quote": "mirrored graphical output 232 comprising substantially similar media as native graphical output 230",
+     "grounded": true
+    },
+    {
+     "part": "reproduced using a full screen player",
+     "found": true,
+     "quote": "frame 901 may correspond to an entire frame of video data to be displayed",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "separate second streaming video; D1 describes a single encoded bit stream, and reading a later part of it as a second video is an assumption",
+   "parts": [
+    {
+     "part": "when a partial area of the image on the source screen changes",
+     "found": true,
+     "quote": "assign one or more blocks where images change a prediction mode",
+     "grounded": true
+    },
+    {
+     "part": "receiving from the source device",
+     "found": true,
+     "quote": "video encoder 820 may compress media data comprising video data before source device 810 sends the media data to destination device 814",
+     "grounded": true
+    },
+    {
+     "part": "a second streaming video, separate from the first",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "comprising change information about the partial area",
+     "found": true,
+     "quote": "instruct the decoder to apply a residual block to a prediction block to reconstruct the encoded frame",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "determining a partial screen player for reproducing the second streaming video; [0058] says only that region 233 is processed differently",
+   "parts": [
+    {
+     "part": "determining a player",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "partial screen player",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "to reproduce the second streaming video",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "reproducing a second video in the corresponding area with a partial screen player; [0109] instead freezes or removes output of the identified region and keeps displaying normally outside it",
+   "parts": [
+    {
+     "part": "reproducing the second streaming video",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "in an area of the sync device screen corresponding to the partial area of the source screen",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "using the partial screen player",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "suggested",
+   "1[c]": "not_disclosed",
+   "1[d]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 31888,
+   "output_tokens": 2662,
+   "cost_usd": 0.3034806,
+   "latency_ms": 33984,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 3933,
+   "output_tokens": 2189,
+   "cost_usd": 0.06995330000000001,
+   "latency_ms": 24702,
+   "cached": false
+  }
+ }
+}

@@ -1,0 +1,988 @@
+{
+ "case": "EP20862189",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   58,
+   104,
+   47,
+   57,
+   95,
+   19,
+   32,
+   101
+  ],
+  "1[a]": [
+   40,
+   45,
+   9,
+   60,
+   81,
+   69,
+   46,
+   43
+  ],
+  "1[b]": [
+   80,
+   40,
+   45,
+   73,
+   60,
+   81,
+   78,
+   84
+  ],
+  "1[c]": [
+   37,
+   40,
+   47,
+   81,
+   73,
+   80,
+   104,
+   95
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP20862189",
+  "claim": "rejected",
+  "reference": "EP3441828A2",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.00862804,
+   "latency_ms": 42993,
+   "input_tokens": 13996,
+   "output_tokens": 9366,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses a computer-implemented plant operation support system and sensor operation data, but it does not disclose a relationship index computed for a pair of sensors from the distribution of their data (1[b]), and it does not disclose generating equipment state information over a period from such an index (1[c]); the read therefore fails.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface.",
+      "start": 0,
+      "end": 173
+     }
+    ],
+    "analysis": "D1's plant operation support system is a computer-based information processing apparatus, the same kind of device as the claimed information processing device. The claim preamble is met.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 39,
+      "quote": "\"Operation data\" is a parameter set of time series data (data every date and time) on the plant 21.",
+      "start": 0,
+      "end": 99
+     },
+     {
+      "paragraph": 40,
+      "quote": "the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute.",
+      "start": 223,
+      "end": 426
+     },
+     {
+      "paragraph": 37,
+      "quote": "The system diagram describes equipments, connecting piping, and major measurement instruments.",
+      "start": 112,
+      "end": 206
+     }
+    ],
+    "analysis": "D1 obtains measurement-instrument outputs from the plant (a data store fed by the plant control device) as time-series operation data over a period, which maps to sensor data from a plurality of sensors in a predetermined period in mechanical equipment (reactors, piping, equipment). The plant's equipment is the mechanical equipment of the claim under the broadest reading.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 62,
+      "quote": "the plant performance is obtained as product yield by a formula \"product yield=K*F12/F1\".",
+      "start": 193,
+      "end": 282
+     },
+     {
+      "paragraph": 62,
+      "quote": "calculates a mean value for the plant performance of the operation data classified into each of the categories.",
+      "start": 54,
+      "end": 165
+     },
+     {
+      "paragraph": 45,
+      "quote": "The classifier classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2.",
+      "start": 0,
+      "end": 182
+     }
+    ],
+    "analysis": "D1's product yield K*F12/F1 is a ratio of two sensor values (reactor 4 outlet flow and reactor 1 inlet flow), so it can be read as a relationship index for a pair of sensors, and it is averaged over data grouped into categories. However, the grouping is by similarity across all operation items (the 28-item data set), not by the distribution of the two sensors' data, so the claimed index computed from the distribution of the pair's pieces of data is assumed rather than described.",
+    "missing": "a relationship index for a pair of sensors computed on the basis of the distribution of that pair's data; D1's grouping uses all operation items, not the pair's distribution"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 91,
+      "quote": "In the category map data of FIG.16, the higher a position of the Z axis is, the more the plant performance improves, so that it is possible to understand intuitively what degree the plant performance is improving, even while the operation data is shifting to the current category.",
+      "start": 171,
+      "end": 451
+     },
+     {
+      "paragraph": 89,
+      "quote": "and the mean value for the plant performance is Kj, a relation between the category and KPI is represented by a coordinate (Xj,Yj,Kj).",
+      "start": 391,
+      "end": 525
+     },
+     {
+      "paragraph": 88,
+      "quote": "the operation monitoring unit 17 displays on the display operation unit 24 the degree of the shifting, as the guidance information to the current category.",
+      "start": 310,
+      "end": 465
+     }
+    ],
+    "analysis": "D1 generates a display of the plant's performance (KPI) per category and of the current operating state, with the KPI plotted using the performance value, which is the index from 1[b]. However, the current category is determined by the classifier from operation data, not from the index, and D1 does not generate information about the equipment's state over the predetermined period using the index; that link is assumed.",
+    "missing": "state information about the mechanical equipment over the predetermined period generated using the index; D1 displays category performance and the current category position, with the current category derived from the classifier rather than the index"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The plant operation support system 1 is configured as a computer having...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     173
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "\"Operation data\" is a parameter set of time series data (data every...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     99
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the measurement data such as a reactor 1 inlet flow rate and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     223,
+     426
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The system diagram describes equipments, connecting piping, and major measurement instruments.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     112,
+     206
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the plant performance is obtained as product yield by a formula \"product...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     193,
+     282
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "calculates a mean value for the plant performance of the operation data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     54,
+     165
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     182
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the category map data of FIG.16, the higher a position of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     171,
+     451
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and the mean value for the plant performance is Kj, a relation...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     391,
+     525
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the operation monitoring unit 17 displays on the display operation unit 24...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     310,
+     465
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The plant operation support system 1 is configured as a computer having...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "\"Operation data\" is a parameter set of time series data (data every...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     39
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the measurement data such as a reactor 1 inlet flow rate and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     40
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The system diagram describes equipments, connecting piping, and major measurement instruments.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     37
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the plant performance is obtained as product yield by a formula \"product...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     62
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "calculates a mean value for the plant performance of the operation data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     62
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     45
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the category map data of FIG.16, the higher a position of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     91
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and the mean value for the plant performance is Kj, a relation...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     89
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the operation monitoring unit 17 displays on the display operation unit 24...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     88
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The plant operation support system 1 is configured as a computer having...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     173
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "\"Operation data\" is a parameter set of time series data (data every...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     99
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the measurement data such as a reactor 1 inlet flow rate and...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     223,
+     426
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The system diagram describes equipments, connecting piping, and major measurement instruments.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     112,
+     206
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the plant performance is obtained as product yield by a formula \"product...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     193,
+     282
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "calculates a mean value for the plant performance of the operation data...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     54,
+     165
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     182
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the category map data of FIG.16, the higher a position of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     171,
+     451
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and the mean value for the plant performance is Kj, a relation...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     391,
+     525
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the operation monitoring unit 17 displays on the display operation unit 24...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     310,
+     465
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 2,
+    "suggested": 2,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 10
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The plant operation support system 1 is configured as a computer having CPU (Central Proce",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "An information processing device",
+      "found": true,
+      "quote": "configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "\"Operation data\" is a parameter set of time series data (data every date and time) on the ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "data obtaining section obtaining sensor data",
+      "found": true,
+      "quote": "measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data",
+      "grounded": true
+     },
+     {
+      "part": "output values of a plurality of sensors in a predetermined period",
+      "found": true,
+      "quote": "the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute",
+      "grounded": true
+     },
+     {
+      "part": "sensors provided in mechanical equipment",
+      "found": true,
+      "quote": "The system diagram describes information on reactors R1 to R4 as the equipment, the piping that connects among the equipments, the measurement instruments.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the plant performance is obtained as product yield by a formula \"product yield=K*F12/F1\".",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "distribution state of the two sensors' data as the basis of the index",
+    "parts": [
+     {
+      "part": "calculating a relationship index for a group of two sensors",
+      "found": true,
+      "quote": "classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2",
+      "grounded": true
+     },
+     {
+      "part": "based on a state of distribution of the sensor data obtained from the two sensors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the category map data of FIG.16, the higher a position of the Z axis is, the more the p",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "relationship index calculated for each group of sensors used to generate the state information",
+    "parts": [
+     {
+      "part": "generating information indicative of the state of the equipment in the predetermined period",
+      "found": true,
+      "quote": "the operation monitoring unit 17 displays on the display operation unit 24 the degree of the shifting, as the guidance information to the current category",
+      "grounded": true
+     },
+     {
+      "part": "using the relationship index calculated for each group of sensors among the plurality of sensors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "An information processing device",
+     "found": true,
+     "quote": "configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "data obtaining section obtaining sensor data",
+     "found": true,
+     "quote": "measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data",
+     "grounded": true
+    },
+    {
+     "part": "output values of a plurality of sensors in a predetermined period",
+     "found": true,
+     "quote": "the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute",
+     "grounded": true
+    },
+    {
+     "part": "sensors provided in mechanical equipment",
+     "found": true,
+     "quote": "The system diagram describes information on reactors R1 to R4 as the equipment, the piping that connects among the equipments, the measurement instruments.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "distribution state of the two sensors' data as the basis of the index",
+   "parts": [
+    {
+     "part": "calculating a relationship index for a group of two sensors",
+     "found": true,
+     "quote": "classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2",
+     "grounded": true
+    },
+    {
+     "part": "based on a state of distribution of the sensor data obtained from the two sensors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "relationship index calculated for each group of sensors used to generate the state information",
+   "parts": [
+    {
+     "part": "generating information indicative of the state of the equipment in the predetermined period",
+     "found": true,
+     "quote": "the operation monitoring unit 17 displays on the display operation unit 24 the degree of the shifting, as the guidance information to the current category",
+     "grounded": true
+    },
+    {
+     "part": "using the relationship index calculated for each group of sensors among the plurality of sensors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "suggested",
+   "1[c]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 13996,
+   "output_tokens": 9366,
+   "cost_usd": 0.00862804,
+   "latency_ms": 42993,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3473,
+   "output_tokens": 1762,
+   "cost_usd": 0.0290026,
+   "latency_ms": 19222,
+   "cached": false
+  }
+ }
+}

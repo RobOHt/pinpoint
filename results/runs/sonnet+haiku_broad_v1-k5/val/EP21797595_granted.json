@@ -1,0 +1,554 @@
+{
+ "case": "EP21797595",
+ "claim": "granted",
+ "config": "sonnet+haiku/broad",
+ "candidates": {
+  "1[pre]": [
+   32,
+   28,
+   24,
+   16,
+   34
+  ],
+  "1[a]": [
+   54,
+   17,
+   21,
+   87,
+   151
+  ],
+  "1[b]": [
+   21,
+   87,
+   151,
+   57,
+   14
+  ],
+  "1[c]": [
+   10,
+   55,
+   51,
+   116,
+   38
+  ],
+  "1[d]": [
+   141,
+   150,
+   10,
+   55,
+   21
+  ],
+  "1[e]": [
+   21,
+   87,
+   151,
+   4,
+   56
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP21797595",
+  "claim": "granted",
+  "reference": "EP3514689A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 5,
+   "construction": "broad",
+   "cost_usd": 0.0366486,
+   "latency_ms": 10163,
+   "input_tokens": 6960,
+   "output_tokens": 1177,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses the page swap method, LRU-based selection of a first swap-out page, and swapping out to a swap partition, but does not disclose selecting a second page by same application identifier or consecutively swapping out the two pages, so elements 1[b] through 1[e] are not disclosed.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 34,
+      "quote": "the terminal device 100 includes a storage 180, a processor 150, and a display device 140.",
+      "start": 142,
+      "end": 232
+     },
+     {
+      "paragraph": 55,
+      "quote": "Swap-out means swapping data of the memory page to a swap partition.",
+      "start": 70,
+      "end": 138
+     }
+    ],
+    "analysis": "D1 describes a memory page swap-out method on a device with a processor, memory and a swap partition (swap device), with applications whose pages are held in memory.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 54,
+      "quote": "For each page frame (page frame) in a least recently used (Least Recently Used, LRU for short) linked list in the memory, if it is determined that the page frame is dirty and can be written back, or can be swapped out, a memory page in the page frame is determined as the memory page that needs to be swapped out.",
+      "start": 10,
+      "end": 323
+     }
+    ],
+    "analysis": "A page frame in the LRU linked list is determined as a memory page that needs to be swapped out, which corresponds to determining a to-be-swapped-out first swap-out page from the LRU linked list.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 21,
+      "quote": "isolating the determined page frame from an LRU linked list, and storing the determined page frame to a linked list of isolated pages",
+      "start": 433,
+      "end": 566
+     },
+     {
+      "paragraph": 57,
+      "quote": "For each page frame in an LRU linked list in the memory, if it is determined, based on an indication, that the page frame needs to be reclaimed",
+      "start": 10,
+      "end": 153
+     }
+    ],
+    "analysis": "D1 determines multiple pages to swap out from the LRU linked list, but each is determined by its own criteria (process VMA traversal or an indication), not based on the first swap-out page.",
+    "missing": "determining the second page based on the first swap-out page"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 16,
+      "quote": "In this way, a plurality of CPUs process memory reclaiming in parallel, thereby accelerating memory reclaiming, and improving user experience.",
+      "start": 712,
+      "end": 854
+     }
+    ],
+    "analysis": "D1 swaps out pages in parallel by separate worker threads, which is not consecutively swapping out a first and second page to the swap device.",
+    "missing": "consecutive swap-out of the first and second pages to the swap device"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 21,
+      "quote": "for each specified process, traversing all levels of page directories and all page tables corresponding to VMAs of the process",
+      "start": 163,
+      "end": 289
+     }
+    ],
+    "analysis": "D1 groups pages by process VMA, but does not describe the two swap-out pages sharing an application identifier.",
+    "missing": "first and second swap-out pages having a same application identifier"
+   },
+   {
+    "element": "1[e]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 21,
+      "quote": "for each specified process, traversing all levels of page directories and all page tables corresponding to VMAs of the process",
+      "start": 163,
+      "end": 289
+     }
+    ],
+    "analysis": "D1 does not determine an application identifier of the first page and select from the LRU list a page with the same identifier as the second page.",
+    "missing": "determining the first page's application identifier and selecting from the LRU list a page with the same identifier"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The cited passage only suggests part of the element.",
+   "evidence": "the terminal device 100 includes a storage 180, a processor 150, and a display device 140.",
+   "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "suggested",
+    "missing": "",
+    "parts": [
+     {
+      "part": "storage system comprising a processor",
+      "found": true,
+      "quote": "The processor 150 is configured to: read the computer program in the storage 180",
+      "grounded": true
+     },
+     {
+      "part": "storage system comprising a memory device",
+      "found": true,
+      "quote": "linked list in the memory",
+      "grounded": false
+     },
+     {
+      "part": "storage system comprising a swap device",
+      "found": true,
+      "quote": "Swap-out means swapping data of the memory page to a swap partition.",
+      "grounded": true
+     },
+     {
+      "part": "memory device stores pages of different applications",
+      "found": true,
+      "quote": "for each specified process, traversing all levels of page directories and all page tables corresponding to VMAs of the process",
+      "grounded": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For each page frame (page frame) in a least recently used (Least Recently Used, LRU for sh",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "least recently used (LRU) linked list",
+      "found": true,
+      "quote": "in a least recently used (Least Recently Used, LRU for short) linked list in the memory",
+      "grounded": true
+     },
+     {
+      "part": "to-be-swapped-out first swap-out page determined from the LRU list",
+      "found": true,
+      "quote": "a memory page in the page frame is determined as the memory page that needs to be swapped out",
+      "grounded": true
+     },
+     {
+      "part": "page belongs to the memory device",
+      "found": true,
+      "quote": "linked list in the memory",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "isolating the determined page frame from an LRU linked list, and storing the determined pa",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "",
+    "parts": [
+     {
+      "part": "second swap-out page determined from the LRU linked list",
+      "found": true,
+      "quote": "isolating the determined page frame from an LRU linked list, and storing the determined page frame to a linked list of isolated pages",
+      "grounded": true
+     },
+     {
+      "part": "second page determined based on the first swap-out page",
+      "found": true,
+      "quote": "for a currently traversed VMA, determining a page frame corresponding to a page table entry corresponding to the currently traversed VMA",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this way, a plurality of CPUs process memory reclaiming in parallel, thereby accelerati",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "consecutive swap-out of both pages to swap device (D1 describes parallel reclaim by worker threads, not consecutive swap-out)",
+    "parts": [
+     {
+      "part": "first swap-out page is swapped out of the memory device",
+      "found": true,
+      "quote": "determining, as the memory page that needs to be swapped out, the page frame stored in the linked list of isolated pages",
+      "grounded": false
+     },
+     {
+      "part": "first and second swap-out pages swapped out to the swap device",
+      "found": true,
+      "quote": "Swap-out means swapping data of the memory page to a swap partition.",
+      "grounded": false
+     },
+     {
+      "part": "swapped out consecutively",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "for each specified process, traversing all levels of page directories and all page tables ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "application identifier shared by the first and second swap-out pages",
+    "parts": [
+     {
+      "part": "first and second swap-out pages have a same application identifier",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "second swap-out page determined from the LRU list based on the first",
+      "found": true,
+      "quote": "isolating the determined page frame from an LRU linked list, and storing the determined page frame to a linked list of isolated pages",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "for each specified process, traversing all levels of page directories and all page tables ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "application identifier of pages; matching LRU page by application identifier",
+    "parts": [
+     {
+      "part": "determining the application identifier of the first swap-out page",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "determining from the LRU list a to-be-swapped-out page with the same application identifier as the first page",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "that page is the second swap-out page",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "suggested",
+   "missing": "",
+   "parts": [
+    {
+     "part": "storage system comprising a processor",
+     "found": true,
+     "quote": "The processor 150 is configured to: read the computer program in the storage 180",
+     "grounded": true
+    },
+    {
+     "part": "storage system comprising a memory device",
+     "found": true,
+     "quote": "linked list in the memory",
+     "grounded": false
+    },
+    {
+     "part": "storage system comprising a swap device",
+     "found": true,
+     "quote": "Swap-out means swapping data of the memory page to a swap partition.",
+     "grounded": true
+    },
+    {
+     "part": "memory device stores pages of different applications",
+     "found": true,
+     "quote": "for each specified process, traversing all levels of page directories and all page tables corresponding to VMAs of the process",
+     "grounded": false
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "least recently used (LRU) linked list",
+     "found": true,
+     "quote": "in a least recently used (Least Recently Used, LRU for short) linked list in the memory",
+     "grounded": true
+    },
+    {
+     "part": "to-be-swapped-out first swap-out page determined from the LRU list",
+     "found": true,
+     "quote": "a memory page in the page frame is determined as the memory page that needs to be swapped out",
+     "grounded": true
+    },
+    {
+     "part": "page belongs to the memory device",
+     "found": true,
+     "quote": "linked list in the memory",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "",
+   "parts": [
+    {
+     "part": "second swap-out page determined from the LRU linked list",
+     "found": true,
+     "quote": "isolating the determined page frame from an LRU linked list, and storing the determined page frame to a linked list of isolated pages",
+     "grounded": true
+    },
+    {
+     "part": "second page determined based on the first swap-out page",
+     "found": true,
+     "quote": "for a currently traversed VMA, determining a page frame corresponding to a page table entry corresponding to the currently traversed VMA",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "consecutive swap-out of both pages to swap device (D1 describes parallel reclaim by worker threads, not consecutive swap-out)",
+   "parts": [
+    {
+     "part": "first swap-out page is swapped out of the memory device",
+     "found": true,
+     "quote": "determining, as the memory page that needs to be swapped out, the page frame stored in the linked list of isolated pages",
+     "grounded": false
+    },
+    {
+     "part": "first and second swap-out pages swapped out to the swap device",
+     "found": true,
+     "quote": "Swap-out means swapping data of the memory page to a swap partition.",
+     "grounded": false
+    },
+    {
+     "part": "swapped out consecutively",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "application identifier shared by the first and second swap-out pages",
+   "parts": [
+    {
+     "part": "first and second swap-out pages have a same application identifier",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "second swap-out page determined from the LRU list based on the first",
+     "found": true,
+     "quote": "isolating the determined page frame from an LRU linked list, and storing the determined page frame to a linked list of isolated pages",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "not_disclosed",
+   "missing": "application identifier of pages; matching LRU page by application identifier",
+   "parts": [
+    {
+     "part": "determining the application identifier of the first swap-out page",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "determining from the LRU list a to-be-swapped-out page with the same application identifier as the first page",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "that page is the second swap-out page",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "suggested",
+   "1[a]": "disclosed",
+   "1[b]": "suggested",
+   "1[c]": "not_disclosed",
+   "1[d]": "not_disclosed",
+   "1[e]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 6960,
+   "output_tokens": 1177,
+   "cost_usd": 0.0366486,
+   "latency_ms": 10163,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 3723,
+   "output_tokens": 3972,
+   "cost_usd": 0.00296416,
+   "latency_ms": 22551,
+   "cached": false
+  }
+ }
+}

@@ -1,0 +1,3179 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP19825411",
+ "title": "DATA PROCESSING METHOD AND RELATED DEVICE",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20130031544A1",
+  "cited_as": "US 2013/031544 A1",
+  "title": "VIRTUAL MACHINE MIGRATION TO MINIMIZE PACKET LOSS IN VIRTUALIZED NETWORK",
+  "url": "https://patents.google.com/patent/US20130031544A1/en"
+ },
+ "document": {
+  "pub": "US20130031544A1",
+  "title": "VIRTUAL MACHINE MIGRATION TO MINIMIZE PACKET LOSS IN VIRTUALIZED NETWORK",
+  "source_url": "https://patents.google.com/patent/US20130031544A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "This invention relates to live migration of a virtual machine from a first host system to a second host system and, more particularly, to methods and apparatus for limiting packet loss during and following live migration of a virtual machine."
+   },
+   {
+    "n": 2,
+    "text": "Data centers may include several hundred or several thousand servers interconnected by high speed switches and routers. Cloud data centers may provide a variety of services, such as web applications, e-mail services, search engine services, etc., for a plurality of customers. In recent years, data centers have transformed computing, with large scale consolidation of enterprise IT into data center hubs and with the emergence of cloud computing service providers."
+   },
+   {
+    "n": 3,
+    "text": "Virtual machine (VM) technology allows one or more operating systems, or virtual machines, to run concurrently on one physical host system. The advantages of virtual machine technology have become widely recognized. Among these advantages is the ability to run multiple virtual machines on a single host system."
+   },
+   {
+    "n": 4,
+    "text": "Live migration allows the transfer of a running virtual machine from one host system to another host system without significant disruption of the operating system running in the virtual machine. The goal for live migration is to avoid significant disruption of the running virtual machine. However, some packet loss is acceptable during live migration."
+   },
+   {
+    "n": 5,
+    "text": "There are a number of reasons for live migration of a virtual machine. These include an increase in the load on the host system currently hosting the virtual machine, the occurrence of a fault in the host system and the temporary unavailability of the host system for hosting a virtual machine due to planned or unplanned maintenance."
+   },
+   {
+    "n": 6,
+    "text": "During live migration it is desirable to maintain active connections between the migrating virtual machine and other virtual machines. In a virtualized network where each customer address is mapped to a provider address, the changing of the provider address of the migrating virtual machine will cause packets to be dropped because the other virtual machines still have a stale address mapping. Packet loss for extended periods of time will cause the connections to break due to timeouts."
+   },
+   {
+    "n": 7,
+    "text": "The present invention provides methods and apparatus for controlling live migration of a virtual machine from a first host to a second host in a data center. In some embodiments, a virtual machine manager efficiently distributes to at least one host in a virtual network an updated mapping policy that maps a customer address of the virtual machine to a provider address of the migrated virtual machine. The updated mapping policy enables hosts in the virtual network to communicate with the migrated virtual machine."
+   },
+   {
+    "n": 8,
+    "text": "In some embodiments, the updated mapping policy is a shadow policy. The shadow policy is transmitted to hosts in the virtual network by the virtual machine manager before live migration of the virtual machine completes and is maintained by recipient hosts in an inactive state until triggered. The virtual machine manager may notify hosts in the virtual network to activate the shadow policy when live migration completes."
+   },
+   {
+    "n": 9,
+    "text": "A host receiving the shadow policy uses a current mapping policy for communicating with the virtual machine until the shadow policy is activated, and uses the shadow policy for communicating with the virtual machine after the shadow policy is activated. In some cases, the shadow policy is activated in response to a notification received from the virtual machine manager that live migration is complete. In other cases, the host activates the shadow policy in response to receiving from the migrated virtual machine a packet that matches the shadow policy."
+   },
+   {
+    "n": 10,
+    "text": "In further embodiments, the first host forwards packets addressed to the virtual machine according to a forwarding policy until all hosts in the virtual network have received the updated mapping policy. When the first host receives a notification that all hosts in the virtual network have received the updated mapping policy, the forwarding policy is deactivated."
+   },
+   {
+    "n": 11,
+    "text": "In further embodiments, the first host may request the virtual machine manager to send the updated mapping policy to a third host in response to receiving from the third host a packet sent in accordance with a stale mapping policy. These embodiments perform reactive policy updating according to a “lazy push” technique."
+   },
+   {
+    "n": 12,
+    "text": "In further embodiments, a third host may request the virtual machine manager to send an updated mapping policy in response to receiving from the migrated virtual machine a packet that does not match a current mapping policy. These embodiments perform reactive policy updating according to a “lazy pull” technique."
+   },
+   {
+    "n": 13,
+    "text": "In further embodiments, the first host may send the updated mapping policy directly to one or more other hosts in the virtual network. The updated mapping policy may be sent by the first host in response to receiving a packet that does not match the updated mapping policy or upon request by one of the other hosts in the virtual network."
+   },
+   {
+    "n": 14,
+    "text": "According to an aspect of the invention, a method is provided for controlling live migration of a virtual machine from a first host to a second host. The method comprises determining, by a virtual machine manager, that the virtual machine will be migrated from the first host to the second host; and sending, by the virtual machine manager to at least a third host in a virtual network including the virtual machine, an updated mapping policy that maps a customer address of the virtual machine to a provider address of the migrated virtual machine on the second host."
+   },
+   {
+    "n": 15,
+    "text": "According to another aspect of the invention, a method is provided for controlling live migration of a virtual machine from a first host to a second host. The method comprises receiving, by a third host, a shadow mapping policy that maps a customer address of the virtual machine to a provider address of the migrated virtual machine on the second host; using, by the third host, a current mapping policy for communicating with the virtual machine until the shadow mapping policy is activated; and using, by the third host, the shadow mapping policy for communicating with the virtual machine after the shadow mapping policy is activated."
+   },
+   {
+    "n": 16,
+    "text": "According to a further aspect of the invention, a virtual machine manager is provided for controlling live migration of a virtual machine from a first host to a second host in a data center. The virtual machine manager comprises a processing device and a storage device encoded with instructions that, when executed by the processing device, are configured to determine that the virtual machine will be migrated from the first host to the second host, and to send to at least a third host in a virtual network including the virtual machine, an updated mapping policy that maps a customer address of the virtual machine to a provider address of the migrated virtual machine on the second host."
+   },
+   {
+    "n": 34,
+    "text": "A simplified schematic block diagram of a data center incorporating features of the present invention is shown in FIG. 1. A data center 10 may include a first host 12, a second host 14 and a third host 16 interconnected by a data center network fabric 20. As used herein, the term “host” refers to a physical machine, typically a server or other computing device as shown for example in FIG. 16 and described below. The data center 10 further includes a virtual machine manager 22. Included in the tasks of virtual machine manager 22 is controlling live migration of virtual machines as described below."
+   },
+   {
+    "n": 35,
+    "text": "Each of the hosts in data center 10 may host one or more virtual machines (VM), which may include a complete operating system capable of running applications independently of other virtual machines. As shown in FIG. 1, first host 12 hosts virtual machines 30, 32 and 34, second host 14 hosts virtual machine 30m after live migration, and third host 16 hosts virtual machines 40, 42 and 44. As discussed below, virtual machine 30 is transferred by live migration from first host 12 to second host 14."
+   },
+   {
+    "n": 36,
+    "text": "Each of the hosts in data center 10 may include a switch to route data packets to and from the virtual machines in the host. In the case of a single virtual machine, a switch may not be required. Each of the virtual machines may include a network adapter for external communication via the host in which it resides. Each of the hosts further includes software for controlling live migration, for updating mapping policy tables, and for packet forwarding as described below, as well as other tasks not relevant to the present invention."
+   },
+   {
+    "n": 37,
+    "text": "In the example of FIG. 1, virtual machines 30, 32 and 40 are part of a first virtual network, or isolation group, and virtual machines 34, 42 and 44 are part of a second virtual network, or isolation group. The two virtual networks may correspond to two different customers of the data center and are isolated from each other, even though virtual machines of the two virtual networks may be hosted by the same host."
+   },
+   {
+    "n": 38,
+    "text": "As further shown in FIG. 1, each virtual machine is associated with a customer address AA (application address) and a provider address LA (location address). The customer address AA corresponds to the IP address of the virtual machine, and the provider address LA corresponds to the physical location of the virtual machine in one of the hosts. The provider address LA changes as a result of live migration, whereas the customer address AA remains fixed. Thus, for example, virtual machine 32 in first host 12 has a customer address AA2 and a provider address LA2. Two or more virtual machines in different virtual networks may have the same customer address AA, but the provider address LA of each virtual machine is unique. Together, the customer address AA2 and the provider address LA2 form an address pair AA2:LA2, which defines a mapping policy for virtual machine 32. The mapping policy is used in communication between virtual machines in a virtual network as discussed below."
+   },
+   {
+    "n": 39,
+    "text": "A number of mapping policies for a virtual network may be grouped to form a virtual network policy, such as virtual network policy 50 shown in FIG. 1. The policy 50 resides in first host 12 and is associated with the first virtual network, which includes virtual machines 30, 32 and 40 and may include other virtual machines (not shown). Each entry in policy 50 includes a mapping policy comprising the customer address AA and the provider address LA of a virtual machine. Each entry in the virtual network policy may include additional information as needed. As further shown in FIG. 1, second host 14 includes a virtual network policy 52, third host 16 includes a virtual network policy 54, and virtual machine manager 22 includes a virtual network policy 56. In the absence of live migration, policies 50, 52 and 54 contain current mapping information. The updating of policies in connection with live migration is discussed below. It will be understood that each virtual network policy may have any structure, such as a table, that contains the mapping information."
+   },
+   {
+    "n": 40,
+    "text": "As noted above, virtual network policy 50 includes a mapping policy for each virtual machine in the first virtual network. Additional virtual network policies correspond to additional virtual networks. For example, separate policies in first host 12 and in third host 16 contain mapping policies for the second virtual network including virtual machines 34, 42 and 44."
+   },
+   {
+    "n": 41,
+    "text": "As further shown in FIG. 1, virtual machine 30 is transferred by live migration, as indicated by arrow 48, from first host 12 to second host 14 to become migrated virtual machine 30m. Live migration allows the transfer of a running virtual machine from one host to another host without significant disruption of the operation of the virtual machine. The live migration may be controlled by virtual machine manager 22."
+   },
+   {
+    "n": 42,
+    "text": "A simplified timeline of live migration is shown in FIG. 2. A migration request is made at time 60. A live migration includes migration setup, guest memory transfer and state transfer. Details of live migration techniques are known in the art and are not described in detail. During migration setup and guest memory transfer, the virtual machine 30 is running on first host 12 (the source host) as indicated by upper line 62 in FIG. 2. During state transfer, operation of the virtual machine is interrupted. Then, upon completion of state transfer, the migrated virtual machine 30m runs on second host 14 (the target host), as indicated by lower line 64 in FIG. 2. The live migration is complete at time 66."
+   },
+   {
+    "n": 43,
+    "text": "At the time when the virtual machine is running on the target host, as indicated by line 64, the virtual machine is able to send and receive packets. However, some or all of the hosts in the virtual network may have an outdated, or stale, mapping policy. In particular, the customer address AA1 of migrated virtual machine 30m remains unchanged, but the provider address of migrated virtual machine 30m changes from provider address LA1 to provider address LA18 in the example of FIG. 1. The new provider address LA18 of virtual machine 30m must be reflected in the policy table of each host of the virtual network in order to avoid packet loss. In one example, virtual machine 40 in third host 16 may attempt to send a packet to virtual machine 30 at provider address LA1 using the stale mapping policy in policy table 54. In the absence of packet forwarding as described below, the packet would be lost. In another example, a packet sent by migrated virtual machine 30m from physical address LA18 to virtual machine 40 in third host 16 may be discarded by third host 16 because the received packet does not match the stale mapping policy in policy table 54."
+   },
+   {
+    "n": 44,
+    "text": "Accordingly, the mapping policy in each of the hosts in the virtual network is updated to reflect the live migration. As shown in FIG. 3, the current mapping policy remains in effect during live migration at least until live migration is complete at time 66. Upon completion of live migration at time 66, an updated mapping policy can be put into effect. However, due to network delays and other factors, it is not feasible to complete the policy update immediately upon completion of live migration. Accordingly, a stale policy period 70 is experienced during which policy updates are being performed. When the policy update is complete at time 72, normal operation can be resumed. It is desirable to limit the length of stale policy period 70 in order to limit packet loss."
+   },
+   {
+    "n": 45,
+    "text": "In the example of FIG. 1, first host 12 may be considered the source host for the live migration, and second host 14 may be considered the target host. It will be understood that a virtual machine may be subjected to live migration more than once and that different virtual machines may be subjected to live migration at different times. The mapping policies in the hosts of a virtual network are updated to reflect each of the live migrations. Updating of virtual network policy 56 in virtual machine manager 22 is illustrated by arrow 58, where mapping policy AA1:LA1 is replaced by updated mapping policy AA1:LA18."
+   },
+   {
+    "n": 46,
+    "text": "FIG. 4 is a simplified schematic diagram of data center 10, illustrating forward packet delivery following live migration of virtual machine 30. In FIG. 4, the virtual machines of the second virtual network have been omitted for simplicity. FIG. 5 is a flowchart of a process for forward packet delivery. In FIG. 4, it is assumed that virtual network policy 50 of first host 12, virtual network policy 52 of second host 14 and virtual network policy 56 of virtual machine manager 22 have been updated to reflect the live migration of virtual machine 30 from first host 12 to second host 14. The virtual network policy 54 in third host 16 is stale, i.e. has not been updated to reflect the live migration of virtual machine 30."
+   },
+   {
+    "n": 47,
+    "text": "Referring to FIG. 5, live migration of virtual machine 30 from first host 12 to second host 14 is performed in act 100. In act 102, virtual machine 40 in third host 16 sends a packet to virtual machine 30 (arrow (1) in FIG. 4). Virtual machine 40 uses the customer address AA1 of virtual machine 30. The packet includes an address field indicating that the virtual machine at customer address AA3 is sending a packet to the virtual machine at customer address AAI. Third host 16 converts the customer address of virtual machine 30 to a provider address LA1 according to the stale mapping policy in policy table 54. The packet includes an address field indicating that the virtual machine at provider address LA4 is sending a packet to the virtual machine at provider address LAI. The packet is sent by third host 16 to first host 12 (arrow (2) in FIG. 4), again according to the stale mapping policy in policy table 54, which does not reflect the migration of virtual machine 30 from first host 12 to second host 14."
+   },
+   {
+    "n": 48,
+    "text": "In act 104, the first host 12 recognizes the packet received from third host 16 as having been sent in accordance with a stale mapping policy. In response, the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m and forwards the received packet to second host 14 (arrow (3) in FIG. 4) using a forwarding policy that is in effect until all mapping policies have been updated. In act 108, second host 14 translates the destination address of the received packet and routes the packet to migrated virtual machine 30m (arrow (4) in FIG. 4). The address field of the packet received by virtual machine 30 indicates that the packet was received from virtual machine 40 having customer address AA3."
+   },
+   {
+    "n": 49,
+    "text": "In act 110, first host 12 determines if the updated mapping policy has been received by all hosts in the virtual network. This may be determined, for example, based on a notification received from virtual machine manager 22. Until all hosts in the virtual network have been updated, the first host 12 continues to forward packets addressed to migrated virtual machine 30m. The packets may be received from third host 16 or from other hosts (not shown) in the virtual network. In act 112, when all hosts in the virtual network have received the updated mapping policy, the forwarding policy is deactivated by first host 12."
+   },
+   {
+    "n": 50,
+    "text": "FIG. 6 is a simplified schematic block diagram of data center 10, illustrating forwarding by reverse tunneling following live migration. The components of data center 10 in FIG. 6 correspond with the components of data center 10 shown in FIG. 4. A flow diagram of reverse tunneling is shown in FIG. 7. It is assumed that first host 12, second host 14 and virtual machine manager 22 have updated mapping policies that reflect the migration of virtual machine 30 from first host 12 to second host 14. The mapping policy in virtual network policy 54 of third host 16 is stale and does not reflect the migration of virtual machine 30."
+   },
+   {
+    "n": 51,
+    "text": "In act 150, first host 12 and second host 14 determine that virtual machine 30 has migrated from first host 12 to second host 14. However, first host 12 and second host 14 have not received notification that the mapping policies in all hosts in the virtual network have been updated. In act 152, migrated virtual machine 30m sends a packet to virtual machine 40 in third host 16 (arrow (1) in FIG. 6). The address field of the packet indicates that the packet is addressed from the customer address AA1 of migrated virtual machine 30m to customer address AA3 of virtual machine 40. In act 154, second host 14 adds the provider address LA18 of migrated virtual machine 30m and the provider address LA1 of virtual machine 30 prior to live migration. The packet is thereby sent by second host 14 to first host 12 at provider address LA1 (arrow (2) in FIG. 6) using a reverse tunneling policy that is in effect until all virtual network policies have been updated."
+   },
+   {
+    "n": 52,
+    "text": "In act 156, first host 12 translates the destination address of the packet received from second host 14 to provide a packet addressed from customer address AA1 of virtual machine 30 to customer address AA3 of virtual machine 40 (arrow (3) in FIG. 6). The packet is then routed to the destination address using the stale mapping policy (arrow (4) in FIG. 6). In particular, the address field of the packet is modified to reflect the old provider address LA1 of virtual machine 30 and the provider address LA4 of virtual machine 40. The packet is sent from first host 12 to third host 16 (arrow (5) in FIG. 6) and is recognized as matching the stale mapping policy in virtual network policy 54. The packet is then delivered by third host 16 to virtual machine 40 (arrow (6) in FIG. 6). The packet received by third host 16 appears to have been received from virtual machine 30 in first host 12 according to the stale mapping policy and is accepted. By contrast, if the packet received by third host 16 had been received from physical address LA18 in second host 14, the packet would have been discarded as not matching the stale mapping policy then in effect."
+   },
+   {
+    "n": 53,
+    "text": "In act 158, the first host 12 and the second host 14 determine if the updated mapping policy has been received by all hosts in the virtual network. This may be determined, for example, based on a notification received from virtual machine manager 22. Until all hosts in the virtual network have received the updated mapping policy, the process returns to act 152, to continue reverse tunneling operation. If the first host 12 and the second host 14 determine that the updated mapping policy has been received by all hosts, the reverse tunneling policy is deactivated in act 160."
+   },
+   {
+    "n": 54,
+    "text": "FIG. 8 is a simplified schematic block diagram of data center 10, illustrating the use of a shadow mapping policy. Components of data center 10 in FIG. 8 correspond with the components of data center 10 shown in FIG. 4. A flow diagram of use of a shadow mapping policy by virtual machine manager 22 is shown in FIG. 9. A flow diagram of use of the shadow mapping policy by third host 16 is shown in FIG. 10."
+   },
+   {
+    "n": 55,
+    "text": "Referring to FIG. 9, operations by virtual machine manager 22 are shown. In act 200, the virtual machine manager 22 determines a need for live migration of virtual machine 30 from first host 12 to second host 14. In some embodiments, the virtual machine manager 22 directs first host 12 and second host 14 to perform live migration of virtual machine 30. In other embodiments, live migration may be performed under control of first host 12 and second host 14. In either case, virtual machine manager 22 is aware of events during the migration, including but not limited to start of the live migration and completion of the live migration."
+   },
+   {
+    "n": 56,
+    "text": "In act 202, the virtual machine manager 22 sends a shadow mapping policy to the hosts in the virtual network which includes virtual machine 30 (arrow (1) in FIG. 8). The shadow mapping policy is not sent to any hosts outside the virtual network. The shadow mapping policy, referred to for simplicity as “shadow policy”, is a mapping policy which defines a mapping between the customer address AA of virtual machine 30 and the provider address LA of virtual machine 30 after completion of live migration. In the example of FIG. 8, a shadow policy 190 includes customer address AA1 and provider address LA18 and is denoted as AA1:LA18. The shadow policy 190 is identified by virtual machine manager 22 when sent to the virtual network hosts as being a shadow policy which is to be stored by each host but is not to be utilized until triggered. For example, the shadow policy may include a shadow policy flag which indicates that the policy is a shadow policy. Each host stores the shadow policy and identifies the stored shadow policy as being inactive."
+   },
+   {
+    "n": 57,
+    "text": "In act 204, virtual machine manager 22 instructs first host 12 and second host 14 to perform live migration of virtual machine 30 (arrow (2) in FIG. 8). In act 206, first host 12 and second host 14 perform live migration of virtual machine 30 (arrows (3) and (4) in FIG. 8) as illustrated in FIG. 2 and described above. The degree of control of live migration by virtual machine manager 22 may vary within the scope of the invention."
+   },
+   {
+    "n": 58,
+    "text": "In step 208, the virtual machine manager 22 receives notification that the live migration of virtual machine 30 is complete (arrow (5) in FIG. 8). The completion corresponds to time 66 in FIG. 3. Until live migration is complete, each of the hosts in the virtual network uses its current mapping policy for communication with virtual machine 30 and maintains the shadow policy 190 in an inactive state."
+   },
+   {
+    "n": 59,
+    "text": "In act 210, the virtual machine manager 22 sends a notification to the hosts in the virtual network to trigger the shadow policy 190 (arrow (6) in FIG. 8). Upon receiving the notification to trigger the shadow policy, each of the hosts discontinues use of the current mapping policy and begins using the shadow policy for communication with migrated virtual machine 30m. In the event of live migration failure, the virtual machine manager 22 may notify the hosts in the virtual network of the failure. The hosts remove the shadow policy and continue to use the current mapping policy."
+   },
+   {
+    "n": 60,
+    "text": "The virtual machine manager 22 preferably sends the shadow policy to the hosts in the virtual network in act 202 prior to completion of live migration. This enables the shadow policy to be triggered relatively quickly upon completion of live migration. It will be understood that the shadow policy can be sent by the virtual machine manager 22 to the hosts in the virtual network at any time after it becomes aware of the new physical address of the virtual machine being migrated."
+   },
+   {
+    "n": 61,
+    "text": "A process performed by third host 16 in using the shadow policy is shown in FIG. 10. In act 250, third host 16 receives shadow policy 190 from virtual machine manager 22. As indicated above, shadow policy 190 includes the customer address AA1 and provider address LA18 of virtual machine 30 after live migration. The shadow policy 190 enables communication with migrated virtual machine 30m after completion of live migration. The shadow policy 190 is stored by third host 16, for example in virtual network policy 54, but is identified as being inactive."
+   },
+   {
+    "n": 62,
+    "text": "In act 252, third host continues to communicate with virtual machine 30 using the current mapping policy, which maps virtual machine 30 to provider address LA1 in first host 12. Packets sent by virtual machine 40 to virtual machine 30 during this time can be forwarded by first host 12 as described above."
+   },
+   {
+    "n": 63,
+    "text": "In act 254, third host 16 receives a trigger to activate shadow policy 190. In some cases, the trigger to activate shadow policy 190 can be received from virtual machine manager 22. The trigger can be in the form of a notification from virtual machine manager 22 to activate shadow policy 190. In other cases, the shadow policy 190 is activated automatically when third host 16 receives a packet that matches shadow policy 190. In the absence of shadow policy 190, the packet would be discarded, but the shadow policy permits the received packet to be accepted. In these cases, the received packet serves as a trigger to activate the shadow policy in a so-called reactive activation. That is, the host reacts to a received packet that matches the shadow policy by activating the shadow policy and deactivating the now-stale current mapping policy. In the event that a trigger is not received, the lapse of an expiration time for the shadow policy causes the removal of the shadow policy from third host 16. In this case, third host 16 continues to use the current mapping policy."
+   },
+   {
+    "n": 64,
+    "text": "The shadow policy may be activated by reactive activation or in response to notification by the virtual machine manager 22. Reactive activation makes notification by the virtual machine manager 22 less time-critical. In addition, the forwarding policy is no longer needed for a particular path between a source host and a destination host once the source host has activated the shadow policy. The reverse tunneling policy is typically not used with the shadow policy, since reverse tunneling would prevent reactive activation of the shadow policy. In cases where there is packet traffic from the migrated virtual machine to a particular host, the shadow policy is automatically activated by that host in response to receipt of a packet from the migrated virtual machine, thereby avoiding packet loss and eliminating the need for notification by the virtual machine manager 22. In cases where there is no packet traffic from the migrated virtual machine to a particular host, the virtual machine manager can send a notification to that host to activate its shadow policy. However, the notification is not time-critical in the absence of packet traffic."
+   },
+   {
+    "n": 65,
+    "text": "In act 256, the third host 16 replaces the current mapping policy for virtual machine 30 with the shadow policy 190. The third host 16 effectively deactivates the current mapping policy and activates the shadow mapping policy with respect to migrated virtual machine 30m. In act 258, the third host 16 communicates with migrated virtual machine 30m using the activated shadow policy."
+   },
+   {
+    "n": 66,
+    "text": "A shadow policy mechanism is established on all hosts that are participating in the specified virtual network, or isolation group, or that will participate in that virtual network after the live migration. Each host that hosts one or more virtual machines in the virtual network already has a current policy that associates the customer address with the provider address. Each of those hosts is now provided with a shadow policy, not yet in force, that associates the customer address with the new provider address of the migrated virtual machine. The shadow policy can be triggered to replace the current policy, either manually or automatically. The shadow policy may have a time-to-live (TTL) that allows it to expire after a certain interval if not activated. The shadow policy is also given to the new host, the host that receives the migrating virtual machine. In the case of the new host, the shadow policy may not replace an existing policy because the new host may not yet be hosting a member of the virtual network."
+   },
+   {
+    "n": 67,
+    "text": "The following are special cases of the shadow policy. In a first special case, the virtual machine being migrated may be the only virtual machine on the source host (first host 12) that is in the virtual network of interest. After migration, the source host no longer has a virtual machine in the virtual network. When the current policy expires, it is not directly replaced by the shadow policy since the source host will no longer need the policy for that virtual network. A second special case occurs when the shadow policy is applied to the new host. In this case, the shadow policy has no current policy to shadow. The shadow policy merely goes into force when triggered."
+   },
+   {
+    "n": 68,
+    "text": "When the shadow policy is applied to the source host for the live migration (first host 12), a forwarding policy is created. The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address. This ensures that gaps in reachability do not occur following the live migration. The forwarding policy may be part of the shadow policy on the source host. The forwarding policy goes into effect as soon the shadow policy is triggered in the source host and remains in effect until all hosts in the virtual network have activated the shadow policy."
+   },
+   {
+    "n": 69,
+    "text": "When a rapid transition such as live migration occurs, the source host is informed as part of the process. The target host (second host 14) will begin receiving packets from the source host and can immediately activate the shadow policy. Communication, for example, between virtual machine 40 and migrated virtual machine 30m results in packets being forwarded from the source host to the target host."
+   },
+   {
+    "n": 70,
+    "text": "When a reply is sent from migrated virtual machine 30m to virtual machine 40, the packet is sent from the new provider address LA18 to the sender (not using reverse tunneling). When third host 16 of virtual machine 40 receives the inbound packet, there is no active policy that allows a packet from virtual machine 30 at provider address LA18. Instead, third host 16 has a policy allowing a packet from provider address LAI. However, the shadow policy does allow a packet from migrated virtual machine 30m at provider address LA18. Receipt of this packet automatically triggers the shadow policy to replace the current policy. A subsequent packet from virtual machine 40 to virtual machine 30 uses the new provider address LA18 of migrated virtual machine 30m. This automatic policy replacement minimizes use of the forwarding policy in active conversations, thus reducing network utilization, congestion and possibly errors."
+   },
+   {
+    "n": 71,
+    "text": "Not all policy replacement can be automatic. There are some communication patterns that are unidirectional, such as UDP announcements. The lack of a response message precludes automatic replacement. Also, some virtual machine pairs will not be engaged in any monologue or dialog, so automatic replacement is not possible. In this case, the virtual machine manager 22 can trigger policy replacement after the live migration has completed. This triggering is not time critical and can be staggered. When the shadow policy has replaced the current policy on all hosts of the virtual network, the forwarding policy can be deactivated."
+   },
+   {
+    "n": 72,
+    "text": "Policy updating in accordance with further embodiments of the invention is shown in FIGS. 11 and 12. FIG. 11 is a simplified schematic block diagram of data center 12, illustrating reactive policy updating according to a lazy push technique. The components of data center 10 in FIG. 11 correspond with the components of data center 10 shown in FIG. 4, except that data center network fabric 20 has been omitted for simplicity. A flow diagram of reactive policy updating according to the lazy push technique is shown in FIG. 12. It is assumed that first host 12, second host 14 and virtual machine manager 22 have updated mapping policies that reflect the migration of virtual machine 30 from first host 12 to second host 14. The mapping policy in policy table 54 of third host 16 is stale and does not reflect the migration of virtual machine 30."
+   },
+   {
+    "n": 73,
+    "text": "In act 300, the live migration of virtual machine 30 from first host 12 to second host 14 is determined to be complete. In act 302, virtual machine 40 in third host 16 sends a packet addressed to virtual machine 30 using the stale mapping policy in policy table 54 (arrow (1) in FIG. 11). In act 304, first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30 (arrow (2) in FIG. 11). However, virtual machine 30 has migrated to second host 14. The first host 12 may perform forwarding of the packet as described above in connection with FIGS. 4 and 5."
+   },
+   {
+    "n": 74,
+    "text": "In act 306, the first host 12 notifies the virtual machine manager 22 of a stale policy event, i.e., receiving a packet from third host 16 with accordance with a stale mapping policy (arrow (3) in FIG. 11). In act 308, the virtual machine manager 22 sends a policy update to third host 16 (arrow (4) in FIG. 11) to update its mapping policy to reflect migrated virtual machine 30m. In act 310, third host 16 updates its mapping policy and thereafter communicates with migrated virtual machine 30m in accordance with the updated mapping policy."
+   },
+   {
+    "n": 75,
+    "text": "FIG. 13 is a simplified schematic block diagram of data center 10, illustrating reactive policy updating according to a lazy pull technique. Components of data center 10 in FIG. 13 correspond with the components of data center 10 shown in FIG. 4, except that data center network fabric 20 has been omitted for simplicity. It is assumed that first host 12, second host 14 and virtual machine manager 22 have updated mapping policies that reflect the migration of virtual machine 30 from first host 12 to second host 14. The mapping policy in policy table 54 in third host 16 is stale and does not reflect the migration of virtual machine 30."
+   },
+   {
+    "n": 76,
+    "text": "In act 350, live migration of virtual machine 30 from first host 12 to second host 14 is determined to be complete. In act 352, migrated virtual machine 30m in second host 14 sends a packet to virtual machine 40 in third host 16 (arrow (1) in FIG. 13) using the updating mapping policy. In act 354, third host 16 receives the packet from migrated virtual machine 30m in second host 14 (arrow (2) in FIG. 13)."
+   },
+   {
+    "n": 77,
+    "text": "In act 356, third host 16 recognizes the incoming packet as not matching the mapping policy in policy table 54. Third host 16 then notifies the virtual machine manager 22 of a stale policy event (arrow (3) in FIG. 13). In act 358, the virtual machine manager 22 sends to third host 16 a policy update for migrated virtual machine 30m (arrow (4) in FIG. 13). In act 360, third host 16 updates the mapping policy for migrated virtual machine 30m and thereafter accepts packets from migrated virtual machine 30m in accordance with the updated mapping policy."
+   },
+   {
+    "n": 78,
+    "text": "The invention has been described in connection with live migration of a virtual machine from one provider address to another provider address. However, the invention may be utilized in connection with any rapid transition of a virtual machine from one provider address to another provider address."
+   },
+   {
+    "n": 79,
+    "text": "FIG. 15 is a schematic diagram of first host 12 and virtual machine 30 in accordance with embodiments of the invention. First host 12 may include a virtualization module 400, a VM switch 402, a storage device 404 and a physical NIC (Network interface card) 406. Virtual machine 30 may include VM NIC 420, a IP (Internet Protocol) module 422, a TCP (Transmission Control Protocol) module 424 and a user application 430."
+   },
+   {
+    "n": 80,
+    "text": "The virtualization module 400 may control communication to and from virtual machine 30 as described herein, including but not limited to one or more of implementing and updating the virtual network policy contained in storage device 404, implementing the shadow policy and shadow policy activation, implementing the forwarding policy, implementing the reverse tunneling policy, implementing the lazy push technique and implementing the lazy pull technique. The storage device 404 contains one or more virtual network policies, and VM switch 402 routes packets to and from virtual machine 30 and other virtual machines hosted by first host 12. It will be understood that first host 12 may have a different configuration and that other hosts in data center 10 may have the same or different configurations within the scope of the invention."
+   },
+   {
+    "n": 81,
+    "text": "The invention is operational with numerous other general purpose or special purpose computing system environments or configurations. Examples of well known computing systems, environments, and/or configurations that may be suitable for use with the invention include, but are not limited to, personal computers, server computers, hand-held or laptop devices, multiprocessor systems, microprocessor-based systems, set top boxes, programmable consumer electronics, network PCs, minicomputers, mainframe computers, distributed computing environments that include any of the above systems or devices, and the like."
+   },
+   {
+    "n": 82,
+    "text": "The invention may be described in the general context of a computer-executable instructions, such as program modules, being executed by a computer. Generally, program modules include routines, programs, objects, components, data structures, etc. that perform particular tasks or implement particular abstract data types. The invention may also be practiced in distributed computing environments where tasks are performed by remote processing devices that are linked through a communication network. In a distributed computing environment, program modules may be located in both local and remote computer storage media including memory storage devices."
+   },
+   {
+    "n": 83,
+    "text": "With reference to FIG. 16, an exemplary system for implementing the invention includes a general purpose computing device in the form of a computer 1010. The computing device of FIG. 16 can be used for implementing the hosts, the virtual machine manager and any other computing devices described herein. Components of computer 1010 may include, but are not limited to, a processing unit 1020, a system memory 1030, and a system bus 1021 that couples various system components including the system memory to the processing unit 1020. The system 1021, may be any of several types of bus structures including a memory bus or memory controller, a peripheral bus, and a local bus using any of a variety of bus architectures. By way of example, and not limitation, such architectures include Industry Standard Architecture (ISA) bus, Micro Channel Architecture (MCA) bus, Enhanced ISA (EISA) bus, Video Electronics Standards Association (VESA) local bus, and Peripheral Component Interconnect (PCI) bus also known as Mezzanine bus."
+   },
+   {
+    "n": 84,
+    "text": "Computer 1010 typically includes a variety of computer readable media. Computer readable media can be any available media that can be accessed by computer 1010 and includes both volatile and nonvolatile media, removable and non-removable media. By way of example, and not limitation, computer readable media may comprise computer storage media. Computer storage media includes both volatile and nonvolatile, removable and non-removable media implemented in any method or technology for storage of information such as computer readable instructions, data structures, program modules or other data. Computer storage media includes, but is not limited to, RAM, ROM, EEPROM, flash memory or other memory technology, CD-ROM, digital versatile disks (DVD) or other optical disk storage, magnetic cassettes, magnetic tape, magnetic disk storage or other magnetic storage devices, or any other medium which can be used to store the desired information and which can be accessed by computer 1010. Combinations of the any of the above should also be included within the scope of computer readable storage media."
+   },
+   {
+    "n": 85,
+    "text": "The system memory 1030 includes computer storage media in the form of volatile and/or nonvolatile memory such as read only memory (ROM) 1031 and random access memory (RAM) 1032. A basic input/output system 1033 (BIOS), containing the basic routines that help to transfer information between elements within computer 1010, such as during start-up, is typically stored in ROM 1031. RAM 1032 typically contains data and/or program modules that are immediately accessible to and/or presently being operated on by processing unit 1020. By way of example, and not limitation, FIG. 16 illustrates operating system 1034, application programs 1035, other program modules 1036, and program data 1037."
+   },
+   {
+    "n": 86,
+    "text": "The computer 1010 may also include other removable/non-removable volatile/nonvolatile computer storage media. By way of example only, FIG. 16 illustrates a hard disk drive 1040 that reads from or write to non-removable, nonvolatile magnetic media, a magnetic disk drive 1051 that reads from or writes to a removable, nonvolatile magnetic disk 1052, and an optical disk drive 1055 that reads from or writes to a removable, nonvolatile optical disk 1056 such as a CD ROM or other optical media. Other removable/non-removable, volatile/nonvolatile computer storage media that can be used in the exemplary operating environment include, but are not limited to, magnetic tape cassettes, flash memory cards, digital versatile disks, digital video tape, solid state RAM, solid state ROM, and the like. The hard disk drive 1041 is typically connected to the system bus 1021 through a non-removable memory interface such as interface 1040, and magnetic disk drive 1051 and optical disk drive 1055 are typically connected to the system bus 1021 by a removable memory interface, such as interface 1050."
+   },
+   {
+    "n": 87,
+    "text": "The drives and their associated computer storage media, discussed above and illustrated in FIG. 16, provide storage of computer readable instructions, data structures, program modules and other data for the computer 1010. In FIG. 16, for example, hard disk drive 1041 is illustrated as storing operating system 1044, application programs 1045, other program modules 1046, and program data 1047. Note that these components can either be the same as or different from operating system 1034, application programs 1035, other program modules 1036, and program data 1037. Operating system 1044, application programs 1045, other program modules 1046, and program data 1047 are given different numbers here to illustrate that, at a minimum, they are different copies."
+   },
+   {
+    "n": 88,
+    "text": "A user may enter commands and information into the computer 1010 through input devices such as a keyboard 1062 and pointing device 1061, commonly referred to as a mouse, trackball or touch pad. Other input devices may include a microphone 1063, joystick, a tablet 1064, satellite dish, scanner, or the like. These and other input devices are often connected to the processing unit 1020 through a user input interface 1060 that is coupled to the system bus, but may not be connected by other interface and bus structures, such as a parallel port, game port or a universal serial bus (USB). A monitor 1091 or other type of display device is also connected to the system 1021 via an interface, such as a video interface 1090. In addition to the monitor, computers may also include other peripheral output devices such as speakers 1097 and printer 1096, which may be connected through a output peripheral interface 1095."
+   },
+   {
+    "n": 89,
+    "text": "The computer 1010 may operate in a networked environment using logical connections to one or more remote computers, such as a remote computer 1080. The remote computer 1080 may be a personal computer, a server, a router, a network PC, a peer device or other common network node, and typically includes many or all of the elements described above relative to the computer 1010, although only a memory storage device 1081 has been illustrated in FIG. 15. The logical connections depicted in FIG. 16 include a local area network (LAN) 1071 and a wide area network (WAN) 1073 and a wireless link, for example via a wireless interface 1098 complete with an antenna, but may also include other networks. Such networking environments are commonplace in offices, enterprise-wide computer networks, intranets and the Internet. While wireless interface 1098 is shown directly connected to system bus 1021, it is recognized that the wireless interface 1098 may be connected to system bus 1021 via network interface 1070."
+   },
+   {
+    "n": 90,
+    "text": "When used in a LAN networking environment, the computer 1010 is connected to the LAN 1071 through a network interface or adapter 1070. When used in a WAN networking environment, the computer 1010 typically includes a modem 1072 or other means for establishing communications over the WAN 1073, such as the Internet. The modem 1072, which may be internal or external, may be connected to the system bus 1021 via the user input interface 1060, or other appropriate mechanism. In a networked environment, program modules depicted relative to the computer 1010, or portions thereof, may be stored in the remote memory storage device. By way of example, and not limitation, FIG. 16 illustrates remote application programs 1085 as residing on memory device 1081. It will be appreciated that the network connections shown are exemplary and other means of establishing a communications link between the computers may be used."
+   },
+   {
+    "n": 91,
+    "text": "Having thus described several aspects of at least one embodiment of this invention, it is to be appreciated that various alterations, modifications, and improvements will readily occur to those skilled in the art."
+   },
+   {
+    "n": 92,
+    "text": "Such alterations, modifications, and improvements are intended to be part of this disclosure, and are intended to be within the spirit and scope of the invention. Accordingly, the foregoing description and drawings are by way of example only."
+   },
+   {
+    "n": 93,
+    "text": "The above-described embodiments of the present invention can be implemented in any of numerous ways. For example, the embodiments may be implemented using hardware, software or a combination thereof. When implemented in software, the software code can be executed on any suitable processor or collection of processors, whether provided in a single computer or distributed among multiple computers. Such processors may be implemented as integrated circuits, with one or more processors in an integrated circuit component. Though, a processor may be implemented using circuitry in any suitable format."
+   },
+   {
+    "n": 94,
+    "text": "Further, it should be appreciated that a computer may be embodied in any of a number of forms, such as a rack-mounted computer, a desktop computer, a laptop computer, or a tablet computer. Additionally, a computer may be embedded in a device not generally regarded as a computer but with suitable processing capabilities, including a Personal Digital Assistant (PDA), a smart phone or any other suitable portable or fixed electronic device."
+   },
+   {
+    "n": 95,
+    "text": "Also, a computer may have one or more input and output devices. These devices can be used, among other things, to present a user interface. Examples of output devices that can be used to provide a user interface include printers or display screens for visual presentation of output and speakers or other sound generating devices for audible presentation of output. Examples of input devices that can be used for a user interface include keyboards, and pointing devices, such as mice, touch pads, and digitizing tablets. As another example, a computer may receive input information through speech recognition or in other audible format."
+   },
+   {
+    "n": 96,
+    "text": "Such computers may be interconnected by one or more networks in any suitable form, including as a local area network or a wide area network, such as an enterprise network or the Internet. Such networks may be based on any suitable technology and may operate according to any suitable protocol and may include wireless networks, wired networks or fiber optic networks."
+   },
+   {
+    "n": 97,
+    "text": "Also, the various methods or processes outlined herein may be coded as software that is executable on one or more processors that employ any one of a variety of operating systems or platforms. Additionally, such software may be written using any of a number of suitable programming languages and/or programming or scripting tools, and also may be compiled as executable machine language code or intermediate code that is executed on a framework or virtual machine."
+   },
+   {
+    "n": 98,
+    "text": "In this respect, the invention may be embodied as a computer readable storage medium (or multiple computer readable media) (e.g., a computer memory, one or more floppy discs, compact discs (CD), optical discs, digital video disks (DVD), magnetic tapes, flash memories, circuit configurations in Field Programmable Gate Arrays or other semiconductor devices, or other non-transitory, tangible computer storage medium) encoded with one or more programs that, when executed on one or more computers or other processors, perform methods that implement the various embodiments of the invention discussed above. The computer readable storage medium or media can be transportable, such that the program or programs stored thereon can be loaded onto one or more different computers or other processors to implement various aspects of the present invention as discussed above. As used herein, the term “non-transitory computer-readable storage medium” encompasses only a computer-readable medium that can be considered to be a manufacture (i.e., article of manufacture) or a machine. Alternatively or additionally, the invention may be embodied as a computer readable medium other than a computer-readable storage medium, such as a propagating signal."
+   },
+   {
+    "n": 99,
+    "text": "The terms “program” or “software” are used herein in a generic sense to refer to any type of computer code or set of computer-executable instructions that can be employed to program a computer or other processor to implement various aspects of the present invention as discussed above. Additionally, it should be appreciated that according to one aspect of this embodiment, one or more computer programs that when executed perform methods of the present invention need not reside on a single computer or processor, but may be distributed in a modular fashion amongst a number of different computers or processors to implement various aspects of the present invention."
+   },
+   {
+    "n": 100,
+    "text": "Computer-executable instructions may be in many forms, such as program modules, executed by one or more computers or other devices. Generally, program modules include routines, programs, objects, components, data structures, etc. that perform particular tasks or implement particular abstract data types. Typically the functionality of the program modules may be combined or distributed as desired in various embodiments."
+   },
+   {
+    "n": 101,
+    "text": "Also, data structures may be stored in computer-readable media in any suitable form. For simplicity of illustration, data structures may be shown to have fields that are related through location in the data structure. Such relationships may likewise be achieved by assigning storage for the fields with locations in a computer-readable medium that conveys relationship between the fields. However, any suitable mechanism may be used to establish a relationship between information in fields of a data structure, including through the use of pointers, tags or other mechanisms that establish relationship between data elements."
+   },
+   {
+    "n": 102,
+    "text": "Various aspects of the present invention may be used alone, in combination, or in a variety of arrangements not specifically discussed in the embodiments described in the foregoing and is therefore not limited in its application to the details and arrangement of components set forth in the foregoing description or illustrated in the drawings. For example, aspects described in one embodiment may be combined in any manner with aspects described in other embodiments."
+   },
+   {
+    "n": 103,
+    "text": "Also, the invention may be embodied as a method, of which an example has been provided. The acts performed as part of the method may be ordered in any suitable way. Accordingly, embodiments may be constructed in which acts are performed in an order different than illustrated, which may include performing some acts simultaneously, even though shown as sequential acts in illustrative embodiments."
+   },
+   {
+    "n": 104,
+    "text": "Use of ordinal terms such as “first,” “second,” “third,” etc., in the claims to modify a claim element does not by itself connote any priority, precedence, or order of one claim element over another or the temporal order in which acts of a method are performed, but are used merely as labels to distinguish one claim element having a certain name from another element having a same name (but for use of the ordinal term) to distinguish the claim elements."
+   },
+   {
+    "n": 105,
+    "text": "Also, the phraseology and terminology used herein is for the purpose of description and should not be regarded as limiting. The use of “including,” “comprising,” or “having,” “containing,” “involving,” and variations thereof herein, is meant to encompass the items listed thereafter and equivalents thereof as well as additional items."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A data processing method, comprising:\nreceiving, by a source physical machine, a first data packet, wherein the first data packet comprises first data, and a destination address of the first data is a first virtual machine;\ngenerating, by the source physical machine, a second data packet, wherein the second data packet comprises the first data and an identifier of a second virtual machine, the second virtual machine is the first virtual machine after being live migrated from the source physical machine to a destination physical machine, and the identifier of the second virtual machine is used to identify the second virtual machine on the destination physical machine; and\nsending, by the source physical machine, the second data packet to the destination physical machine.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A data processing method, comprising",
+     "start": 3,
+     "end": 39,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "receiving, by a source physical machine, a first data packet, wherein the first data packet comprises first data, and a destination address of the first data is a first virtual machine",
+     "start": 41,
+     "end": 225,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "generating, by the source physical machine, a second data packet, wherein the second data packet comprises the first data and an identifier of a second virtual machine, the second virtual machine is the first virtual machine after being live migrated from the source physical machine to a destination physical machine, and the identifier of the second virtual machine is used to identify the second virtual machine on the destination physical machine",
+     "start": 227,
+     "end": 677,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "sending, by the source physical machine, the second data packet to the destination physical machine",
+     "start": 683,
+     "end": 782,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": [
+       "5"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [
+       48
+      ],
+      "quotes": [
+       "the destination of the packet, and therefore also of data, is virtual machine 30"
+      ],
+      "figures": [
+       "4"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       42,
+       43,
+       48
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       43
+      ],
+      "quotes": [],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A data processing method, comprising:\nreceiving, by a source physical machine, a first data packet, wherein the first data packet comprises first data, and a destination address of the first data is a first virtual machine;\ngenerating, by the source physical machine, a second data packet, wherein the second data packet comprises the first data and an identifier of a second virtual machine, the second virtual machine is the first virtual machine after being live migrated from the source physical machine to a destination physical machine; wherein the identifier of the second virtual machine is used to identify the second virtual machine on the destination physical machine, and the identifier of the second virtual machine is the virtual network interface card identifier of the second virtual machine; wherein the second data packet further comprises a Virtual Extensible LAN, VXLAN, header configured to carry a special VXLAN Network Identifier, VNI, to indicate that the data packet is uplink jump-off point traffic; wherein the jump-off point has a data forwarding function; wherein a jump-off point module of a virtual switch in the source physical machine re-encapsulates the inner packet of the second data packet by adding the identifier of the second virtual machine; and\nsending, by the source physical machine, the second data packet to the destination physical machine on which the second virtual machine is located.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A data processing method, comprising",
+     "start": 3,
+     "end": 39,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "receiving, by a source physical machine, a first data packet, wherein the first data packet comprises first data, and a destination address of the first data is a first virtual machine",
+     "start": 41,
+     "end": 225,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "generating, by the source physical machine, a second data packet, wherein the second data packet comprises the first data and an identifier of a second virtual machine, the second virtual machine is the first virtual machine after being live migrated from the source physical machine to a destination physical machine",
+     "start": 227,
+     "end": 544,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "wherein the identifier of the second virtual machine is used to identify the second virtual machine on the destination physical machine, and the identifier of the second virtual machine is the virtual network interface card identifier of the second virtual machine",
+     "start": 546,
+     "end": 810,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "wherein the second data packet further comprises a Virtual Extensible LAN, VXLAN, header configured to carry a special VXLAN Network Identifier, VNI, to indicate that the data packet is uplink jump-off point traffic",
+     "start": 812,
+     "end": 1027,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "wherein the jump-off point has a data forwarding function",
+     "start": 1029,
+     "end": 1086,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "wherein a jump-off point module of a virtual switch in the source physical machine re-encapsulates the inner packet of the second data packet by adding the identifier of the second virtual machine",
+     "start": 1088,
+     "end": 1284,
+     "part": "body"
+    },
+    {
+     "id": "1[g]",
+     "label": "g",
+     "text": "sending, by the source physical machine, the second data packet to the destination physical machine on which the second virtual machine is located",
+     "start": 1290,
+     "end": 1436,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "card",
+      "interface",
+      "network"
+     ]
+    },
+    "1[d]": {
+     "status": "new",
+     "added_words": [
+      "carry",
+      "compris",
+      "configur",
+      "data",
+      "extensible",
+      "header",
+      "identifier",
+      "indicate",
+      "jump",
+      "lan",
+      "network",
+      "off",
+      "packet",
+      "point",
+      "second",
+      "special",
+      "traffic",
+      "uplink",
+      "virtual",
+      "vni",
+      "vxlan"
+     ]
+    },
+    "1[e]": {
+     "status": "new",
+     "added_words": [
+      "data",
+      "forward",
+      "funct",
+      "jump",
+      "off",
+      "point"
+     ]
+    },
+    "1[f]": {
+     "status": "changed",
+     "added_words": [
+      "adding",
+      "encapsulat",
+      "identifier",
+      "inner",
+      "jump",
+      "module",
+      "off",
+      "point",
+      "re",
+      "switch",
+      "virtual"
+     ]
+    },
+    "1[g]": {
+     "status": "changed",
+     "added_words": [
+      "locat",
+      "virtual"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[c]",
+     "1[d]",
+     "1[e]",
+     "1[f]",
+     "1[g]"
+    ],
+    "elements": {
+     "1[a]": {
+      "paragraphs": [
+       48
+      ],
+      "quotes": [
+       "the destination of the packet, and therefore also of data, is virtual machine 30"
+      ],
+      "figures": [
+       "4"
+      ],
+      "from_rejected_element": "1[a]"
+     },
+     "1[b]": {
+      "paragraphs": [
+       42,
+       43,
+       48
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP19825411",
+   "claim": "rejected",
+   "reference": "US20130031544A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0969373,
+    "latency_ms": 14912,
+    "input_tokens": 19459,
+    "output_tokens": 2121,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1's source host 12 receives a packet addressed to the pre-migration virtual machine, rewrites its address to the migrated VM's provider address LA18, and forwards it to target host 14, so every non-preamble element is disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 14,
+       "quote": "a method is provided for controlling live migration of a virtual machine from a first host to a second host",
+       "start": 41,
+       "end": 148
+      }
+     ],
+     "analysis": "D1 describes a computer-implemented method that handles live migration of a virtual machine between hosts and the packets addressed to it, which is a data processing method of the same kind.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "In act 104, the first host 12 recognizes the packet received from third host 16 as having been sent in accordance with a stale mapping policy.",
+       "start": 0,
+       "end": 142
+      },
+      {
+       "paragraph": 47,
+       "quote": "Virtual machine 40 uses the customer address AA1 of virtual machine 30.",
+       "start": 228,
+       "end": 299
+      }
+     ],
+     "analysis": "Source host 12 (the source physical machine) receives a packet from third host 16. The packet carries the customer address AA1 of virtual machine 30 as its destination, and the packet necessarily carries the data being sent, so the destination is the first virtual machine.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "In response, the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m and forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+       "start": 143,
+       "end": 365
+      },
+      {
+       "paragraph": 48,
+       "quote": "In act 108, second host 14 translates the destination address of the received packet and routes the packet to migrated virtual machine 30m (arrow (4) in FIG. 4).",
+       "start": 456,
+       "end": 617
+      }
+     ],
+     "analysis": "The source host modifies the received packet's address field to carry provider address LA18, which is an identifier of migrated VM 30m (the second virtual machine) on the target host. The result is a new packet that keeps the original payload. Second host 14 uses that address to route the packet to the migrated VM.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+       "start": 297,
+       "end": 365
+      },
+      {
+       "paragraph": 68,
+       "quote": "The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address.",
+       "start": 125,
+       "end": 280
+      }
+     ],
+     "analysis": "The source host (first host 12) forwards the modified packet to second host 14, the destination physical machine, using its forwarding policy.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP19825411",
+   "claim": "granted",
+   "reference": "US20130031544A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.11313349999999998,
+    "latency_ms": 24662,
+    "input_tokens": 20036,
+    "output_tokens": 3504,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses a source host that receives a packet addressed to a migrated VM, rewrites it and forwards it to the destination host, but it does not disclose the virtual NIC identifier (1[c]) or the VXLAN special-VNI header (1[d]); the jump-off point elements (1[e], 1[f]) are also not disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "The present invention provides methods and apparatus for controlling live migration of a virtual machine from a first host to a second host in a data center.",
+       "start": 0,
+       "end": 157
+      }
+     ],
+     "analysis": "D1 describes a method handling data packets in connection with live migration of a virtual machine, which is the same kind of data processing method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 73,
+       "quote": "In act 304, first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30 (arrow (2) in FIG. 11).",
+       "start": 289,
+       "end": 440
+      }
+     ],
+     "analysis": "The source host (first host 12) receives a packet, with its data, addressed to virtual machine 30, which is the first virtual machine before migration.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m and forwards the received packet to second host 14",
+       "start": 156,
+       "end": 343
+      }
+     ],
+     "analysis": "The source host produces a modified packet that keeps the original data and carries the provider address LA18 of migrated virtual machine 30m, which is the first VM after live migration. Under the broadest reading, that address is an identifier of the second virtual machine.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 38,
+       "quote": "The customer address AA corresponds to the IP address of the virtual machine, and the provider address LA corresponds to the physical location of the virtual machine in one of the hosts.",
+       "start": 158,
+       "end": 344
+      }
+     ],
+     "analysis": "D1's identifier is the provider address LA, a location address of the VM in a host. D1 does not describe a virtual network interface card identifier used as the identifier of the migrated VM.",
+     "missing": "identifier being the virtual network interface card identifier of the second virtual machine"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+       "start": 156,
+       "end": 292
+      }
+     ],
+     "analysis": "D1 rewrites an address field of the forwarded packet. It does not describe a VXLAN header, a special VNI, or an indication of uplink jump-off point traffic.",
+     "missing": "VXLAN header carrying a special VNI indicating uplink jump-off point traffic"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 68,
+       "quote": "The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address.",
+       "start": 125,
+       "end": 280
+      }
+     ],
+     "analysis": "The source host has a data forwarding function. D1 does not describe a jump-off point as such, and the claim ties it to the special-VNI traffic that D1 lacks.",
+     "missing": "a jump-off point (as defined by the VXLAN uplink jump-off traffic)"
+    },
+    {
+     "element": "1[f]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 80,
+       "quote": "implementing the forwarding policy, implementing the reverse tunneling policy",
+       "start": 299,
+       "end": 376
+      },
+      {
+       "paragraph": 48,
+       "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+       "start": 156,
+       "end": 292
+      }
+     ],
+     "analysis": "A virtualization module in the source host implements forwarding and the address field of the packet is modified. D1 does not describe a jump-off point module of a virtual switch re-encapsulating the inner packet by adding the VM identifier.",
+     "missing": "jump-off point module of a virtual switch re-encapsulating the inner packet by adding the identifier"
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+       "start": 297,
+       "end": 365
+      }
+     ],
+     "analysis": "The source host (first host 12) sends the modified packet to second host 14, the destination host where migrated virtual machine 30m runs.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP19825411",
+   "claim": "granted",
+   "reference": "US20130031544A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.11313349999999998,
+    "latency_ms": 24662,
+    "input_tokens": 20036,
+    "output_tokens": 3504,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[c]",
+     "1[d]",
+     "1[e]",
+     "1[f]",
+     "1[g]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "The present invention provides methods and apparatus for controlling live migration of a virtual machine from a first host to a second host in a data center.",
+       "start": 0,
+       "end": 157
+      }
+     ],
+     "analysis": "D1 describes a method handling data packets in connection with live migration of a virtual machine, which is the same kind of data processing method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 73,
+       "quote": "In act 304, first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30 (arrow (2) in FIG. 11).",
+       "start": 289,
+       "end": 440
+      }
+     ],
+     "analysis": "The source host (first host 12) receives a packet, with its data, addressed to virtual machine 30, which is the first virtual machine before migration.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m and forwards the received packet to second host 14",
+       "start": 156,
+       "end": 343
+      }
+     ],
+     "analysis": "The source host produces a modified packet that keeps the original data and carries the provider address LA18 of migrated virtual machine 30m, which is the first VM after live migration. Under the broadest reading, that address is an identifier of the second virtual machine.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 60,
+       "quote": "It will be understood that the shadow policy can be sent by the virtual machine manager 22 to the hosts in the virtual network at any time after it becomes aware of the new physical address of the virtual machine being migrated.",
+       "start": 253,
+       "end": 481
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "Each of the hosts in data center 10 may include a switch to route data packets to and from the virtual machines in the host.",
+       "start": 0,
+       "end": 124
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 50,
+       "quote": "FIG. 6 is a simplified schematic block diagram of data center 10, illustrating forwarding by reverse tunneling following live migration.",
+       "start": 0,
+       "end": 136
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 36,
+       "quote": "Each of the hosts in data center 10 may include a switch to route data packets to and from the virtual machines in the host.",
+       "start": 0,
+       "end": 124
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 68,
+       "quote": "The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address.",
+       "start": 125,
+       "end": 280
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method is provided for controlling live migration of a virtual machine...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      41,
+      148
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 104, the first host 12 recognizes the packet received from...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      142
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Virtual machine 40 uses the customer address AA1 of virtual machine 30.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      228,
+      299
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In response, the first host 12 modifies the address field of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      143,
+      365
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 108, second host 14 translates the destination address of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      456,
+      617
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      297,
+      365
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      125,
+      280
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method is provided for controlling live migration of a virtual machine...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 104, the first host 12 recognizes the packet received from...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Virtual machine 40 uses the customer address AA1 of virtual machine 30.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In response, the first host 12 modifies the address field of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 108, second host 14 translates the destination address of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      68
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method is provided for controlling live migration of a virtual machine...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      41,
+      148
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 104, the first host 12 recognizes the packet received from...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      142
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Virtual machine 40 uses the customer address AA1 of virtual machine 30.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      228,
+      299
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In response, the first host 12 modifies the address field of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      143,
+      365
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 108, second host 14 translates the destination address of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      456,
+      617
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+    "fix": "",
+    "details": {
+     "anchor": [
+      297,
+      365
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      125,
+      280
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 4,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a method is provided for controlling live migration of a virtual machine from a first host",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A data processing method",
+       "found": true,
+       "quote": "a method is provided for controlling live migration of a virtual machine from a first host to a second host",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 104, the first host 12 recognizes the packet received from third host 16 as having ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "receiving, by a source physical machine (first host), a first data packet",
+       "found": true,
+       "quote": "The packet is sent by third host 16 to first host 12",
+       "grounded": true
+      },
+      {
+       "part": "first data packet comprises first data",
+       "found": true,
+       "quote": "the first host 12 recognizes the packet received from third host 16 as having been sent in accordance with a stale mapping policy",
+       "grounded": true
+      },
+      {
+       "part": "destination address of the first data is a first virtual machine",
+       "found": true,
+       "quote": "virtual machine 40 in third host 16 sends a packet to virtual machine 30",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In response, the first host 12 modifies the address field of the received packet to reflec",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "generating, by the source physical machine, a second data packet comprising the first data",
+       "found": true,
+       "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+       "grounded": true
+      },
+      {
+       "part": "second packet comprises an identifier of a second virtual machine",
+       "found": true,
+       "quote": "reflect the provider address LA18 of migrated virtual machine 30m",
+       "grounded": true
+      },
+      {
+       "part": "second virtual machine is the first VM after being live migrated from source to destination physical machine",
+       "found": true,
+       "quote": "live migration of virtual machine 30 from first host 12 to second host 14 is performed",
+       "grounded": false
+      },
+      {
+       "part": "identifier identifies the second virtual machine on the destination physical machine",
+       "found": true,
+       "quote": "provider address LA18 of migrated virtual machine 30m",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "sending, by the source physical machine, the second data packet",
+       "found": true,
+       "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+       "grounded": true
+      },
+      {
+       "part": "to the destination physical machine",
+       "found": true,
+       "quote": "forwards the received packet to second host 14",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 8,
+     "rows": 8
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      157
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      289,
+      440
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      156,
+      343
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The customer address AA corresponds to the IP address of the virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      158,
+      344
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      156,
+      292
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      125,
+      280
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "implementing the forwarding policy, implementing the reverse tunneling policy",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      299,
+      376
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      156,
+      292
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      297,
+      365
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The customer address AA corresponds to the IP address of the virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      68
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "implementing the forwarding policy, implementing the reverse tunneling policy",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      80
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      157
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      289,
+      440
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      156,
+      343
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The customer address AA corresponds to the IP address of the virtual...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      158,
+      344
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      156,
+      292
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      125,
+      280
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "implementing the forwarding policy, implementing the reverse tunneling policy",
+    "fix": "",
+    "details": {
+     "anchor": [
+      299,
+      376
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      156,
+      292
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+    "fix": "",
+    "details": {
+     "anchor": [
+      297,
+      365
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 4,
+     "suggested": 2,
+     "not_disclosed": 2
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 9
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention provides methods and apparatus for controlling live migration of a v",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A data processing method",
+       "found": true,
+       "quote": "methods and apparatus for controlling live migration of a virtual machine from a first host to a second host in a data center",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 304, first host 12 receives the packet sent from virtual machine 40 in third host 1",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "receiving by a source physical machine a first data packet",
+       "found": true,
+       "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+       "grounded": true
+      },
+      {
+       "part": "first data packet comprises first data",
+       "found": true,
+       "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+       "grounded": true
+      },
+      {
+       "part": "destination address of the first data is a first virtual machine",
+       "found": true,
+       "quote": "addressed to virtual machine 30 (arrow (2) in FIG. 11)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet to reflect the provide",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "source physical machine generates a second data packet",
+       "found": true,
+       "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+       "grounded": true
+      },
+      {
+       "part": "second packet comprises the first data",
+       "found": true,
+       "quote": "modifies the address field of the received packet",
+       "grounded": true
+      },
+      {
+       "part": "second packet comprises an identifier of the second virtual machine",
+       "found": true,
+       "quote": "reflect the provider address LA18 of migrated virtual machine 30m",
+       "grounded": true
+      },
+      {
+       "part": "second VM is the first VM after live migration from source to destination host",
+       "found": true,
+       "quote": "forwards the received packet to second host 14",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The customer address AA corresponds to the IP address of the virtual machine, and the prov",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "virtual network interface card identifier",
+     "parts": [
+      {
+       "part": "identifier is used to identify the second VM on the destination physical machine",
+       "found": true,
+       "quote": "the provider address LA corresponds to the physical location of the virtual machine in one of the hosts",
+       "grounded": true
+      },
+      {
+       "part": "identifier is the virtual network interface card identifier of the second VM",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet to reflect the provide",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "VXLAN header; special VNI indicating uplink jump-off point traffic",
+     "parts": [
+      {
+       "part": "VXLAN header in the second data packet",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "special VNI carried to indicate uplink jump-off point traffic",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The judge found every part of the element in the cited passage, but the chart says it is not disclosed.",
+    "evidence": "The purpose of the forwarding policy is to forward to the new physical address packet traf",
+    "fix": "Review the element and upgrade the verdict if the passage discloses it.",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "jump-off point",
+       "found": true,
+       "quote": "The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address.",
+       "grounded": true
+      },
+      {
+       "part": "has a data forwarding function",
+       "found": true,
+       "quote": "forward to the new physical address packet traffic addressed to the virtual machine at the old physical address",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "implementing the forwarding policy, implementing the reverse tunneling policy",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "re-encapsulation of the inner packet is not described; only the address field is modified",
+     "parts": [
+      {
+       "part": "jump-off point module of a virtual switch in the source physical machine",
+       "found": true,
+       "quote": "VM switch 402 routes packets to and from virtual machine 30",
+       "grounded": true
+      },
+      {
+       "part": "re-encapsulates the inner packet of the second data packet",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "by adding the identifier of the second virtual machine",
+       "found": true,
+       "quote": "modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "source physical machine sends the second data packet",
+       "found": true,
+       "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+       "grounded": true
+      },
+      {
+       "part": "to the destination physical machine on which the second VM is located",
+       "found": true,
+       "quote": "forwards the received packet to second host 14",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 8,
+     "rows": 8
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      157
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      289,
+      440
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      156,
+      343
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It will be understood that the shadow policy can be sent by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      253,
+      481
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the hosts in data center 10 may include a switch...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      124
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 6 is a simplified schematic block diagram of data center 10,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      136
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the hosts in data center 10 may include a switch...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      124
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      125,
+      280
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It will be understood that the shadow policy can be sent by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      60
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the hosts in data center 10 may include a switch...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 6 is a simplified schematic block diagram of data center 10,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      50
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the hosts in data center 10 may include a switch...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      68
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      157
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      289,
+      440
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      156,
+      343
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It will be understood that the shadow policy can be sent by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      253,
+      481
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the hosts in data center 10 may include a switch...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      124
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "FIG. 6 is a simplified schematic block diagram of data center 10,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      136
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the hosts in data center 10 may include a switch...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      124
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      125,
+      280
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 8,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention provides methods and apparatus for controlling live migration of a v",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A data processing method (processing/forwarding data in a live migration context)",
+       "found": true,
+       "quote": "methods and apparatus for controlling live migration of a virtual machine from a first host to a second host in a data center",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In act 304, first host 12 receives the packet sent from virtual machine 40 in third host 1",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "receiving by a source physical machine a first data packet",
+       "found": true,
+       "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+       "grounded": true
+      },
+      {
+       "part": "first data packet comprises first data",
+       "found": true,
+       "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+       "grounded": true
+      },
+      {
+       "part": "destination address of the first data is a first virtual machine",
+       "found": true,
+       "quote": "sends a packet addressed to virtual machine 30 using the stale mapping policy",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the first host 12 modifies the address field of the received packet to reflect the provide",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "source physical machine generates a second data packet",
+       "found": true,
+       "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+       "grounded": true
+      },
+      {
+       "part": "second packet comprises the first data",
+       "found": true,
+       "quote": "forwards the received packet to second host 14",
+       "grounded": true
+      },
+      {
+       "part": "second packet comprises an identifier of the second virtual machine",
+       "found": true,
+       "quote": "modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+       "grounded": true
+      },
+      {
+       "part": "second VM is the first VM after live migration from source to destination physical machine",
+       "found": true,
+       "quote": "migrated virtual machine 30m",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose identifier identifying VM on destination host; virtual NIC identifier.",
+    "evidence": "It will be understood that the shadow policy can be sent by the virtual machine manager 22",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "identifier identifying VM on destination host; virtual NIC identifier",
+     "parts": [
+      {
+       "part": "identifier used to identify second VM on destination physical machine",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "identifier is the virtual network interface card identifier of the second VM",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose VXLAN header; special VNI; jump-off point traffic indication.",
+    "evidence": "Each of the hosts in data center 10 may include a switch to route data packets to and from",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "VXLAN header; special VNI; jump-off point traffic indication",
+     "parts": [
+      {
+       "part": "second data packet further comprises a VXLAN header",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "VXLAN header carries a special VNI",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "VNI indicates uplink jump-off point traffic",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose jump-off point and its forwarding function in the cited paragraph.",
+    "evidence": "FIG. 6 is a simplified schematic block diagram of data center 10, illustrating forwarding ",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "jump-off point and its forwarding function in the cited paragraph",
+     "parts": [
+      {
+       "part": "a jump-off point",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "jump-off point has a data forwarding function",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose jump-off point module of virtual switch; re-encapsulation of inner packet; adding VM identifier.",
+    "evidence": "Each of the hosts in data center 10 may include a switch to route data packets to and from",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "jump-off point module of virtual switch; re-encapsulation of inner packet; adding VM identifier",
+     "parts": [
+      {
+       "part": "jump-off point module of a virtual switch in the source physical machine",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "re-encapsulates the inner packet of the second data packet",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "by adding the identifier of the second virtual machine",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The purpose of the forwarding policy is to forward to the new physical address packet traf",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "source physical machine sends the second data packet",
+       "found": true,
+       "quote": "The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address.",
+       "grounded": true
+      },
+      {
+       "part": "to the destination physical machine on which the second VM is located",
+       "found": true,
+       "quote": "forward to the new physical address packet traffic addressed to the virtual machine",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "suggested",
+    "1[f]": "suggested",
+    "1[g]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "not_disclosed",
+    "1[f]": "not_disclosed",
+    "1[g]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": true,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

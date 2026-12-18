@@ -1,0 +1,1366 @@
+{
+ "case": "EP14185843",
+ "claim": "rejected",
+ "config": "sonnet+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   13,
+   25,
+   17,
+   49,
+   48,
+   1,
+   2,
+   3
+  ],
+  "1[a]": [
+   7,
+   17,
+   25,
+   28,
+   27,
+   29,
+   6,
+   11
+  ],
+  "1[b]": [
+   26,
+   9,
+   25,
+   48,
+   29,
+   13,
+   5,
+   43
+  ],
+  "1[c]": [
+   6,
+   29,
+   20,
+   7,
+   23,
+   21,
+   19,
+   5
+  ],
+  "1[d]": [
+   6,
+   3,
+   15,
+   21,
+   5,
+   18,
+   2,
+   4
+  ],
+  "1[e]": [
+   6,
+   5,
+   9,
+   21,
+   18,
+   2,
+   20,
+   4
+  ],
+  "1[f]": [
+   5,
+   7,
+   46,
+   29,
+   48,
+   11,
+   6,
+   16
+  ],
+  "1[g]": [
+   45,
+   7,
+   39,
+   5,
+   48,
+   9,
+   11,
+   26
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP14185843",
+  "claim": "rejected",
+  "reference": "EP1865656A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.1181747,
+   "latency_ms": 24703,
+   "input_tokens": 20573,
+   "output_tokens": 3788,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 does not anticipate the claim: element 1[a] is only suggested (no credentials encrypted under a service key unavailable to both devices) and element 1[g] is not disclosed (no control messages controlling functions of the target device).",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 1,
+      "quote": "The present invention relates to communications and in particular though not exclusively to forming a secure connection between two untrusted devices.",
+      "start": 0,
+      "end": 150
+     }
+    ],
+    "analysis": "D1 describes a method of forming a secure connection between two devices via an authentication server, the same kind of method.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "The WiFi client or first device 105 with SIM (A) 120 starts the EAP-SIM-like authentication procedure by sending the WiFi router 110 an authentication message which includes its identity (IMSI_A) and a random nonce value (N_A).",
+      "start": 337,
+      "end": 564
+     },
+     {
+      "paragraph": 29,
+      "quote": "In response, the client receives a random number (RANDa) from the authentication server which it uses to generate a session key (K_A) and an authentication response or first device processed random number (SSDa[RANDa]) [520] which it forwards to the authentication server [525] typically encrypted using the session key (K_A).",
+      "start": 529,
+      "end": 855
+     }
+    ],
+    "analysis": "The client (controller) sends the router (target) an authentication request carrying its identity and an authentication response built from a number received from the authentication server. This maps to a pairing request with controller credentials.",
+    "missing": "credentials encrypted under a service key unavailable to both devices; D1's session key K_A is available to the client"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 25,
+      "quote": "Thus the wireless server receives an authentication request from the client device [410], and is automatically configured to recognise such requests and to forward them to the authentication server.",
+      "start": 758,
+      "end": 956
+     },
+     {
+      "paragraph": 33,
+      "quote": "The WiFi router forwards this parameter together with its own generated second device processed random number AT_MAC_SRES_B value to the authentication server.",
+      "start": 4121,
+      "end": 4280
+     }
+    ],
+    "analysis": "The router forwards the client's request and its authentication parameter (derived from the client's credentials) to the authentication server. The server verifies it and returns the keys.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB | SRES_ A) to the WiFi router.",
+      "start": 5508,
+      "end": 5625
+     },
+     {
+      "paragraph": 15,
+      "quote": "Instead the device can provide the SIM card with a number which can be used by the SIM card 120, 125 together with the secret key (Ki) and one of the secret algorithms 160, 165 to output another number such as a session key or an authentication challenge response.",
+      "start": 1496,
+      "end": 1760
+     }
+    ],
+    "analysis": "The response carries the common key K_AB encrypted under the router's key K_B and under the client's key K_A. Each key derives from a SIM secret that the other device does not hold.",
+    "missing": ""
+   },
+   {
+    "element": "1[d]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "The WiFi router decrypts E_KB(K_AB | SRES_ B) and extracts K_AB.",
+      "start": 7412,
+      "end": 7476
+     }
+    ],
+    "analysis": "The router (target) decrypts the key encrypted under its own key K_B.",
+    "missing": ""
+   },
+   {
+    "element": "1[e]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "It then forwards E_KA(K_AB SRES_A) to the WiFi client.",
+      "start": 7477,
+      "end": 7531
+     }
+    ],
+    "analysis": "The router forwards the common key encrypted under the client's key K_A on to the client (controller).",
+    "missing": ""
+   },
+   {
+    "element": "1[f]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "Both the WiFi client and WiFi router perform the four-way handshake protocol using K_AB as their pairwise master key value in accordance with the IEEE 802.11 i standard.",
+      "start": 7602,
+      "end": 7771
+     },
+     {
+      "paragraph": 28,
+      "quote": "The wireless server also receives a common session key (K_AB) from the authentication server [465], which can be used to communicate securely with the client device[470].",
+      "start": 278,
+      "end": 448
+     }
+    ],
+    "analysis": "The router and client establish a secure wireless link using the decrypted common key K_AB as the pairwise master key.",
+    "missing": ""
+   },
+   {
+    "element": "1[g]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "The outcome of the handshake protocol is a shared session key which can be used to secure the wireless communication between WiFi client 105 and router 110",
+      "start": 7772,
+      "end": 7927
+     }
+    ],
+    "analysis": "D1 uses the secure connection for the client's secure route to the Internet via the router. It does not describe control messages from the client that control functions of the router.",
+    "missing": "control messages from the controller over the secure connection that control functions of the target device"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 8,
+    "rows": 8
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to communications and in particular though not exclusively...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     150
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi client or first device 105 with SIM (A) 120 starts...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     337,
+     564
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In response, the client receives a random number (RANDa) from the authentication...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     529,
+     855
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus the wireless server receives an authentication request from the client device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     758,
+     956
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi router forwards this parameter together with its own generated second...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     4121,
+     4280
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     5508,
+     5625
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Instead the device can provide the SIM card with a number which...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1496,
+     1760
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi router decrypts E_KB(K_AB | SRES_ B) and extracts K_AB.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     7412,
+     7476
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "It then forwards E_KA(K_AB SRES_A) to the WiFi client.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     7477,
+     7531
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Both the WiFi client and WiFi router perform the four-way handshake protocol...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     7602,
+     7771
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The wireless server also receives a common session key (K_AB) from the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     278,
+     448
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-12",
+   "check": "quote",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The outcome of the handshake protocol is a shared session key which...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     7772,
+     7927
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to communications and in particular though not exclusively...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi client or first device 105 with SIM (A) 120 starts...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In response, the client receives a random number (RANDa) from the authentication...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     29
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus the wireless server receives an authentication request from the client device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     25
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi router forwards this parameter together with its own generated second...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Instead the device can provide the SIM card with a number which...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     15
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi router decrypts E_KB(K_AB | SRES_ B) and extracts K_AB.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "It then forwards E_KA(K_AB SRES_A) to the WiFi client.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Both the WiFi client and WiFi router perform the four-way handshake protocol...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The wireless server also receives a common session key (K_AB) from the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     28
+    ]
+   }
+  },
+  {
+   "id": "L-12",
+   "check": "locator",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The outcome of the handshake protocol is a shared session key which...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to communications and in particular though not exclusively...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     150
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi client or first device 105 with SIM (A) 120 starts...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     337,
+     564
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In response, the client receives a random number (RANDa) from the authentication...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     529,
+     855
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus the wireless server receives an authentication request from the client device...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     758,
+     956
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi router forwards this parameter together with its own generated second...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     4121,
+     4280
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     5508,
+     5625
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Instead the device can provide the SIM card with a number which...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1496,
+     1760
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi router decrypts E_KB(K_AB | SRES_ B) and extracts K_AB.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     7412,
+     7476
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "It then forwards E_KA(K_AB SRES_A) to the WiFi client.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     7477,
+     7531
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Both the WiFi client and WiFi router perform the four-way handshake protocol...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     7602,
+     7771
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The wireless server also receives a common session key (K_AB) from the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     278,
+     448
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-12",
+   "check": "anchor",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The outcome of the handshake protocol is a shared session key which...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     7772,
+     7927
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 6,
+    "suggested": 1,
+    "not_disclosed": 1
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 12
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to communications and in particular though not exclusively t",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A method (of forming a secure connection)",
+      "found": true,
+      "quote": "forming a secure connection between two untrusted devices",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi client or first device 105 with SIM (A) 120 starts the EAP-SIM-like authenticatio",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "credentials previously received from the authentication server; encryption under a service key",
+    "parts": [
+     {
+      "part": "target device receiving a pairing request from a controller device",
+      "found": true,
+      "quote": "sending the WiFi router 110 an authentication message which includes its identity (IMSI_A) and a random nonce value (N_A)",
+      "grounded": true
+     },
+     {
+      "part": "request includes controller credentials previously received by the controller from the authentication server",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "credentials encrypted under a service key unavailable to the controller and target devices",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus the wireless server receives an authentication request from the client device [410], ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "target device forwards the pairing request to the authentication server",
+      "found": true,
+      "quote": "The WiFi router 110 forwards IMSI_A and N_A together with its own identity IMSI_B and a random nonce value N_B, to the authentication server 115.",
+      "grounded": true
+     },
+     {
+      "part": "server returns a pairing response based at least in part on the controller credentials",
+      "found": true,
+      "quote": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB | SRES_ A) to the WiFi router.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB | S",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "target device receives the pairing response from the authentication server",
+      "found": true,
+      "quote": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB | SRES_ A) to the WiFi router.",
+      "grounded": true
+     },
+     {
+      "part": "response includes the shared secret encrypted under the target device key and the same secret encrypted under the controller key",
+      "found": true,
+      "quote": "encrypts the result with K_B, i.e. E_KB(K_AB | SRES_B). Similarly the authentication server concatenates K_AB with the first device concatenation number SRES_A, and encrypts the result with K_A",
+      "grounded": true
+     },
+     {
+      "part": "controller key unavailable to the target device and target key unavailable to the controller",
+      "found": true,
+      "quote": "Another advantage of concatenation of K_AB and SRES_A is to prevent B from \"guessing\" K_A by means of known-plaintext attacks",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The WiFi router decrypts E_KB(K_AB | SRES_ B) and extracts K_AB.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "target device decrypts the shared secret encrypted under the target device key",
+      "found": true,
+      "quote": "The WiFi router decrypts E_KB(K_AB | SRES_ B) and extracts K_AB.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "It then forwards E_KA(K_AB SRES_A) to the WiFi client.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "target device forwards the shared secret encrypted under the controller key to the controller",
+      "found": true,
+      "quote": "It then forwards E_KA(K_AB SRES_A) to the WiFi client.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-7",
+   "check": "support",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Both the WiFi client and WiFi router perform the four-way handshake protocol using K_AB as",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "target device establishes a secure connection to the controller",
+      "found": true,
+      "quote": "The outcome of the handshake protocol is a shared session key which can be used to secure the wireless communication between WiFi client 105 and router 110",
+      "grounded": true
+     },
+     {
+      "part": "using the decrypted shared secret",
+      "found": true,
+      "quote": "Both the WiFi client and WiFi router perform the four-way handshake protocol using K_AB as their pairwise master key value",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-8",
+   "check": "support",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The outcome of the handshake protocol is a shared session key which can be used to secure ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "control messages that control functions of the target device",
+    "parts": [
+     {
+      "part": "target device receives messages from the controller over the secure connection",
+      "found": true,
+      "quote": "secure the wireless communication between WiFi client 105 and router 110",
+      "grounded": true
+     },
+     {
+      "part": "messages are control messages configured to control functions of the target device",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A method (of forming a secure connection)",
+     "found": true,
+     "quote": "forming a secure connection between two untrusted devices",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "credentials previously received from the authentication server; encryption under a service key",
+   "parts": [
+    {
+     "part": "target device receiving a pairing request from a controller device",
+     "found": true,
+     "quote": "sending the WiFi router 110 an authentication message which includes its identity (IMSI_A) and a random nonce value (N_A)",
+     "grounded": true
+    },
+    {
+     "part": "request includes controller credentials previously received by the controller from the authentication server",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "credentials encrypted under a service key unavailable to the controller and target devices",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "target device forwards the pairing request to the authentication server",
+     "found": true,
+     "quote": "The WiFi router 110 forwards IMSI_A and N_A together with its own identity IMSI_B and a random nonce value N_B, to the authentication server 115.",
+     "grounded": true
+    },
+    {
+     "part": "server returns a pairing response based at least in part on the controller credentials",
+     "found": true,
+     "quote": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB | SRES_ A) to the WiFi router.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "target device receives the pairing response from the authentication server",
+     "found": true,
+     "quote": "The authentication server sends the values E_KB(K_AB I SRES_B) together with E_KA(K_AB | SRES_ A) to the WiFi router.",
+     "grounded": true
+    },
+    {
+     "part": "response includes the shared secret encrypted under the target device key and the same secret encrypted under the controller key",
+     "found": true,
+     "quote": "encrypts the result with K_B, i.e. E_KB(K_AB | SRES_B). Similarly the authentication server concatenates K_AB with the first device concatenation number SRES_A, and encrypts the result with K_A",
+     "grounded": true
+    },
+    {
+     "part": "controller key unavailable to the target device and target key unavailable to the controller",
+     "found": true,
+     "quote": "Another advantage of concatenation of K_AB and SRES_A is to prevent B from \"guessing\" K_A by means of known-plaintext attacks",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "target device decrypts the shared secret encrypted under the target device key",
+     "found": true,
+     "quote": "The WiFi router decrypts E_KB(K_AB | SRES_ B) and extracts K_AB.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "target device forwards the shared secret encrypted under the controller key to the controller",
+     "found": true,
+     "quote": "It then forwards E_KA(K_AB SRES_A) to the WiFi client.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[f]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "target device establishes a secure connection to the controller",
+     "found": true,
+     "quote": "The outcome of the handshake protocol is a shared session key which can be used to secure the wireless communication between WiFi client 105 and router 110",
+     "grounded": true
+    },
+    {
+     "part": "using the decrypted shared secret",
+     "found": true,
+     "quote": "Both the WiFi client and WiFi router perform the four-way handshake protocol using K_AB as their pairwise master key value",
+     "grounded": true
+    }
+   ]
+  },
+  "1[g]": {
+   "verdict": "not_disclosed",
+   "missing": "control messages that control functions of the target device",
+   "parts": [
+    {
+     "part": "target device receives messages from the controller over the secure connection",
+     "found": true,
+     "quote": "secure the wireless communication between WiFi client 105 and router 110",
+     "grounded": true
+    },
+    {
+     "part": "messages are control messages configured to control functions of the target device",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "disclosed",
+   "1[c]": "disclosed",
+   "1[d]": "disclosed",
+   "1[e]": "disclosed",
+   "1[f]": "disclosed",
+   "1[g]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 20573,
+   "output_tokens": 3788,
+   "cost_usd": 0.1181747,
+   "latency_ms": 24703,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 23777,
+   "output_tokens": 2362,
+   "cost_usd": 0.11824979999999999,
+   "latency_ms": 17659,
+   "cached": false
+  }
+ }
+}

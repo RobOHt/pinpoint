@@ -1,0 +1,5498 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP19161865",
+ "title": "COMMUNICATION SYSTEM AND INFORMATION PROCESSING APPARATUS",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20150264184A1",
+  "cited_as": "US 2015/264184 A1",
+  "title": "CONFERENCE TERMINAL CONTROL SYSTEM, CONFERENCE TERMINAL CONTROL DEVICE, AND CONFERENCE TERMINAL CONTROL METHOD",
+  "url": "https://patents.google.com/patent/US20150264184A1/en"
+ },
+ "document": {
+  "pub": "US20150264184A1",
+  "title": "CONFERENCE TERMINAL CONTROL SYSTEM, CONFERENCE TERMINAL CONTROL DEVICE, AND CONFERENCE TERMINAL CONTROL METHOD",
+  "source_url": "https://patents.google.com/patent/US20150264184A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present application claims priority to and incorporates by reference the entire contents of Japanese Patent Application No. 2014-054229 filed in Japan on Mar. 17, 2014."
+   },
+   {
+    "n": 2,
+    "text": "1. Field of the Invention"
+   },
+   {
+    "n": 3,
+    "text": "The present invention relates to a conference terminal control system, a conference terminal control device, and a conference terminal control method."
+   },
+   {
+    "n": 4,
+    "text": "2. Description of the Related Art"
+   },
+   {
+    "n": 5,
+    "text": "Conventionally, a technique is known which controls a reserved conference terminal and a reserved conference room to be able to conduct a conference when the reservation is started (i.e., when it becomes the reservation date and time) based on conference reservation information that indicates the reservation date and time, the reserved conference room, the reserved conference terminal, and the like (for example, see Japanese Laid-open Patent Publication No. 2003-324533)."
+   },
+   {
+    "n": 6,
+    "text": "However, in such a conventional technique as described above, an organizer of the conference has to reserve even a conference terminal. Therefore, to reserve a conference, the organizer has to grasp even a conference terminal used by a participant in the conference, so that the burden of the organizer is heavy."
+   },
+   {
+    "n": 7,
+    "text": "Therefore, there is a need for a conference terminal control system, a conference terminal control device, and a conference terminal control method, which are able to simplifying an operation required to start a conference over a network."
+   },
+   {
+    "n": 8,
+    "text": "It is an object of the present invention to at least partially solve the problems in the conventional technology."
+   },
+   {
+    "n": 9,
+    "text": "According to an embodiment, a conference terminal control system controls conference terminals connected through a network. The conference terminal control system includes a reservation unit and one or more conference terminal control units. The reservation unit receives an input of conference room identification information of each of two or more conference rooms where a conference over a network is conducted and a conference date and time when the conference is conducted, and makes a reservation to conduct the conference over the network in the two or more conference rooms at the conference date and time by using two or more conference terminals respectively arranged in the two or more conference rooms. One or more conference terminal control units to control the two or more conference terminals to be in a power-on state and control the two or more conference terminals to be able to conduct the conference over the network, based on the conference date and time and two or more pieces of conference terminal identification information that respectively identify the two or more conference terminals on the network and that are based on the two or more pieces of conference room identification information."
+   },
+   {
+    "n": 10,
+    "text": "The above and other objects, features, advantages and technical and industrial significance of this invention will be better understood by reading the following detailed description of presently preferred embodiments of the invention, when considered in connection with the accompanying drawings."
+   },
+   {
+    "n": 24,
+    "text": "Hereinafter, an embodiment of a conference terminal control system, a conference terminal control device, a conference terminal control method, and a program according to the present invention will be described in detail with reference to the drawings."
+   },
+   {
+    "n": 25,
+    "text": "FIG. 1 is a block diagram illustrating an example of a configuration of a conference terminal control system 1 of the embodiment. As illustrated in FIG. 1, the conference terminal control system 1 includes conference terminals 10-1 to 10-3, a reservation management device 100, conference terminal control devices 200-1 and 200-2, a remote management device 600, and a conference management device 700."
+   },
+   {
+    "n": 26,
+    "text": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal control device 200-1 are arranged. The conference terminal 10-1 is a conference terminal arranged (installed) in a first conference room in the first site and the conference terminal 10-2 is a conference terminal arranged (installed) in a second conference room in the first site. The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-2. Each apparatus and each device arranged in the first site are connected to a first network 2."
+   },
+   {
+    "n": 27,
+    "text": "In a second site, the conference terminal 10-3 and the conference terminal control device 200-2 are arranged. The conference terminal 10-3 is a conference terminal arranged (installed) in a twenty-first conference room in the second site. The conference terminal control device 200-2 manages the conference terminal 10-3. Each apparatus and each device arranged in the second site are connected to a first network 4."
+   },
+   {
+    "n": 28,
+    "text": "The first site and the second site are, for example, bases of a business enterprise, such as an office and a factory. It is assumed that the first site and the second site are respectively located in regions which are physically away from each other. In the example illustrated in FIG. 1, the first site and the second site are illustrated as the bases. However, the number of the bases is not limited to two, but may be three or more. The apparatuses and the devices arranged in each site are not limited to the apparatuses and the devices described above."
+   },
+   {
+    "n": 29,
+    "text": "The first network 2 and the first network 4 are connected through a second network 3. The reservation management device 100, the remote management device 600, and the conference management device 700 are connected to the second network 3. The first network 2 and the first network 4 are, for example, a LAN (Local Area Network), and the second network 3 is, for example, the Internet. However, they are not limited to this. For example, the second network 3 may be a dedicated line or the like."
+   },
+   {
+    "n": 30,
+    "text": "The conference terminals 10-1 to 10-3 are terminals used for a conference over a network. In the description below, when the conference terminals 10-1 to 10-3 need not be distinguished from each other, they may be simply referred to as a conference terminal 10, and when the conference terminal control devices 200-1 and 200-2 need not be distinguished from each other, they may be simply referred to as a conference terminal control device 200."
+   },
+   {
+    "n": 31,
+    "text": "FIG. 2 is a block diagram illustrating an example of a configuration of the reservation management device 100 of the embodiment. As illustrated in FIG. 2, the reservation management device 100 includes a communication unit 110, an operation unit 120, a display unit 130, a storage unit 140, and a control unit 150."
+   },
+   {
+    "n": 32,
+    "text": "The communication unit 110 communicates with external devices such as the conference terminal control device 200, the remote management device 600, and the conference management device 700 through a network. The communication unit 110 can be implemented by a communication device such as a NIC (Network Interface Card)."
+   },
+   {
+    "n": 33,
+    "text": "The operation unit 120 performs an input of various operations. The operation unit 120 can be implemented by an input device such as a keyboard, a mouse, a touch pad, and a touch panel."
+   },
+   {
+    "n": 34,
+    "text": "The display unit 130 displays various screens. The display unit 130 can be implemented by a display device such as a liquid crystal display and a touch panel type display."
+   },
+   {
+    "n": 35,
+    "text": "The storage unit 140 stores various programs executed by the reservation management device 100, data used for various processing performed in the reservation management device 100, and the like. The storage unit 140 can be implemented by at least any one of storage devices, which can magnetically, optically, or electrically store data, such as, for example, an HDD (Hard Disk Drive), an SSD (Solid State Drive), a memory card, an optical disk, a ROM (Read Only Memory), and a RAM (Random Access Memory). The storage unit 140 includes a reservation information storage unit 141. The details of the reservation information storage unit 141 will be described later."
+   },
+   {
+    "n": 36,
+    "text": "The control unit 150 controls each unit in the reservation management device 100. The control unit 150 can be implemented by a control device such as a CPU (Central Processing Unit). The control unit 150 includes a reservation unit 151 and a determining unit 153. The details of the reservation unit 151 and the determining unit 153 will be described later."
+   },
+   {
+    "n": 37,
+    "text": "FIG. 3 is a block diagram illustrating an example of a configuration of the conference terminal control device 200 of the embodiment. As illustrated in FIG. 3, the conference terminal control device 200 includes a communication unit 210, an operation unit 220, a display unit 230, a storage unit 240, and a control unit 250."
+   },
+   {
+    "n": 38,
+    "text": "The communication unit 210 communicates with external devices such as the conference terminals 10-1 to 10-3, the reservation management device 100, and the remote management device 600 through a network. The communication unit 210 can be implemented by a communication device such as a NIC."
+   },
+   {
+    "n": 39,
+    "text": "The operation unit 220 performs an input of various operations. The operation unit 220 can be implemented by an input device such as a keyboard, a mouse, a touch pad, and a touch panel."
+   },
+   {
+    "n": 40,
+    "text": "The display unit 230 displays various screens. The display unit 230 can be implemented by a display device such as a liquid crystal display and a touch panel type display."
+   },
+   {
+    "n": 41,
+    "text": "The storage unit 240 stores various programs executed by the conference terminal control device 200, data used for various processing performed in the conference terminal control device 200, and the like. The storage unit 240 can be implemented by at least any one of storage devices, which can magnetically, optically, or electrically store data, such as, for example, an HDD, an SSD, a memory card, an optical disk, a ROM, and a RAM. The details of the storage unit 240 will be described later."
+   },
+   {
+    "n": 42,
+    "text": "The control unit 250 controls each unit in the conference terminal control device 200. The control unit 250 can be implemented by a control device such as a CPU. The control unit 250 includes a conference terminal information acquisition unit 251, a conference terminal information transmission unit 252, a control information generation unit 253, and a conference terminal control unit 255. The details of the conference terminal information acquisition unit 251, the conference terminal information transmission unit 252, the control information generation unit 253, and the conference terminal control unit 255 will be described later."
+   },
+   {
+    "n": 43,
+    "text": "FIG. 4 is a block diagram illustrating an example of a configuration of the remote management device 600 of the embodiment. As illustrated in FIG. 4, the remote management device 600 includes a communication unit 610, an operation unit 620, a display unit 630, a storage unit 640, and a control unit 650."
+   },
+   {
+    "n": 44,
+    "text": "The communication unit 610 communicates with external devices such as the reservation management device 100 and the conference terminal control device 200 through a network. The communication unit 610 can be implemented by a communication device such as a NIC."
+   },
+   {
+    "n": 45,
+    "text": "The operation unit 620 performs an input of various operations. The operation unit 620 can be implemented by an input device such as a keyboard, a mouse, a touch pad, and a touch panel."
+   },
+   {
+    "n": 46,
+    "text": "The display unit 630 displays various screens. The display unit 630 can be implemented by a display device such as a liquid crystal display and a touch panel type display."
+   },
+   {
+    "n": 47,
+    "text": "The storage unit 640 stores various programs executed by the remote management device 600, data used for various processing performed in the remote management device 600, and the like. The storage unit 640 can be implemented by at least any one of storage devices, which can magnetically, optically, or electrically store data, such as, for example, an HDD, an SSD, a memory card, an optical disk, a ROM, and a RAM. The details of the storage unit 640 will be described later."
+   },
+   {
+    "n": 48,
+    "text": "The control unit 650 controls each unit in the remote management device 600. The control unit 650 can be implemented by a control device such as a CPU. The details of the control unit 650 will be described later."
+   },
+   {
+    "n": 49,
+    "text": "FIG. 5 is a block diagram illustrating an example of a configuration of the conference management device 700 of the embodiment. As illustrated in FIG. 5, the conference management device 700 includes a communication unit 710, an operation unit 720, a display unit 730, a storage unit 740, and a control unit 750 (an example of a conference control unit)."
+   },
+   {
+    "n": 50,
+    "text": "The communication unit 710 communicates with external devices such as the conference terminals 10-1 to 10-3, the reservation management device 100, and the conference terminal control device 200 through a network. The communication unit 710 can be implemented by a communication device such as a NIC."
+   },
+   {
+    "n": 51,
+    "text": "The operation unit 720 performs an input of various operations. The operation unit 720 can be implemented by an input device such as a keyboard, a mouse, a touch pad, and a touch panel."
+   },
+   {
+    "n": 52,
+    "text": "The display unit 730 displays various screens. The display unit 730 can be implemented by a display device such as a liquid crystal display and a touch panel type display."
+   },
+   {
+    "n": 53,
+    "text": "The storage unit 740 stores various programs executed by the conference management device 700, data used for various processing performed in the conference management device 700, and the like. The storage unit 740 can be implemented by at least any one of storage devices, which can magnetically, optically, or electrically store data, such as, for example, an HDD, an SSD, a memory card, an optical disk, a ROM, and a RAM. The details of the storage unit 740 will be described later."
+   },
+   {
+    "n": 54,
+    "text": "The control unit 750 controls each unit in the conference management device 700. The control unit 750 can be implemented by a control device such as a CPU. The details of the control unit 750 will be described later."
+   },
+   {
+    "n": 55,
+    "text": "First, the storage unit 240, the conference terminal information acquisition unit 251, and the conference terminal information transmission unit 252 of the conference terminal control device 200, and the storage unit 640 and the control unit 650 of the remote management device 600 will be described."
+   },
+   {
+    "n": 56,
+    "text": "The conference terminal information acquisition unit 251 of the conference terminal control device 200 acquires conference terminal information from the conference terminal 10 and manages the conference terminal information on the storage unit 240. Specifically, the conference terminal information acquisition unit 251 performs communication using a general-purpose protocol such as an SNMP (Simple Network Management Protocol), which is generally used for device management, with the conference terminal 10 and acquires the conference terminal information. The acquisition method of the conference terminal information may be a method in which the conference terminal information acquisition unit 251 proactively acquires the conference terminal information from the conference terminal 10 or may be a method in which the conference terminal 10 proactively transmits the conference terminal information to the conference terminal control device 200 (the conference terminal information acquisition unit 251)."
+   },
+   {
+    "n": 57,
+    "text": "In the embodiment, the conference terminal information acquisition unit 251 of the conference terminal control device 200-1 acquires the conference terminal information from each of the conference terminals 10-1 and 10-2, and the conference terminal information acquisition unit 251 of the conference terminal control device 200-2 acquires the conference terminal information from the conference terminal 10-3."
+   },
+   {
+    "n": 58,
+    "text": "The conference terminal information of the embodiment includes ID, conference room identification information, a conference room name, and conference terminal identification information. The ID is an identifier that identifies the conference terminal information and is given by the conference terminal information acquisition unit 251. The conference room identification information is an identifier that identifies a conference room in which the conference terminal 10 is arranged. For example, the conference room identification information is a conference room ID. The conference room name is a name of the conference room in which the conference terminal 10 is arranged. The conference terminal identification information is an identifier that identifies the conference terminal 10 on the network. For example, the conference terminal identification information is an IP address."
+   },
+   {
+    "n": 59,
+    "text": "The conference terminal 10 stores at least the conference room identification information, the conference room name, and the conference terminal identification information as the conference terminal information. The conference room identification information, the conference room name, and the conference terminal identification information may be automatically collected by the conference terminal 10 or may be input by a user."
+   },
+   {
+    "n": 60,
+    "text": "FIGS. 6 and 7 are diagrams illustrating an example of the conference terminal information of the embodiment. FIG. 6 illustrates the conference terminal information stored in the storage unit 240 of the conference terminal control device 200-1. FIG. 7 illustrates the conference terminal information stored in the storage unit 240 of the conference terminal control device 200-2."
+   },
+   {
+    "n": 61,
+    "text": "The conference terminal information transmission unit 252 of the conference terminal control device 200 periodically transmits the conference terminal information managed on the storage unit 240 to the remote management device 600. The transmission method of the conference terminal information may be a method in which the conference terminal information transmission unit 252 proactively transmits the conference terminal information to the remote management device 600 or may be a method in which the remote management device 600 proactively acquires the conference terminal information from the conference terminal control device 200 (the conference terminal information transmission unit 252)."
+   },
+   {
+    "n": 62,
+    "text": "The control unit 650 of the remote management device 600 acquires the conference terminal information from the conference terminal control device 200 and manages the conference terminal information on the storage unit 640. FIG. 8 is a diagram illustrating an example of the conference terminal information of the embodiment, which is the conference terminal information stored in the storage unit 640 of the remote management device 600. Although the conference terminal information illustrated in FIG. 8 is a sum of the conference terminal information illustrated in FIG. 6 and the conference terminal information illustrated in FIG. 7, conference terminal control device identification information and location are added and the conference terminal identification information is removed by the control unit 650."
+   },
+   {
+    "n": 63,
+    "text": "The conference terminal control device identification information is an identifier that identifies the conference terminal control device 200 that acquires the conference terminal information. For example, the conference terminal control device identification information is a conference terminal control device ID. The location is a location of the conference terminal control device 200 that acquires the conference terminal information."
+   },
+   {
+    "n": 64,
+    "text": "Next, the reservation unit 151, the determining unit 153, and the reservation information storage unit 141 of the reservation management device 100 will be described."
+   },
+   {
+    "n": 65,
+    "text": "The reservation unit 151 receives the conference room identification information of each of two or more locations where a conference over a network is conducted and an input of conference date and time when the conference is conducted and makes a reservation to conduct the conference over the network at the two or more locations at the conference date and time by using a conference terminal arranged at each of the two or more locations."
+   },
+   {
+    "n": 66,
+    "text": "For example, the reservation unit 151 acquires the conference terminal information from the remote management device 600, generates a conference information input screen by using the acquired conference terminal information, and transmits the conference information input screen to an information processing device used by a user such as an organizer of the conference."
+   },
+   {
+    "n": 67,
+    "text": "FIG. 9 is a diagram illustrating an example of a conference information input screen of the embodiment. In the conference information input screen illustrated in FIG. 9, a conference date and time, a conference name, rooms where the conference is conducted (conference rooms), and use or non-use of conference terminal are input. The rooms where the conference is conducted are selected from options. This is because the conference terminal information acquired from the remote management device 600 is used."
+   },
+   {
+    "n": 68,
+    "text": "Thereby, the user inputs reservation content on the information processing device and the reservation unit 151 receives the reserved content from the information processing device. Then, the reservation unit 151 generates reservation information that makes a reservation to conduct a conference over a network at the conference date and time by using conference terminals arranged in the conference rooms indicated by the received conference room identification information, stores the reservation information in the reservation information storage unit 141, and transmits the reservation information to the conference management device 700. The reservation unit 151 need not transmit all the reservation information to the conference management device 700, but may transmit some of the conference information, such as the ID and the conference date and time, to the conference management device 700."
+   },
+   {
+    "n": 69,
+    "text": "FIG. 10 is a diagram illustrating an example of the reservation information of the embodiment. In the example of FIG. 10, the reservation information is information including an ID, a date, a starting time, an ending time, a conference name, use or non-use of conference terminal, and use conference room identification information. However, the reservation information is not limited to this information."
+   },
+   {
+    "n": 70,
+    "text": "The ID is an identifier that identifies the conference information and is given by the reservation unit 151. The date and time, the starting time, and the ending time indicate the input conference date and time. The conference name indicates the input conference name. The use or non-use of conference terminal indicates the input use or non-use of conference terminal. The use conference room identification information is an identifier that identifies all the input rooms (conference rooms) and has a correspondence relationship as illustrated in FIG. 11. Specifically, when the use conference room identification information is (1), it indicates that the conference rooms indicated by the conference room identification information (1, 3) are used, and when the use conference room identification information is (2), it indicates that the conference room indicated by the conference room identification information (2) is used."
+   },
+   {
+    "n": 71,
+    "text": "For example, the reservation information of the ID (1) illustrated in FIG. 10 is information indicating that a conference over a network is conducted between the first conference room and the twenty-first conference room by using conference terminals respectively arranged in the first conference room indicated by the conference room identification information 1 and the twenty-first conference room indicated by the conference room identification information 3 from 13:00 to 15:00 on Feb. 1, 2014."
+   },
+   {
+    "n": 72,
+    "text": "The determining unit 153 determines the presence or absence of reservation information indicating that the conference date and time starts after a predetermined period of time by referring to the reservation information stored in the reservation information storage unit 141. When there is the reservation information indicating that the conference date and time starts after the predetermined period of time, the determining unit 153 notifies the remote management device 600 of the conference room identification information indicated by the use conference room identification information included in the reservation information. The predetermined period of time can be set according to a use situation of the conference terminal control system 1. For example, the predetermined period of time can be set to three minutes or five minutes."
+   },
+   {
+    "n": 73,
+    "text": "For example, when the reservation information indicating that the conference date and time starts after the predetermined period of time is the reservation information of the ID (1) illustrated in FIG. 10, the determining unit 153 notifies the remote management device 600 of the conference room identification information (1, 3) indicated by the use conference room identification information (1). The determining unit 153 may further notify the remote management device 600 of the ID (1) of the reservation information."
+   },
+   {
+    "n": 74,
+    "text": "Here, the remote management device 600 will be described again."
+   },
+   {
+    "n": 75,
+    "text": "When the conference room identification information is notified from the reservation management device 100 to the control unit 650 of the remote management device 600, the control unit 650 refers to the conference terminal information stored in the storage unit 640 and notifies the conference terminal control device 200 indicated by the conference terminal control device identification information associated with the notified conference room identification information of the notified conference room identification information."
+   },
+   {
+    "n": 76,
+    "text": "For example, when the conference room identification information notified from the reservation management device 100 is (1, 3), the control unit 650 refers to the conference terminal information illustrated in FIG. 8, notifies the conference terminal control device 200-1 which is indicated by the conference terminal control device identification information (192.168.10.1) of the conference room identification (1), and notifies the conference terminal control device 200-2 which is indicated by the conference terminal control device identification information (192.168.20.1) of the conference room identification (3). The control unit 650 may further notify the conference terminal control device 200 of the notified ID (1) of the reservation information."
+   },
+   {
+    "n": 77,
+    "text": "Next, the control information generation unit 253 and the conference terminal control unit 255 of the conference terminal control device 200 will be described."
+   },
+   {
+    "n": 78,
+    "text": "When the conference room identification information is notified from the remote management device 600 to the control information generation unit 253 of the conference terminal control device 200, the control information generation unit 253 refers to the conference terminal information stored in the storage unit 240 and acquires the conference terminal identification information associated with the notified conference room identification information. Then, the control information generation unit 253 generates control information for controlling the conference terminal indicated by the acquired conference terminal identification information to be in a power-on state and controlling the conference terminal to be able to conduct a conference over a network by using the acquired conference terminal identification information. Examples of the control information include a power-on command for WOL (Wake On LAN) using the conference terminal identification information."
+   },
+   {
+    "n": 79,
+    "text": "For example, when the conference room identification information (1) is notified from the remote management device 600 to the conference terminal control device 200-1, the control information generation unit 253 of the conference terminal control device 200-1 refers to the conference terminal information illustrated in FIG. 6 and acquires the conference terminal identification information (192.168.10.2) associated with the conference room identification information (1). Then, the control information generation unit 253 generates control information for controlling the conference terminal 10-1 indicated by the acquired conference terminal identification information (192.168.10.2) to be in a power-on state and controlling the conference terminal 10-1 to be able to conduct a conference over a network by using the acquired conference terminal identification information (192.168.10.2)."
+   },
+   {
+    "n": 80,
+    "text": "Further, for example, when the conference room identification information (3) is notified from the remote management device 600 to the conference terminal control device 200-2, the control information generation unit 253 of the conference terminal control device 200-2 refers to the conference terminal information illustrated in FIG. 7 and acquires the conference terminal identification information (192.168.20.2) associated with the conference room identification information (3). Then, the control information generation unit 253 generates control information for controlling the conference terminal 10-3 indicated by the acquired conference terminal identification information (192.168.20.2) to be in a power-on state and controlling the conference terminal 10-3 to be able to conduct a conference over a network by using the acquired conference terminal identification information (192.168.20.2)."
+   },
+   {
+    "n": 81,
+    "text": "The control information for controlling the conference terminal to be in a power-on state may be different from the control information for controlling the conference terminal to be able to conduct a conference over a network."
+   },
+   {
+    "n": 82,
+    "text": "In the embodiment, when the reservation management device 100 determines that it is time a predetermined time before the start of conference time, the reservation management device 100 transmits a notification to the remote management device 600, so that the control information generation unit 253 generates the control information after the time a predetermined time before the start of conference time. However, the generation timing is not limited to this. For example, the control information may be generated in advance."
+   },
+   {
+    "n": 83,
+    "text": "Then, the conference terminal control unit 255 of the conference terminal control device 200 controls the conference terminal 10 to be in a power-on state and to be able to conduct a conference over a network by using the control information generated by the control information generation unit 253. The conference terminal control unit 255 may further notify the conference terminal 10 of the notified ID of the reservation information in order to control the conference terminal 10 to be able to conduct a conference over a network."
+   },
+   {
+    "n": 84,
+    "text": "Next, the storage unit 740 and the control unit 750 of the conference management device 700 will be described."
+   },
+   {
+    "n": 85,
+    "text": "The control unit 750 stores the reservation information notified from the reservation management device 100 in the storage unit 740. When the conference terminal control device 200 controls the conference terminal 10 to be able to conduct a conference over a network, the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network. Therefore, the control unit 750 refers to the storage unit 740, and when there is reservation information after the time a predetermined time before the starting time, the control unit 750 connects the conference terminals 10 which request connection through a network and controls the conference terminals 10 to be able to conduct a conference over a network."
+   },
+   {
+    "n": 86,
+    "text": "When the conference terminals 10 notify the conference management device 700 of the ID (1) of the reservation information along with the request of connection, the control unit 750 refers to the storage unit 740, and if it is time before the starting time of the reservation information of the notified ID (1) and after a predetermined time before the starting time, the control unit 750 connects the conference terminals 10, which notify of the ID (1) of the reservation information, to each other through a network and controls the conference terminals 10 to be able to conduct a conference over a network."
+   },
+   {
+    "n": 87,
+    "text": "For example, it is assumed that the conference terminals 10-1 notifies the conference management device 700 of the ID (1) of the reservation information along with the request of connection and the conference terminals 10-3 notifies the conference management device 700 of the ID (1) of the reservation information along with the request of connection. In this case, the control unit 750 refers to the storage unit 740, and if it is time before the starting time of the reservation information of the notified ID (1) and after a predetermined time before the starting time, the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1) of the reservation information, to each other through a network and controls the conference terminals 10-1 and 10-3 to be able to conduct a conference over a network."
+   },
+   {
+    "n": 88,
+    "text": "FIG. 12 is a flowchart illustrating an example of processing performed in the conference terminal control system 1 of the embodiment."
+   },
+   {
+    "n": 89,
+    "text": "First, the conference terminal information acquisition unit 251 of the conference terminal control device 200 acquires the conference terminal information from the conference terminal 10 to be managed and manages the conference terminal information on the storage unit 240 (step S101)."
+   },
+   {
+    "n": 90,
+    "text": "Subsequently, the control unit 650 of the remote management device 600 acquires the conference terminal information from the conference terminal control device 200 and manages the conference terminal information on the storage unit 640 (step S102)."
+   },
+   {
+    "n": 91,
+    "text": "Subsequently, when the reservation unit 151 of the reservation management device 100 receives a transmission request of the conference information input screen from an information processing device used by a user (step S201), the reservation unit 151 acquires the conference terminal information from the remote management device 600 (step S203), generates the conference information input screen by using the acquired conference terminal information, and transmits the conference information input screen to the information processing device used by the user."
+   },
+   {
+    "n": 92,
+    "text": "Subsequently, the user inputs the conference information (reservation content) on the information processing device (step S205) and the reservation unit 151 generates reservation information based on the content reserved from the information processing device, stores the reservation information in the reservation information storage unit 141, and transmits the reservation information to the conference management device 700 (step S207). Thereby, the control unit 750 of the conference management device 700 manages the reservation information on the storage unit 740."
+   },
+   {
+    "n": 93,
+    "text": "Subsequently, the determining unit 153 of the reservation management device 100 determines the presence or absence of reservation information indicating that the conference date and time starts after a predetermined period of time by referring to the reservation information stored in the reservation information storage unit 141 (step S301), and when there is the reservation information indicating that the conference date and time starts after the predetermined period of time, the determining unit 153 notifies the remote management device 600 of the conference room identification information indicated by the use conference room identification information included in the reservation information (step S303)."
+   },
+   {
+    "n": 94,
+    "text": "Subsequently, when the conference room identification information is notified from the reservation management device 100 to the control unit 650 of the remote management device 600, the control unit 650 refers to the conference terminal information stored in the storage unit 640 and notifies the conference terminal control device 200 indicated by the conference terminal control device identification information associated with the notified conference room identification information of the notified conference room identification information (step S305)."
+   },
+   {
+    "n": 95,
+    "text": "Subsequently, when the conference room identification information is notified from the remote management device 600 to the control information generation unit 253 of the conference terminal control device 200, the control information generation unit 253 refers to the conference terminal information stored in the storage unit 240 and acquires the conference terminal identification information associated with the notified conference room identification information. Then, the control information generation unit 253 generates control information for controlling the conference terminal 10 indicated by the acquired conference terminal identification information to be in a power-on state and controlling the conference terminal 10 to be able to conduct a conference over a network by using the acquired conference terminal identification information. Further, the conference terminal control unit 255 of the conference terminal control device 200 controls the conference terminal 10 to be in a power-on state (step S307) and controls the conference terminal 10 to be able to conduct a conference over a network (step S309) by using the control information generated by the control information generation unit 253. Thereby, the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network (step S311), so that the control unit 750 of the conference management device 700 refers to the storage unit 740, and when there is reservation information after the time a predetermined time before the starting time, the control unit 750 connects the conference terminals 10 which request connection through a network and controls the conference terminals 10 to be able to conduct a conference over a network."
+   },
+   {
+    "n": 96,
+    "text": "As described above, in the embodiment, the conference terminal control device manages a relationship between a conference room and a conference terminal arranged in the conference room, so that the reservation management device notifies one or more conference terminal control devices of information of a reserved conference room when it becomes time a predetermined time before the reserved conference time, and the one or more conference terminal control devices control the conference terminal arranged in the notified conference room to be able to conduct a conference over a network."
+   },
+   {
+    "n": 97,
+    "text": "Therefore, according to the embodiment, when a user only reserves a conference room and a conference time, a conference over a network becomes able to be conducted in the reserved conference room when it becomes the reserved conference time. Therefore, it is possible to simplify the operation required to start a conference over a network."
+   },
+   {
+    "n": 98,
+    "text": "In the embodiment described above, some or all of the functions included in the reservation management device 100, the conference terminal control device 200, the remote management device 600, and the conference management device 700 may be integrated in one device."
+   },
+   {
+    "n": 99,
+    "text": "FIG. 13 is a diagram illustrating an example of a hardware configuration of the reservation management device 100, the conference terminal control device 200, the remote management device 600, and the conference management device 700 of the aforementioned embodiment (hereinafter referred to as each device of the aforementioned embodiment). Each device of the aforementioned embodiment includes a control device 801 such as a CPU, a storage device 802 such as a ROM and a RAM, an external storage device 803 such as an HDD, a display device 804 such as a display, an input device 805 such as a keyboard and a mouse, and a communication I/F (interface) 806, and has a hardware configuration using a normal computer."
+   },
+   {
+    "n": 100,
+    "text": "A program executed in each device of the aforementioned embodiment is provided by storing the program as a file of an installable format or an executable format in a computer-readable recording medium, such as a CD-ROM, a CD-R, a memory card, a DVD (Digital Versatile Disk), and a flexible disk (FD)."
+   },
+   {
+    "n": 101,
+    "text": "The program executed in each device of the aforementioned embodiment may be provided by storing the program in a computer connected to a network such as the Internet and causing the program to be downloaded through the network. The program executed in each device of the aforementioned embodiment may be provided or distributed through a network such as the Internet. The program executed in each device of the aforementioned embodiment may be provided by installing the program in a ROM or the like in advance."
+   },
+   {
+    "n": 102,
+    "text": "The program executed in each device of the aforementioned embodiment has a module configuration to implement each unit described above on a computer. As actual hardware, a CPU reads the program from an HDD, stores the program in a RAM, and executes the program, so that each unit described above is implemented on a computer."
+   },
+   {
+    "n": 103,
+    "text": "According to the present invention, an effect is obtained in which an operation required to start a conference over a network is simplified."
+   },
+   {
+    "n": 104,
+    "text": "Although the invention has been described with respect to specific embodiments for a complete and clear disclosure, the appended claims are not to be thus limited but are to be construed as embodying all modifications and alternative constructions that may occur to one skilled in the art that fairly fall within the basic teaching herein set forth."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A communication system in which a terminal apparatus and an information processing apparatus communicate with each other via a network, the terminal apparatus being configured to connect to a communication terminal, the communication terminal being configured to perform communication and to transmit and receive information with another communication terminal via the network, wherein\nthe information processing apparatus includes:\na reservation information storage unit configured to store reservation information relating to reservation of each site where the communication terminal is disposed;\na communication terminal identifying unit configured to identify the another communication terminal to be a connection destination of the communication terminal, based on the reservation information; and\na connection request reporting unit configured to transmit, to the terminal apparatus, a connection request to connect the communication terminal to the another communication terminal identified by the communication terminal identifying unit.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A communication system in which a terminal apparatus and an information processing apparatus communicate with each other via a network, the terminal apparatus being configured to connect to a communication terminal, the communication terminal being configured to perform communication and to transmit and receive information with another communication terminal via the network, wherein",
+     "start": 3,
+     "end": 388,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "the information processing apparatus includes",
+     "start": 389,
+     "end": 434,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a reservation information storage unit configured to store reservation information relating to reservation of each site where the communication terminal is disposed",
+     "start": 436,
+     "end": 600,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a communication terminal identifying unit configured to identify the another communication terminal to be a connection destination of the communication terminal, based on the reservation information",
+     "start": 602,
+     "end": 800,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "a connection request reporting unit configured to transmit, to the terminal apparatus, a connection request to connect the communication terminal to the another communication terminal identified by the communication terminal identifying unit",
+     "start": 806,
+     "end": 1047,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [
+       "conference terminal control system 1",
+       "conference terminal control device 200",
+       "conference management device 700",
+       "first network",
+       "second network",
+       "conference terminal 10-1",
+       "conference terminal 10-3"
+      ],
+      "figures": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [],
+      "quotes": [
+       "conference terminal control system 1",
+       "conference terminal control device 200",
+       "conference management device 700",
+       "first network",
+       "second network",
+       "conference terminal 10-1",
+       "conference terminal 10-3"
+      ],
+      "figures": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       85
+      ],
+      "quotes": [
+       "storage unit 740",
+       "The control unit 750 stores the reservation information notified from the reservation management device in the storage unit 740"
+      ],
+      "figures": [
+       "5"
+      ]
+     },
+     "1[c]": {
+      "paragraphs": [
+       85
+      ],
+      "quotes": [
+       "Therefore, the control unit refers to the storage unit 740, and when there is reservation information after the time a predetermined time before the starting time."
+      ],
+      "figures": []
+     },
+     "1[d]": {
+      "paragraphs": [
+       85
+      ],
+      "quotes": [
+       "the control unit connects the conference terminals which request connection through a network and controls the conference terminals to be able to conduct a conference over a network"
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A communication system in which a terminal apparatus and a conference reservation system communicate with each other via a network, the terminal apparatus being configured to connect to a first remote conference apparatus, the first remote conference apparatus being configured to perform communication and to transmit and receive information with a second remote conference apparatus via the network, wherein\nthe conference reservation system includes:\na reservation information storage unit configured to store reservation information relating to reservation of each site where the first remote conference apparatus is disposed;\na connection destination identifying unit configured to identify the second remote conference apparatus to be a connection destination of the first remote conference apparatus, based on the reservation information; and\na connection request reporting unit configured to transmit, to the terminal apparatus, a connection request to connect the first remote conference apparatus to the second remote conference apparatus identified by the connection destination identifying unit,\nwherein\nthe terminal apparatus is configured to communicate, via the network, with the first remote conference apparatus disposed at each of a plurality of the sites, and the terminal apparatus includes:\nan accepting unit configured to accept a usage start request to start using the site; and\na first communication unit configured to transmit, to the conference reservation system, the usage start request to start using the site accepted by the accepting unit, and\nwherein\nthe reservation information storage unit is configured to store pieces of the reservation information respectively relating to the reservation of the plurality of the sites,\nthe connection request reporting unit is configured to transmit, to the terminal apparatus of at least one of the plurality of the sites, the connection request to connect the first remote conference apparatus to the second remote conference apparatus among the remote conference apparatuses respectively disposed at the plurality of the sites for which the usage start of the corresponding site is registered, upon determining that the usage start is registered in the pieces of the reservation information of at least two or more sites among the plurality of the sites at which the remote conference apparatuses configured to communicate with each other are respectively disposed, and wherein the conference reservation system further includes:\na second communication unit configured to receive, from the terminal apparatus, the usage start request to start using the site;\na reservation managing unit configured to register, in the reservation information of the site for which the usage start request is transmitted, usage start of the corresponding site, upon receiving the usage start request by the second communication unit, wherein the reservation managing unit is configured to register connection completed in the reservation information, upon receiving, from the terminal apparatus, the connection completed indicating that connection between the first remote conference apparatus and the second remote conference apparatus at another site among the plurality of the sites is completed,\ncharacterized in that\nthe conference reservation system further includes a connection source determining unit configured to determine, as a connection source, a third remote conference apparatus at one site among the plurality of the sites for which the usage start is registered, and to determine, as the connection destination, at least one of the remote conference apparatuses at all of one or more other sites among the plurality of the sites for which the usage start is registered, upon determining that the connection completed is not registered for any of the pieces of the reservation information of the plurality of the sites for which the usage start is registered, wherein the connection source determining unit of the conference reservation system is configured to:\ndetermine, as the connection source, the third remote conference apparatus at the site for which the usage start is registered at a latest timing, among the plurality of the sites for which the usage start is registered, upon determining that the connection completed is not registered in any of the pieces of the reservation information for which the usage start of the corresponding site is registered.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A communication system in which a terminal apparatus and a conference reservation system communicate with each other via a network, the terminal apparatus being configured to connect to a first remote conference apparatus, the first remote conference apparatus being configured to perform communication and to transmit and receive information with a second remote conference apparatus via the network, wherein",
+     "start": 3,
+     "end": 412,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "the conference reservation system includes",
+     "start": 413,
+     "end": 455,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a reservation information storage unit configured to store reservation information relating to reservation of each site where the first remote conference apparatus is disposed",
+     "start": 457,
+     "end": 632,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a connection destination identifying unit configured to identify the second remote conference apparatus to be a connection destination of the first remote conference apparatus, based on the reservation information",
+     "start": 634,
+     "end": 847,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "a connection request reporting unit configured to transmit, to the terminal apparatus, a connection request to connect the first remote conference apparatus to the second remote conference apparatus identified by the connection destination identifying unit",
+     "start": 853,
+     "end": 1109,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "the terminal apparatus is configured to communicate, via the network, with the first remote conference apparatus disposed at each of a plurality of the sites, and the terminal apparatus includes",
+     "start": 1119,
+     "end": 1313,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "an accepting unit configured to accept a usage start request to start using the site",
+     "start": 1315,
+     "end": 1399,
+     "part": "body"
+    },
+    {
+     "id": "1[g]",
+     "label": "g",
+     "text": "a first communication unit configured to transmit, to the conference reservation system, the usage start request to start using the site accepted by the accepting unit",
+     "start": 1405,
+     "end": 1572,
+     "part": "body"
+    },
+    {
+     "id": "1[h]",
+     "label": "h",
+     "text": "the reservation information storage unit is configured to store pieces of the reservation information respectively relating to the reservation of the plurality of the sites",
+     "start": 1586,
+     "end": 1758,
+     "part": "body"
+    },
+    {
+     "id": "1[i]",
+     "label": "i",
+     "text": "the connection request reporting unit is configured to transmit, to the terminal apparatus of at least one of the plurality of the sites, the connection request to connect the first remote conference apparatus to the second remote conference apparatus among the remote conference apparatuses respectively disposed at the plurality of the sites for which the usage start of the corresponding site is registered, upon determining that the usage start is registered in the pieces of the reservation information of at least two or more sites among the plurality of the sites at which the remote conference apparatuses configured to communicate with each other are respectively disposed, and wherein the conference reservation system further includes",
+     "start": 1760,
+     "end": 2505,
+     "part": "body"
+    },
+    {
+     "id": "1[j]",
+     "label": "j",
+     "text": "a second communication unit configured to receive, from the terminal apparatus, the usage start request to start using the site",
+     "start": 2507,
+     "end": 2634,
+     "part": "body"
+    },
+    {
+     "id": "1[k]",
+     "label": "k",
+     "text": "a reservation managing unit configured to register, in the reservation information of the site for which the usage start request is transmitted, usage start of the corresponding site, upon receiving the usage start request by the second communication unit, wherein the reservation managing unit is configured to register connection completed in the reservation information, upon receiving, from the terminal apparatus, the connection completed indicating that connection between the first remote conference apparatus and the second remote conference apparatus at another site among the plurality of the sites is completed",
+     "start": 2636,
+     "end": 3257,
+     "part": "body"
+    },
+    {
+     "id": "1[l]",
+     "label": "l",
+     "text": "the conference reservation system further includes a connection source determining unit configured to determine, as a connection source, a third remote conference apparatus at one site among the plurality of the sites for which the usage start is registered, and to determine, as the connection destination, at least one of the remote conference apparatuses at all of one or more other sites among the plurality of the sites for which the usage start is registered, upon determining that the connection completed is not registered for any of the pieces of the reservation information of the plurality of the sites for which the usage start is registered, wherein the connection source determining unit of the conference reservation system is configured to",
+     "start": 3281,
+     "end": 4036,
+     "part": "characterizing"
+    },
+    {
+     "id": "1[m]",
+     "label": "m",
+     "text": "determine, as the connection source, the third remote conference apparatus at the site for which the usage start is registered at a latest timing, among the plurality of the sites for which the usage start is registered, upon determining that the connection completed is not registered in any of the pieces of the reservation information for which the usage start of the corresponding site is registered",
+     "start": 4038,
+     "end": 4441,
+     "part": "characterizing"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "new",
+     "added_words": [
+      "conference",
+      "includ",
+      "reservat",
+      "system"
+     ]
+    },
+    "1[b]": {
+     "status": "changed",
+     "added_words": [
+      "apparatu",
+      "conference",
+      "first",
+      "remote"
+     ]
+    },
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "apparatu",
+      "conference",
+      "first",
+      "remote",
+      "second"
+     ]
+    },
+    "1[d]": {
+     "status": "changed",
+     "added_words": [
+      "conference",
+      "destinat",
+      "first",
+      "remote",
+      "second"
+     ]
+    },
+    "1[e]": {
+     "status": "new",
+     "added_words": [
+      "apparatu",
+      "communicate",
+      "conference",
+      "configur",
+      "dispos",
+      "first",
+      "includ",
+      "network",
+      "plurality",
+      "remote",
+      "site",
+      "terminal"
+     ]
+    },
+    "1[f]": {
+     "status": "new",
+     "added_words": [
+      "accept",
+      "configur",
+      "request",
+      "site",
+      "start",
+      "unit",
+      "usage",
+      "using"
+     ]
+    },
+    "1[g]": {
+     "status": "new",
+     "added_words": [
+      "accept",
+      "communicat",
+      "conference",
+      "configur",
+      "first",
+      "request",
+      "reservat",
+      "site",
+      "start",
+      "system",
+      "transmit",
+      "unit",
+      "usage",
+      "using"
+     ]
+    },
+    "1[h]": {
+     "status": "changed",
+     "added_words": [
+      "piec",
+      "plurality",
+      "respective"
+     ]
+    },
+    "1[i]": {
+     "status": "new",
+     "added_words": [
+      "among",
+      "apparatu",
+      "apparatus",
+      "communicate",
+      "conference",
+      "configur",
+      "connect",
+      "correspond",
+      "determin",
+      "dispos",
+      "first",
+      "includ",
+      "informat",
+      "more",
+      "other",
+      "piec",
+      "plurality",
+      "register",
+      "remote",
+      "report",
+      "request",
+      "reservat",
+      "respective",
+      "second",
+      "site",
+      "start",
+      "system",
+      "terminal",
+      "transmit",
+      "two",
+      "unit",
+      "upon",
+      "usage"
+     ]
+    },
+    "1[j]": {
+     "status": "changed",
+     "added_words": [
+      "receive",
+      "second",
+      "site",
+      "start",
+      "usage",
+      "using"
+     ]
+    },
+    "1[k]": {
+     "status": "new",
+     "added_words": [
+      "among",
+      "another",
+      "apparatu",
+      "between",
+      "communicat",
+      "complet",
+      "conference",
+      "configur",
+      "connect",
+      "correspond",
+      "first",
+      "indicat",
+      "informat",
+      "manag",
+      "plurality",
+      "receiv",
+      "register",
+      "remote",
+      "request",
+      "reservat",
+      "second",
+      "site",
+      "start",
+      "terminal",
+      "transmitt",
+      "unit",
+      "upon",
+      "usage"
+     ]
+    },
+    "1[l]": {
+     "status": "new",
+     "added_words": [
+      "all",
+      "among",
+      "any",
+      "apparatu",
+      "apparatus",
+      "complet",
+      "conference",
+      "configur",
+      "connect",
+      "destinat",
+      "determin",
+      "determine",
+      "includ",
+      "informat",
+      "more",
+      "not",
+      "other",
+      "piec",
+      "plurality",
+      "register",
+      "remote",
+      "reservat",
+      "site",
+      "source",
+      "start",
+      "system",
+      "third",
+      "unit",
+      "upon",
+      "usage"
+     ]
+    },
+    "1[m]": {
+     "status": "new",
+     "added_words": [
+      "among",
+      "any",
+      "apparatu",
+      "complet",
+      "conference",
+      "connect",
+      "correspond",
+      "determin",
+      "determine",
+      "informat",
+      "latest",
+      "not",
+      "piec",
+      "plurality",
+      "register",
+      "remote",
+      "reservat",
+      "site",
+      "source",
+      "start",
+      "third",
+      "timing",
+      "upon",
+      "usage"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]",
+     "1[b]",
+     "1[c]",
+     "1[d]",
+     "1[e]",
+     "1[f]",
+     "1[g]",
+     "1[h]",
+     "1[i]",
+     "1[j]",
+     "1[k]",
+     "1[l]",
+     "1[m]"
+    ],
+    "elements": {}
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP19161865",
+   "claim": "rejected",
+   "reference": "US20150264184A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0876131,
+    "latency_ms": 24466,
+    "input_tokens": 14055,
+    "output_tokens": 3404,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses the system, the information processing apparatus, the reservation information storage unit and the identifying unit, but not element 1[d]: a connection request sent to the terminal apparatus to connect the communication terminal to the identified other terminal, since D1's connection request goes from the terminal to the management device.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-2.",
+       "start": 365,
+       "end": 457
+      },
+      {
+       "paragraph": 38,
+       "quote": "The communication unit 210 communicates with external devices such as the conference terminals 10-1 to 10-3, the reservation management device 100, and the remote management device 600 through a network.",
+       "start": 0,
+       "end": 203
+      },
+      {
+       "paragraph": 85,
+       "quote": "the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network",
+       "start": 268,
+       "end": 430
+      }
+     ],
+     "analysis": "The conference terminal control device 200 (terminal apparatus) manages the conference terminals 10 (communication terminals), which connect to another conference terminal 10 over the network. The control device and the management devices communicate over the network.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 50,
+       "quote": "The communication unit 710 communicates with external devices such as the conference terminals 10-1 to 10-3, the reservation management device 100, and the conference terminal control device 200 through a network.",
+       "start": 0,
+       "end": 213
+      },
+      {
+       "paragraph": 98,
+       "quote": "some or all of the functions included in the reservation management device 100, the conference terminal control device 200, the remote management device 600, and the conference management device 700 may be integrated in one device",
+       "start": 35,
+       "end": 265
+      }
+     ],
+     "analysis": "The conference management device 700, together with the reservation management device 100, is the information processing apparatus. It communicates with the conference terminal control device 200 over the network, and D1 states their functions may be integrated in one device.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 68,
+       "quote": "stores the reservation information in the reservation information storage unit 141",
+       "start": 475,
+       "end": 557
+      },
+      {
+       "paragraph": 71,
+       "quote": "the reservation information of the ID (1) illustrated in FIG. 10 is information indicating that a conference over a network is conducted between the first conference room and the twenty-first conference room",
+       "start": 13,
+       "end": 220
+      },
+      {
+       "paragraph": 85,
+       "quote": "The control unit 750 stores the reservation information notified from the reservation management device 100 in the storage unit 740.",
+       "start": 0,
+       "end": 132
+      }
+     ],
+     "analysis": "The reservation information storage unit 141 (and storage unit 740) stores reservation information. That information covers the reserved conference rooms, which are the sites where the conference terminals are arranged.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 87,
+       "quote": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1) of the reservation information, to each other through a network",
+       "start": 574,
+       "end": 734
+      },
+      {
+       "paragraph": 71,
+       "quote": "the reservation information of the ID (1) illustrated in FIG. 10 is information indicating that a conference over a network is conducted between the first conference room and the twenty-first conference room",
+       "start": 13,
+       "end": 220
+      }
+     ],
+     "analysis": "The control unit 750 uses the reservation information to determine which terminal is the connection partner of which. For reservation ID (1) it pairs terminal 10-1 with terminal 10-3, the other terminal in the reserved conference.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 75,
+       "quote": "notifies the conference terminal control device 200 indicated by the conference terminal control device identification information associated with the notified conference room identification information of the notified conference room identification information",
+       "start": 270,
+       "end": 531
+      },
+      {
+       "paragraph": 85,
+       "quote": "the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network",
+       "start": 268,
+       "end": 430
+      }
+     ],
+     "analysis": "D1 sends the control device a notification that leads to the terminal being controlled so it can conduct a conference. The only connection request to another terminal is sent by the terminal to the management device, the reverse direction.",
+     "missing": "connection request transmitted to the terminal apparatus to connect the terminal to the identified other terminal"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP19161865",
+   "claim": "granted",
+   "reference": "US20150264184A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1251094,
+    "latency_ms": 41054,
+    "input_tokens": 16196,
+    "output_tokens": 6259,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses the system, the reservation storage and the reservation-based connection of terminals, but does not disclose the usage-start registration, connection-completed registration, or connection source determination of elements 1[i] and 1[k] to 1[m]. Elements 1[d], 1[f], 1[g] and 1[j] are only suggested.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "As illustrated in FIG. 1, the conference terminal control system 1 includes conference terminals 10-1 to 10-3, a reservation management device 100, conference terminal control devices 200-1 and 200-2, a remote management device 600, and a conference management device 700.",
+       "start": 130,
+       "end": 402
+      },
+      {
+       "paragraph": 26,
+       "quote": "Each apparatus and each device arranged in the first site are connected to a first network 2.",
+       "start": 458,
+       "end": 551
+      }
+     ],
+     "analysis": "D1 describes a networked conference system in which conference terminal control devices (terminal apparatus) manage conference terminals (remote conference apparatuses) and communicate with the reservation management device and conference management device (conference reservation system).",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "the conference terminal control system 1 includes conference terminals 10-1 to 10-3, a reservation management device 100, conference terminal control devices 200-1 and 200-2, a remote management device 600, and a conference management device 700.",
+       "start": 156,
+       "end": 402
+      },
+      {
+       "paragraph": 36,
+       "quote": "The control unit 150 includes a reservation unit 151 and a determining unit 153.",
+       "start": 183,
+       "end": 263
+      }
+     ],
+     "analysis": "The reservation management device 100 together with the conference management device 700 forms the conference reservation system, and it includes the reservation and determining units.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 35,
+       "quote": "The storage unit 140 includes a reservation information storage unit 141.",
+       "start": 506,
+       "end": 579
+      },
+      {
+       "paragraph": 71,
+       "quote": "information indicating that a conference over a network is conducted between the first conference room and the twenty-first conference room by using conference terminals respectively arranged in the first conference room",
+       "start": 81,
+       "end": 301
+      }
+     ],
+     "analysis": "The reservation information storage unit 141 stores reservation information naming the conference rooms (sites) in which the conference terminals are arranged.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 87,
+       "quote": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1) of the reservation information, to each other through a network and controls the conference terminals 10-1 and 10-3 to be able to conduct a conference over a network.",
+       "start": 574,
+       "end": 837
+      }
+     ],
+     "analysis": "The control unit 750 uses the reservation information to pair terminal 10-3 as the connection partner of terminal 10-1, which identifies the second apparatus as the connection destination based on the reservation information.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 75,
+       "quote": "the control unit 650 refers to the conference terminal information stored in the storage unit 640 and notifies the conference terminal control device 200 indicated by the conference terminal control device identification information associated with the notified conference room identification information of the notified conference room identification information.",
+       "start": 168,
+       "end": 532
+      },
+      {
+       "paragraph": 85,
+       "quote": "the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network.",
+       "start": 268,
+       "end": 431
+      }
+     ],
+     "analysis": "D1 notifies the terminal control device of the reserved room so it prepares the terminal for a conference, but the connection request in D1 goes from the conference terminal to the management device, not from the reservation system to the terminal apparatus.",
+     "missing": "Transmission of a connection request from the reservation system to the terminal apparatus to connect the first apparatus to the second"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-2.",
+       "start": 365,
+       "end": 457
+      },
+      {
+       "paragraph": 26,
+       "quote": "The conference terminal 10-1 is a conference terminal arranged (installed) in a first conference room in the first site and the conference terminal 10-2 is a conference terminal arranged (installed) in a second conference room in the first site.",
+       "start": 119,
+       "end": 364
+      }
+     ],
+     "analysis": "Control device 200-1 (terminal apparatus) communicates with and manages conference terminals installed in several different conference rooms (sites).",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 86,
+       "quote": "When the conference terminals 10 notify the conference management device 700 of the ID (1) of the reservation information along with the request of connection",
+       "start": 0,
+       "end": 158
+      }
+     ],
+     "analysis": "The conference terminal issues a connection request tied to a reservation, which resembles starting use of a room, but D1 describes no unit accepting a usage start request at the terminal apparatus.",
+     "missing": "Accepting unit that accepts a usage start request at the terminal apparatus"
+    },
+    {
+     "element": "1[g]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 85,
+       "quote": "the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network.",
+       "start": 268,
+       "end": 431
+      }
+     ],
+     "analysis": "A request is sent to the reservation side, but it is a connection request from the conference terminal, not a usage start request transmitted by the terminal apparatus.",
+     "missing": "Transmission of an accepted usage start request by the terminal apparatus to the reservation system"
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 70,
+       "quote": "when the use conference room identification information is (1), it indicates that the conference rooms indicated by the conference room identification information (1, 3) are used, and when the use conference room identification information is (2), it indicates that the conference room indicated by the conference room identification information (2) is used.",
+       "start": 572,
+       "end": 930
+      },
+      {
+       "paragraph": 68,
+       "quote": "stores the reservation information in the reservation information storage unit 141",
+       "start": 475,
+       "end": 557
+      }
+     ],
+     "analysis": "The storage unit holds several pieces of reservation information (IDs 1, 2) relating to different conference rooms.",
+     "missing": ""
+    },
+    {
+     "element": "1[i]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 87,
+       "quote": "if it is time before the starting time of the reservation information of the notified ID (1) and after a predetermined time before the starting time, the control unit 750 connects the conference terminals 10-1 and 10-3",
+       "start": 424,
+       "end": 642
+      }
+     ],
+     "analysis": "D1 connects terminals based on reservation ID and time, but nothing registers a usage start per site, and no connection request is transmitted to the terminal apparatus upon determining that usage start is registered for two or more sites.",
+     "missing": "Registered usage start for at least two sites as the trigger, and transmitting the connection request to the terminal apparatus"
+    },
+    {
+     "element": "1[j]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 86,
+       "quote": "When the conference terminals 10 notify the conference management device 700 of the ID (1) of the reservation information along with the request of connection",
+       "start": 0,
+       "end": 158
+      },
+      {
+       "paragraph": 85,
+       "quote": "the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network.",
+       "start": 268,
+       "end": 431
+      }
+     ],
+     "analysis": "The management device receives a connection request from the conference terminal, but not a usage start request from the terminal apparatus.",
+     "missing": "Receiving a usage start request from the terminal apparatus"
+    },
+    {
+     "element": "1[k]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 92,
+       "quote": "the reservation unit 151 generates reservation information based on the content reserved from the information processing device, stores the reservation information in the reservation information storage unit 141",
+       "start": 132,
+       "end": 343
+      }
+     ],
+     "analysis": "D1 registers reservations, but does not register usage start of a site on receiving a request, nor connection completed on a report from the terminal apparatus.",
+     "missing": "Registering usage start and connection completed in the reservation information"
+    },
+    {
+     "element": "1[l]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 87,
+       "quote": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1) of the reservation information, to each other through a network",
+       "start": 574,
+       "end": 734
+      }
+     ],
+     "analysis": "D1 connects the terminals sharing a reservation ID but does not determine a connection source and destination among sites with registered usage start when no connection completed is registered.",
+     "missing": "Connection source determining unit based on registered usage start and absence of connection completed"
+    },
+    {
+     "element": "1[m]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 87,
+       "quote": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1) of the reservation information, to each other through a network",
+       "start": 574,
+       "end": 734
+      }
+     ],
+     "analysis": "D1 has no selection of the connection source as the site whose usage start was registered latest.",
+     "missing": "Choosing as connection source the site with the latest registered usage start"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP19161865",
+   "claim": "granted",
+   "reference": "US20150264184A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1251094,
+    "latency_ms": 41054,
+    "input_tokens": 16196,
+    "output_tokens": 6259,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]",
+     "1[b]",
+     "1[c]",
+     "1[d]",
+     "1[e]",
+     "1[f]",
+     "1[g]",
+     "1[h]",
+     "1[i]",
+     "1[j]",
+     "1[k]",
+     "1[l]",
+     "1[m]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 25,
+       "quote": "As illustrated in FIG. 1, the conference terminal control system 1 includes conference terminals 10-1 to 10-3, a reservation management device 100, conference terminal control devices 200-1 and 200-2, a remote management device 600, and a conference management device 700.",
+       "start": 130,
+       "end": 402
+      },
+      {
+       "paragraph": 26,
+       "quote": "Each apparatus and each device arranged in the first site are connected to a first network 2.",
+       "start": 458,
+       "end": 551
+      }
+     ],
+     "analysis": "D1 describes a networked conference system in which conference terminal control devices (terminal apparatus) manage conference terminals (remote conference apparatuses) and communicate with the reservation management device and conference management device (conference reservation system).",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 9,
+       "quote": "The conference terminal control system includes a reservation unit and one or more conference terminal control units.",
+       "start": 124,
+       "end": 241
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 92,
+       "quote": "Subsequently, the user inputs the conference information (reservation content) on the information processing device (step S205) and the reservation unit 151 generates reservation information based on the content reserved from the information processing device, stores the reservation information in the reservation",
+       "start": 0,
+       "end": 314
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 9,
+       "quote": "One or more conference terminal control units to control the two or more conference terminals to be in a power-on state and control the two or more conference terminals to be able to conduct the conference over the network, based on the conference date and time and two or more pieces of conference terminal",
+       "start": 715,
+       "end": 1022
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 87,
+       "quote": "For example, it is assumed that the conference terminals 10-1 notifies the conference management device 700 of the ID (1) of the reservation information along with the request of connection and the conference terminals 10-3 notifies the conference management device 700 of the ID (1) of the reservation information",
+       "start": 0,
+       "end": 314
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal control device 200-1 are arranged.",
+       "start": 0,
+       "end": 118
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 86,
+       "quote": "When the conference terminals 10 notify the conference management device 700 of the ID (1) of the reservation information along with the request of connection, the control unit 750 refers to the storage unit 740, and if it is time before the starting time of the reservation information of the notified ID (1) and after",
+       "start": 0,
+       "end": 319
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 82,
+       "quote": "In the embodiment, when the reservation management device 100 determines that it is time a predetermined time before the start of conference time, the reservation management device 100 transmits a notification to the remote management device 600, so that the control information generation unit 253 generates the",
+       "start": 0,
+       "end": 312
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 92,
+       "quote": "Subsequently, the user inputs the conference information (reservation content) on the information processing device (step S205) and the reservation unit 151 generates reservation information based on the content reserved from the information processing device, stores the reservation information in the reservation",
+       "start": 0,
+       "end": 314
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[i]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal control device 200-1 are arranged.",
+       "start": 0,
+       "end": 118
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[j]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal control device 200-1 are arranged.",
+       "start": 0,
+       "end": 118
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[k]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal control device 200-1 are arranged.",
+       "start": 0,
+       "end": 118
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[l]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 87,
+       "quote": "In this case, the control unit 750 refers to the storage unit 740, and if it is time before the starting time of the reservation information of the notified ID (1) and after a predetermined time before the starting time, the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1)",
+       "start": 353,
+       "end": 670
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[m]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal control device 200-1 are arranged.",
+       "start": 0,
+       "end": 118
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 5,
+     "rows": 5
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control device 200-1 manages the conference terminals 10-1 and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      365,
+      457
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication unit 210 communicates with external devices such as the conference...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      203
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      268,
+      430
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication unit 710 communicates with external devices such as the conference...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      213
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "some or all of the functions included in the reservation management device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      35,
+      265
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "stores the reservation information in the reservation information storage unit 141",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      475,
+      557
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation information of the ID (1) illustrated in FIG. 10 is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      13,
+      220
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control unit 750 stores the reservation information notified from the reservation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      132
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      574,
+      734
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation information of the ID (1) illustrated in FIG. 10 is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      13,
+      220
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "notifies the conference terminal control device 200 indicated by the conference terminal...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      270,
+      531
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      268,
+      430
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control device 200-1 manages the conference terminals 10-1 and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication unit 210 communicates with external devices such as the conference...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      85
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication unit 710 communicates with external devices such as the conference...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      50
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "some or all of the functions included in the reservation management device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      98
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "stores the reservation information in the reservation information storage unit 141",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      68
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation information of the ID (1) illustrated in FIG. 10 is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control unit 750 stores the reservation information notified from the reservation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      85
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation information of the ID (1) illustrated in FIG. 10 is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "notifies the conference terminal control device 200 indicated by the conference terminal...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      75
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      85
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control device 200-1 manages the conference terminals 10-1 and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      365,
+      457
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication unit 210 communicates with external devices such as the conference...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      203
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      268,
+      430
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication unit 710 communicates with external devices such as the conference...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      213
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "some or all of the functions included in the reservation management device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      35,
+      265
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "stores the reservation information in the reservation information storage unit 141",
+    "fix": "",
+    "details": {
+     "anchor": [
+      475,
+      557
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation information of the ID (1) illustrated in FIG. 10 is...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      13,
+      220
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control unit 750 stores the reservation information notified from the reservation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      132
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      574,
+      734
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation information of the ID (1) illustrated in FIG. 10 is...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      13,
+      220
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "notifies the conference terminal control device 200 indicated by the conference terminal...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      270,
+      531
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      268,
+      430
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 4,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 12
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "terminal apparatus and information processing apparatus communicate with each other via a network",
+       "found": true,
+       "quote": "communicates with external devices such as the conference terminals 10-1 to 10-3, the reservation management device 100, and the conference terminal control device 200 through a network",
+       "grounded": false
+      },
+      {
+       "part": "terminal apparatus configured to connect to a communication terminal",
+       "found": true,
+       "quote": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-2.",
+       "grounded": true
+      },
+      {
+       "part": "communication terminal performs communication and transmits/receives information with another communication terminal via the network",
+       "found": true,
+       "quote": "the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The communication unit 710 communicates with external devices such as the conference termi",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "information processing apparatus (conference management device) that includes the following units",
+       "found": true,
+       "quote": "some or all of the functions included in the reservation management device 100, the conference terminal control device 200, the remote management device 600, and the conference management device 700 may be integrated in one device.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "stores the reservation information in the reservation information storage unit 141",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "storage unit storing reservation information",
+       "found": true,
+       "quote": "The control unit 750 stores the reservation information notified from the reservation management device 100 in the storage unit 740.",
+       "grounded": true
+      },
+      {
+       "part": "reservation information relates to reservation of each site where the communication terminal is disposed",
+       "found": true,
+       "quote": "a conference over a network is conducted between the first conference room and the twenty-first conference room by using conference terminals respectively arranged in the first conference room",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "identifying the another communication terminal as the connection destination",
+       "found": true,
+       "quote": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1) of the reservation information, to each other through a network",
+       "grounded": true
+      },
+      {
+       "part": "based on the reservation information",
+       "found": true,
+       "quote": "the control unit 750 refers to the storage unit 740, and if it is time before the starting time of the reservation information of the notified ID (1)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "notifies the conference terminal control device 200 indicated by the conference terminal c",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Transmission of a connection request from the information processing apparatus to the terminal apparatus (D1's request goes from terminal to management device)",
+     "parts": [
+      {
+       "part": "unit transmits a connection request to the terminal apparatus",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "connection request is to connect the communication terminal to the identified another communication terminal",
+       "found": true,
+       "quote": "the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 14,
+     "rows": 14
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As illustrated in FIG. 1, the conference terminal control system 1 includes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      130,
+      402
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each apparatus and each device arranged in the first site are connected...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      458,
+      551
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal control system 1 includes conference terminals 10-1 to 10-3,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      156,
+      402
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control unit 150 includes a reservation unit 151 and a determining...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      183,
+      263
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage unit 140 includes a reservation information storage unit 141.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      506,
+      579
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "information indicating that a conference over a network is conducted between the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      81,
+      301
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      574,
+      837
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 650 refers to the conference terminal information stored in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      168,
+      532
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      268,
+      431
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control device 200-1 manages the conference terminals 10-1 and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      365,
+      457
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal 10-1 is a conference terminal arranged (installed) in a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      119,
+      364
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      158
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      268,
+      431
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when the use conference room identification information is (1), it indicates that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      572,
+      930
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-15",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "stores the reservation information in the reservation information storage unit 141",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      475,
+      557
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-16",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if it is time before the starting time of the reservation information...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      424,
+      642
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-17",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      158
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-18",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      268,
+      431
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-19",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation unit 151 generates reservation information based on the content reserved...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      132,
+      343
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-20",
+    "check": "quote",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      574,
+      734
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-21",
+    "check": "quote",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      574,
+      734
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As illustrated in FIG. 1, the conference terminal control system 1 includes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each apparatus and each device arranged in the first site are connected...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal control system 1 includes conference terminals 10-1 to 10-3,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control unit 150 includes a reservation unit 151 and a determining...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage unit 140 includes a reservation information storage unit 141.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      35
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "information indicating that a conference over a network is conducted between the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      71
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 650 refers to the conference terminal information stored in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      75
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      85
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control device 200-1 manages the conference terminals 10-1 and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal 10-1 is a conference terminal arranged (installed) in a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      86
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      85
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when the use conference room identification information is (1), it indicates that...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      70
+     ]
+    }
+   },
+   {
+    "id": "L-15",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "stores the reservation information in the reservation information storage unit 141",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      68
+     ]
+    }
+   },
+   {
+    "id": "L-16",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if it is time before the starting time of the reservation information...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "L-17",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      86
+     ]
+    }
+   },
+   {
+    "id": "L-18",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      85
+     ]
+    }
+   },
+   {
+    "id": "L-19",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation unit 151 generates reservation information based on the content reserved...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      92
+     ]
+    }
+   },
+   {
+    "id": "L-20",
+    "check": "locator",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "L-21",
+    "check": "locator",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As illustrated in FIG. 1, the conference terminal control system 1 includes...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      130,
+      402
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each apparatus and each device arranged in the first site are connected...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      458,
+      551
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal control system 1 includes conference terminals 10-1 to 10-3,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      156,
+      402
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The control unit 150 includes a reservation unit 151 and a determining...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      183,
+      263
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage unit 140 includes a reservation information storage unit 141.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      506,
+      579
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "information indicating that a conference over a network is conducted between the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      81,
+      301
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      574,
+      837
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 650 refers to the conference terminal information stored in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      168,
+      532
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      268,
+      431
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control device 200-1 manages the conference terminals 10-1 and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      365,
+      457
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal 10-1 is a conference terminal arranged (installed) in a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      119,
+      364
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      158
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      268,
+      431
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when the use conference room identification information is (1), it indicates that...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      572,
+      930
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-15",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "stores the reservation information in the reservation information storage unit 141",
+    "fix": "",
+    "details": {
+     "anchor": [
+      475,
+      557
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-16",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if it is time before the starting time of the reservation information...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      424,
+      642
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-17",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      158
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-18",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      268,
+      431
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-19",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation unit 151 generates reservation information based on the content reserved...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      132,
+      343
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-20",
+    "check": "anchor",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      574,
+      734
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-21",
+    "check": "anchor",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      574,
+      734
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 6,
+     "suggested": 4,
+     "not_disclosed": 4
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": "1[j]",
+    "citation": 1,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[d], 1[g] and 1[j].",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect...",
+    "fix": "Cite a passage that discloses 1[j] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[d]",
+      "citation": 1
+     },
+     "uses": [
+      {
+       "element": "1[d]",
+       "citation": 1
+      },
+      {
+       "element": "1[g]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Communication between the first and second conference apparatus over the network is not stated in these paragraphs. The network link between terminal apparatus and reservation system is only implied..",
+    "evidence": "As illustrated in FIG. 1, the conference terminal control system 1 includes conference ter",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Communication between the first and second conference apparatus over the network is not stated in these paragraphs. The network link between terminal apparatus and reservation system is only implied.",
+     "parts": [
+      {
+       "part": "terminal apparatus and conference reservation system communicate via a network",
+       "found": true,
+       "quote": "Each apparatus and each device arranged in the first site are connected to a first network 2.",
+       "grounded": true
+      },
+      {
+       "part": "terminal apparatus configured to connect to a first remote conference apparatus",
+       "found": true,
+       "quote": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-2.",
+       "grounded": true
+      },
+      {
+       "part": "first remote conference apparatus communicates and transmits/receives information with a second remote conference apparatus via the network",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the conference terminal control system 1 includes conference terminals 10-1 to 10-3, a res",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "conference reservation system includes (units)",
+       "found": true,
+       "quote": "The control unit 150 includes a reservation unit 151 and a determining unit 153.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The storage unit 140 includes a reservation information storage unit 141.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "reservation information storage unit storing reservation information",
+       "found": true,
+       "quote": "The storage unit 140 includes a reservation information storage unit 141.",
+       "grounded": true
+      },
+      {
+       "part": "reservation information relates to reservation of each site where the conference apparatus is disposed",
+       "found": true,
+       "quote": "a conference over a network is conducted between the first conference room and the twenty-first conference room by using conference terminals respectively arranged in the first conference room",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "unit identifying the second conference apparatus as connection destination of the first",
+       "found": true,
+       "quote": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1) of the reservation information, to each other through a network",
+       "grounded": true
+      },
+      {
+       "part": "based on the reservation information",
+       "found": true,
+       "quote": "the control unit 750 refers to the storage unit 740, and if it is time before the starting time of the reservation information of the notified ID (1)",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 650 refers to the conference terminal information stored in the storage u",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Transmission of a connection request to the terminal apparatus. In D1 the terminal sends the request to the management device, and the passages show no request going to the terminal.",
+     "parts": [
+      {
+       "part": "connection request reporting unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "transmits to the terminal apparatus a connection request to connect the first to the identified second apparatus",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "terminal apparatus communicates via the network with first remote conference apparatus",
+       "found": true,
+       "quote": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-2. Each apparatus and each device arranged in the first site are connected to a first network 2.",
+       "grounded": true
+      },
+      {
+       "part": "apparatuses disposed at each of a plurality of sites",
+       "found": true,
+       "quote": "conference terminal 10-1 is a conference terminal arranged (installed) in a first conference room in the first site and the conference terminal 10-2 is a conference terminal arranged (installed) in a second conference room",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of the ID (1)",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "Terminal-side acceptance of the request is not described. It can only be inferred from the terminal sending a connection request.",
+     "parts": [
+      {
+       "part": "accepting unit in the terminal apparatus",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "accepts a usage start request to start using the site",
+       "found": true,
+       "quote": "When the conference terminals 10 notify the conference management device 700 of the ID (1) of the reservation information along with the request of connection",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The judge found every part of the element in the cited passage, but the chart says it is not disclosed.",
+    "evidence": "the conference terminal 10 requests the conference management device 700 to connect the co",
+    "fix": "Review the element and upgrade the verdict if the passage discloses it.",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "first communication unit transmitting the request to the reservation system",
+       "found": true,
+       "quote": "the conference terminal 10 requests the conference management device 700 to connect the conference terminal 10 to another conference terminal 10 through a network",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when the use conference room identification information is (1), it indicates that the conf",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "storage unit stores pieces of reservation information for the plurality of sites",
+       "found": true,
+       "quote": "it indicates that the conference rooms indicated by the conference room identification information (1, 3) are used",
+       "grounded": true
+      },
+      {
+       "part": "reservation information generated and stored per reservation",
+       "found": true,
+       "quote": "stores the reservation information in the reservation information storage unit 141",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if it is time before the starting time of the reservation information of the notified ID (",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Transmitting the connection request to the terminal. Registering usage start in the reservation information and determining on that basis.",
+     "parts": [
+      {
+       "part": "transmits the connection request to the terminal apparatus of at least one site",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "usage start registered in the reservation information of at least two sites",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "connecting the apparatuses of the sites",
+       "found": true,
+       "quote": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ID (1) of the reservation information, to each other through a network",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The judge found every part of the element in the cited passage, but the chart says it is not disclosed.",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of the ID (1)",
+    "fix": "Review the element and upgrade the verdict if the passage discloses it.",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "second communication unit receiving the usage start request from the terminal apparatus",
+       "found": true,
+       "quote": "When the conference terminals 10 notify the conference management device 700 of the ID (1) of the reservation information along with the request of connection",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-12",
+    "check": "support",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the reservation unit 151 generates reservation information based on the content reserved f",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Registering usage start and registering connection completed in the reservation information. The cited paragraph only describes generating and storing reservation information.",
+     "parts": [
+      {
+       "part": "registers usage start in the reservation information of the site upon receiving the request",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "registers connection completed upon receiving a connection completed report from the terminal apparatus",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-13",
+    "check": "support",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Connection source determination, usage start registration and connection completed condition. D1 only connects the terminals that notified the same ID.",
+     "parts": [
+      {
+       "part": "connection source determining unit determining a third apparatus as connection source among sites with usage start registered",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "determining the other sites' apparatuses as connection destination",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "upon determining that connection completed is not registered",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-14",
+    "check": "support",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the control unit 750 connects the conference terminals 10-1 and 10-3, which notify of the ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Latest-registered-site selection of the connection source and the connection completed condition",
+     "parts": [
+      {
+       "part": "determining as connection source the apparatus at the site whose usage start was registered at the latest timing",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "upon determining connection completed is not registered",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 14,
+     "rows": 14
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As illustrated in FIG. 1, the conference terminal control system 1 includes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      130,
+      402
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each apparatus and each device arranged in the first site are connected...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      458,
+      551
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control system includes a reservation unit and one or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      124,
+      241
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the user inputs the conference information (reservation content) on the information...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      314
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One or more conference terminal control units to control the two or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      715,
+      1022
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, it is assumed that the conference terminals 10-1 notifies the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      314
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      118
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      319
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the embodiment, when the reservation management device 100 determines that it...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      312
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the user inputs the conference information (reservation content) on the information...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      314
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      118
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      118
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      118
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In this case, the control unit 750 refers to the storage unit...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      353,
+      670
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-15",
+    "check": "quote",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      118
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As illustrated in FIG. 1, the conference terminal control system 1 includes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      25
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each apparatus and each device arranged in the first site are connected...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control system includes a reservation unit and one or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      9
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the user inputs the conference information (reservation content) on the information...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      92
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One or more conference terminal control units to control the two or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      9
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, it is assumed that the conference terminals 10-1 notifies the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      86
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the embodiment, when the reservation management device 100 determines that it...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      82
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the user inputs the conference information (reservation content) on the information...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      92
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In this case, the control unit 750 refers to the storage unit...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "L-15",
+    "check": "locator",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As illustrated in FIG. 1, the conference terminal control system 1 includes...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      130,
+      402
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each apparatus and each device arranged in the first site are connected...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      458,
+      551
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control system includes a reservation unit and one or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      124,
+      241
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the user inputs the conference information (reservation content) on the information...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      314
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "One or more conference terminal control units to control the two or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      715,
+      1022
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, it is assumed that the conference terminals 10-1 notifies the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      314
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      118
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      319
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In the embodiment, when the reservation management device 100 determines that it...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      312
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the user inputs the conference information (reservation content) on the information...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      314
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      118
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      118
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      118
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In this case, the control unit 750 refers to the storage unit...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      353,
+      670
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-15",
+    "check": "anchor",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      118
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 14,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[e], 1[i], 1[j], 1[k] and 1[m].",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "Cite a passage that discloses 1[j] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[e]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[e]",
+       "citation": 0
+      },
+      {
+       "element": "1[i]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 0
+      },
+      {
+       "element": "1[k]",
+       "citation": 0
+      },
+      {
+       "element": "1[m]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "D-2",
+    "check": "duplicate",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[e], 1[i], 1[j], 1[k] and 1[m].",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "Cite a passage that discloses 1[k] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[e]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[e]",
+       "citation": 0
+      },
+      {
+       "element": "1[i]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 0
+      },
+      {
+       "element": "1[k]",
+       "citation": 0
+      },
+      {
+       "element": "1[m]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "D-3",
+    "check": "duplicate",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[e], 1[i], 1[j], 1[k] and 1[m].",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the...",
+    "fix": "Cite a passage that discloses 1[m] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[e]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[e]",
+       "citation": 0
+      },
+      {
+       "element": "1[i]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 0
+      },
+      {
+       "element": "1[k]",
+       "citation": 0
+      },
+      {
+       "element": "1[m]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Terminal-to-reservation-system communication and terminal-to-terminal communication are not explicit in these paragraphs.",
+    "evidence": "As illustrated in FIG. 1, the conference terminal control system 1 includes conference ter",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Terminal-to-reservation-system communication and terminal-to-terminal communication are not explicit in these paragraphs",
+     "parts": [
+      {
+       "part": "terminal apparatus and reservation system communicate via a network",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "terminal apparatus connects to first remote conference apparatus",
+       "found": true,
+       "quote": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-2.",
+       "grounded": true
+      },
+      {
+       "part": "devices connected to a network",
+       "found": true,
+       "quote": "Each apparatus and each device arranged in the first site are connected to a first network 2.",
+       "grounded": true
+      },
+      {
+       "part": "first apparatus communicates and exchanges information with second apparatus via the network",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The conference terminal control system includes a reservation unit and one or more confere",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "conference reservation system includes (units)",
+       "found": true,
+       "quote": "The conference terminal control system includes a reservation unit and one or more conference terminal control units.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Link between the reservation information and the sites is not in the cited paragraph.",
+    "evidence": "Subsequently, the user inputs the conference information (reservation content) on the info",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Link between the reservation information and the sites is not in the cited paragraph",
+     "parts": [
+      {
+       "part": "reservation information storage unit storing reservation information",
+       "found": true,
+       "quote": "stores the reservation information in the reservation information storage unit 141",
+       "grounded": true
+      },
+      {
+       "part": "reservation information relates to reservation of each site where the first apparatus is disposed",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Unit that identifies the connection destination. [0009] only reserves two or more terminals for a conference date and time..",
+    "evidence": "One or more conference terminal control units to control the two or more conference termin",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Unit that identifies the connection destination. [0009] only reserves two or more terminals for a conference date and time.",
+     "parts": [
+      {
+       "part": "connection destination identifying unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "identifies second apparatus as connection destination based on reservation information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Connection request sent to the terminal apparatus. In [0087] the terminals send the request to the management device..",
+    "evidence": "For example, it is assumed that the conference terminals 10-1 notifies the conference mana",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Connection request sent to the terminal apparatus. In [0087] the terminals send the request to the management device.",
+     "parts": [
+      {
+       "part": "connection request reporting unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "transmits a connection request to the terminal apparatus to connect first and second apparatuses",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Control device is shown managing terminals of only one site.",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal contro",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Control device is shown managing terminals of only one site",
+     "parts": [
+      {
+       "part": "terminal apparatus communicates via network with first remote conference apparatus",
+       "found": true,
+       "quote": "The conference terminal control device 200-1 manages the conference terminals 10-1 and 10-2.",
+       "grounded": true
+      },
+      {
+       "part": "apparatuses disposed at each of a plurality of sites",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Accepting unit; the connection request is only arguably a usage start request.",
+    "evidence": "When the conference terminals 10 notify the conference management device 700 of the ID (1)",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Accepting unit; the connection request is only arguably a usage start request",
+     "parts": [
+      {
+       "part": "accepting unit",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "accepts a usage start request to start using the site",
+       "found": true,
+       "quote": "the conference terminals 10 notify the conference management device 700 of the ID (1) of the reservation information along with the request of connection",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Terminal transmission of the usage start request. [0082] describes the reservation device notifying the remote management device..",
+    "evidence": "In the embodiment, when the reservation management device 100 determines that it is time a",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Terminal transmission of the usage start request. [0082] describes the reservation device notifying the remote management device.",
+     "parts": [
+      {
+       "part": "first communication unit in the terminal apparatus",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "transmits the accepted usage start request to the reservation system",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Plural pieces of reservation information for plural sites.",
+    "evidence": "Subsequently, the user inputs the conference information (reservation content) on the info",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Plural pieces of reservation information for plural sites",
+     "parts": [
+      {
+       "part": "storage unit stores reservation information",
+       "found": true,
+       "quote": "stores the reservation information in the reservation information storage unit 141",
+       "grounded": true
+      },
+      {
+       "part": "pieces of reservation information for a plurality of sites",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Connection request transmission and the usage-start-registered determination.",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal contro",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Connection request transmission and the usage-start-registered determination",
+     "parts": [
+      {
+       "part": "transmits connection request to terminal apparatus of at least one site",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "upon determining usage start is registered for two or more sites",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Receipt of a usage start request; [0026] only describes site arrangement.",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal contro",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Receipt of a usage start request; [0026] only describes site arrangement",
+     "parts": [
+      {
+       "part": "second communication unit receives usage start request from the terminal apparatus",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-12",
+    "check": "support",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Registering usage start and connection completed.",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal contro",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Registering usage start and connection completed",
+     "parts": [
+      {
+       "part": "registers usage start in the reservation information on receiving the request",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "registers connection completed on receiving it from the terminal apparatus",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-13",
+    "check": "support",
+    "element": "1[l]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Connection source determination and the connection-completed condition. [0087] connects terminals without determining a source..",
+    "evidence": "In this case, the control unit 750 refers to the storage unit 740, and if it is time befor",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Connection source determination and the connection-completed condition. [0087] connects terminals without determining a source.",
+     "parts": [
+      {
+       "part": "determines a connection source apparatus among sites with usage start registered",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "determines other sites' apparatuses as connection destination",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "upon determining connection completed is not registered",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-14",
+    "check": "support",
+    "element": "1[m]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Latest-timing source selection and the connection-completed condition.",
+    "evidence": "In a first site, the conference terminals 10-1 and 10-2 and the conference terminal contro",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Latest-timing source selection and the connection-completed condition",
+     "parts": [
+      {
+       "part": "determines as connection source the apparatus at the site with latest usage start registration",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "upon connection completed not registered",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "suggested",
+    "1[g]": "suggested",
+    "1[h]": "disclosed",
+    "1[i]": "not_disclosed",
+    "1[j]": "suggested",
+    "1[k]": "not_disclosed",
+    "1[l]": "not_disclosed",
+    "1[m]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "disclosed",
+    "1[b]": "suggested",
+    "1[c]": "suggested",
+    "1[d]": "not_disclosed",
+    "1[e]": "suggested",
+    "1[f]": "suggested",
+    "1[g]": "not_disclosed",
+    "1[h]": "suggested",
+    "1[i]": "not_disclosed",
+    "1[j]": "not_disclosed",
+    "1[k]": "not_disclosed",
+    "1[l]": "not_disclosed",
+    "1[m]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

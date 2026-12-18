@@ -1,0 +1,1788 @@
+{
+ "case": "EP17207589",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   2,
+   8,
+   32,
+   1,
+   3,
+   57,
+   72,
+   21
+  ],
+  "1[a]": [
+   57,
+   60,
+   72,
+   21,
+   13,
+   54,
+   55,
+   58
+  ],
+  "1[b]": [
+   57,
+   60,
+   32,
+   72,
+   58,
+   37,
+   30,
+   54
+  ],
+  "1[c]": [
+   52,
+   55,
+   54,
+   78,
+   77,
+   79,
+   32,
+   57
+  ],
+  "1[d]": [
+   58,
+   21,
+   13,
+   54,
+   72,
+   55,
+   59,
+   56
+  ],
+  "1[e]": [
+   2,
+   6,
+   37,
+   30,
+   63,
+   40,
+   58,
+   53
+  ],
+  "1[f]": [
+   9,
+   16,
+   6,
+   35,
+   37,
+   2,
+   42,
+   40
+  ],
+  "1[g]": [
+   6,
+   9,
+   16,
+   44,
+   40,
+   42,
+   10,
+   18
+  ],
+  "1[h]": [
+   6,
+   39,
+   9,
+   16,
+   44,
+   56,
+   35,
+   40
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP17207589",
+  "claim": "rejected",
+  "reference": "US20160330038A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.013592040000000001,
+   "latency_ms": 79952,
+   "input_tokens": 15712,
+   "output_tokens": 18261,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Not anticipated: element 1[a] is only suggested because D1 never explicitly connects a via's first terminal to a power supply, 1[e] and 1[g] are suggested, and 1[f] and 1[h] (segment spacing) are not disclosed.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 31,
+      "quote": "The digital value generation apparatus 100 may include a generating unit 110, and a processing unit 120.",
+      "start": 108,
+      "end": 212
+     },
+     {
+      "paragraph": 32,
+      "quote": "The PUFs may be, for example, conceptually discriminable portions in a semiconductor structure included in the generating unit 110.",
+      "start": 207,
+      "end": 338
+     }
+    ],
+    "analysis": "D1 describes a PUF-based digital value generation apparatus with a generating unit of PUFs and a processing unit that performs XOR, the same kind of apparatus as the claimed PUF circuit structure.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 34,
+      "quote": "According to an embodiment, a PUFi may include k vias formed between conductive layers in a semiconductor.",
+      "start": 0,
+      "end": 106
+     },
+     {
+      "paragraph": 43,
+      "quote": "based on whether a readout circuit has a pull-down configuration or a pull-up configuration",
+      "start": 441,
+      "end": 532
+     }
+    ],
+    "analysis": "D1 groups k vias per PUF and each via has two conductive ends, so the m-conductor group and terminals are disclosed. D1 never states that a via's first terminal is connected to a power supply; it mentions only pull-up or pull-down readout configurations, and reading those as a supply connection assumes wiring D1 does not describe.",
+    "missing": "explicit connection of each passive conductor's first terminal to a power supply"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 54,
+      "quote": "For example, the determining unit 122 may perform a logical operation on bits a1j through anj with the same column index j, and may calculate a bit bj of a first digital value.",
+      "start": 71,
+      "end": 247
+     }
+    ],
+    "analysis": "The vias (passive conductors) sharing column index j form one group, and each group's outputs are fed to the XOR operation that produces bit bj, which is the corresponding XOR unit.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 43,
+      "quote": "For reference, in the present disclosure, an example in which a via causes a short between conductive layers may correspond to a binary value “1,” and an example in which a via fails to cause a short between conductive layers may correspond to a binary value “0.”",
+      "start": 0,
+      "end": 263
+     },
+     {
+      "paragraph": 54,
+      "quote": "For example, the determining unit 122 may perform a logical operation on bits a1j through anj with the same column index j, and may calculate a bit bj of a first digital value.",
+      "start": 71,
+      "end": 247
+     }
+    ],
+    "analysis": "A connected via (causing a short) yields binary 1 and a disconnected via yields binary 0, which a skilled person would take as the high and low output levels. Each via's output is then fed into the XOR operation.",
+    "missing": ""
+   },
+   {
+    "element": "1[d]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 54,
+      "quote": "For example, the logical operation may be an eXclusive OR (XOR) operation.",
+      "start": 392,
+      "end": 466
+     },
+     {
+      "paragraph": 55,
+      "quote": "The first digital value B calculated by the determining unit 122 may be output by an interface 123 of the processing unit 120, and may be provided as an output of the digital value generation apparatus 100.",
+      "start": 480,
+      "end": 686
+     }
+    ],
+    "analysis": "D1 performs an XOR for each column index j over that column's bits, giving one XOR result bj per column, and the collected bits form the output digital value B. This matches n XOR units, each XORing one group's outputs, with all results forming the PUF data.",
+    "missing": ""
+   },
+   {
+    "element": "1[e]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 35,
+      "quote": "For example, the PUF1 through PUFn may be designed and/or manufactured to have different via sizes.",
+      "start": 146,
+      "end": 245
+     },
+     {
+      "paragraph": 36,
+      "quote": "When a via size decreases, a probability that a via passing through a process is abnormally generated may increase.",
+      "start": 229,
+      "end": 344
+     },
+     {
+      "paragraph": 9,
+      "quote": "The size of the via may be selected from a range between a minimum value and a maximum value of a size of a via corresponding to whether the via causes a short between the conductive layers determined in a test process performed prior to a process of manufacturing the apparatus.",
+      "start": 271,
+      "end": 550
+     }
+    ],
+    "analysis": "Grouping the same-column vias across PUF1 through PUFn gives conductors with different via sizes, and D1 teaches that smaller vias have uncertain connectivity. D1 does not define a critical width that ensures connection, nor a first threshold on the width difference from it.",
+    "missing": "a critical width guaranteeing connection and a threshold on the width difference from it"
+   },
+   {
+    "element": "1[f]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 35,
+      "quote": "or a PUF may have different types of spacing between conductive layers in a semiconductor, and the like.",
+      "start": 719,
+      "end": 823
+     }
+    ],
+    "analysis": "D1 mentions spacing between conductive layers, but nowhere describes a passive conductor made of multiple segments with a space between segments, or a space difference relative to a critical space and a second threshold.",
+    "missing": "a conductor composed of first and second segments separated by a space, with a space-difference threshold"
+   },
+   {
+    "element": "1[g]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 44,
+      "quote": "in the PUF1 with the smallest via hole size, all k bits in a PUF bit sequence may be “0.”",
+      "start": 32,
+      "end": 121
+     },
+     {
+      "paragraph": 44,
+      "quote": "According to an embodiment, the PUF1 may have a minimum via hole size that is designed and manufactured in a process and that is expected to generate “0” and “1,”",
+      "start": 211,
+      "end": 373
+     },
+     {
+      "paragraph": 9,
+      "quote": "The size of the via may be selected from a range between a minimum value and a maximum value of a size of a via corresponding to whether the via causes a short between the conductive layers determined in a test process performed prior to a process of manufacturing the apparatus.",
+      "start": 271,
+      "end": 550
+     }
+    ],
+    "analysis": "D1 gives a minimum via size found by testing, which is a minimum size at which vias sometimes short. However, D1's minimum PUF1 yields all-zero bits, so it does not ensure connection as the claim's critical width does.",
+    "missing": "a minimum width that ensures the conductor is connected (D1's minimum only gives probabilistic connection)"
+   },
+   {
+    "element": "1[h]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 35,
+      "quote": "or a PUF may have different types of spacing between conductive layers in a semiconductor, and the like.",
+      "start": 719,
+      "end": 823
+     }
+    ],
+    "analysis": "D1's spacing refers to spacing between conductive layers, not a minimum space between segments of one conductor that ensures a segmented conductor is connected. D1 therefore has no critical space.",
+    "missing": "a minimum space between segments of a conductor that ensures connection"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 9,
+    "rows": 9
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The digital value generation apparatus 100 may include a generating unit 110,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     108,
+     212
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The PUFs may be, for example, conceptually discriminable portions in a semiconductor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     207,
+     338
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, a PUFi may include k vias formed between...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     106
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "based on whether a readout circuit has a pull-down configuration or a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     441,
+     532
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determining unit 122 may perform a logical operation on...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     71,
+     247
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For reference, in the present disclosure, an example in which a via...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     263
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determining unit 122 may perform a logical operation on...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     71,
+     247
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the logical operation may be an eXclusive OR (XOR) operation.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     392,
+     466
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The first digital value B calculated by the determining unit 122 may...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     480,
+     686
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the PUF1 through PUFn may be designed and/or manufactured to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     146,
+     245
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a via size decreases, a probability that a via passing through...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     229,
+     344
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-12",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The size of the via may be selected from a range between...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     271,
+     550
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-13",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "or a PUF may have different types of spacing between conductive layers...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     719,
+     823
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-14",
+   "check": "quote",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "in the PUF1 with the smallest via hole size, all k bits...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     32,
+     121
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-15",
+   "check": "quote",
+   "element": "1[g]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, the PUF1 may have a minimum via hole...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     211,
+     373
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-16",
+   "check": "quote",
+   "element": "1[g]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The size of the via may be selected from a range between...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     271,
+     550
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-17",
+   "check": "quote",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "or a PUF may have different types of spacing between conductive layers...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     719,
+     823
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The digital value generation apparatus 100 may include a generating unit 110,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     31
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The PUFs may be, for example, conceptually discriminable portions in a semiconductor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     32
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, a PUFi may include k vias formed between...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "based on whether a readout circuit has a pull-down configuration or a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determining unit 122 may perform a logical operation on...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     54
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For reference, in the present disclosure, an example in which a via...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determining unit 122 may perform a logical operation on...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     54
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the logical operation may be an eXclusive OR (XOR) operation.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     54
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The first digital value B calculated by the determining unit 122 may...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     55
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the PUF1 through PUFn may be designed and/or manufactured to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a via size decreases, a probability that a via passing through...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     36
+    ]
+   }
+  },
+  {
+   "id": "L-12",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The size of the via may be selected from a range between...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "L-13",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "or a PUF may have different types of spacing between conductive layers...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-14",
+   "check": "locator",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "in the PUF1 with the smallest via hole size, all k bits...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     44
+    ]
+   }
+  },
+  {
+   "id": "L-15",
+   "check": "locator",
+   "element": "1[g]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, the PUF1 may have a minimum via hole...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     44
+    ]
+   }
+  },
+  {
+   "id": "L-16",
+   "check": "locator",
+   "element": "1[g]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The size of the via may be selected from a range between...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "L-17",
+   "check": "locator",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "or a PUF may have different types of spacing between conductive layers...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The digital value generation apparatus 100 may include a generating unit 110,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     108,
+     212
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The PUFs may be, for example, conceptually discriminable portions in a semiconductor...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     207,
+     338
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, a PUFi may include k vias formed between...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     106
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "based on whether a readout circuit has a pull-down configuration or a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     441,
+     532
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determining unit 122 may perform a logical operation on...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     71,
+     247
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For reference, in the present disclosure, an example in which a via...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     263
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determining unit 122 may perform a logical operation on...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     71,
+     247
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the logical operation may be an eXclusive OR (XOR) operation.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     392,
+     466
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The first digital value B calculated by the determining unit 122 may...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     480,
+     686
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the PUF1 through PUFn may be designed and/or manufactured to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     146,
+     245
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a via size decreases, a probability that a via passing through...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     229,
+     344
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-12",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The size of the via may be selected from a range between...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     271,
+     550
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-13",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "or a PUF may have different types of spacing between conductive layers...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     719,
+     823
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-14",
+   "check": "anchor",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "in the PUF1 with the smallest via hole size, all k bits...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     32,
+     121
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-15",
+   "check": "anchor",
+   "element": "1[g]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, the PUF1 may have a minimum via hole...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     211,
+     373
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-16",
+   "check": "anchor",
+   "element": "1[g]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The size of the via may be selected from a range between...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     271,
+     550
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-17",
+   "check": "anchor",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "or a PUF may have different types of spacing between conductive layers...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     719,
+     823
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 4,
+    "suggested": 3,
+    "not_disclosed": 2
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 17
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose n XOR units one-to-one with the n conductor groups; D1 XORs bits across the n PUFs per column.",
+   "evidence": "The digital value generation apparatus 100 may include a generating unit 110, and a proces",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "n XOR units one-to-one with the n conductor groups; D1 XORs bits across the n PUFs per column",
+    "parts": [
+     {
+      "part": "PUF circuit structure",
+      "found": true,
+      "quote": "The generating unit 110 may include a plurality of physically unclonable functions (PUFs)",
+      "grounded": true
+     },
+     {
+      "part": "n passive conductor groups (n PUFs each with k vias)",
+      "found": true,
+      "quote": "a single PUFi may provide a digital value with k bits, and the generating unit 110 may generate n digital values",
+      "grounded": false
+     },
+     {
+      "part": "n XOR units in one-to-one correspondence with the groups",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, a PUFi may include k vias formed between conductive layers in ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "power supply connection at first terminal; second terminal connected to XOR input",
+    "parts": [
+     {
+      "part": "each group comprises m passive conductors, each with first and second terminal",
+      "found": true,
+      "quote": "a PUFi may include k vias formed between conductive layers in a semiconductor",
+      "grounded": true
+     },
+     {
+      "part": "first terminal of each conductor connected to a power supply",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "second terminal connected to an input terminal of the XOR unit",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose XOR inputs come from bits across different PUFs (same column index j), not from conductors within the same group.",
+   "evidence": "For example, the determining unit 122 may perform a logical operation on bits a1j through ",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "XOR inputs come from bits across different PUFs (same column index j), not from conductors within the same group",
+    "parts": [
+     {
+      "part": "second terminals of conductors in the same group connected to the input of the corresponding XOR unit",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For reference, in the present disclosure, an example in which a via causes a short between",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "connected state gives high level at second terminal",
+      "found": true,
+      "quote": "an example in which a via causes a short between conductive layers may correspond to a binary value “1,”",
+      "grounded": true
+     },
+     {
+      "part": "disconnected state gives low level at second terminal",
+      "found": true,
+      "quote": "an example in which a via fails to cause a short between conductive layers may correspond to a binary value “0.”",
+      "grounded": true
+     },
+     {
+      "part": "signal output from second terminal input to corresponding XOR unit",
+      "found": true,
+      "quote": "the determining unit 122 may perform a logical operation on bits a1j through anj with the same column index j",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose each XOR unit operating on conductors of the same group; D1 XORs across groups.",
+   "evidence": "For example, the logical operation may be an eXclusive OR (XOR) operation.",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "each XOR unit operating on conductors of the same group; D1 XORs across groups",
+    "parts": [
+     {
+      "part": "each of n XOR units XORs the signals of the conductors within the same group",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "XOR results of all units form PUF data",
+      "found": true,
+      "quote": "The first digital value B calculated by the determining unit 122 may be output by an interface 123",
+      "grounded": true
+     },
+     {
+      "part": "n and m positive integers",
+      "found": true,
+      "quote": "k may be a natural number and denotes a number of vias",
+      "grounded": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the PUF1 through PUFn may be designed and/or manufactured to have different v",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "different widths within the same group; D1 varies via size between PUFs (different groups)",
+    "parts": [
+     {
+      "part": "widths of conductors within the same group not exactly the same",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "width difference from critical width at or below a first threshold",
+      "found": true,
+      "quote": "a range of via sizes in which both “0” and “1” are included in the binary values of the PUF, may be an effective range",
+      "grounded": true
+     },
+     {
+      "part": "resulting connectivity uncertainty in fabrication",
+      "found": true,
+      "quote": "When a via size decreases, a probability that a via passing through a process is abnormally generated may increase.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-7",
+   "check": "support",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "or a PUF may have different types of spacing between conductive layers in a semiconductor,",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "segmented conductor, space between segments, critical space; only a passing mention of spacing between conductive layers",
+    "parts": [
+     {
+      "part": "conductor comprising first and second segments",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "space between segments with space difference from critical space within a second threshold",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "connectivity uncertainty",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-8",
+   "check": "support",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "in the PUF1 with the smallest via hole size, all k bits in a PUF bit sequence may be “0.”",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "D1's minimum via size yields both 0 and 1, not a minimum size that ensures connection",
+    "parts": [
+     {
+      "part": "critical width is a minimum width ensuring the conductor connects in fabrication",
+      "found": true,
+      "quote": "the PUF1 may have a minimum via hole size that is designed and manufactured in a process and that is expected to generate “0” and “1,”",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-9",
+   "check": "support",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "or a PUF may have different types of spacing between conductive layers in a semiconductor,",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "critical space and segmented conductor",
+    "parts": [
+     {
+      "part": "critical space is a minimum space ensuring a conductor of spaced segments connects in fabrication",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "not_disclosed",
+   "missing": "n XOR units one-to-one with the n conductor groups; D1 XORs bits across the n PUFs per column",
+   "parts": [
+    {
+     "part": "PUF circuit structure",
+     "found": true,
+     "quote": "The generating unit 110 may include a plurality of physically unclonable functions (PUFs)",
+     "grounded": true
+    },
+    {
+     "part": "n passive conductor groups (n PUFs each with k vias)",
+     "found": true,
+     "quote": "a single PUFi may provide a digital value with k bits, and the generating unit 110 may generate n digital values",
+     "grounded": false
+    },
+    {
+     "part": "n XOR units in one-to-one correspondence with the groups",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "power supply connection at first terminal; second terminal connected to XOR input",
+   "parts": [
+    {
+     "part": "each group comprises m passive conductors, each with first and second terminal",
+     "found": true,
+     "quote": "a PUFi may include k vias formed between conductive layers in a semiconductor",
+     "grounded": true
+    },
+    {
+     "part": "first terminal of each conductor connected to a power supply",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "second terminal connected to an input terminal of the XOR unit",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "XOR inputs come from bits across different PUFs (same column index j), not from conductors within the same group",
+   "parts": [
+    {
+     "part": "second terminals of conductors in the same group connected to the input of the corresponding XOR unit",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "connected state gives high level at second terminal",
+     "found": true,
+     "quote": "an example in which a via causes a short between conductive layers may correspond to a binary value “1,”",
+     "grounded": true
+    },
+    {
+     "part": "disconnected state gives low level at second terminal",
+     "found": true,
+     "quote": "an example in which a via fails to cause a short between conductive layers may correspond to a binary value “0.”",
+     "grounded": true
+    },
+    {
+     "part": "signal output from second terminal input to corresponding XOR unit",
+     "found": true,
+     "quote": "the determining unit 122 may perform a logical operation on bits a1j through anj with the same column index j",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "each XOR unit operating on conductors of the same group; D1 XORs across groups",
+   "parts": [
+    {
+     "part": "each of n XOR units XORs the signals of the conductors within the same group",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "XOR results of all units form PUF data",
+     "found": true,
+     "quote": "The first digital value B calculated by the determining unit 122 may be output by an interface 123",
+     "grounded": true
+    },
+    {
+     "part": "n and m positive integers",
+     "found": true,
+     "quote": "k may be a natural number and denotes a number of vias",
+     "grounded": false
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "not_disclosed",
+   "missing": "different widths within the same group; D1 varies via size between PUFs (different groups)",
+   "parts": [
+    {
+     "part": "widths of conductors within the same group not exactly the same",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "width difference from critical width at or below a first threshold",
+     "found": true,
+     "quote": "a range of via sizes in which both “0” and “1” are included in the binary values of the PUF, may be an effective range",
+     "grounded": true
+    },
+    {
+     "part": "resulting connectivity uncertainty in fabrication",
+     "found": true,
+     "quote": "When a via size decreases, a probability that a via passing through a process is abnormally generated may increase.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[f]": {
+   "verdict": "not_disclosed",
+   "missing": "segmented conductor, space between segments, critical space; only a passing mention of spacing between conductive layers",
+   "parts": [
+    {
+     "part": "conductor comprising first and second segments",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "space between segments with space difference from critical space within a second threshold",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "connectivity uncertainty",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[g]": {
+   "verdict": "suggested",
+   "missing": "D1's minimum via size yields both 0 and 1, not a minimum size that ensures connection",
+   "parts": [
+    {
+     "part": "critical width is a minimum width ensuring the conductor connects in fabrication",
+     "found": true,
+     "quote": "the PUF1 may have a minimum via hole size that is designed and manufactured in a process and that is expected to generate “0” and “1,”",
+     "grounded": true
+    }
+   ]
+  },
+  "1[h]": {
+   "verdict": "not_disclosed",
+   "missing": "critical space and segmented conductor",
+   "parts": [
+    {
+     "part": "critical space is a minimum space ensuring a conductor of spaced segments connects in fabrication",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "not_disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "disclosed",
+   "1[d]": "not_disclosed",
+   "1[e]": "not_disclosed",
+   "1[f]": "not_disclosed",
+   "1[g]": "suggested",
+   "1[h]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": [
+   "judge reply held more than one JSON object; used the most complete one"
+  ]
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 15712,
+   "output_tokens": 18261,
+   "cost_usd": 0.013592040000000001,
+   "latency_ms": 79952,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 7050,
+   "output_tokens": 1830,
+   "cost_usd": 0.0443501,
+   "latency_ms": 15020,
+   "cached": false
+  }
+ }
+}

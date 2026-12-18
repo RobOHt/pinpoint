@@ -1,0 +1,4799 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP15892665",
+ "title": "DISPLAY DEVICE AND CONTROL METHOD THEREFOR",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20080079754A1",
+  "cited_as": "US 2008/079754 A1",
+  "title": "Content Providing Method, a Program of Content Providing Method, a Recording Medium on Which a Program of a Content Providing Method is Recorded, and a Content Providing Apparatus",
+  "url": "https://patents.google.com/patent/US20080079754A1/en"
+ },
+ "document": {
+  "pub": "US20080079754A1",
+  "title": "Content Providing Method, a Program of Content Providing Method, a Recording Medium on Which a Program of a Content Providing Method is Recorded, and a Content Providing Apparatus",
+  "source_url": "https://patents.google.com/patent/US20080079754A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present invention contains subject matter related to Japanese Patent Application JP 2006-204124 filed in the Japanese Patent Office on Jul. 27, 2006, the entire contents of which being incorporated herein by reference."
+   },
+   {
+    "n": 2,
+    "text": "1. Field of the Invention"
+   },
+   {
+    "n": 3,
+    "text": "The present invention relates to a content providing method, a program of a content providing method, a recording medium on which a program of a content providing method is recorded, and a content providing apparatus, which for example can be adapted to provide video contents such as a sport program for a user. The invention is to provide video in which moving image data of high resolution at a high frame rate is partially cut out to form zoomed-in moving image data, the resolution and the frame of the remaining portion are thinned out to generate the moving image data slightly zoomed out, and the zoomed-in moving image data and the moving image data slightly zoomed out are sent, whereby the prevention of jerkiness and a moving image to be out of focus is achieved while an increase in data volume to send is being avoided, and the video slightly zoomed out and zoomed-in video can be selectively provided for a user."
+   },
+   {
+    "n": 4,
+    "text": "2. Description of the Related Art"
+   },
+   {
+    "n": 5,
+    "text": "Heretofore, in moving image data according to video signals of NTSC (National Television System Committee) and HDTV (High Definition Television), the field frequency is defined to 60 Hz or 59.94 Hz, and in moving image data according to video signals in the PAL (Phase Alternation by Line) mode, the field frequency is defined to 50 Hz. Generally, in the motion picture, the frame frequency is defined to 24 Hz."
+   },
+   {
+    "n": 6,
+    "text": "In the representation of moving image data according to the field frequency and the frame frequency, image quality deterioration such as out-of-focus moving images and jerkiness is known. Here, the out-of-focus moving image occurs in an imaging system and a display system. The out-of-focus moving image taken place in the imaging system occurs by intermittently shooting a moving subject for a charge storage time period in a certain length. In addition, the out-of-focus moving image taken place in the display system occurs in a so-called hold type display device. Moreover, here, for example, the hold type display device is a device that continuously displays an image in each frame for a single frame period like a liquid crystal display the panel. The out-of-focus moving image taken place in the display system also occurs in a motion picture by projecting a film, and a motion picture by DLP (Digital Light Processing). The out-of-focus moving image taken place in the display system is perceived by the occurrence of a shift of an image on the retina called the retinal slip when a moving object displayed is followed and viewed (SHIKAKU JOUHO SYORI HANDOBUKKU, Asakura Publishing Co., Ltd., p. 393)."
+   },
+   {
+    "n": 7,
+    "text": "Therefore, the out-of-focus moving image taken place in the imaging system can be prevented by shortening the charge storage time period, and the out-of-focus moving image taken place in the display system can be prevented by using a display device on the impulse response side with a short emission time."
+   },
+   {
+    "n": 8,
+    "text": "However, when the charge storage time period is simply shortened to use the display device on the impulse response side with a short emission time in the conventional field frequency and frame frequency, jerkiness is perceived. Here, jerkiness is a phenomenon that the motion of the subject can be seen discretely when the moving subject is shot. Therefore, in order to prevent the out-of-focus moving image and further prevent jerkiness, it can be thought that it is necessary to increase the frame frequency."
+   },
+   {
+    "n": 9,
+    "text": "As to a display for moving image data, JP-A-2005-215351 (Patent Reference 1) discloses a configuration in which data is partially cut out to display zoomed-in data."
+   },
+   {
+    "n": 10,
+    "text": "In relay broadcasting of sports, such as soccer and American football, shooting is shared by a plurality of television cameras, and moving image data obtained by the plurality of the television cameras is keyed for broadcasting. More specifically, in the relay broadcasting, for example, a single television camera shoots the full view of the pitch and the field or a part of the pitch and the field as it slightly zooms out, and the other television cameras zoom in and follow a ball or a particular player. Moreover, in the case in which right after a game is started and then the game is suspended, it is difficult to follow a subject by zoomed-in video, and the video taken by a television camera that slightly zooms out is broadcast."
+   },
+   {
+    "n": 11,
+    "text": "As to video contents like this, suppose both of video slightly zoomed out and zoomed-in video are provided for a user, two types of video can be selectively displayed or two types of video can be displayed at the same time on the user side, and it can be thought that ways to enjoy video contents are increased."
+   },
+   {
+    "n": 12,
+    "text": "However, in the case in which both of video slightly zoomed out and zoomed-in video are simply sent, two systems of moving image data have to be sent, causing a problem that it is necessary to send data volume twice as much as that of a single system of moving image data."
+   },
+   {
+    "n": 13,
+    "text": "For one of schemes to solve this problem, for example, a method can be thought in which the scheme described in JP-A-2005-215351 is adapted to cut out zoomed-in video of video slightly zoomed out and the video is offered. According to this scheme, it is enough to send a single system of moving image data. Thus, the data volume to send can be decreased more than the case in which two systems of moving image data of video slightly zoomed out and zoomed-in video are simply sent."
+   },
+   {
+    "n": 14,
+    "text": "However, even though this is done, when it is intended to prevent out-of-focus moving images and jerkiness described above, it is necessary to send a single system of moving image data that displays video slightly zoomed out at a high frame rate, causing a problem that the data volume to send is increased."
+   },
+   {
+    "n": 15,
+    "text": "Thus, it is desirable to provide a content providing method, which can prevent an out-of-focus moving image and jerkiness while an increase in the data volume to send is being avoided, and can selectively provide video slightly zoomed out and zoomed-in video to a user, a program of a content providing method, a recording medium on which a program of a content providing method is recorded, and a content providing apparatus."
+   },
+   {
+    "n": 16,
+    "text": "An embodiment of the invention is directed to a content providing method including the steps of: outputting moving image data of video contents; selecting moving image data in a partial area from the moving image data of the video contents, and outputting zoomed-in moving image data; thinning out frames and pixels of the moving image data of the video contents except at least the partial area, and outputting moving image data slightly zoomed out; and outputting the zoomed-in moving image data and the moving image data slightly zoomed out."
+   },
+   {
+    "n": 17,
+    "text": "An embodiment of the invention is directed to a program of a content providing method including the steps of: outputting moving image data of video contents; selecting moving image data in a partial area from the moving image data of the video contents, and outputting zoomed-in moving image data; thinning out frames and pixels of the moving image data of the video contents except at least the partial area, and outputting moving image data slightly zoomed out; and outputting the zoomed-in moving image data and the moving image data slightly zoomed out."
+   },
+   {
+    "n": 18,
+    "text": "An embodiment of the invention is directed to a recording medium on which a program of a content providing method of providing video contents is recorded, the program of the content providing method including the steps of: outputting moving image data of video contents; selecting moving image data in a partial area from the moving image data of the video contents, and outputting zoomed-in moving image data; thinning out frames and pixels of the moving image data of the video contents except at least the partial area, and outputting moving image data slightly zoomed out; and outputting the zoomed-in moving image data and the moving image data slightly zoomed out."
+   },
+   {
+    "n": 19,
+    "text": "An embodiment of the invention is directed to a content providing apparatus including: a moving image data output part configured to output moving image data of video contents; a moving image data selecting part configured to select moving image data in a partial area from the moving image data of the video contents, and to output zoomed-in moving image data; a thinning part configured to thin out frames and pixels of the moving image data of the video contents except at least the partial area, and to output moving image data slightly zoomed out; and a data output part configured to output the zoomed-in moving image data and the moving image data slightly zoomed out."
+   },
+   {
+    "n": 20,
+    "text": "An embodiment of the invention is directed to a content providing apparatus which is connected to a network, and is configured to display moving image data outputted from a host unit, wherein the host unit includes: a moving image data output part configured to output moving image data of video contents; a moving image data selecting part configured to select moving image data in a partial area from the moving image data of the video contents, and to output zoomed-in moving image data; a thinning part configured to thin out frames and pixels of the moving image data of the video contents except at least the partial area, and to output moving image data slightly zoomed out; and a data output part configured to output the zoomed-in moving image data and the moving image data slightly zoomed out to the network, and the content providing apparatus includes: an input part configured to input the zoomed-in moving image data and the moving image data slightly zoomed out from the network; and a display part configured to selectively display the zoomed-in moving image data, the moving image data slightly zoomed out inputted in the input part."
+   },
+   {
+    "n": 21,
+    "text": "According to the configurations above, the zoomed-in moving image data and the moving image data slightly zoomed out are outputted, and then the zoomed-in moving image data and the moving image data slightly zoomed out are used to provide the zoomed-in video and the video slightly zoomed out to a user. In addition, the moving image data in the partial area selected from the moving image data of the video contents is the zoomed-in moving image data, and the moving image data slightly zoomed out is generated from the moving image data of the video contents except at least the partial area. Therefore, the data volume to send can be decreased more than the case in which two systems of moving image data, video slightly zoomed out and zoomed-in video, are simply sent. In addition, the moving image data slightly zoomed out for the video slightly zoomed out is generated by thinning out frames and pixels. Therefore, the data volume to send can be decreased more than the case in which the moving image data of the video contents is directly sent and the zoomed-in video and the video slightly zoomed out are generated on the receiving side to prevent out-of-focus motion and jerkiness, and out-of-focus moving images and jerkiness can be prevented."
+   },
+   {
+    "n": 22,
+    "text": "According to the embodiments of the invention, out-of-focus moving images and jerkiness can be prevented while an increase in the data volume to send is being avoided, and the video slightly zoomed out and zoomed-in video can be selectively provided to a user."
+   },
+   {
+    "n": 31,
+    "text": "Hereinafter, embodiments of the invention will be described in detail with reference to the drawings."
+   },
+   {
+    "n": 32,
+    "text": "FIG. 1 shows a block diagram depicting a video content providing system according to Embodiment 1 of the invention. In this video content providing system 1, a host unit 2 is connected to a user terminal unit 3 via a home network 4. As shown in FIG. 2A, video contents are provided from the host unit 2 to the user terminal unit 3 so that video slightly zoomed out V1 and the zoomed-in video V2 that is partially cut out of the video slightly zoomed out V1 can be selectively displayed, and the video contents are provided from the user terminal unit 3 for a user. From a user, the video content providing system 1 accepts specifying the area to generate the zoomed-in video V2 from the video slightly zoomed out V1 in the user terminal unit 3."
+   },
+   {
+    "n": 33,
+    "text": "Here, for example, in the host unit 2, a recording/reproducing device 11 is a large capacity hard disk device or an optical disk player, which outputs moving image data SVH that is video contents under control done by a processor part 16. Here, the moving image data SVH is formed of video signals of high resolution at a high frame rate. The moving image data SVH is moving image data of a high frame rate that can prevent out-of-focus moving images and jerkiness even though the area of video data is partially cut out to display the zoomed-in video V2 on the full screen in the user terminal unit 3. Suppose the frame frequency is 50 frames per sec or greater, out-of-focus moving images and jerkiness can be deceased in moving image data, and suppose the frame frequency is 120 frames per sec or greater, out-of-focus moving images and jerkiness can be made difficult to perceive. In this embodiment, the recording/reproducing device 11 outputs moving image data SVH at a frame frequency of 120 frames per sec."
+   },
+   {
+    "n": 34,
+    "text": "In addition, the moving image data SVH is high resolution moving image data that can display the zoomed-in video V2 on the full screen in sufficient resolution even though the area of video data is partially cut out to display the zoomed-in video V2 on the full screen in the user terminal unit 3. Preferably, it is desired that the resolution of the moving image data SVH is that of VGA (Video Graphics Array) or greater, and more preferably, it is desired that the resolution is that of HDTV (High Definition Television) or greater."
+   },
+   {
+    "n": 35,
+    "text": "A thinning part 12 thins out the pixels and frames of the moving image data SVH, and outputs moving image data SV1. Here, in the video content providing system 1, since the area of video data is partially cut out from the moving image data SVH to generate the zoomed-in video V2, in the case in which the moving image data SVH is displayed on the full screen in the user terminal unit 3 (V1), the motion of the subject naturally becomes smaller and the allowance for out-of-focus moving images and jerkiness becomes greater than the case in which the partial area is displayed on the full screen in the user terminal unit 3. In addition, as to the resolution, in the case in which the moving image data SVH is displayed on the full screen in the user terminal unit 3, the allowance becomes greater than the case in which the partial area is displayed on the full screen in the user terminal unit 3. The thinning part 12 thins out the frame of the moving image data SVH by the allowance that is greater with respect to out-of-focus moving images and jerkiness. In addition, it thins out the pixel of the moving image data SVH by the allowance that is greater with respect to the deterioration of resolution. Moreover, the thinning out of the pixels and the frames can be set to various thinning rates when sufficient characteristics can be secured in practice."
+   },
+   {
+    "n": 36,
+    "text": "An encoder 13 compresses the moving image data SV1 outputted from the thinning part 12, and generates encoded data DV1. In addition, for the data compression, schemes such as MPEG (Moving Picture Experts Group)-4 can be adapted. The host unit 2 provides the encoded data DV1 to the user terminal unit 3 as the video slightly zoomed out V1."
+   },
+   {
+    "n": 37,
+    "text": "An interface (I/F) 14 sends the encoded data DV1 outputted from the encoder 13 to the home network 4 together with encoded data DV2 outputted from an encoder 15. In addition, the interface receives various requests RQ from the user terminal unit 3 via the home network 4, and notifies the received request RQ to a processor part 16, for example. Here, in this embodiment, the request RQ from the user terminal unit 3 is to specify the area for cutout of the zoomed-in video V2 from the video slightly zoomed out V1."
+   },
+   {
+    "n": 38,
+    "text": "A selecting part 17 selects the moving image data in a certain area from the moving image data SVH in accordance with the instruction from the processor part 16, and outputs the zoomed-in moving image data SV2 that shows the zoomed-in video V2."
+   },
+   {
+    "n": 39,
+    "text": "As similar to the encoder 13, the encoder 15 compresses the zoomed-in moving image data SV2, and outputs the resulting encoded data DV2."
+   },
+   {
+    "n": 40,
+    "text": "The processor part 16 is a processor unit that, executes a program recorded on a recording unit, not shown, and controls the operation of the host unit 2. In addition, in the embodiment, although the program is installed in the user terminal unit 3 in advance and offered, instead of this, the program may be offered by recording it on a recording medium such as an optical disk, a magnetic disk, and a memory card, and the program may be offered by downloading it via a network such as the Internet. In addition, the thinning part 12, the encoders 13 and 15, and the selecting part 17 maybe configured as a functional block of the processor part 16."
+   },
+   {
+    "n": 41,
+    "text": "In other words, when the processor part 16 is requested by the user terminal unit 3 for notification, of reproducible video contents, it notifies the titles of the video contents recorded in the recording/reproducing device 11 to the user terminal unit 3. In addition, when the user terminal unit 3 instructs reproducing the video contents by this notification, the processor part 16 controls the operation of the recording/reproducing device 11 so as to reproduce the video contents instructed by the user terminal unit 3. In addition, the processor part 16 in turn processes the moving image data SVH of the video contents outputted from the recording/reproducing device 11 in the thinning part 12 and the encoder 13, and provides it to the user terminal unit 3. Thus, the processor part 16 provides the video slightly zoomed out V1 to the user terminal unit 3."
+   },
+   {
+    "n": 42,
+    "text": "AS described above, when a request for the zoomed-in video V2 is obtained from the user terminal unit 3 in the state in which the video slightly zoomed out V1 is provided to the user terminal unit 3, the processor part 16 starts process steps shown in FIG. 3. In other words, when the processor part 16 starts the process steps, the process goes from Step SP1 to Step SP2. Here, the processor part 16 suspends the reproduction of the video contents in the recording/reproducing device 11, and sets the operation of the thinning part 12 so that the moving image data of the frame currently being outputted is repeatedly outputted. Thus, the processor part 16 switches the video contents currently being provided to a still image. In addition, the output of the video contents in the still image may be controlled by the recording/reproducing device 11."
+   },
+   {
+    "n": 43,
+    "text": "In this state, the processor part 16 accepts the setting of the partial area to generate the zoomed-in video V2 from the user terminal unit 3. In addition, here, for example, the acceptance of the setting is executed by accepting the input of the center coordinates of the partial area in the still image currently provided to the user terminal unit 3. In addition, the acceptance of the partial area is eventually to specify a subject to be displayed in the zoomed-in video V2. Therefore, instead of the center coordinates of the partial area, the setting of the partial area may be accepted by the coordinates of subject to be displayed in the zoomed-in video V2. In addition, for example, the setting of the partial area may be accepted by specifying the end point in the diagonal direction. The processor part 16 analyses the moving image data SV1 outputted from the thinning part 12, and detects a target subject for tracking in the partial area."
+   },
+   {
+    "n": 44,
+    "text": "Subsequently, the processor part 16 goes to Step SP4, instructs the recording/reproducing device 11 to restart reproducing the video contents, and restarts providing the video contents in moving images. In addition, in the subsequent Step SP5, it analyzes the moving image data SV1 outputted from the thinning circuit 12, and starts tracking the subject detected in Step SF3. In addition, here, for example, for the detection and tracking of the subject, various schemes may be adapted such as the detection and tracking of the subject using template matching, and the detection and tracking of the subject using characteristic points. Moreover, the processor part 16 instructs the selecting part 17 and the encoder 15 to start the operations, and instructs starting the output of the zoomed-in video V2."
+   },
+   {
+    "n": 45,
+    "text": "Subsequently, the processor part 16 goes to Step SP6, and here, it determines whether the subject is successfully tracked in the subsequent frame. Here, when it is successful, the processor part 16 goes from Step SP6 to Step SP7. Here, from the movement of the target subject for tracking that is detected in the moving image data SV1 and specified by the user from the current frame to the subsequent frame, the movement between the successive frames of the subject in the moving image data SVH before thinned out is computed. In addition, in this embodiment, the movement of the subject from the current frame to the subsequent frame detected in the moving image data SV1 is divided at the ratio of the frame frequency between the moving image data SV1 and the moving image data SVH to compute the movement in the moving image data SVH."
+   },
+   {
+    "n": 46,
+    "text": "Subsequently, the processor part 16 goes to Step SP8. Based on the movement computed in Step SP8, it computes the coordinates of the partial area to be cut out of the moving image data SVH so that the partial area is moved as it follows the motion of the target subject for tracking for every frame of the moving image data SVH in the period from the current frame to the subsequent frame of the moving image data SV1, and in turn notifies the coordinates of each of the computed frames to the selecting part 17. Thus, as depicted by signs V2-1 to V2-3 shown in FIG. 2B, the host unit 2 varies the partial area to generate zoomed-in video so as to track the movement of the subject, and generates the moving image data SV2 from the zoomed-in video V2."
+   },
+   {
+    "n": 47,
+    "text": "In addition, in the process in Step SP8, the processor part 16 restricts the movable range of the partial area to generate the zoomed-in video V2 within a fixed range, and assures that the partial area is not off the picture frame of the moving image data SVH."
+   },
+   {
+    "n": 48,
+    "text": "After the processor part 16 finishes the process in Step SP8, it goes to Step SP9. It determines whether the user terminal unit 3 instructs finishing the provision of the zoomed-in video V2. Here, when the instruction is not made, the process goes from Step SP9 to Step SP6. On the other hand, when the instruction is made in Step SP9, the process goes from Step SP9 to Step SP10 to end the process steps."
+   },
+   {
+    "n": 49,
+    "text": "In contrast to this, when the tracking is unsuccessful in Step SP6, the processor part 16 goes from Step SP6 to Step SP11. It in turn scales up the partial area without varying the center position of the partial area set in the current frame, whereby it zooms out the zoomed-in video V2, and goes to Step SP9. In addition, in this case, the selecting part 12 assures that the resolution of the moving image data SV2 is not changed even though the partial area is scaled up by interpolation processing."
+   },
+   {
+    "n": 50,
+    "text": "FIG. 4 shows a block diagram depicting the details of the configuration of the user terminal unit 3. In the user terminal unit 3, an interface (I/F) 21 outputs encoded data DV1 and DV2 inputted via the home network 4 to decoders 22 and 23, and notifies various requests RQ outputted from a controller 21 to the host unit 2."
+   },
+   {
+    "n": 51,
+    "text": "The decoders 22 and 23 decode the encoded data DV1 and DV2, respectively, and output moving image data SV1 and SV2."
+   },
+   {
+    "n": 52,
+    "text": "A display part 26 is formed of a liquid crystal display device, for example, and displays video of moving image data outputted from an image processing part 25."
+   },
+   {
+    "n": 53,
+    "text": "The image processing part 25 switches the operation controlled by the controller 24, selectively outputs the moving image data SV1 and SV2, and as shown in FIG. 5A or 5B, it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen on the display part 26. In addition, as shown in FIG. 5C, when the video slightly zoomed out V1 is displayed on the full screen, it shows a frame W1 in the area for cutting out the zoomed-in video V2. Moreover, when the controller 24 instructs the display of a picture in a picture, as shown in FIG. 5D, the video slightly zoomed out V1 is displayed on a sub-screen in the state in which the zoomed-in video V2 is displayed on the full screen. In addition, in the display of a picture in a picture, the frame frequency of the video slightly zoomed out V1 from the moving image data SV1 is increased by a scheme of pre-interpolation, and is set so as to match with the frame frequency of the zoomed-in video V2 from the moving image data SV2, whereby video V1 and V2 is displayed."
+   },
+   {
+    "n": 54,
+    "text": "A remote commander (remote controller) 27 is a remote control device of the user terminal unit 3, which outputs remote control signals in infrared rays or radio waves."
+   },
+   {
+    "n": 55,
+    "text": "The controller 24 is a control unit that controls the operation of the user terminal unit 3 in response to the operation of the remote commander 27 by executing a program recorded on a memory, not shown. In addition, in the embodiment, although the program is installed in the user terminal unit 3 in advance and offered, instead of this, the program may be offered by recording it on a recording medium such as an optical disk, a magnetic disk, and a memory card, and the program may be offered by downloading it via network such as the Internet. In addition, the decoders 22 and 23, and the image processing part 25 may be configured of a functional block of a processor unit configuring the controller 27."
+   },
+   {
+    "n": 56,
+    "text": "FIG. 6 shows a flow chart depicting the process steps of the controller 24. When a user instructs reproducing video contents by operating the remote commander 27, the controller 24 goes from Step SP11 to Step SP12, and it requests the host unit 2 to supply the list of the video contents. In addition, the controller displays the list of the video contents supplied from the host unit 2 by the request on the display part 26, and accepts the selection of video contents by the user."
+   },
+   {
+    "n": 57,
+    "text": "Subsequently, the controller 24 goes to Step SP13, it requests the host unit 2 to reproduce the video contents selected by the user, and displays the video contents of encoded data DV1 outputted from, the host unit 3 on the display part 26. Thus, the controller 24 starts providing the video contents."
+   },
+   {
+    "n": 58,
+    "text": "Subsequently, the controller 24 goes to Step SP14, and it determines whether the user operates the remote commander 27 to instruct showing zoomed-in video. Here, when it is negative, the controller 24 goes from Step SP14 to Step SP21, and determines whether the user operates the remote commander 27 to instruct finishing the reproduction of the video contents. Here, when it is negative, the controller 24 returns from Step SP21 to Step SP14, whereas when it is positive, the controller instructs the host unit 2 to finish reproducing the video contents, and goes from Step SP21 to Step SP22 to end the process steps."
+   },
+   {
+    "n": 59,
+    "text": "In contrast to this, when it is positive in Step SP14, the controller 24 goes from Step SP14 to Step SP15. Here, the controller 24 requests the host unit 2 to output a still image, and displays the still image by switching the operation in the host unit 2. In addition, it displays a cursor on the still image."
+   },
+   {
+    "n": 60,
+    "text": "In addition, in the subsequent Step SP16, it moves the position of the cursor displayed on the still image in response to the operation of the remote commander 27, and accepts the setting of the partial area to reproduce zoomed-in video. The controller 24 notifies the coordinate value inputted by accepting the setting to the host unit 2, and notifies the coordinates of the partial area to reproduce zoomed-in video to the host unit 2."
+   },
+   {
+    "n": 61,
+    "text": "Subsequently, the controller 24 goes to Step SP17, it instructs the decoder 23 to activate the operation, whereby the encoded data DV1 and DV2 sent from the host unit 2 is set to be decoded in the decoders 22 and 23, respectively. In addition, it instructs the image processing part 25 to display a picture in a picture. In this case, as shown in FIG. 5D, the zoomed-in video V2 is displayed on the full screen, and the video slightly zoomed out V1 is displayed on the sub-screen at the left corner."
+   },
+   {
+    "n": 62,
+    "text": "Subsequently, the controller 24 goes to Step SP18, and determines whether the user operates the remote commander 27 to switch display. Here, when it is positive, it goes from Step SP18 to Step SP19, switches the settings of the image processing part 25 to change the display of the display part 26, and then goes to Step SP20. In addition, here, the switching of the display by the display part 26 is the process of repeatedly switching the display in turn in response to the operation by the user, for example, on the full screen display of the zoomed-in video shown in FIG. 5B, the full screen display of the video slightly zoomed out shown in FIG. 5C, and the picture in a picture display shown in FIG. 5D."
+   },
+   {
+    "n": 63,
+    "text": "In contrast to this, when it is negative in Step SP18, the controller 24 directly goes from Step SP18 to Step SP20. In Step SP20, the controller 24 determines whether the user instructs finishing the display of the zoomed-in video. Here, when it is positive, it instructs the host unit 2 to stop the output of the zoomed-in video, and then returns to Step SP14. In contrast to this, when it is negative in Step SP20, the controller returns from Step SP20 to Step SP18."
+   },
+   {
+    "n": 64,
+    "text": "As described above, in the video content providing system 1, as shown in FIG. 7, information that specifies the partial area to generate zoomed-in video is notified from the user terminal unit 3 on the monitor side to the host unit 3. For the partial area, the moving image data SV2 is sent in all the pixels and all the frames of the moving image data DVH, and for the other portions, the pixels and the frames are thinned out to send the moving image data SV1. In addition, in the embodiment, the moving image data SV1 to send the video slightly zoomed out is configured to send video for the partial area to generate zoomed-in video as well. However, for example, this scheme may be performed in which encoded data for the partial area is not sent by the settings of control codes in the encoder 13 to further reduce the data volume to send. In addition, in this case, it is necessary to use the moving image data SV2 on the image processing part 25 to interpolate the image data of the partial area."
+   },
+   {
+    "n": 65,
+    "text": "As described above, when the area of 1/s of video of the moving image data SVH is partially cut out and is sent by the moving image data SV2, suppose the pixel thinning rate and the frame thinning rate are set to m and n, respectively, the transmission volume can be reduced to (1/S+((S−1)/S)×(1/n)×(1/m)) in total more than the case of directly sending the moving image data SVH. Here, more specifically, the transmission volume is 19/64, where s=4, n=4, and m=4, and thus the transmission volume can be reduced to about ⅓."
+   },
+   {
+    "n": 66,
+    "text": "In the configuration above, in the video content providing system 1 (FIGS. 1 and 4), the user terminal unit 3 makes a request for reproducing the moving image data SVH and the audio signal of the video contents in the recording/reproducing device 11 of the host unit 2, and the moving image data SVH and the audio signal are sent to the user terminal unit 3, whereby the video contents desired by the user can be viewed on the user terminal unit 3 among a large volume of video contents stored in the host unit 2."
+   },
+   {
+    "n": 67,
+    "text": "Here, the video contents thus provided from the user terminal unit 3 are sometimes the video contents that a sport relay broadcasting program is recorded, for example. In this case, a user follows a favorite player, for example, and sometimes desires to watch the favorite player zoomed in. In addition, a user sometimes follows and watches a bail zoomed in."
+   },
+   {
+    "n": 68,
+    "text": "Then, in the video content providing system 1, when a user operates the remote commander 27 and instructs showing zoomed-in video in the user terminal unit 3, the video contents in moving images are displayed in a still image, and the area is specified in the still image to accept the area to zoom in. In addition, the area to zoom in is notified to the host unit 2. In the host unit 2, the moving image data SV2 of the specified area is cut out of the moving image data SVH of the video contents to be reproduced in the recording/reproducing device 11, and the moving image data SV2 is sent to the user terminal unit 3 together with the moving image data SV1. Thus, in the video content providing system 1, the moving image data for display is switched in the user terminal unit 3, whereby the zoomed-in video of the desired portion can be displayed on the full screen, or the entire video can be displayed on the full screen, or they can be displayed by a picture in a picture, leading to much more improved convenience for use than the conventional schemes do."
+   },
+   {
+    "n": 69,
+    "text": "However, when the moving image data SV2 in the specified area is simply cut out of the moving image data SVH of the video contents to be reproduced in the recording/reproducing device 11, the data volume to send becomes enormous. Particularly, in order to prevent out-of-focus moving images and jerkiness from occurring in the moving image data SV2 to be cut out and generated, it is necessary to generate the original moving image data SVH in really high resolution, and to generate it at a high frame rate. Even though the original moving image data DVH is sent, the data volume to send becomes enormous."
+   },
+   {
+    "n": 70,
+    "text": "For one of schemes of solving the problem, it can be considered that the moving image data SV2 is cut out on the user terminal unit 3 side, but in this case, in order to prevent out-of-focus moving images and jerkiness from occurring in the cut out video, it is necessary to generate the original moving image data SVH in really high resolution, and to generate it at a high frame rate. Also in this case, the data volume to send becomes enormous."
+   },
+   {
+    "n": 71,
+    "text": "Then, in this embodiment, the video contents are recorded in the moving image data SVH of high resolution at a high frame rate so that out-of-focus moving images and jerkiness are prevented from occurring in the moving image data SV2 to be cut out and generated. In addition, for the moving image data SVH of a high frame rate, the pixels and the frames are thinned out to generate the moving image data SV1, and the moving image data SV1 is sent to the user terminal unit 3."
+   },
+   {
+    "n": 72,
+    "text": "Thus, in the video content providing system 1, out-of-focus moving images and jerkiness can be prevented while an increase in the data volume to send is being avoided, and the video slightly zoomed out and zoomed-in video can be selectively provided to a user."
+   },
+   {
+    "n": 73,
+    "text": "In other words, in the host unit 3, the subject included in the partial area specified by the user is detected, and the tracking target for zoomed-in video is detected. In addition, the partial area to generate zoomed-in video is moved so that the target for tracking is tracked, whereby the zoomed-in video such as a player desired by the user can be displayed in the user terminal unit 3. In this embodiment, the detection and tracking of the target for tracking are performed with the use of the video signal SV1 reduced in the resolution and the frame rate, whereby the configuration of providing the zoomed-in video and the video slightly zoomed out to the user is effectively used, and a desired subject is tracked by a simple process to display zoomed-in video."
+   },
+   {
+    "n": 74,
+    "text": "In addition, when it is difficult to track the target, the size of the partial area to generate zoomed-in video is scaled up. In this case, although it is difficult to move the picture frame of zoomed-in video so as to track the desired subject, the desired subject can be roughly captured as zoomed-in video. In addition, even though the desired subject is not captured, agreeable video can be displayed. In other words, for example, in the cases in which a ball is followed by a television camera in a baseball game, and a ball is followed by a television camera in an American football game, it is sometimes difficult for even a fine camera person to follow the motion of the ball. In this case, when a camera person does not follow the bail, he/she temporarily zooms out, and again takes the target for tracking in the picture frame to zoom in the target for tracking. Therefore, in the case in which it is difficult to follow the target, the size of the partial area to generate zoomed-in video is scaled up, and then the operations of the camera person like this can be reproduced to display agreeable zoomed-in video."
+   },
+   {
+    "n": 75,
+    "text": "According to the configuration above, the moving image data of high resolution at a high frame rate is partially cut out to generate the zoomed-in moving image data as well as the resolution and the frame of the remaining portion are thinned out to generate the moving image data slightly zoomed out, and the zoomed-in moving image data and the moving image data slightly zoomed out are sent, whereby out-of-focus moving images and jerkiness can be prevented while an increase in the data volume to send is being avoided, and the video slightly zoomed out and zoomed-in video can be selectively provided to a user."
+   },
+   {
+    "n": 76,
+    "text": "In addition, the motion or the subject included in the partial area to generate the zoomed-in moving image data is tracked, and the partial area is moved as it follows the motion of the subject, whereby zoomed-in video can be displayed so as to track the desired subject."
+   },
+   {
+    "n": 77,
+    "text": "In addition, the video slightly zoomed out is displayed on the user terminal unit 3 on the display device side, and the display device accepts the setting of the partial area to generate zoomed-in video, whereby the zoomed-in video of the subject desired by a user can be displayed."
+   },
+   {
+    "n": 78,
+    "text": "In addition, more specifically, since the moving image data of the video contents that is the original of zoomed-in video is the video signal of a frame frequency of 120 Hz or greater, it is ensured that out-of-focus moving images and jerkiness can be prevented."
+   },
+   {
+    "n": 79,
+    "text": "FIG. 8 snows a block diagram depicting a video content providing system according to Embodiment 2 of the invention. In this video content providing system 31, a television camera 33 shoots the moving image data DVH of high resolution at a high frame rate, and the video contents of the moving image data DVH are provided to a user terminal unit 36 over a communication network 35. In addition, here, for the communication network 35, such networks are adapted including the Internet and a broadcast network that can make interactive data communications with the reception side."
+   },
+   {
+    "n": 80,
+    "text": "Here, as similar to the host unit 2 according to Embodiment 1, the host unit 32 generates zoomed-in moving image data from moving image data SVH taken by the television camera 33 according to a request from the user terminal unit 36, and sends the data to the user terminal unit 36 together with the moving image data slightly zoomed out. Here, in this embodiment, since the moving image data SVH of the television camera 33 obtained in real time is the original to generate the zoomed-in moving image data, the host unit 32 analyzes the moving image data slightly zoomed out all the time, and tracks the motions of individual subjects in the moving image data slightly zoomed out. In addition, based on the results of tracking the motions, the host unit records and holds position information of the individual subjects together with the time code of the moving image data slightly zoomed out."
+   },
+   {
+    "n": 81,
+    "text": "In addition, the user terminal unit 36 displays video of the moving image data slightly zoomed out, and when the user instructs showing zoomed-in video, it displays the video slightly zoomed out having been displayed in a still image, and accepts the selection of a target for tracking in zoomed-in video on the still image. The user terminal unit 36 notifies the time code of the video displayed on the still image and the coordinate value of the target subject for tracking to the host unit 32."
+   },
+   {
+    "n": 82,
+    "text": "The host unit 32 searches the position information of the individual subjects recorded and held with the notified time code and the coordinate value, and detects the coordinates of the target for tracking in the current frame from the searched result. In addition, it in turn computes the partial area to generate zoomed-in video from the detected coordinates, selects the moving image data DVH based on the computed result, and outputs the zoomed-in moving image data. The video content providing system is similarly configured as the video content-providing system 1 according to Embodiment 1 except that the scheme of setting the partial area to cut out the zoomed-in video is different."
+   },
+   {
+    "n": 83,
+    "text": "According to the embodiment, even though the video contents are made of real time moving image data, the same advantages as those of Embodiment 1 can be exerted."
+   },
+   {
+    "n": 84,
+    "text": "In addition, in the embodiments above, the case is described in which a still image is displayed to accept settings of the tracking target in zoomed-in video. However, an embodiment of the invention is not limited thereto. Such a scheme may be performed in which when it is assured that the tracking target can be reliably inputted in practice, the settings of the tracking target are accepted in the state in which moving images are displayed."
+   },
+   {
+    "n": 85,
+    "text": "In addition, in the embodiments above, the case is described in which the moving image data slightly zoomed out is sent including the partial area to cut out zoomed-in video, and the zoomed-in moving image data and the moving image data slightly zoomed out are encoded for transmission. However, an embodiment of the invention is not limited thereto. Such a scheme may be performed in which the moving image data slightly zoomed out is send only for the area except the partial area to cut out zoomed-in video, and the zoomed-in moving image data and the moving image data slightly zoomed out are collectively encoded."
+   },
+   {
+    "n": 86,
+    "text": "In addition, in the embodiments above, the case is described in which pixels and frames are thinned out at certain thinning rates. However, an embodiment of the invention is not limited thereto. For example, the thinning rate may be dynamically varied in accordance with the usable transmission bands. In addition, in the case in which any one of zoomed-in video and video slightly zoomed out is selectively viewed on the user terminal unit side, for the video on the unviewed side, the output of moving image data may be stopped."
+   },
+   {
+    "n": 87,
+    "text": "For example, an embodiment of the invention can be adapted in the case in which video contents such as a sport program are provided for a user."
+   },
+   {
+    "n": 88,
+    "text": "It should be understood by those skilled in the art that various modifications, combinations, sub-combinations and alterations may occur depending on design requirements and other factors insofar as they are within the scope of the appended claims or the equivalents thereof."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A method for controlling a display device, the method comprising:\ndisplaying video content including at least one object on a main screen;\nentering an enlargement mode in accordance with an input requesting the enlargement mode received from a remote controller;\nselecting a specific object of the at least one object displayed on the main screen in response to a selection input received from the remote controller;\ndisplaying an enlarged specific area of the video content on the main screen, wherein the enlarged specific area includes the specific object;\nchanging the enlarged specific area to include the specific object when a position of the specific object within the video content is changed; and\ndisplaying a window at a portion of the main screen, the window comprising a view of the video content and an indicator indicating a position of the displayed enlarged specific area within the view of the video content.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method for controlling a display device, the method comprising",
+     "start": 3,
+     "end": 67,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "displaying video content including at least one object on a main screen",
+     "start": 69,
+     "end": 140,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "entering an enlargement mode in accordance with an input requesting the enlargement mode received from a remote controller",
+     "start": 142,
+     "end": 264,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "selecting a specific object of the at least one object displayed on the main screen in response to a selection input received from the remote controller",
+     "start": 266,
+     "end": 418,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "displaying an enlarged specific area of the video content on the main screen, wherein the enlarged specific area includes the specific object",
+     "start": 420,
+     "end": 561,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "changing the enlarged specific area to include the specific object when a position of the specific object within the video content is changed",
+     "start": 563,
+     "end": 704,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "displaying a window at a portion of the main screen, the window comprising a view of the video content and an indicator indicating a position of the displayed enlarged specific area within the view of the video content",
+     "start": 710,
+     "end": 928,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       56,
+       57
+      ],
+      "quotes": [
+       "FIG. 6 shows a flow chart depicting the process steps of the controller 24",
+       "reproduce the video contents selected by the user, and displays the video contents of encoded data DV1 outputted from, the host unit 3 on the display part 26"
+      ],
+      "figures": [
+       "6"
+      ]
+     },
+     "1[a]": {
+      "paragraphs": [
+       57
+      ],
+      "quotes": [
+       "the controller 24 goes to Step SP13, it requests the host unit 2 to reproduce the video contents selected by the user, and displays the video contents of encoded data DV1 outputted from, the host unit 3 on the display part 26"
+      ],
+      "figures": [
+       "6"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       58
+      ],
+      "quotes": [
+       "the controller 24 goes to Step SP14, and it determines whether the user operates the remote commander 27 to instruct showing zoomed-in video"
+      ],
+      "figures": [
+       "6"
+      ]
+     },
+     "1[c]": {
+      "paragraphs": [
+       43,
+       60
+      ],
+      "quotes": [
+       "Step SP16, it moves the position of the cursor displayed on the still image in response to the operation of the remote commander 27, and accepts the setting of the partial area to reproduce zoomed-in video",
+       "the setting of the partial area may be accepted by the coordinates of subject to be displayed in the zoomed-in video V2"
+      ],
+      "figures": [
+       "6"
+      ]
+     },
+     "1[d]": {
+      "paragraphs": [
+       61
+      ],
+      "quotes": [
+       "the zoomed-in video V2 is displayed on the full screen"
+      ],
+      "figures": [
+       "8",
+       "5D"
+      ]
+     },
+     "1[e]": {
+      "paragraphs": [
+       46
+      ],
+      "quotes": [
+       "in FIG. 2B, the host unit 2 varies the partial area to generate zoomed-in video so as to track the movement of the subject"
+      ],
+      "figures": [
+       "2B"
+      ]
+     },
+     "1[f]": {
+      "paragraphs": [
+       53,
+       61
+      ],
+      "quotes": [
+       "the video slightly zoomed out V1 is displayed on the sub-screen at the left corner",
+       "it shows a frame W1 in the area for cutting out the zoomed-in video V2"
+      ],
+      "figures": [
+       "5D",
+       "5C",
+       "6"
+      ]
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A method for controlling a television, the method comprising:\ndisplaying video content including at least one object on a main screen, wherein the video content corresponds to a broadcast program;\nentering an enlargement mode in accordance with an input requesting the enlargement mode received from a remote controller (610; 620; 630);\ndisplaying a guide line (3814; 3822) indicating a boundary of an object of the at least one object while the video content is displayed when a pointer (3716; 3812) associated with the remote controller (610; 620; 630) is located within a predetermined distance from the object;\nselecting the object within the indicated boundary as the specific object in response to a selection input;\ndisplaying an enlarged specific area of the video content on the main screen, wherein the enlarged specific area includes the specific object;\nchanging the enlarged specific area to include the specific object when a position of the specific object within the video content is changed;\ndisplaying a window at a portion of the main screen, the window comprising a view of the video content and an indicator indicating a position of the displayed enlarged specific area within the view of the video content;\nreceiving, from the remote controller, an input selecting, in the displayed enlarged specific area, another object of the video content different from the specific object;\ndisplaying an additional selection message in response to receiving the input selecting the another object;\nin response to receiving an additional selection input from the remote controller, grouping and tracking the specific object and the another object;\ndisplaying an enlarged specific area of the video content including the specific object and the another object.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method for controlling a television, the method comprising",
+     "start": 3,
+     "end": 63,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "displaying video content including at least one object on a main screen, wherein the video content corresponds to a broadcast program",
+     "start": 65,
+     "end": 198,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "entering an enlargement mode in accordance with an input requesting the enlargement mode received from a remote controller (610; 620; 630)",
+     "start": 200,
+     "end": 338,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "displaying a guide line (3814; 3822) indicating a boundary of an object of the at least one object while the video content is displayed when a pointer (3716; 3812) associated with the remote controller (610; 620; 630) is located within a predetermined distance from the object",
+     "start": 340,
+     "end": 616,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "selecting the object within the indicated boundary as the specific object in response to a selection input",
+     "start": 618,
+     "end": 724,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "displaying an enlarged specific area of the video content on the main screen, wherein the enlarged specific area includes the specific object",
+     "start": 726,
+     "end": 867,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "changing the enlarged specific area to include the specific object when a position of the specific object within the video content is changed",
+     "start": 869,
+     "end": 1010,
+     "part": "body"
+    },
+    {
+     "id": "1[g]",
+     "label": "g",
+     "text": "displaying a window at a portion of the main screen, the window comprising a view of the video content and an indicator indicating a position of the displayed enlarged specific area within the view of the video content",
+     "start": 1012,
+     "end": 1230,
+     "part": "body"
+    },
+    {
+     "id": "1[h]",
+     "label": "h",
+     "text": "receiving, from the remote controller, an input selecting, in the displayed enlarged specific area, another object of the video content different from the specific object",
+     "start": 1232,
+     "end": 1402,
+     "part": "body"
+    },
+    {
+     "id": "1[i]",
+     "label": "i",
+     "text": "displaying an additional selection message in response to receiving the input selecting the another object",
+     "start": 1404,
+     "end": 1510,
+     "part": "body"
+    },
+    {
+     "id": "1[j]",
+     "label": "j",
+     "text": "in response to receiving an additional selection input from the remote controller, grouping and tracking the specific object and the another object",
+     "start": 1512,
+     "end": 1659,
+     "part": "body"
+    },
+    {
+     "id": "1[k]",
+     "label": "k",
+     "text": "displaying an enlarged specific area of the video content including the specific object and the another object",
+     "start": 1661,
+     "end": 1771,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "changed",
+     "added_words": [
+      "broadcast",
+      "correspond",
+      "program"
+     ]
+    },
+    "1[c]": {
+     "status": "new",
+     "added_words": [
+      "associat",
+      "boundary",
+      "content",
+      "controller",
+      "display",
+      "distance",
+      "guide",
+      "indicat",
+      "line",
+      "locat",
+      "object",
+      "pointer",
+      "predetermin",
+      "remote",
+      "video",
+      "when",
+      "while",
+      "within"
+     ]
+    },
+    "1[d]": {
+     "status": "changed",
+     "added_words": [
+      "boundary",
+      "indicat",
+      "within"
+     ]
+    },
+    "1[h]": {
+     "status": "changed",
+     "added_words": [
+      "another",
+      "area",
+      "content",
+      "different",
+      "enlarg",
+      "video"
+     ]
+    },
+    "1[i]": {
+     "status": "changed",
+     "added_words": [
+      "additional",
+      "another",
+      "message"
+     ]
+    },
+    "1[j]": {
+     "status": "changed",
+     "added_words": [
+      "additional",
+      "another",
+      "group",
+      "track"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]",
+     "1[c]",
+     "1[d]",
+     "1[h]",
+     "1[i]",
+     "1[j]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       56,
+       57
+      ],
+      "quotes": [
+       "FIG. 6 shows a flow chart depicting the process steps of the controller 24",
+       "reproduce the video contents selected by the user, and displays the video contents of encoded data DV1 outputted from, the host unit 3 on the display part 26"
+      ],
+      "figures": [
+       "6"
+      ],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[b]": {
+      "paragraphs": [
+       58
+      ],
+      "quotes": [
+       "the controller 24 goes to Step SP14, and it determines whether the user operates the remote commander 27 to instruct showing zoomed-in video"
+      ],
+      "figures": [
+       "6"
+      ],
+      "from_rejected_element": "1[b]"
+     },
+     "1[e]": {
+      "paragraphs": [
+       61
+      ],
+      "quotes": [
+       "the zoomed-in video V2 is displayed on the full screen"
+      ],
+      "figures": [
+       "8",
+       "5D"
+      ],
+      "from_rejected_element": "1[d]"
+     },
+     "1[f]": {
+      "paragraphs": [
+       46
+      ],
+      "quotes": [
+       "in FIG. 2B, the host unit 2 varies the partial area to generate zoomed-in video so as to track the movement of the subject"
+      ],
+      "figures": [
+       "2B"
+      ],
+      "from_rejected_element": "1[e]"
+     },
+     "1[g]": {
+      "paragraphs": [
+       53,
+       61
+      ],
+      "quotes": [
+       "the video slightly zoomed out V1 is displayed on the sub-screen at the left corner",
+       "it shows a frame W1 in the area for cutting out the zoomed-in video V2"
+      ],
+      "figures": [
+       "5D",
+       "5C",
+       "6"
+      ],
+      "from_rejected_element": "1[f]"
+     },
+     "1[k]": {
+      "paragraphs": [
+       61
+      ],
+      "quotes": [
+       "the zoomed-in video V2 is displayed on the full screen"
+      ],
+      "figures": [
+       "8",
+       "5D"
+      ],
+      "from_rejected_element": "1[d]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15892665",
+   "claim": "rejected",
+   "reference": "US20080079754A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0938243,
+    "latency_ms": 19887,
+    "input_tokens": 16378,
+    "output_tokens": 3073,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses every element except 1[f]: its picture-in-picture sub-screen shows the zoomed-out video, but D1 describes the position-indicating frame only when that video is on the full screen, not inside the window.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 52,
+       "quote": "A display part 26 is formed of a liquid crystal display device, for example, and displays video of moving image data outputted from an image processing part 25.",
+       "start": 0,
+       "end": 160
+      }
+     ],
+     "analysis": "D1 describes a user terminal with a display part and controller that provides and displays video contents, which is a method of controlling a display device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 57,
+       "quote": "it requests the host unit 2 to reproduce the video contents selected by the user, and displays the video contents of encoded data DV1 outputted from, the host unit 3 on the display part 26.",
+       "start": 51,
+       "end": 240
+      },
+      {
+       "paragraph": 67,
+       "quote": "a user follows a favorite player, for example, and sometimes desires to watch the favorite player zoomed in.",
+       "start": 182,
+       "end": 290
+      }
+     ],
+     "analysis": "The video contents are displayed on the display part, and a sport broadcast contains players or a ball, which are objects. The video is shown on the full screen (main screen) per [0053].",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 58,
+       "quote": "Subsequently, the controller 24 goes to Step SP14, and it determines whether the user operates the remote commander 27 to instruct showing zoomed-in video.",
+       "start": 0,
+       "end": 155
+      }
+     ],
+     "analysis": "A remote-controller instruction to show zoomed-in video moves the device into zoomed-in display, which reads on entering an enlargement mode on a remote-controller request.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 60,
+       "quote": "it moves the position of the cursor displayed on the still image in response to the operation of the remote commander 27, and accepts the setting of the partial area to reproduce zoomed-in video.",
+       "start": 42,
+       "end": 237
+      },
+      {
+       "paragraph": 43,
+       "quote": "the acceptance of the partial area is eventually to specify a subject to be displayed in the zoomed-in video V2.",
+       "start": 366,
+       "end": 478
+      }
+     ],
+     "analysis": "The user moves a cursor over the displayed image with the remote commander to set the area, and this specifies the subject to be zoomed in. That is selecting a specific object by remote-controller input.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen on the display part 26.",
+       "start": 171,
+       "end": 284
+      },
+      {
+       "paragraph": 73,
+       "quote": "the zoomed-in video such as a player desired by the user can be displayed in the user terminal unit 3.",
+       "start": 288,
+       "end": 390
+      }
+     ],
+     "analysis": "The zoomed-in video of the partial area is displayed on the full screen, and that area is set around the desired subject, so the enlarged area includes the specific object.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 76,
+       "quote": "the partial area is moved as it follows the motion of the subject",
+       "start": 128,
+       "end": 193
+      }
+     ],
+     "analysis": "The cut-out partial area is moved to follow the subject as it moves, so the enlarged area is changed to keep including the subject when its position changes.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "the video slightly zoomed out V1 is displayed on a sub-screen in the state in which the zoomed-in video V2 is displayed on the full screen.",
+       "start": 565,
+       "end": 704
+      },
+      {
+       "paragraph": 53,
+       "quote": "when the video slightly zoomed out V1 is displayed on the full screen, it shows a frame W1 in the area for cutting out the zoomed-in video V2.",
+       "start": 319,
+       "end": 461
+      }
+     ],
+     "analysis": "The picture-in-picture sub-screen is a window at a portion of the main screen showing a view of the video content. The frame W1 marking the cut-out area is described only for the full-screen zoomed-out view, not inside the sub-screen window.",
+     "missing": "indicator of the enlarged area's position shown within the window's view"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15892665",
+   "claim": "granted",
+   "reference": "US20080079754A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.11652829999999999,
+    "latency_ms": 31110,
+    "input_tokens": 17052,
+    "output_tokens": 5067,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate the claim: elements 1[c] and 1[d] are only suggested, 1[g] is only partly shown, and 1[h], 1[i], 1[j] and 1[k] (second-object selection, selection message, grouping and tracking, and an enlarged area covering both objects) are not disclosed.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 55,
+       "quote": "The controller 24 is a control unit that controls the operation of the user terminal unit 3 in response to the operation of the remote commander 27 by executing a program recorded on a memory, not shown.",
+       "start": 0,
+       "end": 203
+      }
+     ],
+     "analysis": "D1 describes a method of providing and displaying video content on a user terminal with a display part, controlled through a remote commander, which is the same kind of method as controlling a television.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen on the display part 26",
+       "start": 171,
+       "end": 283
+      },
+      {
+       "paragraph": 67,
+       "quote": "Here, the video contents thus provided from the user terminal unit 3 are sometimes the video contents that a sport relay broadcasting program is recorded, for example.",
+       "start": 0,
+       "end": 167
+      }
+     ],
+     "analysis": "The video content, a sport relay broadcasting program containing players and a ball (the objects), is displayed full screen on the display part, which reads on the main screen and a broadcast program.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 58,
+       "quote": "Subsequently, the controller 24 goes to Step SP14, and it determines whether the user operates the remote commander 27 to instruct showing zoomed-in video.",
+       "start": 0,
+       "end": 155
+      }
+     ],
+     "analysis": "A remote-controller instruction to show zoomed-in video switches the terminal into zoom-in operation, which reads on entering an enlargement mode on a remote-controller input.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 59,
+       "quote": "In addition, it displays a cursor on the still image.",
+       "start": 257,
+       "end": 310
+      },
+      {
+       "paragraph": 53,
+       "quote": "it shows a frame W1 in the area for cutting out the zoomed-in video V2",
+       "start": 390,
+       "end": 460
+      }
+     ],
+     "analysis": "D1 shows a remote-controlled cursor and a frame marking the cut-out area, but the frame marks the zoom area rather than an object's boundary and is not shown when the pointer comes within a distance of an object.",
+     "missing": "object-boundary guide line displayed when pointer is within a predetermined distance of the object"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 81,
+       "quote": "accepts the selection of a target for tracking in zoomed-in video on the still image",
+       "start": 239,
+       "end": 323
+      },
+      {
+       "paragraph": 43,
+       "quote": "the acceptance of the partial area is eventually to specify a subject to be displayed in the zoomed-in video V2.",
+       "start": 366,
+       "end": 478
+      }
+     ],
+     "analysis": "The user selects a subject as the target for zoomed-in display, but D1 does not describe selecting an object within an indicated boundary.",
+     "missing": "selection of the object within an indicated boundary"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen on the display part 26",
+       "start": 171,
+       "end": 283
+      },
+      {
+       "paragraph": 73,
+       "quote": "whereby the zoomed-in video such as a player desired by the user can be displayed in the user terminal unit 3",
+       "start": 280,
+       "end": 389
+      }
+     ],
+     "analysis": "The zoomed-in video V2, which contains the selected player or subject, is displayed full screen, which reads on an enlarged specific area including the specific object on the main screen.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 46,
+       "quote": "the host unit 2 varies the partial area to generate zoomed-in video so as to track the movement of the subject",
+       "start": 571,
+       "end": 681
+      }
+     ],
+     "analysis": "The partial area is moved to follow the subject, so the enlarged area is changed to keep the object when its position changes.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "Moreover, when the controller 24 instructs the display of a picture in a picture, as shown in FIG. 5D, the video slightly zoomed out V1 is displayed on a sub-screen in the state in which the zoomed-in video V2 is displayed on the full screen.",
+       "start": 462,
+       "end": 704
+      },
+      {
+       "paragraph": 53,
+       "quote": "In addition, as shown in FIG. 5C, when the video slightly zoomed out V1 is displayed on the full screen, it shows a frame W1 in the area for cutting out the zoomed-in video V2.",
+       "start": 285,
+       "end": 461
+      }
+     ],
+     "analysis": "D1 shows a sub-screen window with the full view while zoomed-in video is on the main screen, and a frame marking the zoom area on the full-screen view, but it does not place that indicator in the sub-window.",
+     "missing": "position indicator of the enlarged area within the sub-window view"
+    },
+    {
+     "element": "1[h]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 60,
+       "quote": "In addition, in the subsequent Step SP16, it moves the position of the cursor displayed on the still image in response to the operation of the remote commander 27, and accepts the setting of the partial area to reproduce zoomed-in video.",
+       "start": 0,
+       "end": 237
+      }
+     ],
+     "analysis": "D1 accepts one area setting on a still image of the full view, and does not describe selecting a second, different object in the displayed enlarged area.",
+     "missing": "selection of another object in the enlarged area"
+    },
+    {
+     "element": "1[i]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 59,
+       "quote": "In addition, it displays a cursor on the still image.",
+       "start": 257,
+       "end": 310
+      }
+     ],
+     "analysis": "D1 displays a cursor but no additional selection message in response to selecting another object.",
+     "missing": "additional selection message"
+    },
+    {
+     "element": "1[j]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 76,
+       "quote": "the partial area is moved as it follows the motion of the subject",
+       "start": 128,
+       "end": 193
+      }
+     ],
+     "analysis": "D1 tracks a single subject and does not describe grouping two objects in response to an additional selection input.",
+     "missing": "grouping and tracking of the specific object and another object"
+    },
+    {
+     "element": "1[k]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 49,
+       "quote": "It in turn scales up the partial area without varying the center position of the partial area set in the current frame",
+       "start": 123,
+       "end": 241
+      }
+     ],
+     "analysis": "D1 can scale up the partial area when tracking fails, but not to include two selected objects.",
+     "missing": "enlarged area including both the specific object and the another object"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15892665",
+   "claim": "granted",
+   "reference": "US20080079754A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.11652829999999999,
+    "latency_ms": 31110,
+    "input_tokens": 17052,
+    "output_tokens": 5067,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]",
+     "1[c]",
+     "1[d]",
+     "1[h]",
+     "1[i]",
+     "1[j]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 55,
+       "quote": "The controller 24 is a control unit that controls the operation of the user terminal unit 3 in response to the operation of the remote commander 27 by executing a program recorded on a memory, not shown.",
+       "start": 0,
+       "end": 203
+      }
+     ],
+     "analysis": "D1 describes a method of providing and displaying video content on a user terminal with a display part, controlled through a remote commander, which is the same kind of method as controlling a television.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 67,
+       "quote": "Here, the video contents thus provided from the user terminal unit 3 are sometimes the video contents that a sport relay broadcasting program is recorded, for example.",
+       "start": 0,
+       "end": 167
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 58,
+       "quote": "Subsequently, the controller 24 goes to Step SP14, and it determines whether the user operates the remote commander 27 to instruct showing zoomed-in video.",
+       "start": 0,
+       "end": 155
+      }
+     ],
+     "analysis": "A remote-controller instruction to show zoomed-in video switches the terminal into zoom-in operation, which reads on entering an enlargement mode on a remote-controller input.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 6,
+       "quote": "The out-of-focus moving image taken place in the display system is perceived by the occurrence of a shift of an image on the retina called the retinal slip when a moving object displayed is followed and viewed (SHIKAKU JOUHO SYORI HANDOBUKKU, Asakura Publishing Co., Ltd., p.",
+       "start": 929,
+       "end": 1204
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 6,
+       "quote": "The out-of-focus moving image taken place in the display system is perceived by the occurrence of a shift of an image on the retina called the retinal slip when a moving object displayed is followed and viewed (SHIKAKU JOUHO SYORI HANDOBUKKU, Asakura Publishing Co., Ltd., p.",
+       "start": 929,
+       "end": 1204
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen on the display part 26",
+       "start": 171,
+       "end": 283
+      },
+      {
+       "paragraph": 73,
+       "quote": "whereby the zoomed-in video such as a player desired by the user can be displayed in the user terminal unit 3",
+       "start": 280,
+       "end": 389
+      }
+     ],
+     "analysis": "The zoomed-in video V2, which contains the selected player or subject, is displayed full screen, which reads on an enlarged specific area including the specific object on the main screen.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 46,
+       "quote": "the host unit 2 varies the partial area to generate zoomed-in video so as to track the movement of the subject",
+       "start": 571,
+       "end": 681
+      }
+     ],
+     "analysis": "The partial area is moved to follow the subject, so the enlarged area is changed to keep the object when its position changes.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "Moreover, when the controller 24 instructs the display of a picture in a picture, as shown in FIG. 5D, the video slightly zoomed out V1 is displayed on a sub-screen in the state in which the zoomed-in video V2 is displayed on the full screen.",
+       "start": 462,
+       "end": 704
+      },
+      {
+       "paragraph": 53,
+       "quote": "In addition, as shown in FIG. 5C, when the video slightly zoomed out V1 is displayed on the full screen, it shows a frame W1 in the area for cutting out the zoomed-in video V2.",
+       "start": 285,
+       "end": 461
+      }
+     ],
+     "analysis": "D1 shows a sub-screen window with the full view while zoomed-in video is on the main screen, and a frame marking the zoom area on the full-screen view, but it does not place that indicator in the sub-window.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 6,
+       "quote": "The out-of-focus moving image taken place in the display system is perceived by the occurrence of a shift of an image on the retina called the retinal slip when a moving object displayed is followed and viewed (SHIKAKU JOUHO SYORI HANDOBUKKU, Asakura Publishing Co., Ltd., p.",
+       "start": 929,
+       "end": 1204
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[i]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 56,
+       "quote": "In addition, the controller displays the list of the video contents supplied from the host unit 2 by the request on the display part 26, and accepts the selection of video contents by the user.",
+       "start": 289,
+       "end": 482
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[j]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 55,
+       "quote": "The controller 24 is a control unit that controls the operation of the user terminal unit 3 in response to the operation of the remote commander 27 by executing a program recorded on a memory, not shown.",
+       "start": 0,
+       "end": 203
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[k]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 49,
+       "quote": "It in turn scales up the partial area without varying the center position of the partial area set in the current frame",
+       "start": 123,
+       "end": 241
+      }
+     ],
+     "analysis": "D1 can scale up the partial area when tracking fails, but not to include two selected objects.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 7,
+     "rows": 7
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A display part 26 is formed of a liquid crystal display device,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      160
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it requests the host unit 2 to reproduce the video contents selected...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      51,
+      240
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a user follows a favorite player, for example, and sometimes desires to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      182,
+      290
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      155
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it moves the position of the cursor displayed on the still image...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      42,
+      237
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the acceptance of the partial area is eventually to specify a subject...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      366,
+      478
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      284
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the zoomed-in video such as a player desired by the user can...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      288,
+      390
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the partial area is moved as it follows the motion of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      128,
+      193
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the video slightly zoomed out V1 is displayed on a sub-screen in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      565,
+      704
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when the video slightly zoomed out V1 is displayed on the full...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      319,
+      461
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A display part 26 is formed of a liquid crystal display device,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      52
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it requests the host unit 2 to reproduce the video contents selected...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      57
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a user follows a favorite player, for example, and sometimes desires to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      67
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      58
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it moves the position of the cursor displayed on the still image...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      60
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the acceptance of the partial area is eventually to specify a subject...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      43
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the zoomed-in video such as a player desired by the user can...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the partial area is moved as it follows the motion of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      76
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the video slightly zoomed out V1 is displayed on a sub-screen in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when the video slightly zoomed out V1 is displayed on the full...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A display part 26 is formed of a liquid crystal display device,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      160
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it requests the host unit 2 to reproduce the video contents selected...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      51,
+      240
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a user follows a favorite player, for example, and sometimes desires to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      182,
+      290
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      155
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it moves the position of the cursor displayed on the still image...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      42,
+      237
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the acceptance of the partial area is eventually to specify a subject...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      366,
+      478
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      284
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the zoomed-in video such as a player desired by the user can...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      288,
+      390
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the partial area is moved as it follows the motion of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      128,
+      193
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the video slightly zoomed out V1 is displayed on a sub-screen in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      565,
+      704
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when the video slightly zoomed out V1 is displayed on the full...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      319,
+      461
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 6,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 11
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A display part 26 is formed of a liquid crystal display device, for example, and displays ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "display device",
+       "found": true,
+       "quote": "A display part 26 is formed of a liquid crystal display device, for example, and displays video of moving image data",
+       "grounded": true
+      },
+      {
+       "part": "method for controlling the display device",
+       "found": true,
+       "quote": "displays video of moving image data outputted from an image processing part 25",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it requests the host unit 2 to reproduce the video contents selected by the user, and disp",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "displaying video content on a main screen",
+       "found": true,
+       "quote": "displays the video contents of encoded data DV1 outputted from, the host unit 3 on the display part 26",
+       "grounded": true
+      },
+      {
+       "part": "video content includes at least one object",
+       "found": true,
+       "quote": "a user follows a favorite player, for example, and sometimes desires to watch the favorite player zoomed in",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether the user oper",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "input requesting enlargement mode",
+       "found": true,
+       "quote": "determines whether the user operates the remote commander 27 to instruct showing zoomed-in video",
+       "grounded": true
+      },
+      {
+       "part": "received from a remote controller",
+       "found": true,
+       "quote": "the user operates the remote commander 27 to instruct showing zoomed-in video",
+       "grounded": true
+      },
+      {
+       "part": "entering the enlargement mode in accordance with the input",
+       "found": true,
+       "quote": "determines whether the user operates the remote commander 27 to instruct showing zoomed-in video",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it moves the position of the cursor displayed on the still image in response to the operat",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "selection input received from the remote controller",
+       "found": true,
+       "quote": "moves the position of the cursor displayed on the still image in response to the operation of the remote commander 27",
+       "grounded": true
+      },
+      {
+       "part": "selecting a specific object displayed on the screen",
+       "found": true,
+       "quote": "the acceptance of the partial area is eventually to specify a subject to be displayed in the zoomed-in video V2",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "displaying an enlarged specific area of the video content on the main screen",
+       "found": true,
+       "quote": "displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen on the display part 26",
+       "grounded": true
+      },
+      {
+       "part": "enlarged area includes the specific object",
+       "found": true,
+       "quote": "the subject included in the partial area specified by the user is detected, and the tracking target for zoomed-in video is detected",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the partial area is moved as it follows the motion of the subject",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "changing the enlarged area to include the object",
+       "found": true,
+       "quote": "the partial area is moved as it follows the motion of the subject",
+       "grounded": true
+      },
+      {
+       "part": "when the object's position within the video changes",
+       "found": true,
+       "quote": "the motion or the subject included in the partial area to generate the zoomed-in moving image data is tracked",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the video slightly zoomed out V1 is displayed on a sub-screen in the state in which the zo",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "Indicator inside the window view; frame W1 is only described for the full-screen zoomed-out view, not the sub-screen",
+     "parts": [
+      {
+       "part": "window at a portion of the main screen",
+       "found": true,
+       "quote": "the video slightly zoomed out V1 is displayed on a sub-screen in the state in which the zoomed-in video V2 is displayed on the full screen",
+       "grounded": true
+      },
+      {
+       "part": "window comprising a view of the video content",
+       "found": true,
+       "quote": "the video slightly zoomed out V1 is displayed on a sub-screen",
+       "grounded": true
+      },
+      {
+       "part": "indicator in the window's view indicating the position of the enlarged area",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 12,
+     "rows": 12
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      203
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      283
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Here, the video contents thus provided from the user terminal unit 3...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      167
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      155
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, it displays a cursor on the still image.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      257,
+      310
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it shows a frame W1 in the area for cutting out the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      390,
+      460
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "accepts the selection of a target for tracking in zoomed-in video on...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      239,
+      323
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the acceptance of the partial area is eventually to specify a subject...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      366,
+      478
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      283
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "whereby the zoomed-in video such as a player desired by the user...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      280,
+      389
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the host unit 2 varies the partial area to generate zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      571,
+      681
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Moreover, when the controller 24 instructs the display of a picture in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      462,
+      704
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, as shown in FIG. 5C, when the video slightly zoomed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      285,
+      461
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, in the subsequent Step SP16, it moves the position of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      237
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-15",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, it displays a cursor on the still image.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      257,
+      310
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-16",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the partial area is moved as it follows the motion of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      128,
+      193
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-17",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It in turn scales up the partial area without varying the center...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      123,
+      241
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      55
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Here, the video contents thus provided from the user terminal unit 3...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      67
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      58
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, it displays a cursor on the still image.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      59
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it shows a frame W1 in the area for cutting out the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "accepts the selection of a target for tracking in zoomed-in video on...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      81
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the acceptance of the partial area is eventually to specify a subject...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      43
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "whereby the zoomed-in video such as a player desired by the user...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the host unit 2 varies the partial area to generate zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      46
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Moreover, when the controller 24 instructs the display of a picture in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, as shown in FIG. 5C, when the video slightly zoomed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, in the subsequent Step SP16, it moves the position of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      60
+     ]
+    }
+   },
+   {
+    "id": "L-15",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, it displays a cursor on the still image.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      59
+     ]
+    }
+   },
+   {
+    "id": "L-16",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the partial area is moved as it follows the motion of the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      76
+     ]
+    }
+   },
+   {
+    "id": "L-17",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It in turn scales up the partial area without varying the center...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      203
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      283
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Here, the video contents thus provided from the user terminal unit 3...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      167
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      155
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, it displays a cursor on the still image.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      257,
+      310
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it shows a frame W1 in the area for cutting out the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      390,
+      460
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "accepts the selection of a target for tracking in zoomed-in video on...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      239,
+      323
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the acceptance of the partial area is eventually to specify a subject...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      366,
+      478
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      283
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "whereby the zoomed-in video such as a player desired by the user...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      280,
+      389
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the host unit 2 varies the partial area to generate zoomed-in video...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      571,
+      681
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Moreover, when the controller 24 instructs the display of a picture in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      462,
+      704
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, as shown in FIG. 5C, when the video slightly zoomed...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      285,
+      461
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, in the subsequent Step SP16, it moves the position of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      237
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-15",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, it displays a cursor on the still image.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      257,
+      310
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-16",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the partial area is moved as it follows the motion of the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      128,
+      193
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-17",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It in turn scales up the partial area without varying the center...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      123,
+      241
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 5,
+     "suggested": 3,
+     "not_disclosed": 4
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 17
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests television is not named; only a user terminal unit with a display part.",
+    "evidence": "The controller 24 is a control unit that controls the operation of the user terminal unit ",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "television is not named; only a user terminal unit with a display part",
+     "parts": [
+      {
+       "part": "A method for controlling",
+       "found": true,
+       "quote": "controls the operation of the user terminal unit 3 in response to the operation of the remote commander 27",
+       "grounded": true
+      },
+      {
+       "part": "a television",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "displaying video content including at least one object on a main screen",
+       "found": true,
+       "quote": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen on the display part 26",
+       "grounded": true
+      },
+      {
+       "part": "video content corresponds to a broadcast program",
+       "found": true,
+       "quote": "the video contents that a sport relay broadcasting program is recorded",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether the user oper",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "entering an enlargement mode",
+       "found": true,
+       "quote": "determines whether the user operates the remote commander 27 to instruct showing zoomed-in video",
+       "grounded": true
+      },
+      {
+       "part": "in accordance with an input requesting it received from a remote controller",
+       "found": true,
+       "quote": "the user operates the remote commander 27 to instruct showing zoomed-in video",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, it displays a cursor on the still image.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "object-boundary guide line; pointer proximity condition",
+     "parts": [
+      {
+       "part": "displaying a guide line indicating a boundary of an object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "while the video content is displayed",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "when a remote-controller pointer is within a predetermined distance from the object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "accepts the selection of a target for tracking in zoomed-in video on the still image",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "indicated boundary (guide line) of the object",
+     "parts": [
+      {
+       "part": "selecting the object as the specific object in response to a selection input",
+       "found": true,
+       "quote": "accepts the selection of a target for tracking in zoomed-in video on the still image",
+       "grounded": true
+      },
+      {
+       "part": "the object being within the indicated boundary",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "displaying an enlarged specific area of the video content on the main screen",
+       "found": true,
+       "quote": "displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen",
+       "grounded": true
+      },
+      {
+       "part": "the enlarged area includes the specific object",
+       "found": true,
+       "quote": "the zoomed-in video such as a player desired by the user can be displayed",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the host unit 2 varies the partial area to generate zoomed-in video so as to track the mov",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "changing the enlarged specific area to include the specific object",
+       "found": true,
+       "quote": "the host unit 2 varies the partial area to generate zoomed-in video so as to track the movement of the subject",
+       "grounded": true
+      },
+      {
+       "part": "when the position of the object within the video content changes",
+       "found": true,
+       "quote": "the partial area is moved as it follows the motion of the target subject for tracking for every frame",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Moreover, when the controller 24 instructs the display of a picture in a picture, as shown",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "indicator shown within the window view; frame W1 is only described for the full-screen zoomed-out view, not the sub-screen",
+     "parts": [
+      {
+       "part": "displaying a window at a portion of the main screen comprising a view of the video content",
+       "found": true,
+       "quote": "the video slightly zoomed out V1 is displayed on a sub-screen in the state in which the zoomed-in video V2 is displayed on the full screen",
+       "grounded": true
+      },
+      {
+       "part": "an indicator indicating the position of the enlarged area within the view",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, in the subsequent Step SP16, it moves the position of the cursor displayed on",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "selection of another object in the enlarged area",
+     "parts": [
+      {
+       "part": "receiving an input from the remote controller",
+       "found": true,
+       "quote": "it moves the position of the cursor displayed on the still image in response to the operation of the remote commander 27",
+       "grounded": true
+      },
+      {
+       "part": "selecting, in the displayed enlarged area, another object different from the specific object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, it displays a cursor on the still image.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "additional selection message",
+     "parts": [
+      {
+       "part": "displaying an additional selection message",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "in response to selecting another object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the partial area is moved as it follows the motion of the subject",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "additional selection input; grouping; tracking of a second object",
+     "parts": [
+      {
+       "part": "in response to an additional selection input from the remote controller",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "grouping the specific object and the another object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "tracking the objects",
+       "found": true,
+       "quote": "the partial area is moved as it follows the motion of the subject",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-12",
+    "check": "support",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It in turn scales up the partial area without varying the center position of the partial a",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "enlarged area including both the specific object and another object",
+     "parts": [
+      {
+       "part": "displaying an enlarged specific area of the video content",
+       "found": true,
+       "quote": "it zooms out the zoomed-in video V2",
+       "grounded": true
+      },
+      {
+       "part": "area including both the specific object and the another object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 12,
+     "rows": 12
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      203
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Here, the video contents thus provided from the user terminal unit 3...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      167
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      155
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      929,
+      1204
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      929,
+      1204
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      171,
+      283
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "whereby the zoomed-in video such as a player desired by the user...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      280,
+      389
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the host unit 2 varies the partial area to generate zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      571,
+      681
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Moreover, when the controller 24 instructs the display of a picture in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      462,
+      704
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, as shown in FIG. 5C, when the video slightly zoomed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      285,
+      461
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      929,
+      1204
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, the controller displays the list of the video contents supplied...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      289,
+      482
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      203
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It in turn scales up the partial area without varying the center...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      123,
+      241
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      55
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Here, the video contents thus provided from the user terminal unit 3...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      67
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      58
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      6
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      6
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "whereby the zoomed-in video such as a player desired by the user...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      73
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the host unit 2 varies the partial area to generate zoomed-in video...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      46
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Moreover, when the controller 24 instructs the display of a picture in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, as shown in FIG. 5C, when the video slightly zoomed...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      6
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, the controller displays the list of the video contents supplied...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      56
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      55
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It in turn scales up the partial area without varying the center...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      203
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Here, the video contents thus provided from the user terminal unit 3...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      167
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      155
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      929,
+      1204
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      929,
+      1204
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      171,
+      283
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "whereby the zoomed-in video such as a player desired by the user...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      280,
+      389
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the host unit 2 varies the partial area to generate zoomed-in video...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      571,
+      681
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Moreover, when the controller 24 instructs the display of a picture in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      462,
+      704
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, as shown in FIG. 5C, when the video slightly zoomed...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      285,
+      461
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      929,
+      1204
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In addition, the controller displays the list of the video contents supplied...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      289,
+      482
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The controller 24 is a control unit that controls the operation of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      203
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "It in turn scales up the partial area without varying the center...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      123,
+      241
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 12,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[c], 1[d] and 1[h].",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived...",
+    "fix": "Cite a passage that discloses 1[h] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[c]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[c]",
+       "citation": 0
+      },
+      {
+       "element": "1[d]",
+       "citation": 0
+      },
+      {
+       "element": "1[h]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests television not expressly stated (user terminal unit with display only).",
+    "evidence": "The controller 24 is a control unit that controls the operation of the user terminal unit ",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "television not expressly stated (user terminal unit with display only)",
+     "parts": [
+      {
+       "part": "method for controlling (a device) by remote control",
+       "found": true,
+       "quote": "controls the operation of the user terminal unit 3 in response to the operation of the remote commander 27",
+       "grounded": true
+      },
+      {
+       "part": "the device is a television",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Here, the video contents thus provided from the user terminal unit 3 are sometimes the vid",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "displaying video content including at least one object (e.g., a player) on a screen",
+       "found": true,
+       "quote": "a user follows a favorite player, for example, and sometimes desires to watch the favorite player zoomed in",
+       "grounded": true
+      },
+      {
+       "part": "video content corresponds to a broadcast program",
+       "found": true,
+       "quote": "the video contents that a sport relay broadcasting program is recorded",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Subsequently, the controller 24 goes to Step SP14, and it determines whether the user oper",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "input requesting enlargement received from remote controller",
+       "found": true,
+       "quote": "determines whether the user operates the remote commander 27 to instruct showing zoomed-in video",
+       "grounded": true
+      },
+      {
+       "part": "entering enlargement mode in accordance with the input",
+       "found": true,
+       "quote": "determines whether the user operates the remote commander 27 to instruct showing zoomed-in video",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose guide line, pointer, and distance condition.",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived by the occurr",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "guide line, pointer, and distance condition",
+     "parts": [
+      {
+       "part": "guide line indicating boundary of an object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "pointer associated with remote controller within predetermined distance from object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose selection of object within boundary.",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived by the occurr",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "selection of object within boundary",
+     "parts": [
+      {
+       "part": "selecting the object within the indicated boundary in response to a selection input",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "it displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "displaying an enlarged specific area of the video on the main screen",
+       "found": true,
+       "quote": "displays the video slightly zoomed out V1 or the zoomed-in video V2 on the full screen on the display part 26",
+       "grounded": true
+      },
+      {
+       "part": "enlarged area includes the specific object",
+       "found": true,
+       "quote": "the zoomed-in video such as a player desired by the user can be displayed",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the host unit 2 varies the partial area to generate zoomed-in video so as to track the mov",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "changing the enlarged area to include the object when its position changes",
+       "found": true,
+       "quote": "varies the partial area to generate zoomed-in video so as to track the movement of the subject",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Moreover, when the controller 24 instructs the display of a picture in a picture, as shown",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "window at a portion of the main screen showing a view of the video content",
+       "found": true,
+       "quote": "the video slightly zoomed out V1 is displayed on a sub-screen in the state in which the zoomed-in video V2 is displayed on the full screen",
+       "grounded": true
+      },
+      {
+       "part": "indicator of the position of the enlarged area within the view",
+       "found": true,
+       "quote": "it shows a frame W1 in the area for cutting out the zoomed-in video V2",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose selection of another object.",
+    "evidence": "The out-of-focus moving image taken place in the display system is perceived by the occurr",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "selection of another object",
+     "parts": [
+      {
+       "part": "receiving remote controller input selecting another object in the enlarged area",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose additional selection message (only a video contents list is described).",
+    "evidence": "In addition, the controller displays the list of the video contents supplied from the host",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "additional selection message (only a video contents list is described)",
+     "parts": [
+      {
+       "part": "displaying an additional selection message in response to selecting another object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose additional selection input; grouping and tracking of two objects.",
+    "evidence": "The controller 24 is a control unit that controls the operation of the user terminal unit ",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "additional selection input; grouping and tracking of two objects",
+     "parts": [
+      {
+       "part": "additional selection input from remote controller",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "grouping and tracking the specific object and another object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-12",
+    "check": "support",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose enlarged area including both objects.",
+    "evidence": "It in turn scales up the partial area without varying the center position of the partial a",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "enlarged area including both objects",
+     "parts": [
+      {
+       "part": "displaying enlarged area including the specific object and another object",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "suggested"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "disclosed",
+    "1[g]": "suggested",
+    "1[h]": "not_disclosed",
+    "1[i]": "not_disclosed",
+    "1[j]": "not_disclosed",
+    "1[k]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "disclosed",
+    "1[f]": "disclosed",
+    "1[g]": "disclosed",
+    "1[h]": "not_disclosed",
+    "1[i]": "not_disclosed",
+    "1[j]": "not_disclosed",
+    "1[k]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

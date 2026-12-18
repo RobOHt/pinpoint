@@ -1,0 +1,2484 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP17795622",
+ "title": "RESOURCE DETERMINING METHOD, RELATED APPARATUS, AND SYSTEM",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "EP3416442A1",
+  "cited_as": "EP 3 416 442 A1",
+  "title": "METHOD AND DEVICE FOR WIRELESS COMMUNICATION",
+  "url": "https://patents.google.com/patent/EP3416442A1/en"
+ },
+ "document": {
+  "pub": "EP3416442A1",
+  "title": "METHOD AND DEVICE FOR WIRELESS COMMUNICATION",
+  "source_url": "https://patents.google.com/patent/EP3416442A1/en",
+  "numbering": "eps",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The disclosure relates to wireless communications, and particularly to a wireless communication method and device adopting a novel frame structure."
+   },
+   {
+    "n": 2,
+    "text": "Wireless communication networks are widely deployed to provide various kinds of communication services such as voice, video, packet data, message transmission and broadcast service. These wireless communication networks may be multiple access networks capable of supporting multiple users by sharing available network resources. Examples of such multiple access networks include Code Division Multiple Access (CDMA) networks, Time Division Multiple Access (TDMA) networks, Frequency Division Multiple Access (FDMA) networks, Orthogonal FDMA (OFDMA) networks and Single Carrier-FDMA (SC-FDMA) networks."
+   },
+   {
+    "n": 3,
+    "text": "In a 5th-Generation (5G) mobile communication system under discussion, a high frequency band (a carrier frequency is 6GHz-100GHz) will be an important deployment scenario. For the high frequency band, Time Division Duplex (TDD) using the same frequency band for uplink and downlink is a more appropriate duplex mode. At present, a Long Term Evolution (LTE) TDD system mainly adopts 7 kinds of TDD configurations, as illustrated in Table 1, a duration of each subframe is 1ms, D represents a downlink subframe, U represents an uplink subframe and S represents a special subframe. Table 1 Uplink-downlink configuration Subframe number 0 1 2 3 4 5 6 7 8 9 0 D S U U U D S U U U 1 D S U U D D S U U D 2 D S U D D D S U D D 3 D S U U U D D D D D 4 D S U U D D D D D D 5 D S U D D D D D D D 6 D S U U U D S U U D"
+   },
+   {
+    "n": 4,
+    "text": "FIG. 1 is a schematic diagram of a radio frame structure of an LTE TDD system, in which a special subframe includes a Downlink Pilot Time Slot (DwPTS), a Guard Period (GP) configured for a handover from downlink to uplink, and an Uplink Pilot Time Slot (UpPTS)."
+   },
+   {
+    "n": 5,
+    "text": "Since a 5G system will be deployed mainly in a high frequency band, a coverage range of a cell in the 5G system will be greatly reduced compared with 4th-Generation (4G) and 3rd-Generation (3G) systems. When a cell coverage range becomes smaller, the number of users per cell will also be correspondingly reduced, and thus data traffic of the cell may also change more rapidly as the services change. For adaptation to rapid changes in the data traffic of the cell, the 5G system may adopt the same configuration manner as the LTE TDD system, that is, may adapt changes in uplink and downlink data traffic by switching 7 kinds of TDD configurations. However, the existing configurations of the LTE TDD system cannot meet rapid dynamic change requirements of the data traffic in the 5G system."
+   },
+   {
+    "n": 6,
+    "text": "In addition, unlike a related mobile communication system such as an LTE system, which is mainly Mobile Broadband (MBB), a 5G system will support multiple services with greatly different requirements, including at least Enhanced MBB (eMBB), Ultra Reliable Low-Latency Communication (URLLC) or Massive Machine Type Communication (mMTC). These services have different or even greatly different requirements for key indexes such as rate, delay, transmission reliability and power consumption/energy efficiency (waveform), so that the 5G system is required to be flexible enough to meet different service requirements."
+   },
+   {
+    "n": 7,
+    "text": "Moreover, since a frequency bandwidth of a 5G system is relatively wide and a bandwidth of a single carrier may reach 100MHz and even more, if the 5G system uses the same uplink and downlink proportion design on the whole carrier as the LTE TDD, great constraints and possible waste will be brought. If different uplink and downlink proportions are used in the same TTD carrier deployed in the same geographic region or adjacent TDD carriers in a frequency domain deployed in adjacent geographic regions, such as a TDD configuration illustrated in FIG. 1, an uplink subframe and a downlink subframe indicated by the same subframe number may bring strong uplink and downlink interference on the whole carrier bandwidth, thereby reducing a system capability and even making the carrier in part of the region unavailable."
+   },
+   {
+    "n": 8,
+    "text": "Therefore, a 5G system is required to efficiently support multiple uplink and downlink proportions in the same carrier and between adjacent carriers in the frequency domain, so as to more flexibly adapt to rapid changes in data traffic of a cell and solve or alleviate the corresponding interference problem."
+   },
+   {
+    "n": 9,
+    "text": "Embodiments of the disclosure provide a wireless communication method and device, which may flexibly adapt to changes in uplink and downlink data traffic in a wireless communication system, support wireless indexes required by multiple different services, and solve or alleviate the corresponding interference problem."
+   },
+   {
+    "n": 10,
+    "text": "According to an aspect of the disclosure, a wireless communication method is provided, which may include that resource configuration information is received, the resource configuration information is configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit, here the type information of each resource unit may indicate that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit; and communication is performed on the carrier based on the resource configuration information."
+   },
+   {
+    "n": 11,
+    "text": "According to an aspect of the disclosure, a wireless communication method is provided, which may include that resource configuration information is determined, the resource configuration information is configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit, here the type information of each resource unit may indicate that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit; and the resource configuration information is sent for communication on the carrier."
+   },
+   {
+    "n": 12,
+    "text": "According to an aspect of the disclosure, a wireless communication device is provided, which may include that a receiving unit, configured to receive resource configuration information; and a processing unit, configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit according to the resource configuration information, here the type information of each resource unit may indicate that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit, and to perform communication on the carrier based on the resource configuration information."
+   },
+   {
+    "n": 13,
+    "text": "According to an aspect of the disclosure, a wireless communication device is provided, which may include that a processing unit, configured to determine resource configuration information, the resource configuration information is configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit, here the type information of each resource unit may indicate that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit; and a sending unit, configured to send the resource configuration information."
+   },
+   {
+    "n": 14,
+    "text": "According to an aspect of the disclosure, a communication device is provided, which may include a memory and a processor. The processor may execute an instruction stored in the memory to cause the communication device to implement the method recited in each embodiment of the disclosure."
+   },
+   {
+    "n": 15,
+    "text": "According to an aspect of the disclosure, a computer program product is provided, which may include a computer-readable medium having stored thereon a set of instructions that when executed by one or more processors, cause a machine to execute the method recited in each embodiment of the disclosure."
+   },
+   {
+    "n": 16,
+    "text": "According to the solutions of the embodiments of the disclosure, in a frame, resource units are flexibly divided in two dimensions, i.e., frequency and time, of a target carrier, each resource unit is allowed to be configured as an uplink resource unit or a downlink resource unit, and a protection resource unit is inserted between two resource units which may seriously interfere with each other. In such a manner, multiple uplink and downlink proportions may also be provided in different time intervals even in a bandwidth of a frequency band of the same target carrier, so that changes in uplink and downlink data traffic may be flexibly adapted, and the problem of interference between each resource unit is effectively solved."
+   },
+   {
+    "n": 17,
+    "text": "The abovementioned and other features, characteristics, advantages and benefits of the disclosure will become more apparent through the following detailed descriptions made in combination with the drawings. FIG. 1 is a schematic diagram of a radio frame structure of a related LTE TDD system. FIG. 2 is a schematic diagram of a resource configuration manner according to an embodiment of the disclosure. FIG. 3 is a communication method according to an embodiment of the disclosure. FIG. 4 is another communication method according to an embodiment of the disclosure. FIG. 5 is yet another communication method according to an embodiment of the disclosure. FIG. 6 is a communication device according to an embodiment of the disclosure. FIG. 7 is another communication device according to an embodiment of the disclosure."
+   },
+   {
+    "n": 18,
+    "text": "In all of the drawings, the same drawing reference signs represent similar or corresponding characteristics or functions."
+   },
+   {
+    "n": 19,
+    "text": "FIG. 2 is a schematic diagram of a resource configuration manner according to an embodiment of the disclosure. In a frame structure illustrated in FIG. 2, radio resources are divided into multiple resource units in time and frequency, and each resource unit is represented with a time length and an occupied frequency bandwidth (called hereinafter as a time span and a frequency span, respectively) of the resource unit. For convenient description, in this example, a total time length of the illustrated multiple resource units is a length of a frame and is, but not limited to, for example, 10ms, and a total frequency length of the illustrated multiple resource units is a frequency bandwidth of a carrier of a cell and is, but not limited to, for example, 100MHz."
+   },
+   {
+    "n": 20,
+    "text": "In the frame structure illustrated in FIG. 2, the radio resources are allocated by taking a resource unit in a time-frequency domain as a unit, and a time span and a frequency span occupied by each resource unit are not always the same, the time span and the frequency span occupied by each resource unit may be configured to be the same and may also be configured to be different, so that a more flexible resource configuration may be provided. Multiple uplink and downlink proportions may be provided by allowing the time span and frequency span of each resource unit to be flexibly configured, so that different requirements of multiple different services may be supported. For example, as illustrated in a third row and fifth row in a first column in FIG. 2, uplink and downlink resource units with larger time spans are provided to facilitate improvement in performance of a burst service and particularly facilitate massive burst service transmission."
+   },
+   {
+    "n": 21,
+    "text": "Each resource unit may be configured as a resource unit configured for uplink transmission (as illustrated by the upward arrow in the figure, called hereinafter as an uplink resource unit), a resource unit configured for downlink transmission (as illustrated by the downward arrow in the figure, called hereinafter as a downlink resource unit), or a resource unit configured for protection (as illustrated by the grey box in the figure, called hereinafter as a protection resource unit)."
+   },
+   {
+    "n": 22,
+    "text": "A protection resource unit is configured to isolate two resource units which may interfere with each other in a frequency domain. As illustrated in FIG. 2, if two resource units overlapped in a time domain may interfere with each other, then a protection resource unit may be configured between the two resource units. It should be understood that overlapping mentioned herein includes partial overlapping and also includes complete overlapping. It should be understood that two neighboring resource units overlapped in the time domain refer to two neighboring resource units in the frequency."
+   },
+   {
+    "n": 23,
+    "text": "According to an embodiment, when transmission directions between two neighboring resource units overlapped in the time domain change, for example, one is an uplink resource unit and the other is a downlink resource unit, a protection resource unit may be configured between the two resource units."
+   },
+   {
+    "n": 24,
+    "text": "According to another embodiment, even though transmission directions of two neighboring resource units overlapped in the time domain are the same, for example, the two resource units are both downlink resource units or both uplink resource units, it is determined whether a protection resource unit need to be configured between the two resource units based on parameters associated with the two resource units. When the parameters associated with the two resource units are different, the protection resource unit may usually be configured between the two resource units. For example, parameters associated with a resource unit include at least one of: a time span; a frequency span; a subcarrier interval; a total number of subcarriers; a Cyclic Prefix (CP) length; whether a downlink measurement Reference Signal (RS) is present; configuration information of a downlink measurement RS; whether to support a transmission of an uplink Sounding Reference Signal (SRS); configuration information of an SRS; whether to support a transmission of a Physical Uplink Control Channel (PUCCH); configuration information of a PUCCH; whether to support a transmission of a Physical Downlink Control Channel (PDCCH) or an Enhanced PDCCH (EPDCCH); and configuration information of a PDCCH/EPDCCH. For example, when subcarrier intervals of the two resource units are different, the protection resource unit may be configured between the two resource units. As an example, but not a limitation of the embodiment, for example, under the condition that one resource unit includes one or more 15kHz subcarriers and the other resource unit includes one or more 7.5kHz subcarriers, since different subcarrier intervals may bring the problem that the subcarriers are non-orthogonal to further bring relatively serious interference between the two resource units, the protection resource unit may be set between the two resource units."
+   },
+   {
+    "n": 25,
+    "text": "In yet another embodiment, when it is determined whether a protection resource unit is configured, other factors may also be considered, for example, whether the two neighboring resource units overlapped in the time domain meet a mutual interference protection condition in the frequency domain, for example, whether external radiation of the resource units is greater than a threshold value. When the external radiation is greater than the threshold value, the protection resource unit may be inserted."
+   },
+   {
+    "n": 26,
+    "text": "In still another embodiment, when it is determined whether a protection resource unit is configured, the other factors may also be additionally considered on the basis of the above two embodiments. For example, when transmission directions between two neighboring resource units overlapped in the time domain change and the two resource units do not meet the mutual interference protection condition in the frequency domain, the protection resource unit may be configured between the two resource units. For example, when parameters associated with two neighboring resource units overlapped in the time domain are different and the two resource units do not meet the mutual interference protection condition in the frequency domain, the protection resource unit may be configured between the two resource units."
+   },
+   {
+    "n": 27,
+    "text": "According to an embodiment, when a protection resource unit is configured between two neighboring resource units overlapped in the time domain, the protection resource unit is configured to cover, in the time, an overlapping part of the two resource units to be protected in the time."
+   },
+   {
+    "n": 28,
+    "text": "According to an embodiment, when a protection resource unit is configured between the two neighboring resource units overlapped in the time domain, a frequency span of the protection resource unit may be determined according to characteristics of the two resource units to be protected. For example, usually, one of the two resource units may be an interfering party and the other of the two resource units may be an interfered party, it should be understood that the two resource units may also interfere with each other, and under a typical condition, downlink transmission interferes with uplink reception. The frequency span of the protection resource unit may be determined according to the characteristics (for example, parameters such as a basic signal waveform and a subcarrier width, transmission power and a size of resources continuously used in the frequency domain) of the interfering party and a protection degree requirement or performance requirement (for example, a maximum interference characteristic such as blocking and de-sensitization bearable for the used basic signal waveform and parameter, a service type and the like) of the interfered party. According to another embodiment, the frequency span of the protection resource unit may be predefined."
+   },
+   {
+    "n": 29,
+    "text": "According to an embodiment, at least one of a time span or a frequency span of the protection resource unit may be indicated through signaling, and for example, at least one of the time span or the frequency span of the protection resource unit is indicated to a terminal by a base station. According to another embodiment, the frequency span of the protection resource unit may be implicitly calculated through a resource allocation condition, so that the base station does not need to explicitly indicate to the terminal at least one of the frequency span or the time span of the protection resource unit, but the base station only indicates to the terminal time-frequency information of the uplink resource unit and the downlink resource unit, and thus the time-frequency information of the protection resource unit may be determined. Correspondingly, the base station does not need to explicitly indicate to the terminal type information of the protection resource unit, the type information indicates that a certain resource unit is a protection resource unit."
+   },
+   {
+    "n": 30,
+    "text": "According to an embodiment, no information may be transmitted in a time-frequency region of the protection resource unit, that is, the protection resource unit is configured as a blank resource unit."
+   },
+   {
+    "n": 31,
+    "text": "According to another embodiment, information configured to reduce out-of-band radiation of the uplink and downlink resource units may be transmitted in the time-frequency region of the protection resource unit, for example, information opposite to a phase of an out-of-band radiation of the uplink and downlink resource units may be transmitted in the protection resource unit, so that interference of the uplink and downlink resource units may further be reduced."
+   },
+   {
+    "n": 32,
+    "text": "A resource configuration manner according to an embodiment is described above in combination with the frame structure illustrated in FIG. 2. It should be understood that multiple specific resource configuration manners may be provided according to a manner similar to the frame structure illustrated in FIG. 2. A proper resource configuration manner may be adopted according to a network condition or the resource configuration manner may be dynamically adjusted according to the network condition."
+   },
+   {
+    "n": 33,
+    "text": "In the above descriptions made for FIG. 2, a resource configuration manner according to an embodiment is described by taking a carrier of a cell as an example. The cell may also include multiple carriers, for example, including, but not limited to, three carriers. The resource configuration manner described for FIG. 2 is also applied to a multi-carrier condition. For example, under the condition that the multiple carriers of the cell are aggregated, a total bandwidth after aggregation may be divided in the frequency to obtain multiple resource units, and herein, a total bandwidth in a frequency direction in FIG. 2 may be considered as the total bandwidth after carrier aggregation. For another example, resource configurations with the frame structure illustrated in FIG. 2 may be provided for the multiple carriers of the cell, respectively, and the resource configurations provided for the multiple carriers respectively may be the same or may also be different."
+   },
+   {
+    "n": 34,
+    "text": "It should be understood that in the above descriptions, although the total bandwidth of the frame structure illustrated in FIG. 2 in the frequency domain is described as a bandwidth of a target carrier, the frequency-domain bandwidth taken as a division basis may also be a part of the total bandwidth of the target carrier."
+   },
+   {
+    "n": 35,
+    "text": "It should be understood that in the above descriptions, although each resource unit, divided in the frequency and the time in the frame structure illustrated in FIG. 2, is represented to be consecutive in the frequency in the schematic diagram of FIG. 2, the resource units divided in the frequency are not always closely continuous in the frequency but adjacent in the frequency. For example, the divided two adjacent resource units overlapped in the time may also be separated by a certain distance in the frequency. For another example, when one of two resource units overlapped in the time generates considerable radiation within a certain frequency range outside the one of the two resource units, for example, the radiation exceeds a threshold value, while part or all of the other of the two resource units is within a range of the radiation exceeding the threshold value, the two resource units may be considered to be adjacent."
+   },
+   {
+    "n": 36,
+    "text": "FIG. 3 is a flowchart of a communication method 300 according to an embodiment of the disclosure."
+   },
+   {
+    "n": 37,
+    "text": "In S310, a base station determines resource configuration information, the resource configuration information is configured to indicate, for example, a resource configuration or frame structure described above in combination with FIG. 2. Specifically, the resource configuration information is configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit. For example, the type information of each resource unit indicates that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit."
+   },
+   {
+    "n": 38,
+    "text": "In an embodiment, the resource configuration information may explicitly indicate respective sizes and positions and respective types of the multiple resource units divided in the frequency and the time. In another embodiment, the resource configuration information may only explicitly indicate respective sizes and positions and respective types of the uplink and downlink resource units of the multiple resource units divided in the frequency and the time, and a terminal may determine sizes and positions of the protection resource units according to the respective sizes and positions of the uplink resource units and the downlink resource units. Therefore, under this condition, the resource configuration information implicitly indicates the sizes, positions and types of the protection resource units."
+   },
+   {
+    "n": 39,
+    "text": "In an embodiment, the base station may select a resource configuration from multiple predefined resource configurations. In another embodiment, the base station may dynamically generate the resource configuration information. In yet another embodiment, the base station may dynamically adjust configurations of at least part of the resource units based on a predefined resource configuration."
+   },
+   {
+    "n": 40,
+    "text": "In S320, the base station sends the determined resource configuration information. In an embodiment, the resource configuration information may be sent through System Information (SI). In another embodiment, the resource configuration information may be sent through high-layer signaling. In yet another embodiment, the resource configuration information may be sent through Downlink Control Information (DCI)."
+   },
+   {
+    "n": 41,
+    "text": "In S330, after receiving the resource configuration information, the terminal may determine a resource configuration of a cell, for example, the resource configuration illustrated in FIG. 2, based on the configuration information."
+   },
+   {
+    "n": 42,
+    "text": "In S340, the terminal and the base station may implement communication on the frequency of the specific carrier based on the indicated resource configuration."
+   },
+   {
+    "n": 43,
+    "text": "In an embodiment, the base station repeatedly sends the adopted resource configuration information in S320, the resource configuration (for example, at least one of a type of or parameters associated with each resource unit) adopted based on the resource configuration information is periodically repeated, and for example, is periodically repeated by taking a frame length as a unit, and the frame length is, but not limited to, for example, 10ms. For example, the resource configuration information is periodically sent though the SI or the high-layer signaling."
+   },
+   {
+    "n": 44,
+    "text": "In another embodiment, the base station may update the resource configuration information according to a network condition (for example, a performance requirement of a present service) in S310 and send the updated resource configuration information in S320. For example, the updated resource configuration information is sent through the DCI. For example, the DCI carrying the configuration information is sent in a Common Search Space (CSS). In an embodiment, the base station may send the updated resource configuration information at any time point in a frame without waiting for the end of the frame to send the updated resource configuration information, so that a changing communication performance requirement may be rapidly adapted."
+   },
+   {
+    "n": 45,
+    "text": "FIG. 4 is a flowchart of another communication method 400 according to an embodiment of the disclosure."
+   },
+   {
+    "n": 46,
+    "text": "In S410, a base station determines resource configuration information, which is similar to the operation in S310."
+   },
+   {
+    "n": 47,
+    "text": "In S420, the base station repeatedly sends the adopted resource configuration information. A resource configuration (for example, at least one of a type of or parameters associated with each resource unit) adopted based on the resource configuration information is periodically repeated, and for example, is periodically repeated by taking a frame length as a unit. For example, the resource configuration information is periodically sent though SI or high-layer signaling."
+   },
+   {
+    "n": 48,
+    "text": "In S430, after receiving the resource configuration information, the terminal may determine a resource configuration on a specific carrier based on the configuration information."
+   },
+   {
+    "n": 49,
+    "text": "In S440, the terminal and the base station may implement communication on the specific carrier based on the periodically repeated resource configuration."
+   },
+   {
+    "n": 50,
+    "text": "In S450, the base station may dynamically adjust part or all of the resource configuration (for example, at least one of the types of or parameters associated with part or all of the resource units) to obtain an updated resource configuration, and the base station may determine a validity period of the updated resource configuration. For example, the base station may determine that the validity period of the updated resource configuration is temporary, for example, the updated resource configuration is maintained for one or more Transmission Time Intervals (TTIs) and then the periodically repeated resource configuration is automatically resumed. For example, the base station may determine that the updated resource configuration is valid until a next updated resource configuration is received. Under this condition, the periodic resource configuration sent in S410 should also be a presently valid resource configuration."
+   },
+   {
+    "n": 51,
+    "text": "In S460, the base station sends the updated resource configuration and optionally sends an indication about that the updated resource configuration is temporally valid. For example, the updated resource configuration information is sent through DCI. Correspondingly, after receiving the updated resource configuration, the terminal may determine that the updated resource configuration is valid in the temporary validity period and then the periodically repeated resource configuration that is taken as a basis is resumed, or the terminal may determine that the updated resource configuration is valid until the next updated resource configuration is received. For example, under the condition that the periodically repeated resource configuration is taken as the basis, the terminal may determine to operate according to the dynamically changing resource configuration information after a specific time point and will not resume the periodically repeated resource configuration that is taken as the basis. The specific time point is, for example, a preconfigured time point, a time point indicated by the base station or a time point corresponding to reception of the indication from the base station. The indication received from the base station indicates, for example, that the updated resource configuration is valid until the next updated resource configuration is received."
+   },
+   {
+    "n": 52,
+    "text": "In S470, the terminal and the base station communicate on a target carrier based on the updated resource configuration and optionally implement communication based on the resumed resource configuration after the validity period of the updated resource configuration."
+   },
+   {
+    "n": 53,
+    "text": "FIG. 5 is a flowchart of a communication method according to an embodiment of the disclosure."
+   },
+   {
+    "n": 54,
+    "text": "In S510, a base station allocates resources for a terminal and generates resource scheduling information. The resource scheduling information indicates one of multiple resource units in a resource configuration, the one of the multiple resource units is configured for the terminal to receive or send data."
+   },
+   {
+    "n": 55,
+    "text": "Here, an Acknowledgement (ACK) feedback mechanism is further improved when for example the flexible resource configuration manner described in combination with FIG. 2 is adopted."
+   },
+   {
+    "n": 56,
+    "text": "In an embodiment, the base station allocates or schedules for the terminal a resource unit A configured for downlink data transmission, and the base station may schedule to receive a corresponding ACK/Negative Acknowledgement (NACK) after N1 TTIs after the resource unit A, which means that an uplink resource unit B configured for ACK feedback is required to be scheduled after the N1 TTIs. N1 may have different value ranges for different types of terminals (for example, eMBB, URLLC and mMTC). In an embodiment, a time position of the uplink resource unit B may be determined based on a time position and a time offset of the downlink resource unit A, here the time offset is equal to a product of a unit time span and N1. In an embodiment, the unit time span may be equal to a time span of the downlink resource unit A. In another embodiment, the unit time span may be implicitly determined according to the time span of the downlink resource unit A. For example, the unit time span may be calculated based on the time span of the downlink resource unit A according to a predefined calculation method. In yet another embodiment, the unit time span may be determined according to signaling sent by the base station."
+   },
+   {
+    "n": 57,
+    "text": "In another embodiment, the base station allocates or schedules for the terminal a resource unit C configured for uplink data transmission, and the base station may schedule to receive a corresponding ACK/NACK after N2 TTIs after the resource unit C, which means that a downlink resource unit D configured for ACK feedback is required to be scheduled after the N2 TTIs. N2 may have different value ranges for different types of terminals (for example, eMBB, URLLC and mMTC). In an embodiment, a time position of the resource unit D may be determined based on a time position and a time offset of the resource unit C, herein the time offset is equal to a product of a unit time span and N2. In an embodiment, the unit time span may be equal to a time span of the downlink resource unit B. In another embodiment, the unit time span may be implicitly determined according to the time span of the downlink resource unit B. In yet another embodiment, the unit time span may be determined according to the signaling sent by the base station."
+   },
+   {
+    "n": 58,
+    "text": "In an embodiment, values of the TTIs may be the time spans of the scheduled resource units configured for data transmission. It should be understood that the time spans of the scheduled resource units configured for data transmission are not always kept unchanged."
+   },
+   {
+    "n": 59,
+    "text": "In another embodiment, the base station may determine that ACK feedback is not required. For example, a value of N1 or N2 is set as a specific value, for example, 0, to indicate that ACK feedback is not required."
+   },
+   {
+    "n": 60,
+    "text": "In S510, the base station schedules for the base station the resource unit configured to receive or send the data, and in addition, the base station also schedules a resource unit configured to send or receive a corresponding ACK feedback for the data. The base station may directly and explicitly indicate the resource unit configured for feedback in a resource allocation message, and may also indicate the value N1 or N2 in the resource allocation message to implicitly indicate the resource unit configured for feedback."
+   },
+   {
+    "n": 61,
+    "text": "In S520, the base station sends the generated resource scheduling information. For example, the resource scheduling information may be sent through DCI."
+   },
+   {
+    "n": 62,
+    "text": "In S530, the terminal determines transmission resources allocated for the terminal by using the resource scheduling information."
+   },
+   {
+    "n": 63,
+    "text": "In S540 or S540', the terminal receives downlink data or sends uplink data by using the allocated resource unit indicated by the resource scheduling information."
+   },
+   {
+    "n": 64,
+    "text": "In S550 or S550', the terminal correspondingly sends ACK information for the downlink data or receives ACK information for the uplink data by using resources that indicated by the resource scheduling information and that configured to transmit the ACK information."
+   },
+   {
+    "n": 65,
+    "text": "FIG. 6 is a schematic diagram of a communication device 600 according to an embodiment of the disclosure. The device 600 includes a sending unit 610, a receiving unit 620 and a processing unit 630. It can be understood that the sending unit 610 and the receiving unit 620 may be collectively referred to or implemented as a transceiver unit."
+   },
+   {
+    "n": 66,
+    "text": "In an embodiment, the device 600 may be implemented as a terminal. The device includes that the receiving unit 620, configured to receive resource configuration information; and the processing unit 630, configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit according to the received resource configuration information, here the type information indicates that each resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit, and perform communication on the carrier based on the resource configuration information. It can be understood that the receiving unit 620 and the processing unit 630 may further execute various operations described above in combination with FIG. 2 to FIG. 5."
+   },
+   {
+    "n": 67,
+    "text": "In an embodiment, the device 600 may be implemented as a base station. The device includes that the processing unit 630, configured to determine resource configuration information, the resource configuration information indicates the multiple resource units divided in the frequency and time of the specific carrier and the type information of each resource unit, here the type information of each resource unit indicates that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit; and the sending unit 610, configured to send the resource configuration information. It can be understood that the sending unit 610 and the processing unit 630 may further execute various operations described above in combination with FIG. 2 to FIG. 5."
+   },
+   {
+    "n": 68,
+    "text": "FIG. 7 is a schematic diagram of a communication device 700 according to an embodiment of the disclosure. The device 700 includes a memory 710 and a processor 720. The processor 720 may execute an instruction stored in the memory 710 to cause the communication device 700 to implement the operations described in each embodiment."
+   },
+   {
+    "n": 69,
+    "text": "Some embodiments of the disclosure are described above in combination with the drawings in detail. These embodiments may be combined arbitrarily without departing from the scope of the description in the disclosure."
+   },
+   {
+    "n": 70,
+    "text": "Term \"determine\" used in the disclosure include various actions. For example, \"determine\" may include calculation, operation, processing, deduction, survey, query (for example, a query in a table, a database or another data structure), conclusion and the like. In addition, \"determine\" may further include reception (for example, reception of information), access (for example, access to data in a memory) and the like. Moreover, \"determine\" may further include solution, designation, selection, establishment and the like."
+   },
+   {
+    "n": 71,
+    "text": "Information and signals may be represented by use of various technologies and methods. For example, data, instructions, commands, information, signals and the like mentioned throughout the above descriptions may be represented with voltages, currents, electromagnetic waves, magnetic fields or magnetic particles, light fields or light particles or any combinations thereof."
+   },
+   {
+    "n": 72,
+    "text": "A universal processor, Digital Signal Processor (DSP), Application Specific Integrated Circuit (ASIC), Field Programmable Gate Array (FPGA) or another Programmable Logic Device (PLD), discrete gate or transistor unit, discrete hardware component or any combination thereof configured to realize the functions of the disclosure may implement or execute various exemplary logical block diagrams, modules and circuits described in combination with the contents disclosed in the disclosure. The universal processor may be a microprocessor or the processor may also be any commercially available processor, controller, microcontroller or state machine. The processor may also be implemented as a combination of computing equipment, for example, a combination of a DSP and a microprocessor, multiple microprocessors and a combination of one or more microprocessors and DSP cores, or any other such structures."
+   },
+   {
+    "n": 73,
+    "text": "The operations of the method or algorithm described in combination with the contents disclosed in the disclosure may directly be embodied as hardware, software modules executed by the processor, or a combination thereof. In an embodiment, a processor in a calling User Equipment (UE) executes a computer program (instruction) stored in a storage medium and may execute the operations in each embodiment to implement a method for determining a coding and decoding mode set for service communication. The software modules may be in any form of storage mediums well-known in the field. Some exemplary available storage media include: a Random Access Memory (RAM), a Read-Only Memory (ROM), a flash memory, an Electrically Programmable Read-Only Memory (EPROM), an Electrically Erasable Programmable Read-Only Memory (EEPROM), a register, a hard disk, a mobile disk, a Compact Disc Read-Only Memory (CD-ROM) and the like. The software module may include a single instruction or multiple instructions, and these instructions may be distributed on some different code segments, distributed in different programs or distributed in multiple storage media. The storage medium may be coupled to the processor, thereby enabling the processor to read information from the storage medium and write information into the storage medium. Optionally, the storage medium may also be a component of the processor."
+   },
+   {
+    "n": 74,
+    "text": "The method disclosed in the disclosure includes one or more operations or actions implementing the method. These operations and/or actions of the method may be exchanged without departing from the scope of protection of the disclosure. In other words, the sequence and/or use of specific operations and/or actions may be modified without departing from the scope of protection of the disclosure, unless the operations or actions are specified to be executed in a specific sequence."
+   },
+   {
+    "n": 75,
+    "text": "The functions of the disclosure may be realized by use of hardware, software, firmware or any combination thereof. When the functions are realized by use of the software, these functions may be stored in a computer-readable storage medium as one or more instructions. The storage medium may be any available medium accessible for a computer. In an exemplary but unlimitedly manner, the computer-readable medium may include a RAM, a ROM, an EEPROM, a CD-ROM or another optical disk, magnetic disk storage medium or other magnetic storage medium, or any other medium configured to carry or store program codes in an expected instruction or data structure form and accessible for the computer. Disks and discs used in the disclosure include a Compact Disc (CD), a laser disc, an optical disk, a Digital Video Disk (DVD), a floppy disk and a Blue-ray® disk, here the disks usually magnetically copy data, while the discs optically copy data with laser."
+   },
+   {
+    "n": 76,
+    "text": "In addition, the software or the instructions may also be transmitted on a transmission medium. For example, if the software is transmitted from a website, a server or another remote source by use of a coaxial cable, an optical fiber cable, a twisted pair, a Digital Subscriber Line (DSL) or a wireless technology such as infrared, wireless and microwave technologies, then the coaxial cable, the optical fiber cable, the twisted pair, the DSL or the wireless technology such as the infrared, wireless and microwave technologies are included in the definition about the transmission medium."
+   },
+   {
+    "n": 77,
+    "text": "Moreover, it should be understood that modules and/or other proper manners configured to execute the method and technology of the disclosure may be downloaded and/or obtained as needed through a user terminal and/or a base station. For example, such equipment may be coupled to the server to facilitate implementation of the modules executing the method of the disclosure. Optionally, various methods of the disclosure may be provided through a storage module (for example, a RAM, a ROM and a physical storage medium such as a CD or a floppy disk), so that the user terminal and/or the base station may obtain various methods when the storage module is coupled to or provided for the equipment. In addition, any other proper technology providing the method and technology of the disclosure for the equipment may further be used."
+   },
+   {
+    "n": 78,
+    "text": "It should be understood that the disclosure is not limited to exact configurations and components above. Various modifications, transformations and variations may be made to the above arrangement, operations and details of the method and the device without departing from the scope of protection of the disclosure."
+   },
+   {
+    "n": 79,
+    "text": "The disclosure is not limited to these disclosed embodiments and other solutions deduced therefrom by those skilled in the art also fall within the scope of protection of the disclosure. Therefore, the scope of protection of the disclosure shall be defined by the appended claims."
+   },
+   {
+    "n": 80,
+    "text": "It should be noted that term \"include\" in the claims does not exclude existence of a component, unit or device which is not listed in the claims or the specification. Term \"a/an\" or \"one\" before the component, the unit or the device does not exclude existence of multiple such components, units or devices. In the device claims where multiple units are listed, some of these units may be implemented by use of the same type of software and/or hardware."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A resource determining method, comprising:\ndetermining a time domain position and a resource unit type of a first time domain resource unit based on first configuration information, wherein the first configuration information comprises information used to indicate the time domain position and the resource unit type of the first time domain resource unit;\ndetermining a time domain position of a second time domain resource unit based on the time domain position of the first time domain resource unit, wherein both the time domain position of the first time domain resource unit and the time domain position of the second time domain resource unit are within a preset time period, and the time domain position of the second time domain resource unit is at a time domain position which is different from the time domain position of the first time domain resource unit and is within the preset time period; and\nreceiving second configuration information from a network-side device, and determining a resource unit type of the second time domain resource unit based on the second configuration information, wherein the second configuration information comprises information used to indicate the resource unit type of the second time domain resource unit.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A resource determining method, comprising",
+     "start": 3,
+     "end": 44,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "determining a time domain position and a resource unit type of a first time domain resource unit based on first configuration information, wherein the first configuration information comprises information used to indicate the time domain position and the resource unit type of the first time domain resource unit",
+     "start": 46,
+     "end": 358,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining a time domain position of a second time domain resource unit based on the time domain position of the first time domain resource unit, wherein both the time domain position of the first time domain resource unit and the time domain position of the second time domain resource unit are within a preset time period, and the time domain position of the second time domain resource unit is at a time domain position which is different from the time domain position of the first time domain resource unit and is within the preset time period",
+     "start": 360,
+     "end": 908,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "receiving second configuration information from a network-side device, and determining a resource unit type of the second time domain resource unit based on the second configuration information, wherein the second configuration information comprises information used to indicate the resource unit type of the second time domain resource unit",
+     "start": 914,
+     "end": 1255,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       10
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       10
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       19,
+       56,
+       57
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       38,
+       56,
+       57
+      ],
+      "quotes": [],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A resource determining method, comprising:\ndetermining a time domain position and a resource unit type of a first time domain resource unit based on first configuration information, wherein the first configuration information comprises information used to indicate the time domain position and the resource unit type of the first time domain resource unit;\ndetermining a time domain position of a second time domain resource unit based on the time domain position of the first time domain resource unit, wherein both the time domain position of the first time domain resource unit and the time domain position of the second time domain resource unit are within a preset time period, and the time domain position of the second time domain resource unit is at a time domain position which is different from the time domain position of the first time domain resource unit and is within the preset time period; and\nreceiving second configuration information from a network-side device, and determining a resource unit type of the second time domain resource unit based on the second configuration information, wherein the second configuration information comprises information used to indicate the resource unit type of the second time domain resource unit, wherein the resource unit type comprises at least one of the following resource unit types: a full-uplink time domain resource unit, a full-downlink time domain resource unit, a partial-uplink time domain resource unit, a partial-downlink time domain resource unit, and a combined time domain resource unit.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A resource determining method, comprising",
+     "start": 3,
+     "end": 44,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "determining a time domain position and a resource unit type of a first time domain resource unit based on first configuration information, wherein the first configuration information comprises information used to indicate the time domain position and the resource unit type of the first time domain resource unit",
+     "start": 46,
+     "end": 358,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining a time domain position of a second time domain resource unit based on the time domain position of the first time domain resource unit, wherein both the time domain position of the first time domain resource unit and the time domain position of the second time domain resource unit are within a preset time period, and the time domain position of the second time domain resource unit is at a time domain position which is different from the time domain position of the first time domain resource unit and is within the preset time period",
+     "start": 360,
+     "end": 908,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "receiving second configuration information from a network-side device, and determining a resource unit type of the second time domain resource unit based on the second configuration information, wherein the second configuration information comprises information used to indicate the resource unit type of the second time domain resource unit, wherein the resource unit type comprises at least one of the following resource unit types: a full-uplink time domain resource unit, a full-downlink time domain resource unit, a partial-uplink time domain resource unit, a partial-downlink time domain resource unit, and a combined time domain resource unit",
+     "start": 914,
+     "end": 1563,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "combin",
+      "downlink",
+      "follow",
+      "full",
+      "partial",
+      "uplink"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[c]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       10
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[a]": {
+      "paragraphs": [
+       10
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     },
+     "1[b]": {
+      "paragraphs": [
+       19,
+       56,
+       57
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17795622",
+   "claim": "rejected",
+   "reference": "EP3416442A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0850211,
+    "latency_ms": 17103,
+    "input_tokens": 15506,
+    "output_tokens": 2550,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1 discloses every non-preamble element: configuration information giving the time position and type of resource units, a second unit's time position derived from the first within a frame, and type information received from the base station.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 10,
+       "quote": "a wireless communication method is provided, which may include that resource configuration information is received",
+       "start": 42,
+       "end": 156
+      }
+     ],
+     "analysis": "D1 describes a wireless communication method in which a terminal receives resource configuration information and determines resource units from it. This is the same kind of method as a resource determining method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 38,
+       "quote": "In an embodiment, the resource configuration information may explicitly indicate respective sizes and positions and respective types of the multiple resource units divided in the frequency and the time.",
+       "start": 0,
+       "end": 202
+      },
+      {
+       "paragraph": 37,
+       "quote": "the resource configuration information is configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit",
+       "start": 252,
+       "end": 436
+      }
+     ],
+     "analysis": "The resource configuration information (first configuration information) indicates the position, including the time position, and the type (uplink, downlink or protection) of each resource unit. A first time domain resource unit is therefore determined from it.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 56,
+       "quote": "In an embodiment, a time position of the uplink resource unit B may be determined based on a time position and a time offset of the downlink resource unit A, here the time offset is equal to a product of a unit time span and N1.",
+       "start": 497,
+       "end": 725
+      },
+      {
+       "paragraph": 19,
+       "quote": "a total time length of the illustrated multiple resource units is a length of a frame and is, but not limited to, for example, 10ms",
+       "start": 466,
+       "end": 597
+      }
+     ],
+     "analysis": "The time position of unit B (second unit) is derived from the time position of unit A (first unit) plus an offset, so it differs from A's position. Both units lie within the frame of the multiple resource units, which is the preset time period (for example 10ms).",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 50,
+       "quote": "the base station may dynamically adjust part or all of the resource configuration (for example, at least one of the types of or parameters associated with part or all of the resource units) to obtain an updated resource configuration",
+       "start": 9,
+       "end": 242
+      },
+      {
+       "paragraph": 51,
+       "quote": "In S460, the base station sends the updated resource configuration and optionally sends an indication about that the updated resource configuration is temporally valid.",
+       "start": 0,
+       "end": 168
+      }
+     ],
+     "analysis": "The base station (network-side device) sends updated resource configuration information that sets the types of resource units. The terminal receives it and operates on those units according to the indicated types, which maps to the second configuration information and the type of the second unit.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17795622",
+   "claim": "granted",
+   "reference": "EP3416442A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0835439,
+    "latency_ms": 17936,
+    "input_tokens": 15687,
+    "output_tokens": 2328,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1 discloses every non-preamble element: configuration information giving the time position and type of resource units, a second unit's time position derived from the first's within a frame, and type information received from the network.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 10,
+       "quote": "According to an aspect of the disclosure, a wireless communication method is provided, which may include that resource configuration information is received,",
+       "start": 0,
+       "end": 157
+      }
+     ],
+     "analysis": "D1 describes a method in which resource configuration information is received and used to determine resource units, which is a resource determining method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 38,
+       "quote": "In an embodiment, the resource configuration information may explicitly indicate respective sizes and positions and respective types of the multiple resource units divided in the frequency and the time.",
+       "start": 0,
+       "end": 202
+      },
+      {
+       "paragraph": 37,
+       "quote": "For example, the type information of each resource unit indicates that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit.",
+       "start": 438,
+       "end": 618
+      }
+     ],
+     "analysis": "The resource configuration information (first configuration information) indicates the positions (including time positions) and types of resource units divided in time and frequency. A first resource unit is therefore determined from it by position and type.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 56,
+       "quote": "In an embodiment, a time position of the uplink resource unit B may be determined based on a time position and a time offset of the downlink resource unit A, here the time offset is equal to a product of a unit time span and N1.",
+       "start": 497,
+       "end": 725
+      },
+      {
+       "paragraph": 19,
+       "quote": "a total time length of the illustrated multiple resource units is a length of a frame",
+       "start": 466,
+       "end": 551
+      }
+     ],
+     "analysis": "The time position of unit B (second unit) is determined from the time position of unit A (first unit) plus an offset, so it differs from A's position. Both units lie within the frame, which is the preset time period.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 66,
+       "quote": "the receiving unit 620, configured to receive resource configuration information; and the processing unit 630, configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit according to the received resource configuration information",
+       "start": 92,
+       "end": 406
+      },
+      {
+       "paragraph": 37,
+       "quote": "For example, the type information of each resource unit indicates that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit.",
+       "start": 438,
+       "end": 618
+      }
+     ],
+     "analysis": "The terminal receives configuration information sent by the base station (the network-side device) and determines each resource unit's type from it. The uplink and downlink resource unit types read on the claimed full-uplink and full-downlink types, and the claim requires only at least one of the listed types.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17795622",
+   "claim": "granted",
+   "reference": "EP3416442A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0835439,
+    "latency_ms": 17936,
+    "input_tokens": 15687,
+    "output_tokens": 2328,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[c]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 10,
+       "quote": "According to an aspect of the disclosure, a wireless communication method is provided, which may include that resource configuration information is received,",
+       "start": 0,
+       "end": 157
+      }
+     ],
+     "analysis": "D1 describes a method in which resource configuration information is received and used to determine resource units, which is a resource determining method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 38,
+       "quote": "In an embodiment, the resource configuration information may explicitly indicate respective sizes and positions and respective types of the multiple resource units divided in the frequency and the time.",
+       "start": 0,
+       "end": 202
+      },
+      {
+       "paragraph": 37,
+       "quote": "For example, the type information of each resource unit indicates that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit.",
+       "start": 438,
+       "end": 618
+      }
+     ],
+     "analysis": "The resource configuration information (first configuration information) indicates the positions (including time positions) and types of resource units divided in time and frequency. A first resource unit is therefore determined from it by position and type.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 56,
+       "quote": "In an embodiment, a time position of the uplink resource unit B may be determined based on a time position and a time offset of the downlink resource unit A, here the time offset is equal to a product of a unit time span and N1.",
+       "start": 497,
+       "end": 725
+      },
+      {
+       "paragraph": 19,
+       "quote": "a total time length of the illustrated multiple resource units is a length of a frame",
+       "start": 466,
+       "end": 551
+      }
+     ],
+     "analysis": "The time position of unit B (second unit) is determined from the time position of unit A (first unit) plus an offset, so it differs from A's position. Both units lie within the frame, which is the preset time period.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 12,
+       "quote": "and a processing unit, configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit according to the resource configuration information, here the type information of each resource unit may indicate that the resource unit is one of an",
+       "start": 186,
+       "end": 501
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a wireless communication method is provided, which may include that resource configuration...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      42,
+      156
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      202
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the resource configuration information is configured to determine multiple resource units divided...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      252,
+      436
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      497,
+      725
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      466,
+      597
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the base station may dynamically adjust part or all of the resource...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      9,
+      242
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S460, the base station sends the updated resource configuration and optionally...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      168
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a wireless communication method is provided, which may include that resource configuration...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      10
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the resource configuration information is configured to determine multiple resource units divided...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      56
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      19
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the base station may dynamically adjust part or all of the resource...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      50
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S460, the base station sends the updated resource configuration and optionally...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      51
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a wireless communication method is provided, which may include that resource configuration...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      42,
+      156
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      202
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the resource configuration information is configured to determine multiple resource units divided...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      252,
+      436
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      497,
+      725
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      466,
+      597
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the base station may dynamically adjust part or all of the resource...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      9,
+      242
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In S460, the base station sends the updated resource configuration and optionally...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      168
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 4,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a wireless communication method is provided, which may include that resource configuration",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A resource determining method",
+       "found": true,
+       "quote": "a wireless communication method is provided, which may include that resource configuration information is received, the resource configuration information is configured to determine multiple resource units",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respectiv",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining time domain position of first time domain resource unit based on first configuration information",
+       "found": true,
+       "quote": "the resource configuration information may explicitly indicate respective sizes and positions and respective types of the multiple resource units divided in the frequency and the time",
+       "grounded": true
+      },
+      {
+       "part": "determining resource unit type of first resource unit based on first configuration information",
+       "found": true,
+       "quote": "the type information of each resource unit indicates that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit",
+       "grounded": true
+      },
+      {
+       "part": "first configuration information comprises information indicating the time domain position and resource unit type",
+       "found": true,
+       "quote": "explicitly indicate respective sizes and positions and respective types of the multiple resource units",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B may be determined based on",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining time domain position of second unit based on time domain position of first unit",
+       "found": true,
+       "quote": "a time position of the uplink resource unit B may be determined based on a time position and a time offset of the downlink resource unit A",
+       "grounded": true
+      },
+      {
+       "part": "both positions within a preset time period",
+       "found": true,
+       "quote": "a total time length of the illustrated multiple resource units is a length of a frame and is, but not limited to, for example, 10ms",
+       "grounded": true
+      },
+      {
+       "part": "second unit at a different time domain position from the first, within the preset time period",
+       "found": true,
+       "quote": "the base station may schedule to receive a corresponding ACK/Negative Acknowledgement (NACK) after N1 TTIs after the resource unit A",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the base station may dynamically adjust part or all of the resource configuration (for exa",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "receiving second configuration information from a network-side device",
+       "found": true,
+       "quote": "after receiving the updated resource configuration, the terminal may determine that the updated resource configuration is valid",
+       "grounded": true
+      },
+      {
+       "part": "determining resource unit type of the second time domain resource unit based on the second configuration information",
+       "found": true,
+       "quote": "the base station may dynamically adjust part or all of the resource configuration (for example, at least one of the types of or parameters associated with part or all of the resource units)",
+       "grounded": true
+      },
+      {
+       "part": "second configuration information comprises information indicating the resource unit type of the second unit",
+       "found": true,
+       "quote": "the base station sends the updated resource configuration and optionally sends an indication about that the updated resource configuration is temporally valid. For example, the updated resource configuration information is sent through DCI.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "According to an aspect of the disclosure, a wireless communication method is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      157
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      202
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      438,
+      618
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      497,
+      725
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      466,
+      551
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the receiving unit 620, configured to receive resource configuration information; and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      92,
+      406
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      438,
+      618
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "According to an aspect of the disclosure, a wireless communication method is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      10
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      56
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      19
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the receiving unit 620, configured to receive resource configuration information; and the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      66
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "According to an aspect of the disclosure, a wireless communication method is...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      157
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      202
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      438,
+      618
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      497,
+      725
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      466,
+      551
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the receiving unit 620, configured to receive resource configuration information; and the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      92,
+      406
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      438,
+      618
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 4,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "According to an aspect of the disclosure, a wireless communication method is provided, whi",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A resource determining method",
+       "found": true,
+       "quote": "a wireless communication method is provided, which may include that resource configuration information is received, the resource configuration information is configured to determine multiple resource units",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respectiv",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining time domain position of a first time domain resource unit based on configuration information",
+       "found": true,
+       "quote": "the resource configuration information may explicitly indicate respective sizes and positions and respective types of the multiple resource units divided in the frequency and the time",
+       "grounded": true
+      },
+      {
+       "part": "determining resource unit type of the first unit based on configuration information",
+       "found": true,
+       "quote": "the type information of each resource unit indicates that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit",
+       "grounded": true
+      },
+      {
+       "part": "first configuration information comprises information indicating the time domain position and the type of the first unit",
+       "found": true,
+       "quote": "explicitly indicate respective sizes and positions and respective types of the multiple resource units",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B may be determined based on",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining time domain position of a second unit based on the time domain position of the first unit",
+       "found": true,
+       "quote": "a time position of the uplink resource unit B may be determined based on a time position and a time offset of the downlink resource unit A",
+       "grounded": true
+      },
+      {
+       "part": "both positions within a preset time period",
+       "found": true,
+       "quote": "a total time length of the illustrated multiple resource units is a length of a frame and is, but not limited to, for example, 10ms",
+       "grounded": true
+      },
+      {
+       "part": "second unit's position differs from the first unit's position",
+       "found": true,
+       "quote": "the time offset is equal to a product of a unit time span and N1",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the receiving unit 620, configured to receive resource configuration information; and the ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "receiving second configuration information from a network-side device",
+       "found": true,
+       "quote": "the receiving unit 620, configured to receive resource configuration information",
+       "grounded": true
+      },
+      {
+       "part": "determining the resource unit type of the second unit based on the second configuration information, which indicates that type",
+       "found": true,
+       "quote": "determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit according to the received resource configuration information",
+       "grounded": true
+      },
+      {
+       "part": "type is at least one of full-uplink, full-downlink, partial-uplink, partial-downlink, or combined unit",
+       "found": true,
+       "quote": "each resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "According to an aspect of the disclosure, a wireless communication method is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      157
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      202
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      438,
+      618
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      497,
+      725
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      466,
+      551
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "and a processing unit, configured to determine multiple resource units divided in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      186,
+      501
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "According to an aspect of the disclosure, a wireless communication method is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      10
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      56
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      19
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "and a processing unit, configured to determine multiple resource units divided in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      12
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "According to an aspect of the disclosure, a wireless communication method is...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      157
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respective sizes...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      202
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the type information of each resource unit indicates that the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      438,
+      618
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      497,
+      725
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "a total time length of the illustrated multiple resource units is a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      466,
+      551
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "and a processing unit, configured to determine multiple resource units divided in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      186,
+      501
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 4,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 6
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "According to an aspect of the disclosure, a wireless communication method is provided, whi",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A resource determining method (determining resource units/types)",
+       "found": true,
+       "quote": "resource configuration information is configured to determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, the resource configuration information may explicitly indicate respectiv",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining time domain position of a first time domain resource unit based on configuration information",
+       "found": true,
+       "quote": "the resource configuration information may explicitly indicate respective sizes and positions and respective types of the multiple resource units divided in the frequency and the time",
+       "grounded": true
+      },
+      {
+       "part": "determining resource unit type of the first unit based on configuration information",
+       "found": true,
+       "quote": "the type information of each resource unit indicates that the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit",
+       "grounded": true
+      },
+      {
+       "part": "first configuration information comprises information indicating the time domain position and type of the first unit",
+       "found": true,
+       "quote": "explicitly indicate respective sizes and positions and respective types of the multiple resource units",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In an embodiment, a time position of the uplink resource unit B may be determined based on",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "determining time domain position of second unit based on time domain position of first unit",
+       "found": true,
+       "quote": "a time position of the uplink resource unit B may be determined based on a time position and a time offset of the downlink resource unit A",
+       "grounded": true
+      },
+      {
+       "part": "both positions within a preset time period",
+       "found": true,
+       "quote": "a total time length of the illustrated multiple resource units is a length of a frame and is, but not limited to, for example, 10ms",
+       "grounded": true
+      },
+      {
+       "part": "second unit at a different time position from the first unit within the period",
+       "found": true,
+       "quote": "schedule to receive a corresponding ACK/Negative Acknowledgement (NACK) after N1 TTIs after the resource unit A",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests source of the configuration information (network-side device) is not stated in the cited paragraph.",
+    "evidence": "and a processing unit, configured to determine multiple resource units divided in frequenc",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "source of the configuration information (network-side device) is not stated in the cited paragraph",
+     "parts": [
+      {
+       "part": "receiving second configuration information",
+       "found": true,
+       "quote": "a receiving unit, configured to receive resource configuration information",
+       "grounded": true
+      },
+      {
+       "part": "configuration information is received from a network-side device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "determining resource unit type of the second unit based on the configuration information, which indicates that type",
+       "found": true,
+       "quote": "determine multiple resource units divided in frequency and time of a specific carrier and type information of each resource unit according to the resource configuration information",
+       "grounded": true
+      },
+      {
+       "part": "type is one of full-uplink, full-downlink, partial-uplink, partial-downlink, or combined unit",
+       "found": true,
+       "quote": "the resource unit is one of an uplink resource unit, a downlink resource unit, or a protection resource unit",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "suggested"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": true,
+  "granted_read_right": false,
+  "gap_in_amended_element": false
+ }
+}

@@ -1,0 +1,1693 @@
+{
+ "case": "EP18196105",
+ "claim": "granted",
+ "config": "sonnet+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   2,
+   15,
+   64,
+   16,
+   57,
+   5,
+   8,
+   22
+  ],
+  "1[a]": [
+   18,
+   58,
+   57,
+   41,
+   46,
+   19,
+   4,
+   32
+  ],
+  "1[b]": [
+   57,
+   18,
+   58,
+   59,
+   53,
+   15,
+   60,
+   21
+  ],
+  "1[c]": [
+   8,
+   59,
+   58,
+   57,
+   17,
+   13,
+   41,
+   46
+  ],
+  "1[d]": [
+   57,
+   53,
+   15,
+   18,
+   4,
+   58,
+   17,
+   20
+  ],
+  "1[e]": [
+   59,
+   14,
+   19,
+   60,
+   20,
+   36,
+   61,
+   1
+  ],
+  "1[f]": [
+   56,
+   59,
+   55,
+   61,
+   18,
+   32,
+   51,
+   16
+  ],
+  "1[g]": [
+   57,
+   18,
+   58,
+   8,
+   62,
+   17,
+   45,
+   33
+  ],
+  "1[h]": [
+   2,
+   15,
+   56,
+   59,
+   57,
+   8,
+   51,
+   40
+  ],
+  "1[i]": [
+   8,
+   35,
+   44,
+   49,
+   37,
+   36,
+   38,
+   45
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP18196105",
+  "claim": "granted",
+  "reference": "US20140052863A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.0935097,
+   "latency_ms": 25329,
+   "input_tokens": 14616,
+   "output_tokens": 3764,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 does not anticipate claim 1 because it discloses no timer, so elements 1[b] (starting a timer on receiving power) and 1[e] (timer reaching a threshold time) are not disclosed.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 2,
+      "quote": "The present disclosure relates to a method for allocating node addresses in a computer network architecture and a computer network architecture for performing such a method.",
+      "start": 0,
+      "end": 173
+     }
+    ],
+    "analysis": "D1 describes a method of allocating addresses to nodes of a computer network, which is the claimed method of addressing a plurality of nodes for a communication network.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 58,
+      "quote": "In the described embodiments, a single line in each direction is provided for both communications and power signals: the transmit line in the downstream direction and the receive line in the upstream direction.",
+      "start": 0,
+      "end": 210
+     },
+     {
+      "paragraph": 18,
+      "quote": "According to an embodiment, there is a single transmit line for both communications and power signals.",
+      "start": 147,
+      "end": 249
+     }
+    ],
+    "analysis": "The transmit line that serially connects the slave nodes also carries power, so it is a power bus that powers the first slave node. The same nodes are connected to the communication lines, which read on the communication bus.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 59,
+      "quote": "there is no clock signal sent between nodes in either the upstream or the downstream direction as clock signal data is not needed in order to reliably allocate unique addresses to each of the slave nodes.",
+      "start": 28,
+      "end": 232
+     }
+    ],
+    "analysis": "D1 has no timer in the slave node that starts counting when power is received. The nearest passage is about clock signals and sampling-cycle synchronisation, which is not such a timer.",
+    "missing": "a first timer in the first node that begins counting on receiving power"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 35,
+      "quote": "In this embodiment, the message from master node 201 instructs allocation of a unique slave address SL1.",
+      "start": 476,
+      "end": 580
+     }
+    ],
+    "analysis": "The master node (host controller) sends a message over the transmit line that allocates a unique address to slave node 202, the first node. This corresponds to providing a first address over the communication bus.",
+    "missing": ""
+   },
+   {
+    "element": "1[d]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 36,
+      "quote": "After slave node 202 has been allocated its unique slave address SL1, slave node 202 closes switch 202b, which connects the upstream transmit line at slave node 202 to the downstream transmit line at slave node 202.",
+      "start": 0,
+      "end": 215
+     },
+     {
+      "paragraph": 58,
+      "quote": "a single line in each direction is provided for both communications and power signals",
+      "start": 30,
+      "end": 115
+     }
+    ],
+    "analysis": "The first slave node connects its upstream transmit line, which also carries power, to the downstream line serving the next slave node, once it has been allocated an address. The conditions that trigger the connection are addressed in 1[e] and 1[f].",
+    "missing": ""
+   },
+   {
+    "element": "1[e]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 36,
+      "quote": "This may be performed automatically, on receipt of unique slave address SL1.",
+      "start": 216,
+      "end": 292
+     }
+    ],
+    "analysis": "The switch closes on address allocation or on a master message. No timer reaching a threshold time triggers the connection.",
+    "missing": "connection triggered by a timer reaching a threshold time"
+   },
+   {
+    "element": "1[f]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 36,
+      "quote": "This may be performed automatically, on receipt of unique slave address SL1.",
+      "start": 216,
+      "end": 292
+     },
+     {
+      "paragraph": 21,
+      "quote": "The or each slave node may further comprise a processor connected to the transmit line for receiving and processing data from the master node.",
+      "start": 0,
+      "end": 142
+     }
+    ],
+    "analysis": "The slave node's processor (node controller) receives the address, and the node closes its switch on that receipt. This amounts to determining that addressing has succeeded.",
+    "missing": ""
+   },
+   {
+    "element": "1[g]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "Each slave node 202, 203 also comprises a switch 202b, 203b connected to the transmit line 207 for connecting the upstream transmit line to the downstream transmit line and hence to further downstream slave node or nodes.",
+      "start": 236,
+      "end": 457
+     },
+     {
+      "paragraph": 18,
+      "quote": "there is a single transmit line for both communications and power signals.",
+      "start": 175,
+      "end": 249
+     }
+    ],
+    "analysis": "The switch in the slave node is closed to connect the transmit line, which carries power, to the downstream (second) slave node.",
+    "missing": ""
+   },
+   {
+    "element": "1[h]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 35,
+      "quote": "The slave node 202 may acknowledge receipt of the unique slave address SL1 by sending a receipt to master node 201.",
+      "start": 695,
+      "end": 810
+     }
+    ],
+    "analysis": "After the slave node has received its address, D1 further provides an acknowledgement step. This is the follow-on step the claim recites.",
+    "missing": ""
+   },
+   {
+    "element": "1[i]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 35,
+      "quote": "The slave node 202 may acknowledge receipt of the unique slave address SL1 by sending a receipt to master node 201.",
+      "start": 695,
+      "end": 810
+     },
+     {
+      "paragraph": 14,
+      "quote": "According to an embodiment, the acknowledgement of step d) is sent on the receive line.",
+      "start": 591,
+      "end": 678
+     }
+    ],
+    "analysis": "The first slave node sends the master node a receipt acknowledging receipt of the address, over the receive line of the communication lines.",
+    "missing": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 10,
+    "rows": 10
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present disclosure relates to a method for allocating node addresses in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     173
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the described embodiments, a single line in each direction is provided...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     210
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, there is a single transmit line for both...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     147,
+     249
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "there is no clock signal sent between nodes in either the upstream...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     28,
+     232
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this embodiment, the message from master node 201 instructs allocation of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     476,
+     580
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After slave node 202 has been allocated its unique slave address SL1,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     215
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a single line in each direction is provided for both communications and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     30,
+     115
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     216,
+     292
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     216,
+     292
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The or each slave node may further comprise a processor connected to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     142
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Each slave node 202, 203 also comprises a switch 202b, 203b connected...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     236,
+     457
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-12",
+   "check": "quote",
+   "element": "1[g]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "there is a single transmit line for both communications and power signals.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     175,
+     249
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-13",
+   "check": "quote",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     695,
+     810
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-14",
+   "check": "quote",
+   "element": "1[i]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     695,
+     810
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-15",
+   "check": "quote",
+   "element": "1[i]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, the acknowledgement of step d) is sent on...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     591,
+     678
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present disclosure relates to a method for allocating node addresses in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the described embodiments, a single line in each direction is provided...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     58
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, there is a single transmit line for both...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     18
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "there is no clock signal sent between nodes in either the upstream...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     59
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this embodiment, the message from master node 201 instructs allocation of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After slave node 202 has been allocated its unique slave address SL1,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     36
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a single line in each direction is provided for both communications and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     58
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     36
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     36
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The or each slave node may further comprise a processor connected to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     21
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Each slave node 202, 203 also comprises a switch 202b, 203b connected...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-12",
+   "check": "locator",
+   "element": "1[g]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "there is a single transmit line for both communications and power signals.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     18
+    ]
+   }
+  },
+  {
+   "id": "L-13",
+   "check": "locator",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-14",
+   "check": "locator",
+   "element": "1[i]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-15",
+   "check": "locator",
+   "element": "1[i]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, the acknowledgement of step d) is sent on...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     14
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present disclosure relates to a method for allocating node addresses in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     173
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the described embodiments, a single line in each direction is provided...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     210
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, there is a single transmit line for both...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     147,
+     249
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "there is no clock signal sent between nodes in either the upstream...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     28,
+     232
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this embodiment, the message from master node 201 instructs allocation of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     476,
+     580
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After slave node 202 has been allocated its unique slave address SL1,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     215
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a single line in each direction is provided for both communications and...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     30,
+     115
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     216,
+     292
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     216,
+     292
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The or each slave node may further comprise a processor connected to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     142
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Each slave node 202, 203 also comprises a switch 202b, 203b connected...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     236,
+     457
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-12",
+   "check": "anchor",
+   "element": "1[g]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "there is a single transmit line for both communications and power signals.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     175,
+     249
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-13",
+   "check": "anchor",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     695,
+     810
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-14",
+   "check": "anchor",
+   "element": "1[i]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     695,
+     810
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-15",
+   "check": "anchor",
+   "element": "1[i]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "According to an embodiment, the acknowledgement of step d) is sent on...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     591,
+     678
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 8,
+    "suggested": 0,
+    "not_disclosed": 2
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The same quote is cited for 1[e] and 1[f].",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "Cite a passage that discloses 1[f] itself.",
+   "details": {
+    "kind": "reused_across_elements",
+    "first": {
+     "element": "1[e]",
+     "citation": 0
+    }
+   }
+  },
+  {
+   "id": "D-2",
+   "check": "duplicate",
+   "element": "1[i]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The same quote is cited for 1[h] and 1[i].",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address...",
+   "fix": "Cite a passage that discloses 1[i] itself.",
+   "details": {
+    "kind": "reused_across_elements",
+    "first": {
+     "element": "1[h]",
+     "citation": 0
+    }
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present disclosure relates to a method for allocating node addresses in a computer net",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "method of addressing nodes of a communication network",
+      "found": true,
+      "quote": "a method for allocating node addresses in a computer network architecture",
+      "grounded": true
+     },
+     {
+      "part": "plurality of nodes",
+      "found": true,
+      "quote": "allocating node addresses in a computer network architecture",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the described embodiments, a single line in each direction is provided for both communi",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "a power bus powering a first node",
+      "found": true,
+      "quote": "there is a single transmit line for both communications and power signals",
+      "grounded": true
+     },
+     {
+      "part": "nodes each electrically connected to a communication bus",
+      "found": true,
+      "quote": "The slave nodes are serially connected.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "there is no clock signal sent between nodes in either the upstream or the downstream direc",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "timer, and counting that starts on receiving power",
+    "parts": [
+     {
+      "part": "first timer of the first node",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "timer begins counting upon receiving power from the power bus",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this embodiment, the message from master node 201 instructs allocation of a unique slav",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "host controller provides a first address to a first node",
+      "found": true,
+      "quote": "the message from master node 201 instructs allocation of a unique slave address SL1",
+      "grounded": true
+     },
+     {
+      "part": "over the communication bus",
+      "found": true,
+      "quote": "Because the message is actioned only by slave node 202, slave node 202 is now allocated unique slave address SL1.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After slave node 202 has been allocated its unique slave address SL1, slave node 202 close",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "first node connects the power bus to a second node",
+      "found": true,
+      "quote": "slave node 202 closes switch 202b, which connects the upstream transmit line at slave node 202 to the downstream transmit line",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "timer reaching a threshold time",
+    "parts": [
+     {
+      "part": "first timer",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "timer reaching a threshold time",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-7",
+   "check": "support",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "This may be performed automatically, on receipt of unique slave address SL1.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "node controller of the first node",
+      "found": true,
+      "quote": "a processor connected to the transmit line for receiving and processing data from the master node",
+      "grounded": true
+     },
+     {
+      "part": "determining that successful addressing has occurred",
+      "found": true,
+      "quote": "the slave node 202 may send a single acknowledgement once both unique address SL1 is allocated and switch 202b is closed",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-8",
+   "check": "support",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Each slave node 202, 203 also comprises a switch 202b, 203b connected to the transmit line",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "controlling a switch to connect the power bus to the second node",
+      "found": true,
+      "quote": "the slave node which has just been allocated the unique slave address will close the switch to connect the upstream transmit line with the downstream transmit line",
+      "grounded": true
+     },
+     {
+      "part": "bus carries power",
+      "found": true,
+      "quote": "there is a single transmit line for both communications and power signals",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-9",
+   "check": "support",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address SL1 by sending a re",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "node controller of the first node determining that successful addressing has occurred",
+      "found": true,
+      "quote": "slave node 202 is now allocated unique slave address SL1",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-10",
+   "check": "support",
+   "element": "1[i]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slave node 202 may acknowledge receipt of the unique slave address SL1 by sending a re",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "first node provides an address acknowledgement to the host controller",
+      "found": true,
+      "quote": "The slave node 202 may acknowledge receipt of the unique slave address SL1 by sending a receipt to master node 201.",
+      "grounded": true
+     },
+     {
+      "part": "via the communication bus",
+      "found": true,
+      "quote": "the acknowledgement is sent on the receive line",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "method of addressing nodes of a communication network",
+     "found": true,
+     "quote": "a method for allocating node addresses in a computer network architecture",
+     "grounded": true
+    },
+    {
+     "part": "plurality of nodes",
+     "found": true,
+     "quote": "allocating node addresses in a computer network architecture",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "a power bus powering a first node",
+     "found": true,
+     "quote": "there is a single transmit line for both communications and power signals",
+     "grounded": true
+    },
+    {
+     "part": "nodes each electrically connected to a communication bus",
+     "found": true,
+     "quote": "The slave nodes are serially connected.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "timer, and counting that starts on receiving power",
+   "parts": [
+    {
+     "part": "first timer of the first node",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "timer begins counting upon receiving power from the power bus",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "host controller provides a first address to a first node",
+     "found": true,
+     "quote": "the message from master node 201 instructs allocation of a unique slave address SL1",
+     "grounded": true
+    },
+    {
+     "part": "over the communication bus",
+     "found": true,
+     "quote": "Because the message is actioned only by slave node 202, slave node 202 is now allocated unique slave address SL1.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "first node connects the power bus to a second node",
+     "found": true,
+     "quote": "slave node 202 closes switch 202b, which connects the upstream transmit line at slave node 202 to the downstream transmit line",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "not_disclosed",
+   "missing": "timer reaching a threshold time",
+   "parts": [
+    {
+     "part": "first timer",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "timer reaching a threshold time",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[f]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "node controller of the first node",
+     "found": true,
+     "quote": "a processor connected to the transmit line for receiving and processing data from the master node",
+     "grounded": true
+    },
+    {
+     "part": "determining that successful addressing has occurred",
+     "found": true,
+     "quote": "the slave node 202 may send a single acknowledgement once both unique address SL1 is allocated and switch 202b is closed",
+     "grounded": true
+    }
+   ]
+  },
+  "1[g]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "controlling a switch to connect the power bus to the second node",
+     "found": true,
+     "quote": "the slave node which has just been allocated the unique slave address will close the switch to connect the upstream transmit line with the downstream transmit line",
+     "grounded": true
+    },
+    {
+     "part": "bus carries power",
+     "found": true,
+     "quote": "there is a single transmit line for both communications and power signals",
+     "grounded": true
+    }
+   ]
+  },
+  "1[h]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "node controller of the first node determining that successful addressing has occurred",
+     "found": true,
+     "quote": "slave node 202 is now allocated unique slave address SL1",
+     "grounded": true
+    }
+   ]
+  },
+  "1[i]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "first node provides an address acknowledgement to the host controller",
+     "found": true,
+     "quote": "The slave node 202 may acknowledge receipt of the unique slave address SL1 by sending a receipt to master node 201.",
+     "grounded": true
+    },
+    {
+     "part": "via the communication bus",
+     "found": true,
+     "quote": "the acknowledgement is sent on the receive line",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "disclosed",
+   "1[d]": "disclosed",
+   "1[e]": "not_disclosed",
+   "1[f]": "disclosed",
+   "1[g]": "disclosed",
+   "1[h]": "disclosed",
+   "1[i]": "disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 14616,
+   "output_tokens": 3764,
+   "cost_usd": 0.0935097,
+   "latency_ms": 25329,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 5974,
+   "output_tokens": 2204,
+   "cost_usd": 0.043677,
+   "latency_ms": 15597,
+   "cached": false
+  }
+ }
+}

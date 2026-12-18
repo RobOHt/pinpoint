@@ -1,0 +1,654 @@
+{
+ "case": "EP12182754",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   33,
+   34,
+   36,
+   37,
+   62,
+   57,
+   8,
+   3
+  ],
+  "1[a]": [
+   32,
+   21,
+   3,
+   7,
+   31,
+   33,
+   36,
+   37
+  ],
+  "1[b]": [
+   37,
+   34,
+   33,
+   36,
+   62,
+   8,
+   74,
+   59
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP12182754",
+  "claim": "rejected",
+  "reference": "US20110269465A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.008865040000000001,
+   "latency_ms": 45547,
+   "input_tokens": 21078,
+   "output_tokens": 5587,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Not anticipated: D1 discloses an X2 handover method between source and target base stations (1[pre]), but it does not disclose an authorization ticket provided by the mobile terminal (1[a] suggested) or validating such a ticket with a decrypting key (1[b] suggested).",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "In accordance with an aspect of the present invention, a method for handover of a User Entity (UE) by a source Base Station (BS) is provided.",
+      "start": 0,
+      "end": 141
+     }
+    ],
+    "analysis": "D1 describes a method for handover of a UE from a source BS to a target BS over X2 interfaces, the same kind of method as the preamble. The S1 and MME signalling it describes supplies the core-network context the preamble recites.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 68,
+      "quote": "the source BS 502 may obtain the CSG IDentifier (ID) and an access mode of the target cell from the UE 501",
+      "start": 26,
+      "end": 132
+     },
+     {
+      "paragraph": 69,
+      "quote": "obtaining the CSG ID and access mode from an Automatic Neighbor Relation (ANR), or from a measurement report sent for the purpose of handover",
+      "start": 96,
+      "end": 237
+     }
+    ],
+    "analysis": "D1 has the mobile terminal supply information to the source BS, namely the CSG ID and access mode of the target cell, via a measurement report or ANR, which could be read as an access credential. D1 never describes this as an authorization ticket, and its membership indication is determined by the MME rather than provided by the UE.",
+    "missing": "a credential provided by the mobile terminal to authorize the handover; D1 supplies only the target cell's CSG ID and access mode"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 65,
+      "quote": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+      "start": 441,
+      "end": 506
+     },
+     {
+      "paragraph": 75,
+      "quote": "The target BS 503 compares the CSG ID of the target cell included in the handover request message with the CSG ID broadcast by the target cell to determine whether the two CSG IDs are the same.",
+      "start": 230,
+      "end": 423
+     }
+    ],
+    "analysis": "D1 performs the handover directly over the X2 interface when a condition holds, and the target BS checks that condition by comparing CSG identifiers. It does not validate any ticket on the basis of a decrypting key associated with target-BS services, and a plain identifier comparison is not a decrypting key.",
+    "missing": "validation of a ticket on the basis of a decrypting key associated with the target BS services; D1 compares only plain CSG identifiers"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 3,
+    "rows": 3
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In accordance with an aspect of the present invention, a method for...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     141
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the source BS 502 may obtain the CSG IDentifier (ID) and an...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     26,
+     132
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "obtaining the CSG ID and access mode from an Automatic Neighbor Relation...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     96,
+     237
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     441,
+     506
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The target BS 503 compares the CSG ID of the target cell...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     230,
+     423
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In accordance with an aspect of the present invention, a method for...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the source BS 502 may obtain the CSG IDentifier (ID) and an...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     68
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "obtaining the CSG ID and access mode from an Automatic Neighbor Relation...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     69
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     65
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The target BS 503 compares the CSG ID of the target cell...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     75
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In accordance with an aspect of the present invention, a method for...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     141
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the source BS 502 may obtain the CSG IDentifier (ID) and an...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     26,
+     132
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "obtaining the CSG ID and access mode from an Automatic Neighbor Relation...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     96,
+     237
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     441,
+     506
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The target BS 503 compares the CSG ID of the target cell...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     230,
+     423
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 1,
+    "suggested": 2,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 5
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose second interfaces to core network entity; core network entity managing subscriptions/authorizing only subscribers.",
+   "evidence": "In accordance with an aspect of the present invention, a method for handover of a User Ent",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "second interfaces to core network entity; core network entity managing subscriptions/authorizing only subscribers",
+    "parts": [
+     {
+      "part": "method for handover of a mobile terminal from source BS to target BS",
+      "found": true,
+      "quote": "a method for handover of a User Entity (UE) by a source Base Station (BS) is provided",
+      "grounded": true
+     },
+     {
+      "part": "source and target BS directly communicate via first respective interfaces",
+      "found": true,
+      "quote": "if there is X2 interface between the source BS and the target BS",
+      "grounded": true
+     },
+     {
+      "part": "source and target BS communicate via second respective interfaces with a core network entity",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "core network entity managing subscriptions to services of target BS and authorizing access via handover to only subscribers",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the source BS 502 may obtain the CSG IDentifier (ID) and an access mode of the target cell",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "authorization ticket (a CSG ID and access mode are not an authorization ticket)",
+    "parts": [
+     {
+      "part": "obtaining an authorization ticket",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "ticket provided by the mobile terminal",
+      "found": true,
+      "quote": "the source BS 502 may obtain the CSG IDentifier (ID) and an access mode of the target cell from the UE 501",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "decrypting key used for validating the ticket",
+    "parts": [
+     {
+      "part": "performing the handover directly via the first (X2) interfaces",
+      "found": true,
+      "quote": "the X2 handover is performed, i.e., step 509 is performed.",
+      "grounded": true
+     },
+     {
+      "part": "when the obtained authorization ticket is validated",
+      "found": true,
+      "quote": "the target BS 503 verifies whether the CSG ID of the target cell included in the handover request message is correct.",
+      "grounded": true
+     },
+     {
+      "part": "validation on the basis of a decrypting key associated with the services of the target BS",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "not_disclosed",
+   "missing": "second interfaces to core network entity; core network entity managing subscriptions/authorizing only subscribers",
+   "parts": [
+    {
+     "part": "method for handover of a mobile terminal from source BS to target BS",
+     "found": true,
+     "quote": "a method for handover of a User Entity (UE) by a source Base Station (BS) is provided",
+     "grounded": true
+    },
+    {
+     "part": "source and target BS directly communicate via first respective interfaces",
+     "found": true,
+     "quote": "if there is X2 interface between the source BS and the target BS",
+     "grounded": true
+    },
+    {
+     "part": "source and target BS communicate via second respective interfaces with a core network entity",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "core network entity managing subscriptions to services of target BS and authorizing access via handover to only subscribers",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "authorization ticket (a CSG ID and access mode are not an authorization ticket)",
+   "parts": [
+    {
+     "part": "obtaining an authorization ticket",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "ticket provided by the mobile terminal",
+     "found": true,
+     "quote": "the source BS 502 may obtain the CSG IDentifier (ID) and an access mode of the target cell from the UE 501",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "decrypting key used for validating the ticket",
+   "parts": [
+    {
+     "part": "performing the handover directly via the first (X2) interfaces",
+     "found": true,
+     "quote": "the X2 handover is performed, i.e., step 509 is performed.",
+     "grounded": true
+    },
+    {
+     "part": "when the obtained authorization ticket is validated",
+     "found": true,
+     "quote": "the target BS 503 verifies whether the CSG ID of the target cell included in the handover request message is correct.",
+     "grounded": true
+    },
+    {
+     "part": "validation on the basis of a decrypting key associated with the services of the target BS",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "not_disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": [
+   "judge reply held more than one JSON object; used the most complete one"
+  ]
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 21078,
+   "output_tokens": 5587,
+   "cost_usd": 0.008865040000000001,
+   "latency_ms": 45547,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3149,
+   "output_tokens": 987,
+   "cost_usd": 0.019923200000000002,
+   "latency_ms": 22130,
+   "cached": false
+  }
+ }
+}

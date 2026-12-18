@@ -1,0 +1,2538 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP14152782",
+ "title": "Apparatus and method for sharing function logic between functional units, and reconfigurable processor thereof",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20070124563A1",
+  "cited_as": "US 2007/124563 A1",
+  "title": "PROCESSING DEVICE, METHOD OF DETERMINING INTERNAL CONFIGURATION OF PROCESSING DEVICE, AND PROCESSING SYSTEM",
+  "url": "https://patents.google.com/patent/US20070124563A1/en"
+ },
+ "document": {
+  "pub": "US20070124563A1",
+  "title": "PROCESSING DEVICE, METHOD OF DETERMINING INTERNAL CONFIGURATION OF PROCESSING DEVICE, AND PROCESSING SYSTEM",
+  "source_url": "https://patents.google.com/patent/US20070124563A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "This application is based upon and claims the benefit of priority from Japanese Patent Application No. 2005-342158, filed on Nov. 28, 2005 and No. 2006-091025, filed on Mar. 29, 2006, and the entire contents of which are incorporated herein by reference."
+   },
+   {
+    "n": 2,
+    "text": "1. Field of the Invention"
+   },
+   {
+    "n": 3,
+    "text": "The present invention relates to a processing device, a method of determining an internal configuration of the processing device, and a processing system."
+   },
+   {
+    "n": 4,
+    "text": "2. Description of the Related Art"
+   },
+   {
+    "n": 5,
+    "text": "As a means for LSI (Large Scale Integration) realizing desired application, there are ASIC (Application Specific Integrated Circuit), processors, and the like. Being hardwired, the ASIC has a drawback of low programmability. In addition, the ASIC realizes the application by the development to transistors, and therefore, in a series of operations from the start to end of application processing, efficiency in terms of effective use of resources is low."
+   },
+   {
+    "n": 6,
+    "text": "The processors, if adopting a distributed processing architecture such as multi-processing where resources are not shared, require a compiler with a high breakdown capability for the purpose of task breakdown of application to each processor element."
+   },
+   {
+    "n": 7,
+    "text": "However, at present, such a compiler is not available, and after the task breakdown is manually performed, an enormous amount of time has to be spent for minute adjustment in order to optimize the task breakdown."
+   },
+   {
+    "n": 8,
+    "text": "Moreover, the processors, if adopting the distributed processing architecture where resources are not shared, have a drawback that it is difficult to realize a high usage rate of the resources. Because the resources are not shared among the processors, each of the processors has to use up the limited resources. For this reason, even with the difficulty in the task breakdown and in the optimization of the task breakdown, the processors cannot be said to have full advantage in terms of processing performance and circuit area."
+   },
+   {
+    "n": 9,
+    "text": "More specifically, in a multiprocessor, a plurality of processor cores are connected to one another via a network or a bus, and an expansion processing unit or a programmable expansion processing unit is provided exclusively for each of the processor cores. Each processor core uses resources of the expansion processing unit or programmable expansion processing unit to execute arithmetic processing. However, since the processor cores are provided with the processing resources independently, they do not always use the resources fully efficiently to deal with tasks assigned to each of them. In many cases, resource usage is not efficient such as a case where some processor cores are frequently idle, finishing the arithmetic processing in a short time while some processor cores constantly work on the arithmetic processing and cannot complete it by the time required sometimes. Such a case further increases as more importance is put on efficiency in software design (function assignment). On the contrary, loads of task breakdown and a compiler increase as more importance is put on resource usage efficiency. It is considered that it is difficult to develop such a compiler."
+   },
+   {
+    "n": 10,
+    "text": "Under the above-described circumstances, there is a demand for an art that can easily realize desired application and realize effective use of resources. In order to meet such a demand, for example, LSI whose architecture is reconfigurable (reconfigurable LSI) is being developed."
+   },
+   {
+    "n": 11,
+    "text": "Japanese Unexamined Patent Application Publication No. 2000-36737 discloses an art for building logic architecture using an electrically reconfigurable gate array. Japanese Unexamined Patent Application Publication No. Hei 6-231283 discloses an art in which a programmable wiring area enabling interconnection of input/output circuits or interconnection of an input/output circuit and a logic/wiring block is provided inside a programmable logic chip, whereby an increase in delay amount and an increase in wiring elements used for chip-to-chip wiring are prevented when a multi-chip system is configured."
+   },
+   {
+    "n": 12,
+    "text": "In a processing device constituted as LSI, the speed and integration degree of a processing unit is on an increasing trend, but an external interface unit is not necessarily improved in speed as much as the processing unit. This involves a possibility that the speed and the integration degree of the processing unit are higher than necessary. This is because an operating speed (processing speed) of the processing unit may be slow, providing that it falls in a range satisfying a desired throughput (the number of times the processing device outputs processed data to an external part per unit time). That the speed and the integration degree of the processing unit are excessively high implies that there exist a large number of resources which are not used for processing (registers, operators, and so on) and thus a circuit area is uselessly large."
+   },
+   {
+    "n": 13,
+    "text": "It is an object of the present invention to provide a technique to reduce the number of processing resources to a minimum without deteriorating throughput of a processing device."
+   },
+   {
+    "n": 14,
+    "text": "According to one embodiment of the present invention, a processing device includes a plurality of input buffer units, a processing unit, a plurality of output buffer units, and a control unit. The input buffer units are provided in correspondence with a plurality of data series. Each of the input buffer units stores corresponding external input data to output the external input data as data to be processed. The processing unit changes an arithmetic processing function by establishing a connection relation of internal components according to connection information, in order to execute desired arithmetic processing on the data to be processed in each of the data series to output processed data. For example, the processing unit includes a plurality of registers, a plurality of operators, a plurality of memories, and a connection relation changing unit. The registers, the operators, and the memories are provided as the components of the processing unit. The connection relation changing unit changes the connection relation of the registers, the operators, and the memories according to the connection information."
+   },
+   {
+    "n": 15,
+    "text": "The output buffer units are provided in correspondence with the data series. Each of the output buffer units stores corresponding processed data to output the processed data as external output data. In each processing cycle, the control unit executes control processing to a plurality of pieces of instruction information corresponding to the data series in a predetermined sequence, and outputs as the connection information an assignment of the components of the processing unit obtained in the control processing. In the control processing, the control unit determines the components of the processing unit to be assigned to an operation, when the operation indicated by the instruction information is executable, and shifts the processing cycle in which the operation is to be executed to a subsequent processing cycle, upon satisfying a data output timing of the output buffer unit, when the operation indicated by the instruction information is not executable due to lack of the components of the processing unit."
+   },
+   {
+    "n": 16,
+    "text": "The internal configuration (the number of the components of the processing unit) of the above-described processing device is determined through the execution of the following first to fourth steps. First, by using circuit description of the processing device which includes a parameter value representing a number of the components of the processing unit, the number of the components of the processing unit is set to a value with which the operation is always executable in the control processing, to execute a simulation (a first step). Next, the number of the components of the processing unit assigned to the operation by the control unit in the simulation is obtained as a virtual design value from a result of the simulation executed in the first step (a second step)."
+   },
+   {
+    "n": 17,
+    "text": "Next, the simulation is repeatedly executed until a data output timing of the output buffer unit is no longer satisfied, by using the circuit description of the processing device which includes a parameter value representing the number of the components of the processing unit, while the number of the components of the processing unit is decreased in sequence starting from an initial value smaller than the virtual design value (a third step). Then, based on a result of a final simulation where the data output timing of the output buffer unit is satisfied, out of the simulations executed in the third step, the number of the components of the processing unit assigned to the operation by the control unit in the final simulation is obtained as a real design value (a fourth step)."
+   },
+   {
+    "n": 18,
+    "text": "For example, in a case where the processing unit includes a plurality of registers, a plurality of operators, and a plurality of memories as the components, the simulation is executed in the first and third steps by using the circuit description of the processing device which includes parameter values representing numbers of the registers, the operators, and the memories as the number of the components of the processing unit. Preferably, the simulation is executed in the first and third steps by using the circuit description of the processing device which includes a parameter value representing a capacity of each of the memories in addition to the parameter values representing the numbers of the registers, the operators, and the memories."
+   },
+   {
+    "n": 19,
+    "text": "In the processing device having the components of the processing unit in the number equal to the real design value obtained by the above-described method, even if, in the control processing to certain instruction information, the processing cycle in which the operation indicated by the instruction information is to be executed is changed to a subsequent processing cycle due to lack of the components of the processing unit, it is possible to satisfy the data output timing of the output buffer unit. Therefore, it is possible to reduce the number of the components of the processing unit to a minimum (the number of the registers, the number of the operators, and the number of the memories) without causing any deterioration in throughput of the processing device. That is, it is possible to reduce a circuit area while keeping processing performance of the processing device."
+   },
+   {
+    "n": 20,
+    "text": "The processing device as structured above is used as a sub processing unit in a processing system which includes a plurality of main processing units corresponding to a plurality of data series; and the sub processing unit provided in common to the main processing units and executing arithmetic processing in place of the main processing units. An example of such a processing system is a multiprocessor. In the multiprocessor, a plurality of processor cores connected to one another via a network or a bus correspond to the plural main processing units and a common processing unit shared by the plural processor cores corresponds to the sub processing unit."
+   },
+   {
+    "n": 21,
+    "text": "In the multiprocessor as structured above, it is possible to reduce the number of processing resources to a minimum while satisfying required performance of functions of the respective processor cores. Therefore, highly efficient use of the resources is achievable in the entire multiprocessor as well as reduction in area of the multiprocessor. Moreover, with regard to software design to implement application by the multiprocessor, the present invention can obtain a significant effect of facilitating the software design since resource usage efficiency is optimized by the common processing unit (the processing device of the present invention), compared to the fact that conventionally the resource usage efficiency optimization is done for each processor core at the time of software design. Thus using the processing device of the present invention as the common processing unit in the multiprocessor can attain total optimization in the system design."
+   },
+   {
+    "n": 22,
+    "text": "In a preferable example in the aforesaid embodiment of the present invention, each of the input buffer units includes a first data storage unit and a first priority information generating unit. The first data storage unit stores the corresponding external input data in response to a write request and outputs the stored external input data as the data to be processed in response to a read request. The first priority information generating unit outputs first priority information indicating priority which heightens as a data storage amount of the first data storage unit increases. Each of the output buffer units includes a second data storage unit and a second priority information generating unit. The second data storage unit stores the corresponding processed data in response to a write request and outputs the stored processed data as the external output data in response to a read request. The second priority information generating unit outputs second priority information indicating priority which lowers as a data storage amount of the second data storage unit increases. The control unit includes a priority sequence decision unit and a component assignment unit. The priority sequence decision unit decides a priority sequence of the data series according to the plural pieces of first priority information supplied from the input buffer units and the plural pieces of second priority information supplied from the output buffer units. In each of the processing cycles, the component assignment unit executes the control processing to the plural pieces of instruction information corresponding to the data series, in an ascending order of the priority sequence of the corresponding data series decided by the priority sequence decision unit, and outputs, as the connection information, an assignment of the components of the processing unit obtained in the control processing."
+   },
+   {
+    "n": 23,
+    "text": "Consequently, it is possible to execute, with the priority, arithmetic processing on the data series whose data highly needs to be outputted from the first data storage unit of the input buffer unit because the data storage amount thereof has increased, or on the data series whose data highly needs to be stored in the second data storage unit of the output buffer unit because the data storage amount thereof has decreased. Therefore, it is possible to execute the arithmetic processing on each of the data series more stably."
+   },
+   {
+    "n": 24,
+    "text": "In a preferable example in the aforesaid embodiment of the present invention, the first priority information generating unit includes a first counter and a first priority decision unit. The first counter counts up in accordance with a data storage operation of the first data storage unit, while counting down in accordance with a data output operation of the first data storage unit. The first priority decision unit compares a counter value of the first counter with a first threshold value to decide priority and outputs first priority information indicating the decided priority. For example, the first priority decision unit includes a first threshold value setting unit setting the first threshold value. The counter value of the first counter corresponds to the data storage amount of the first data storage unit, and therefore, only by comparing the counter value of the first counter with the first threshold value, the first priority decision unit can generate the first priority information indicating priority which heightens as the data storage amount of the first data storage unit increases. Therefore, the first priority information generating unit can be configured with a simple circuit."
+   },
+   {
+    "n": 25,
+    "text": "Further, when the processing device has such a configuration, in the first and third steps of the aforesaid method, preferably, the simulation is executed by using the circuit description of the processing device which includes parameter values representing a capacity of the first data storage unit and the first threshold value in addition to the parameter value representing the number of the components of the processing unit."
+   },
+   {
+    "n": 26,
+    "text": "In a preferable example in the aforesaid embodiment of the present invention, the second priority information generating unit includes a second counter and a second priority decision unit. The second counter counts up in accordance with a data storage operation of the second data storage unit, while counting down in accordance with a data output operation of the second data storage unit. The second priority decision unit compares a counter value of the second counter with a second threshold value to decide priority and outputs second priority information indicating the decided priority. For example, the second priority decision unit includes a second threshold value setting unit setting the second threshold value. The counter value of the second counter corresponds to the data storage amount of the second data storage unit, and therefore, only by comparing the counter value of the second counter with the second threshold value, the second priority decision unit can generate the second priority information indicating priority which lowers as the data storage amount of the second data storage unit increases. Therefore, the second priority information generating unit can be configured with a simple circuit."
+   },
+   {
+    "n": 27,
+    "text": "Further, when the processing device has such a configuration, in the first and third steps of the aforesaid method, preferably, the simulation is executed by using the circuit description of the processing device which includes parameter values representing a capacity of the second data storage unit and the second threshold value in addition to the parameter value representing the number of the components of the processing unit."
+   },
+   {
+    "n": 28,
+    "text": "In a preferable example in the aforesaid embodiment of the present invention, the priority sequence decision unit includes a plurality of third priority decision units and an arbiter unit. The third priority decision units are provided in correspondence with the data series. Each of the third priority decision units decides priority by referring to the first priority information supplied from the corresponding input buffer, the second priority information supplied from the corresponding output buffer unit, and a priority definition table and outputs third priority information indicating the decided priority. The arbiter unit decides a priority sequence of the data series according to the plural pieces of third priority information supplied from the third priority decision units. Since the third priority decision unit decides the priority of each of the data series on the priority on both of the input and output sides, and the arbiter determines the priority sequence of the data series based on total priority of each of the data series, it is made easy to configure the priority sequence decision unit."
+   },
+   {
+    "n": 29,
+    "text": "In a preferable example in the aforesaid embodiment of the present invention, the instruction information supplied to the control unit includes information indicating a number of operations in each of the processing cycles and also includes information indicating a kind of the operation and information for identifying the data to be processed regarding each of the operations. The instruction information need not include information uniquely indicating the components of the processing unit assigned to the operation, and the components of the processing unit assigned to the operation indicated by the instruction information is determined by the control unit on hardware. This can lighten a burden of a compiler generating the instruction information."
+   },
+   {
+    "n": 30,
+    "text": "The nature, principle, and utility of the invention will become more apparent from the following detailed description when read in conjunction with the accompanying drawings in which like parts are designated by identical reference numbers, in which:"
+   },
+   {
+    "n": 31,
+    "text": "FIG. 1 is an explanatory diagram showing an overview of a processing unit;"
+   },
+   {
+    "n": 32,
+    "text": "FIG. 2 is an explanatory chart showing processes of generating an instruction code used in the present invention;"
+   },
+   {
+    "n": 33,
+    "text": "FIG. 3 is an explanatory chart showing an example of resource assignment to operations;"
+   },
+   {
+    "n": 34,
+    "text": "FIG. 4 is an explanatory chart (1) showing a basic concept of resource assignment to operations in the present invention;"
+   },
+   {
+    "n": 35,
+    "text": "FIG. 5 is an explanatory chart (2) showing a basic concept of resource assignment to operations in the present invention;"
+   },
+   {
+    "n": 36,
+    "text": "FIG. 6 is a block diagram showing an embodiment of the present invention;"
+   },
+   {
+    "n": 37,
+    "text": "FIG. 7 is a block diagram showing details of an input control unit in FIG. 6;"
+   },
+   {
+    "n": 38,
+    "text": "FIG. 8 is an explanatory chart showing an example of an operation of an input priority level decision unit in FIG. 7;"
+   },
+   {
+    "n": 39,
+    "text": "FIG. 9 is a block diagram showing details of an output control unit in FIG. 6;"
+   },
+   {
+    "n": 40,
+    "text": "FIG. 10 is an explanatory chart showing an example of an operation of an output priority level decision unit in FIG. 9;"
+   },
+   {
+    "n": 41,
+    "text": "FIG. 11 is an explanatory chart showing an overview of instruction information stored in instruction information memories in FIG. 6;"
+   },
+   {
+    "n": 42,
+    "text": "FIG. 12 is an explanatory chart showing a concrete example of the instruction information stored in the instruction information memories in FIG. 6;"
+   },
+   {
+    "n": 43,
+    "text": "FIG. 13 is an explanatory chart showing another concrete example of the instruction information stored in the instruction information memories in FIG. 6;"
+   },
+   {
+    "n": 44,
+    "text": "FIG. 14 is a block diagram showing details of a system control unit in FIG. 6;"
+   },
+   {
+    "n": 45,
+    "text": "FIG. 15 is an explanatory chart showing a concrete example of a priority level definition table used in a total priority level decision unit in FIG. 14;"
+   },
+   {
+    "n": 46,
+    "text": "FIG. 16 is an explanatory chart showing internal variables used in a resource assignment unit in FIG. 14;"
+   },
+   {
+    "n": 47,
+    "text": "FIG. 17 is a flowchart (1) showing operations of the resource assignment unit in FIG. 14;"
+   },
+   {
+    "n": 48,
+    "text": "FIG. 18 is a flowchart (2) showing operations of the resource assignment unit in FIG. 14;"
+   },
+   {
+    "n": 49,
+    "text": "FIG. 19 is an explanatory chart showing a resource assignment state and an internal variable state in a function simulation when the number of resources is set large;"
+   },
+   {
+    "n": 50,
+    "text": "FIG. 20 is an explanatory chart showing a resource assignment state and an internal variable state in a function simulation when the number of resources is set small;"
+   },
+   {
+    "n": 51,
+    "text": "FIG. 21 is a block diagram showing an application example of a processing device in FIG. 6; and"
+   },
+   {
+    "n": 52,
+    "text": "FIG. 22 is an explanatory chart showing usage efficiency of resources in a multiprocessor."
+   },
+   {
+    "n": 53,
+    "text": "Before an embodiment of the present invention is described, a basic concept of the present invention will be described using the drawings."
+   },
+   {
+    "n": 54,
+    "text": "FIG. 1 shows an overview of a processing device. In the processing device configured as LSI, the speed and the integration degree of a processing unit is on an increasing trend, but an input interface unit and an output interface unit are not necessarily improved in speed as much as the processing unit. Therefore, when, for example, an operating frequency of the processing unit is 300 MHz and an operating frequency of the input interface unit and the output interface unit is 50 MHz, the speed and integration degree of the processing unit could be excessively high. Therefore, there is an increasing need for more effective use of processing resources such as REG (registers), ALU or MUL (multipliers) in the processing unit. In order to realize the effective use of the processing resources, it is necessary to realize the optimum algorithm (processing program) for a predetermined hardware configuration or the optimum hardware configuration for predetermined algorithm. The present invention has been made aiming at realizing the optimum hardware configuration for predetermined algorithm."
+   },
+   {
+    "n": 55,
+    "text": "FIG. 2 shows processes of generating instruction information used in the present invention. The following description will be on a case where, for example, processing program in FIG. 2(a) is realized in the processing device with the configuration shown in FIG. 1. First, as for the program (arithmetic processing) in FIG. 2(a), the arithmetic processing is broken down into a plurality of operation elements, taking operators (ALU, MUL, and so on) of the processing unit into consideration, and the relation of the operation elements is established with different processing cycles, whereby a program in FIG. 2(b) is generated. Note that the operators of the processing unit are assumed to be two-input one-output operators (operators each performing an operation on two data to be processed and outputs one resultant data)."
+   },
+   {
+    "n": 56,
+    "text": "Next, as for the program in FIG. 2(b), in order to realize parallel operations, the correspondence relation of each of the operation elements is established with the earliest possible cycle within a range not breaking data dependency relation, whereby a program in FIG. 2(c) is generated. Then, as for the program in FIG. 2(c), in order to realize reduction in variables, which is not very much considered when the program in FIG. 2(a) is generated, the variables are freed every time the processing cycle changes and the variables are used in ascending order of the identification number, whereby a program in FIG. 2(d) is generated. Thereafter, the program in FIG. 2(d) is coded, whereby instruction information (instruction code) is generated. In the present invention, registers or operators on hardware to be used for the execution of the operations (Processes P0˜P10 in FIG. 2) are not uniquely determined by the instruction information, but the registers or the operators to be used in the execution of the operations are determined on the hardware. For example, the instruction information is generated so as to include not only information indicating the number of operations in each processing cycle, but also includes information indicating the kind of the operation and information for identifying operands, regarding each of the operations."
+   },
+   {
+    "n": 57,
+    "text": "For example, the instruction information for a tth cycle generated as a result of the coding of the program in FIG. 2(d) is generated so as to include information indicating that the number of the operations is six, information indicating that the kind of a 0th operation is “addition” and operands of the 0th operation are data “a” and “b”, information indicating that the kind of a 1st operation is “subtraction” and operands of the 1st operation are data “a” and “b”, information that the kind of a 2nd operation is “addition” and operands of the 2nd operation are data “b” and “c”, information that the kind of a 3rd operation is “subtraction” and operands of the 3rd operation are data “b” and “c”, information indicating that the kind of a 4th operation is “addition” and operands of the 4th operation are data “c” and “a”, and information indicating that the kind of a 5th operation is “subtraction” and operands of the 5th operation are data “c” and “a”. Therefore, there is no resource limitation of architecture when the instruction information used in the present invention is generated. This lightens load of a compiler."
+   },
+   {
+    "n": 58,
+    "text": "FIG. 3 shows an example of resource assignment to operations. The following description will be on a case where, for example, resources are assigned to the operations indicated by the instruction information generated from the program in FIG. 2(d). The number of the resources (the number of REG, the number of ALU, and the number of MUL) of the processing unit is assumed to be large enough. ALU is assumed to have functions of both an adder and a subtracter. Further, in a t−1th cycle, it is assumed that the external input data “a”, “b”, and “c” externally supplied to the input interface unit are stored in REG (0), REG (1), and REG (2) respectively."
+   },
+   {
+    "n": 59,
+    "text": "In the tth cycle, in order to execute Processes P0, P1, REG (0) and REG (1) are commonly assigned as input origins of data to be processed (operands), ALU (0) is commonly assigned as an operator, and REG (0) and REG (1) are separately assigned as output destinations of processed data. In order to execute Processes P2, P3, REG(1) and REG (2) are commonly assigned as input origins of data to be processed, ALU (1) is commonly assigned as an operator, and REG (2) and REG (3) are separately assigned as output destinations of processed data. In order to execute Processes P4, P5, REG (2) and REG (0) are commonly assigned as input origins of data to be processed, ALU (2) is commonly assigned as an operator, and REG (4) and REG (5) are separately assigned as output destinations of processed data."
+   },
+   {
+    "n": 60,
+    "text": "In a t+1th cycle, in order to execute Process P6, REG (0) and REG (1) are assigned as input origins of data to be processed, MUL (0) is assigned as an operator, and REG (0) is assigned as an output destination of processed data. In order to execute Process P7, REG (2) and REG (3) are assigned as input origins of data to be processed, MUL (1) is assigned as an operator, and REG (1) is assigned as an output destination of processed data. In order to execute Process P8, REG (4) and REG (5) are assigned as input origins of data to be processed, MUL (2) is assigned as an operator, and REG (2) is assigned as an output destination of processed data."
+   },
+   {
+    "n": 61,
+    "text": "In a t+2th cycle, in order to execute Process P9, REG (0) and REG (1) are assigned as input origins of data to be processed, ALU (0) is assigned as an operator, and REG (0) is assigned as an output destination of processed data. In order to execute the transfer of the processed data of Process P8, REG (2) is assigned as a transfer origin and REG (1) is assigned as a transfer destination."
+   },
+   {
+    "n": 62,
+    "text": "In a t+3th cycle, in order to execute Process P10, REG (0) and REG (1) are assigned as input origins of data to be processed, ALU (0) is assigned as an operator, and REG (0) is assigned as an output destination of processed data. Consequently, the output interface unit comes to be capable of outputting data “x” to an external part in a t+4th cycle."
+   },
+   {
+    "n": 63,
+    "text": "In this manner, assuming that the number of the resources of the processing unit is large enough, the resources are assigned so that the operations indicated by the instruction information and made parallel as much as possible are executed in the same processing cycle, which greatly increases the processing speed of the processing unit. However, when the operating speed of the input interface unit and the output interface unit is comparatively slow, there is a possibility that the processing speed of the processing unit is excessively high. The processing speed of the processing unit may be slow, providing that it falls within a range satisfying a throughput of the processing device."
+   },
+   {
+    "n": 64,
+    "text": "FIG. 4 and FIG. 5 show basic concepts of the resource assignment to operations in the present invention. It is assumed that two arithmetic processings on data series 0, 1 are executed in the processing unit. As an example, the following description will be on a case where the two arithmetic processings are both the same as the arithmetic processing in FIG. 2(a) and resources are assigned to the operations indicated by the instruction information generated from the program in FIG. 2(d). The number of the resources (the number of REG, the number of ALU, and the number of MUL) of the processing unit is assumed to be large enough. ALU is assumed to have functions of both an adder and a subtracter. Further, it is assumed that, in a t−1th cycle, external input data “a”, “b”, “c” externally supplied to an input interface unit 0 corresponding to the series 0 are stored in REG (0), REG (1), REG (2) and data “a”, “b”, “c” externally supplied to an input interface unit 1 corresponding to the series 1 are stored in REG (3), REG (4), REG (5). Further, it is assumed that the execution of the arithmetic processing on the series 0 is given a priority over the execution of the arithmetic processing on the series 1."
+   },
+   {
+    "n": 65,
+    "text": "In such a case, as shown in FIG. 4, in a tth cycle, in order to execute Processes P0˜P5 of the series 0, the resources are assigned in the same manner as in FIG. 3. Subsequently, in order to execute Processes P0, P1 of the series 1, REG (3) and REG (4) are commonly assigned as input origins of data to be processed, and ALU (3) is commonly assigned as an operator, and REG (6) and REG (7) are separately assigned as output destinations of processed data. In order to execute Processes P2, P3 of the series 1, REG (4) and REG (5) are commonly assigned as input origins of data to be processed, ALU (4) is commonly assigned as an operator, and REG (8) and REG (9) are separately assigned as output destinations of processed data. In order to execute Processes P4, P5 of the series 1, REG (5) and REG (3) are commonly assigned as input origins of data to be processed, ALU (5) is commonly assigned as an operator, and REG (10) and REG (11) are separately assigned as output destinations of processed data."
+   },
+   {
+    "n": 66,
+    "text": "In a t+1th cycle, in order to execute Processes P6 P8 of the series 0, the resources are assigned in the same manner as in FIG. 3. Subsequently, in order to execute Process P6 of the series 1, REG (6) and REG (7) are commonly assigned as input origins of data to be processed, MUL (3) is assigned as an operator, and REG (3) is assigned as an output destination of processed data. In order to execute Process P7 of the series 1, REG (8) and REG (9) are assigned as input origins of data to be processed, MLU (4) is assigned as an operator, and REG (4) is assigned as an output destination of processed data. In order to execute Process P8 of the series 1, REG (10) and REG (11) are assigned as input origins of data to be processed, MUL (5) is assigned as an operator, and REG (5) is assigned as an output destination of processed data."
+   },
+   {
+    "n": 67,
+    "text": "In a t+2th cycle, in order to execute Process 9 and the transfer of the processed data of Process P8 of the series 0, the resources are assigned in the same manner as in FIG. 3. Subsequently, in order to execute Process P9 of the series 1, REG (3) and REG (4) are assigned as input origins of data to be processed, ALU (1) is assigned as an operator, and REG (2) is assigned as an output destination of processed data. In order to execute the transfer of the processed data of Process P8 of the series 1, REG (5) is assigned as a transfer origin and REG (3) is assigned as a transfer destination."
+   },
+   {
+    "n": 68,
+    "text": "In a t+3th cycle, in order to execute Process P10 of the series 0, the resources are assigned in the same manner as in FIG. 3. Subsequently, in order to execute Process P10 of the series 1, REG (2) and REG (3) are assigned as input origins of data to be processed, ALU (1) is assigned as an operator, and REG (1) is assigned as an output destination of processed data. Consequently, the output interface unit 0 corresponding to the series 0 comes to be capable of outputting data “x” to an external part in a t+4th cycle. Further, an output interface unit 1 corresponding to the series 1 also comes to be capable of outputting data “x” to an external part in the t+4th cycle"
+   },
+   {
+    "n": 69,
+    "text": "As described above, supposing that the number of the resources of the processing unit is large enough, it is possible to execute the two arithmetic processings at the highest speed by using a large number of the resources. However, according to this resource assignment, a large number of the resources are used instantaneously (only at the tth cycle), and not many of the resources are used in the other periods, which implies that a relatively excessive number of the resources are secured if the required throughput of the series 0, 1 of the processing device is low."
+   },
+   {
+    "n": 70,
+    "text": "The following description will be on a case where the resources are assigned to the operations, assuming that, for example, the number of REG and the number of ALU, and the number of MUL are 12, 5, and 6 respectively. In such a case, as shown in FIG. 5, in the tth cycle, in order to execute Processes P0˜P5 of the series 0, the resources are assigned in the same manner as in FIG. 3. In order to execute Processes P0˜P5 of the series 1, the number of ALU required is 3, but the number of ALU left unassigned is only 2. Therefore, the processing cycle in which Processes P0˜P5 of the series 1 are to be executed is changed to the subsequent cycle (the t+1th cycle). The reason why not only Processes P4, P5 but also Processes P0˜P3 are shifted to the subsequent processing cycle is to facilitate hardware design. In this event, the data “a”, “b”, “c” stored in REG (3), REG (4), REG (5) respectively have to be evacuated therefrom, for later use in the subsequent cycle. Therefore, REG (3) is assigned as a transfer origin and REG (6) is assigned as a transfer destination for the evacuation of the data “a” stored in REG (3). REG (4) is assigned as a transfer origin and REG (7) is assigned as a transfer destination for the evacuation of the data “b” stored in REG (4). REG (5) is assigned as a transfer origin and REG (8) is assigned as a transfer destination for the evacuation of the data “c” stored in REG (5)."
+   },
+   {
+    "n": 71,
+    "text": "In the t+1th cycle, in order to execute Processes P6˜P8 of the series 0, the resources are assigned in the same manner as in FIG. 3. Subsequently, in order to execute Processes P0, P1 of the series 1 which should have been executed in the tth cycle, REG (6) and REG (7) are commonly assigned as input origins of the data to be processed, and ALU (0) is commonly assigned as an operator, REG (3) and REG (4) are separately assigned as output destinations of the processed data. In order to execute Processes P2, P3 of the series 1 which should have been executed in the tth cycle, REG (7) and REG (8) are commonly assigned as input origins of the data to be processed, ALU (1) is commonly assigned as an operator, and REG (5) and REG (6) are separately assigned as output destinations of the processed data. In order to execute Processes P4, P5 of the series 1 which should have been executed in the tth cycle, REG (8) and REG (6) are commonly assigned as input origins of the data to be processed, ALU (2) is commonly assigned as an operator, and REG (7) and REG (8) are separately assigned as output destinations of the processed data."
+   },
+   {
+    "n": 72,
+    "text": "In the t+2th cycle, in order to execute Process P9 and the transfer of the processed data of Process P8 of the series 0, the resources are assigned in the same manner as in FIG. 3. Subsequently, in order to execute Process P6 of the series 1 which should have been executed in the t+1th cycle, REG (3) and REG (4) are assigned as input origins of the data to be processed, MUL (0) is assigned as an operator, and REG (2) is assigned as an output destination of the processed data. In order to execute Process P7 of the series 1 which should have been executed in the t+1th cycle, REG (5) and REG (6) are assigned as input origins of the data to be processed, MUL (1) is assigned as an operator, and REG (3) is assigned as an output destination of the processed data. In order to execute Process P8 of the series 1 which should have been executed in the t+1th cycle, REG (7) and REG (8) are assigned as input origins of the data to be processed, MUL (2) is assigned as an operator, and REG (4) is assigned as an output destination of the processed data."
+   },
+   {
+    "n": 73,
+    "text": "In the t+3th cycle, in order to execute Process P10 of the series 0, the resources are assigned in the same manner as in FIG. 3. Consequently, the output interface unit 0 corresponding to the series 0 comes to be capable of outputting the data “x” to the external part in the t+4th cycle. Subsequently, in order to execute Process P9 of the series 1 which should have been executed in the t+2th cycle, REG (2) and REG (3) are assigned as input origins of the data to be processed, ALU (1) is assigned as an operator, and REG (1) is assigned as an output destination of the processed data. In order to execute the transfer of the processed data of Process P8 of the series 1 which should have been executed in the t+2th cycle, REG (4) is assigned as a transfer origin, and REG (2) is assigned as a transfer destination of the processed data."
+   },
+   {
+    "n": 74,
+    "text": "In the t+4th cycle, in order to execute Process P10 of the series 1 which should have been executed in the t+3th cycle, REG (1) and REG (2) are assigned as input origins of the data to be processed, ALU (0) is assigned as an operator, and REG (0) is assigned as an output destination of the processed data. Consequently, the output interface unit 1 corresponding to the series 1 comes to be capable of outputting the data “x” to the external part in a t+5th cycle."
+   },
+   {
+    "n": 75,
+    "text": "In such a case, since Processes P4, P5 of the series 1 cannot be executed in the tth cycle, Processes P4, P5 of the series 1 are shifted to the t+1th cycle together with Processes P0˜P3. Accordingly, Processes P6˜P10 of the series 1 are shifted to the immediately subsequent cycle. As a result, the output interface unit 1 corresponding to the series 1 comes to be capable of outputting the data “x” to the external part not in the t+4th cycle but in the t+5th cycle, which does not pose any problem, providing that the data output timing required for the output interface 1 of the series 1 is the t+5th cycle. Specifically, even when the data are externally inputted at constant time intervals (6-cycle period), such as being inputted in the t−1th cycle, the t+5th cycle, and a t+11th cycle (not shown), the result of the series 0 can be outputted in t+4th cycle, a t+10th cycle (not shown), and a t+16th cycle (not shown), and the result of the series 1 can be outputted in the t+5th cycle, the t+11th cycle (not shown), and a t+17th cycle (not shown). That is, in a case where an output time interval satisfying a desired throughput is equal to an input time interval (6 cycles) of the data from the external part, this can be satisfied. Therefore, it is possible to reduce the number of the resources (ALU) while maintaining the throughput of the processing device. In this example, not only the number of ALU but also the number of REG and MUL can be reduced. The present invention was made on the basis of the above-described basic concepts."
+   },
+   {
+    "n": 76,
+    "text": "Hereinafter, an embodiment of the present invention will be described, using the drawings. FIG. 6 shows one embodiment of the present invention. FIG. 7 shows details of an input control unit in FIG. 6. FIG. 8 shows an example of an operation of an input priority level decision unit in FIG. 7. FIG. 9 shows details of an output control unit in FIG. 6. FIG. 10 shows an example of an operation of an output priority level decision unit in FIG. 9. FIG. 11 shows an overview of instruction information stored in instruction information memories in FIG. 6. FIG. 12 shows a concrete example of the instruction information stored in the instruction information memories in FIG. 6. FIG. 13 shows another concrete example of the instruction information stored in the instruction information memories in FIG. 6. FIG. 14 shows details of a system control unit in FIG. 6. FIG. 15 shows a concrete example of a priority level definition table used in a total priority level decision unit in FIG. 14. FIG. 16 shows internal variables used in a resource assignment unit in FIG. 14. FIG. 17 and FIG. 18 show operations of the resource assignment unit in FIG. 14."
+   },
+   {
+    "n": 77,
+    "text": "As shown in FIG. 6, a processing device OPD has input buffer units IB0˜IBn (n: an integer equal to 1 or larger), a processing unit OP, output buffer units OB0˜OBn, instruction information memories INSM0 to INSMn, and a system control unit SYSC."
+   },
+   {
+    "n": 78,
+    "text": "The input buffer unit IBi (i=0, . . . , n) is provided in correspondence with a series i. The input buffer unit IBi has an input FIFO unit IFi and an input control unit ICi. In response to an externally supplied write command WCMIi, the input FIFO unit IFi stores externally supplied external input data Dli, in an address indicated by a write address WADIi supplied from the input control unit ICi. As data to be processed DP0i, the input FIFO unit IFi outputs to the processing unit OP external input data stored in an address indicated by a read address RADIi supplied from the input control unit ICi, in response to a read command RCMIi supplied from the input control unit ICi."
+   },
+   {
+    "n": 79,
+    "text": "As shown in FIG. 7, the input control unit ICi has a write control unit WCIi, a read control unit RCIi, a counter CIi, and an input priority level decision unit ILDi. The write control unit WCli outputs the write address WADli to the input FIFO unit IFi in response to the externally supplied write command WCMli. The read control unit RCli outputs the read command RCMli and the read address RADIi to the input FIFO unit IFi in response to an input enable notification IENi supplied from the system control unit SYSC. The counter Cli counts up in response to the write command WCMli, while counting down in response to the input enable notification IENi. That is, a counter value CVli of the counter Cli increments in response to the write command WCMli, while decrementing in response to the input enable notification IENi. Therefore, the counter value CVli of the counter Cli corresponds to a data storage amount of the input FIFO unit IFi. The counter Cli outputs the counter value CVli to the input priority level decision unit ILDi."
+   },
+   {
+    "n": 80,
+    "text": "The input priority level decision unit ILDi has a threshold value register TRli in which threshold values VI0i˜VI3i (VI0i<VI1i<VI2i<VI3i) are set by software. The input priority level decision unit ILDi compares the counter value CVIi supplied from the counter CIi with the threshold values VI0i˜VI3i set in the threshold value register TRIi to decide priority level and outputs input priority level information ILIi indicating the decided priority level to the system control unit SYSC. For example, as shown in FIG. 8, the input priority level decision unit ILDi decides the priority level as “0” when the counter value CVIi is smaller than the threshold value VI0i. The input priority level decision unit ILDI decides the priority level as “1” when the counter value CVIi is not smaller than the threshold value VI0i and smaller than the threshold value VI1i. The input priority level decision unit ILDi decides the priority level as “2” when the counter value CVIi is not smaller than the threshold value VI1i and smaller than the threshold value VI2i. The input priority level decision unit ILDi decides the priority level as “3” when the counter value CVIi is not smaller than the threshold value VI2i and smaller than the threshold value VI3i. The input priority level decision unit ILDi decides the priority level as “4” when the counter value CVIi is equal to the threshold value VI3i or larger. Thus, the input priority level decision unit ILDi decides the priority level as higher as the counter value CVIi of the counter Cli is larger. In other words, the input priority level decision unit ILDI decides the priority level as higher as the data storage amount of the input FIFO unit IFi is larger."
+   },
+   {
+    "n": 81,
+    "text": "As shown in FIG. 6, the processing unit OP has a register group RGR, an operator group OGR, a memory group MGR, and a multiplexer MPX. The register group RGR includes a plurality of registers REG. The operator group OGR includes a plurality of operators OPA for executing “operation A”, a plurality of operators for executing “operation B”, and a plurality of operators OPC for executing “operation C”. For example, the operators OPA, OPB, OPC are two-input one-output operators. The memory group MGR includes a plurality of memories MEM. The multiplexer MPX changes connection relation of the registers REG in the register group RGR, the operators OPA, OPB, OPC in the operator group OGR, and the memories MEM in the memory group MGR, based on connection information Cl supplied from the system control unit SYSC. The processing unit OP as described above changes an internal configuration according to the connection information Cl to execute series i arithmetic processing on the data to be processed DPOi supplied from the input buffer unit IBi and to output processed data DPRi to the output buffer unit OBi."
+   },
+   {
+    "n": 82,
+    "text": "The output buffer unit OBi is provided in correspondence with the series i. The output buffer unit OBi has an output FIFO unit OFi and an output control unit OCi. In response to a write command WCMOi supplied from the output control unit OCi, the output FIFO unit OFi stores the processed data DPRI, which is supplied from the processing unit OP, in an address indicated by a write address WADOi supplied from the output control unit OCi. As external output data DOi, the output FIFO unit OFi outputs to an external part the processed data stored in the address indicated by a read address RADOi supplied from the output control unit OCi, in response to an externally supplied read command RCMOi,"
+   },
+   {
+    "n": 83,
+    "text": "As shown in FIG. 9, the output control unit OCi has a write control unit WCOi, a read control unit RCOi, a counter COi, and an output priority level decision unit OLDi. The write control unit WCOi outputs the write command WCMOi and the write address WADOi to the output FIFO unit OFi in response to an output enable notification OENi supplied from the system control unit SYSC. The read control unit RCOi outputs the read address RADOi to the output FIFO unit OFi in response to the externally supplied read command RCMOi. The counter COi counts up in response to the output enable notification OENi, while counting down in response to the read command RCMOi. That is, a counter value CvOi of the counter COi increments in response to the output enable notification OENi, while decrementing in response to the read command RCMOi. Therefore, the counter value CVOi of the counter COi corresponds to a data storage amount of the output FIFO unit OFi. The counter COi outputs the counter value CVOi to the output priority level decision unit OLDi."
+   },
+   {
+    "n": 84,
+    "text": "The output priority level decision unit OLDi has a threshold value register TROi in which threshold values VO0i˜VO3i (VO0i<VO1i<VO2i<VO3i) are set by software. The output priority level decision unit OLDi compares the counter value CVOi supplied from the counter COi with the threshold values VO0i to VO3i set in the threshold value register TROi to decide priority level and outputs output priority level information OLIi indicating the decided priority level to the system control unit SYSC. For example, as shown in FIG. 10, the output priority level decision unit OLDi decides the priority level as “4” when the counter value VO0i is smaller than the threshold value VO0i. The output priority level decision unit OLDi decides the priority level as “3” when the counter value CVOi is not smaller than the threshold value VO0i and smaller than the threshold value VO1i. The output priority level decision unit OLDi decides the priority level as “2” when the counter value CVOi is not smaller than the threshold value VO1i and smaller than the threshold value VO2i. The output priority level decision unit OLDi decides the priority level as “1” when the counter value CVOi is not smaller than the threshold value VO2i and smaller than VO3i. The output priority level decision unit OLDi decides the priority level as “0” when the counter value CVOi is equal to the threshold value VO3i or larger. In this manner, the output priority level decision unit OLDi decides the priority level as lower as the counter value CVOi of the counter COi is larger. In other words, the output priority level decision unit OLDi decides the priority level as lower as a data storage amount of the output FIFO unit OFi is larger."
+   },
+   {
+    "n": 85,
+    "text": "As shown in FIG. 6, the instruction information memory INSMi is provided in correspondence with the series i. The instruction information memory INSMi stores a plurality of pieces of instruction information generated as a result of the compilation of a processing program for the series i. In response to a read command RCMMi supplied from the system control unit SYSC, the instruction information memory INSMi selects the instruction information stored in an address indicated by a read address RADMi supplied from the system control unit SYSC, as instruction information INSi to be supplied to the system control unit SYSC."
+   },
+   {
+    "n": 86,
+    "text": "For example, as shown in FIG. 11, the instruction information stored in the instruction information memory INSMi includes common information and m+1 pieces (m: an integer equal to or larger than 0) of operation information. The common information has exec_num and opd_num as fields. exec_num is a field representing the number of operations in each processing cycle. opd_num is a field representing the number of operands whose input origins are the registers REG of the processing unit OP (the register group RGR)."
+   },
+   {
+    "n": 87,
+    "text": "jth operation information has exec_type[j], opd0[j], opd 1[j], fin0[j], fin 1[j], and fout[j] as fields. exec_type[j] is a field representing the kind of a jth operation. For example, when the kind of the jth operation is “addition”, exec_type[j] is set to “0”. When the kind of the jth operation is “subtraction”, exec_type[j] is set to “1”. When the kind of the jth operation is “multiplication”, exec_type[j] is set to “2”. When the kind of the jth operation is “transfer”, exec_type[j] is set to “3”. opd0[j] is a field representing the identification number of an operand 0 of the jth operation (one of the two data to be processed used in the jth operation). opd 1[j] is a field representing the identification number of an operand 1 of the jth operation (the other of the two data to be processed used in the jth operation)."
+   },
+   {
+    "n": 88,
+    "text": "fin0[j] is a field representing a storage place of the operand 0 of the jth operation. For example, when the storage place of the operand 0 of the jth operation is the register REG of the processing unit OP, fin0[j] is set to “0”. When the storage place of the operand 0 of the jth operation is the input FIFO unit IFi of the input buffer unit IBi, fin0[j] is set to “1”. fin1[j] is a field representing a storage place of the operand 1 of the jth operation. For example, similarly to fin0[j], when the storage place of the operand 1 of the jth operation is the register REG of the processing unit OP, fin1[j] is set to “0”. When the storage place of the operand 1 of the jth operation is the input FIFO unit IFi of the input buffer unit IBi, fin 1[j] is set to “1”. fout[j] is a field representing a storage place of processed data of the jth operation. For example, when the storage place of the processed data of the jth operation is the register REG of the processing unit OP, fout[j] is set to “0”. When the storage place of the processed data of the jth operation is the output FIFO unit OFi of the output buffer unit OBi, fout[j] is set to “1”. For example, as a result of compiling the processing program in FIG. 2(a), the instruction information shown in FIG. 12 is generated. Further, as a result of compiling a processing program in FIG. 13(a), instruction information shown in FIG. 13(e) is obtained."
+   },
+   {
+    "n": 89,
+    "text": "As shown in FIG. 14, the system control unit SYSC has total priority level decision units TLD0 to TLDn, an arbiter unit ABT, memory access units MA0 to MAn, and a resource assignment unit RA. The total priority level decision unit TLDi is provided in correspondence with the series i. Upon receiving the input priority level information ILli supplied from the input buffer unit IBi and the output priority level information OLIi supplied from the output buffer unit OBi, the total priority level decision unit TLDi refers to a priority level definition table to decide priority level and outputs total priority level information TLli indicating the decided priority level to the arbiter unit ABT. For example, when the priority level indicated by the input priority level information IPLi is “a” (a=0, 1, . . . , 4) and the priority level indicated by the output priority level information OPLi is “b” (b=0, 1, . . . , 4), the total priority level decision unit TLDi decides the priority level as “a+b” by referring to the priority level definition table shown in FIG. 15 to output the total priority level information TLli indicating “a+b” to the arbiter unit ABT."
+   },
+   {
+    "n": 90,
+    "text": "As shown in FIG. 14, the arbiter unit ABT decides a priority sequence of the series 0˜n based on the total priority level information TLI0˜TLIn supplied from the total priority level decision units TLD0˜TLDn respectively, and outputs priority sequence information P1 indicating the decided priority sequence to the resource assignment unit RA. Concretely, in deciding the priority sequence of the series 0˜n, the arbiter unit ABT decides the priority sequence as higher for the series whose priority level indicated by the corresponding total priority level information is higher."
+   },
+   {
+    "n": 91,
+    "text": "The memory access unit MAi has a program counter PCi and a read control unit RCMi. The program counter PCi updates a counter value PCVi in response to an access request ARi supplied from the resource assignment unit RA. The program counter PCi outputs the counter value PCVi to the read control unit RCMi. In accordance with the change of the counter value PCVi supplied from the program counter PCi, the read control unit RCi outputs the read address RADMi corresponding to the counter value PCVi together with the read command RCMMi, to the instruction information memory INSMi."
+   },
+   {
+    "n": 92,
+    "text": "Upon receiving the instruction information INS0˜INSn supplied from the instruction information memories INSM0 to INSMn respectively and the priority sequence information P1 supplied from the arbiter unit ABT, the resource assignment unit RA executes a later-described operation using internal variables to output the connection information C1, the input enable notifications IEN0˜IENn, the output enable notifications OEN0˜OENn, and the access requests AR0 to ARn at desired timings respectively."
+   },
+   {
+    "n": 93,
+    "text": "The resource assignment unit RA has, as the internal variables, exec_num[i], opd_num[i], exec_type[i][j], opd0[i][j], opd1[i][j], fin0[i][j], fin1[i][j], fout0[i][j], vr, va, vb, vc, ofst_r, ofst_a, ofst_b, ofst_c, ofst_r_I[i], stad_fin[i], stad_fout[i], and pri, which are show in FIG. 16."
+   },
+   {
+    "n": 94,
+    "text": "exec_num[i] and opd_num[i] are set to values of exec_num and opd_num in the common information in the instruction information INSi, respectively, when the instruction information INSi is supplied from the instruction information memory INSMi to the resource assignment unit RA. opd0[i][j], opd1[i][j], fin0[i][j], fin 1[i][j], and fout[i][j] are set to values of opd0[j], opd 1[j], fin0[j], fin 1[j], and fout[j] respectively of the jth operation information in the instruction information INSi when the instruction information INSi is supplied from the instruction information memory INSMi to the resource assignment unit RA. That is, exec_num[i] is a variable representing the number of the operations in the series i. opd_num[i] is a variable representing the number of operands, in the series i, whose input origins are the registers REG of the processing unit OP. exec_type[i][j] is a variable representing the kind of the jth operation in the series i. opd0[i][j] is a variable representing the identification number of the operand 0 of the jth operation in the series i. opd 1[i][j] is a variable representing the identification number of the operand 1 of the jth operation in the series i. fin0[i][j] is a variable representing the storage place of the operand 0 of the jth operation in the series i. fin1[i][j] is avariable representing the storage place of the operand 1 of the jth operation in the series 1. fout[i][j] is a variable representing the storage place of the processed data of the jth operation in the series i."
+   },
+   {
+    "n": 95,
+    "text": "vr is a temporary variable for assignment of the registers REG. va is a temporary variable for assignment of the operators OPA. vb is a temporary variable for assignment of the operators OPB. vc is a temporary variable for assignment of the operators OPC. ofst_r is a variable representing an offset for assignment of the registers REG. ofst_a is a variable representing an offset for assignment of the operators OPA. ofst_b is a variable representing an offset for assignment of the operators OPB. ofst_c is a variable representing an offset for assignment of the operators OPC. ofst_r_I[i] is a variable representing an offset for assignment of the registers REG regarding the series i, in a preceding processing cycle. stad_fin[i] is a variable representing a read start address of the input FIFO unit IFi in the series i. stad_fout[li is a variable representing a write start address of the output FIFO unit OFi in the series i. pri is a variable representing the priority sequence number."
+   },
+   {
+    "n": 96,
+    "text": "The resource assignment unit RA uses such internal variables to execute Steps S1˜S34 shown in FIG. 17 and FIG. 18 as required."
+   },
+   {
+    "n": 97,
+    "text": "At Step S1, the resource assignment unit RA makes the following setting: vr=0, va=0, vb=0, vc=0, and ofst_r_I[0]=0, . . . , ofst_r_I[n]=0. The resource assignment unit RA executes this operation, for example, immediately after reset release of the processing device OPD. At the same time, the resource assignment unit RA outputs the access requests AR0˜ARn to obtain the instruction information INS0˜INSn indicating operations to be first executed in the series 0˜n. Thereafter, the operation of the resource assignment unit RA shifts to Step S2."
+   },
+   {
+    "n": 98,
+    "text": "At Step S2, the resource assignment unit RA makes the following setting: ofst_r=0, ofst_a=0, ofst_b=0, osft_c=0, and pri=0. Thereafter, the operation of the resource assignment unit RA shifts to Step S3."
+   },
+   {
+    "n": 99,
+    "text": "At Step S3, the resource assignment unit RA judges whether or not the value of pri is equal to or larger than the number of the series (n+1) or larger. When the value of pri is equal to or larger than the number of the series, the operation of the resource assignment unit RA shifts to Step S30. When the value of pri is smaller than the number of the series, the operation of the resource assignment unit RA shifts to Step S4."
+   },
+   {
+    "n": 100,
+    "text": "At Step S4, the resource assignment unit RA selects a series i with a prith priority (the series i whose priority sequence is a “pri+1”th highest) as a series to be processed, based on the priority sequence of the series 0 to n indicated by the priority sequence information P1. Thereafter, the operation of the resource assignment unit RA shifts to Step S5."
+   },
+   {
+    "n": 101,
+    "text": "At Step S5, the resource assignment unit RA judges whether or not the number of the remaining resources (the numbers of the unassigned registers REG, operators OPA, operators OPB, and operators OPC in the processing unit OP) is equal to or larger than the necessary number of the resources (the numbers of the registers REG, operators OPA, operators OPB, and operators OPC necessary for executing the operations indicated by the instruction information INSi). When the number of the remaining resources is equal to or larger than the necessary number of the resources, the operation of the resource assignment unit RA shifts to Step S6. When the number of the remaining resources is smaller than the necessary number of the resources, the operation of the resource assignment unit RA shifts to Step S31."
+   },
+   {
+    "n": 102,
+    "text": "At Step S6, the resource assignment unit RA judges whether or not the value of vr is smaller than a value of exec_num[i]. When the value of vr is smaller than the value of exec_num[i], the operation of the resource assignment nit RA shifts to Step S7. When the value of vr is equal to or larger than the value of exec_num[i], the operation of the resource assignment unit RA shifts to Step S25."
+   },
+   {
+    "n": 103,
+    "text": "At Step S7, the resource assignment unit RA judges whether or not a value of fin0[i][vr] is “0”. When the value of fin0[i][vr] is “0”, the operation of the resource assignment unit RA shifts to Step S8. When the value of fin0[i][vr] is “1”, the operation of the resource assignment unit RA shifts to Step S9."
+   },
+   {
+    "n": 104,
+    "text": "At Step S8, the resource assignment unit RA assigns the register REG (ofst_r_I[i]+opd0[i][vr]) of the processing unit OP as an input origin of the operand 0 of a vrth operation. Thereafter, the operation of the resource assignment unit RA shifts to Step S10."
+   },
+   {
+    "n": 105,
+    "text": "At Step S9, the resource assignment unit RA assigns the register REG (stad_fin[i]+opd0[i][vr]) of the input buffer unit IBi as an input origin of the operand 0 of the vrth operation. Here, the register REG of the input buffer unit IBi (stad_fin[i]+opd0[i][vr]) means an address “stad_fin[i]+opd0[i][vr]” of the input FIFO unit IFi. Thereafter, the operation of the resource assignment unit RA shifts to Step S10."
+   },
+   {
+    "n": 106,
+    "text": "At Step S10, the resource assignment unit RA judges whether or not a value of fin1[i][vr] is “0”. When the value of fin1[i][vr] is “0”, the operation of the resource assignment unit RA shifts to Step S11. When the value of fin1[i][vr] is “1”, the operation of the resource assignment unit RA shifts to Step S12."
+   },
+   {
+    "n": 107,
+    "text": "At Step S11, the resource assignment unit RA assigns the register REG (ofst_r_I[i]+opd1[i][vr]) of the processing unit OP as an input origin of an operand 1 of the vrth operation. Thereafter, the operation of the resource assignment unit RA shifts to Step S13."
+   },
+   {
+    "n": 108,
+    "text": "At Step S12, the resource assignment unit RA assigns the register REG (stad_fin[i]+opd1[i][vr]) of the input buffer unit IBi as an input origin of the operand 1 of the vrth operation. Here, the register REG (stad_fin[i]+opd 1[i][vr]) of the input buffer unit IBi means an address “stad_fin[i]+opd 1[i][vr]” of the input FIFO unit IFi. Thereafter, the operation of the resource assignment unit RA shifts to Step S13."
+   },
+   {
+    "n": 109,
+    "text": "At Step S13, the resource assignment unit RA judges, based on exec_type[i][vr], whether or not the kind of the vrth operation in the series i is “transfer”. When the kind of the vrth operation is “transfer”, the operation of the resource assignment unit RA shifts to Step S21. When the kind of the vrth operation is not “transfer”, the operation of the resource assignment unit RA shifts to Step S14."
+   },
+   {
+    "n": 110,
+    "text": "At Step S14, the resource assignment unit RA discriminates the kind of the vrth operation in the series i based on exec_type[i][vr]. When the kind of the vrth operation is “operation A”, the operation of the resource assignment unit RA shifts to Step S15. When the kind of the vrth operation is “operation B”, the operation of the resource assignment unit RA shifts to Step S16. When the kind of the vrth operation is “operation C”, the operation of the resource assignment unit RA shifts to Step S17."
+   },
+   {
+    "n": 111,
+    "text": "At Step S15, the resource assignment unit RA assigns the operator OPA (ofst_a+va) as an operator for the vrth operation. Thereafter the operation of the resource assignment unit RA shifts to Step S18."
+   },
+   {
+    "n": 112,
+    "text": "At Step S16, the resource assignment unit RA assigns the operator OPB (ofst_b+vb) as an operator for the vrth operation. Thereafter, the operation of the resource assignment unit RA shifts to Step S19."
+   },
+   {
+    "n": 113,
+    "text": "At Step S17, the resource assignment unit RA assigns the operator OPC (ofst_c+vc) as an operator for the vrth operation. Thereafter, the operation of the resource assignment unit RA shifts to Step S20."
+   },
+   {
+    "n": 114,
+    "text": "At Step S18, the resource assignment unit RA makes the setting of va=va+1. Thereafter, the operation of the resource assignment unit RA shifts to Step 521."
+   },
+   {
+    "n": 115,
+    "text": "At Step S19, the resource assignment unit RA makes the setting of vb=vb+1. Thereafter, the operation of the resource assignment unit RA shifts to Step S21."
+   },
+   {
+    "n": 116,
+    "text": "At Step S20, the resource assignment unit RA makes the setting of vc=vc+1. Thereafter, the operation of the resource assignment unit RA shifts to Step S21."
+   },
+   {
+    "n": 117,
+    "text": "At Step S21, the resource assignment unit RA judges whether or not a value of fout[i][vr] is “0”. When the value of fout[i][vr] is “0”, the operation of the resource assignment unit RA shifts to Step S22. When the value of fout[i][vr] is “1”, the operation of the resource assignment unit RA shifts to Step S23."
+   },
+   {
+    "n": 118,
+    "text": "At Step S22, the resource assignment unit RA assigns the register REG (ofst_r+vr) of the processing unit OP as an output destination of processed data of the vrth operation in the series i. Thereafter, the operation of the resource assignment unit RA shifts to Step S24."
+   },
+   {
+    "n": 119,
+    "text": "At Step S23, the resource assignment unit RA assigns the register REG (stad_fout[i]+vr) of the output buffer unit OBi as an output destination of the processed data of the vrth operation in the series i. Here, the register REG (stad_fout[i]+vr) of the output buffer unit OBi means an address “stad_fou[i]+vr” of the output FIFO unit OFi. Thereafter, the operation of the resource assignment unit RA shifts to Step S24."
+   },
+   {
+    "n": 120,
+    "text": "At Step S24, the resource assignment unit RA makes the setting of vr=vr+1. Thereafter, the operation of the resource assignment unit RA shifts to Step S6."
+   },
+   {
+    "n": 121,
+    "text": "At Step S25, the resource assignment unit RA outputs the access request ARi to the memory access unit MAi in order to update the instruction information of the series i. Consequently, in the memory access unit MAi, the counter value PCVi of the program counter PCi is updated and the read command RCMMI and the read address RADMi are outputted to the instruction information memory INSMi. Therefore, the instruction information INSi for a subsequent processing cycle is supplied from the instruction information memory INSMi to the resource assignment unit RA. Thereafter, the operation of the resource assignment unit RA shifts to Step S26."
+   },
+   {
+    "n": 122,
+    "text": "At Step S26, the resource assignment unit RA makes the setting of ofst_r_I[i]=ofst_r in order to save the offset for the register assignment for the series i in the current processing cycle. Thereafter, the operation of the resource assignment unit RA shifts to Step S27."
+   },
+   {
+    "n": 123,
+    "text": "At Step S27, the resource assignment unit RA makes the following setting in order to update the offset for assignment of the register REG, the offset for assignment of the operators OPA, the offset for assignment of the operators OPB, and the offset for assignment of the operators OPC: ofst_r=ofst_r+vr, ofst_a=ofst_a+va, ofst_b=ofst_b+vb, and ofst_c=ofst_c+vc. Thereafter, the operation of the resource assignment unit RA shifts to Step S28."
+   },
+   {
+    "n": 124,
+    "text": "At Step S28, the resource assignment unit RA makes the following setting: vr=0, va=0, vb=0, and vc=0. Thereafter, the operation of the resource assignment unit RA shifts to Step S29."
+   },
+   {
+    "n": 125,
+    "text": "At Step S29, the resource assignment unit RA makes the setting of pri=pri+1. Thereafter, the operation of the resource assignment unit RA shifts to Step S3."
+   },
+   {
+    "n": 126,
+    "text": "At Step S30, in order for the processing unit OP to execute the operations, the resource assignment unit RA generates the connection information Cl indicating the result of the resource assignment determined so far to output it to the processing unit OP. In this event, when there exists an operation in which the input FIFO unit is assigned as input origins of operands 0, 1, the resource assignment unit RA outputs the input enable notification to the corresponding input FIFO unit. Further, when there exists an operation in which the output FIFO unit is assigned as an output destination of the processed data, the resource assignment unit RA outputs the output enable notification to the corresponding output FIFO unit. Thereafter, the operation of the resource assignment unit RA shifts to Step S2."
+   },
+   {
+    "n": 127,
+    "text": "At Step S31, the resource assignment unit RA judges whether or not the number of the remaining registers REG (the number of the unassigned registers REG in the processing unit OP) is smaller than a value of opd_num[i]. When the number of the remaining registers REG is smaller than the value of opd_num[i], the operation of the resource assignment unit RA shifts to Step S26. When the number of the remaining registers REG is equal to or larger than the value of opd_num[i], the operation of the resource assignment unit RA shifts to Step S32."
+   },
+   {
+    "n": 128,
+    "text": "At Step S32, the resource assignment unit RA judges whether or not a value of vr is smaller than the value of opd_num[i]. When the value of vr is smaller than the value of opd_num[i], the operation of the resource assignment unit RA shifts to Step S33. When the value of vr is equal to or larger than the value of opd_num[i], the operation of the resource assignment unit RA shifts to Step S26."
+   },
+   {
+    "n": 129,
+    "text": "At Step S33, the resource assignment unit RA assigns the register REG (ofst_r+vr) of the processing unit OP as an evacuation destination from the register REG (ofst_r_I[i]+vr) of the processing unit OP. Thereafter, the operation of the resource assignment unit RA shifts to Step S34."
+   },
+   {
+    "n": 130,
+    "text": "At Step S34, the resource assignment unit RA makes the setting of vr=vr+1. Thereafter, the operation of the resource assignment unit RA shifts to Step S32."
+   },
+   {
+    "n": 131,
+    "text": "Here, a method of determining the internal configuration (the number of the registers REG, the number of the operators OPA, the number of the operators OPB, and the number of the operators OPC in the processing unit OP) of the processing device OPD will be described, using a concrete example. For implementing this method, a function simulation using circuit description (RTL description and the like) of the processing device OPD is utilized. Note that the circuit description of the processing device OPD used in the function simulation includes the parameter values representing the number of the registers REG in the register group RGR, the numbers of the operators OPA, the operators OPB, and the operators OPC in the operator group OGR, the number of the memories MEM and the capacity of the memories MEM in the memory group MGR, the capacity of the input FIFO unit IFi, the capacity of the output FIFO unit OFi, the threshold values VI0i to VI4i of the input priority level decision unit ILDi, and the threshold values VO0i to VO4i of the output priority level decision unit OLDi."
+   },
+   {
+    "n": 132,
+    "text": "A case where the number of series is, for example, “2” (n=1) will be described. Note that the instruction information shown in FIG. 12 is assumed to be stored in the instruction information memory INSM0. The instruction information shown in FIG. 13 is assumed to be stored in the instruction information memory INSM1. It is assumed that in the input FIFO unit IFO, the external input data “a” is stored in an address “stad_fin[0]”, the external input data “b” is stored in an address “stad_fin[0]+1”, and the external input data “c” is stored in an address “stad_fin[0]+2”. Further, it is assumed that in the input FIFO unit IF1, the external input data “d” is stored in an address “stad_fin[1], the external input data “e” is stored in an address “stad_fin[1]+1”, the external input data “f” is stored in an address “stad_fin[1]+2”, and the external input data “g” is stored in an address “stad_fin[1]+3”. It is assumed that, while the function simulation in this example is being executed, a series with a 0th priority is the series 0 and a series with a 1st priority is the series 1. The operators OPA, OPB, OPC are assumed to be adders ADD, subtracters SUB, and multipliers MUL respectively."
+   },
+   {
+    "n": 133,
+    "text": "First, parameter values of the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multipliers MUL are set to sufficiently large values (for example, “1024”), and then a first function simulation using the circuit description of the processing device OPD is executed."
+   },
+   {
+    "n": 134,
+    "text": "FIG. 19 shows a resource assignment state and an internal variable state in the first function simulation (function simulation where the number of the resources is set to a large value). In the first function simulation, the resource assignment unit RA operates as follows."
+   },
+   {
+    "n": 135,
+    "text": "At Step S1, upon reset release of the processing device OPD, the resource assignment unit RA makes the following setting: vr=0, va=0, vb=0, vc=0, ofst_r_I[0]=0, and ofst_r_I[1]=0. At this time, the instruction information (FIG. 12) for the tth cycle is supplied from the instruction information memory INSO to the resource assignment unit RA, and the instruction information (FIG. 13) for the tth cycle is also supplied from the instruction information memory INSM1 to the resource assignment unit RA. Thereafter, the operation of the resource assignment unit RA shifts to Step S2."
+   },
+   {
+    "n": 136,
+    "text": "At Step S2, the resource assignment unit RA makes the following setting: ofst_r=0, ofst_a=0, ofst_b=0, ofst_c=0, and pri=0. Thereafter, the operation of the resource assignment unit RA shifts to Step S3."
+   },
+   {
+    "n": 137,
+    "text": "At Step S3, since pri=0 and the number of the series is “2”, the judgment by the resource assignment unit RA is “fault”. Therefore, the operation of the resource assignment unit RA shifts to Step S4."
+   },
+   {
+    "n": 138,
+    "text": "At Step S4, since pri=0, the resource assignment unit RA selects a series 0 with a 0th priority as a series to be processed. Thereafter, the operation of the resource assignment unit RA shifts to Step S5."
+   },
+   {
+    "n": 139,
+    "text": "At Step S5, since the number of the remaining resources (the number of the registers REG: 1024, the number of the adders ADD: 1024, the number of the subtracters SUB: 1024, the number of the multipliers MUL: 1024) is larger than the number of the resources necessary for executing the operations indicated by the instruction information for the tth cycle on the series 0 (the number of the registers REG: 6, the number of the adders ADD: 3, the number of the subtracters SUB: 3, the number of the multipliers MUL: 0), the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S6."
+   },
+   {
+    "n": 140,
+    "text": "At Step S6, since vr=0 and exec_num[0]=6, the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S7."
+   },
+   {
+    "n": 141,
+    "text": "At Step S7, since fin0[0][0]=1, the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit RA shifts to Step S9."
+   },
+   {
+    "n": 142,
+    "text": "At Step S9, since opd0[0][0]=0, the resource assignment unit RA assigns the register REG (stad_fin[0]) of the input buffer unit IFO as an input origin of an operand 0 of a 0th operation in the series 0. Thereafter, the operation of the resource assignment unit RA shifts to Step S10."
+   },
+   {
+    "n": 143,
+    "text": "At Step S10, since fin1[0][0]=1, the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit RA shifts to Step S12."
+   },
+   {
+    "n": 144,
+    "text": "At Step S12, since opd1[0][0]=1, the resource assignment unit RA assigns the register REG (stad_fin[0]+1) of the input buffer unit IBO as an input origin of an operand 1 of the 0th operation in the series 0. Thereafter, the operation of the resource assignment unit RA shifts to Step S13."
+   },
+   {
+    "n": 145,
+    "text": "At Step S13, since the kind of the 0th operation in the series 0 is “addition” (exec_type[0][0]=0), the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit RA shifts to Step S14."
+   },
+   {
+    "n": 146,
+    "text": "At Step S14, the resource assignment unit RA discriminates the kind of the 0th operation in the series 0. Since the kind of the 0th operation in the series 0 is “addition”, the operation of the resource assignment unit RA shifts to Step S15."
+   },
+   {
+    "n": 147,
+    "text": "At Step S15, since va=0 and ofst_a=0, the resource assignment unit RA assigns the adder ADA (0) as an operator for the 0th operation in the series 0. Thereafter, the operation of the resource assignment unit RA shifts to Step S18."
+   },
+   {
+    "n": 148,
+    "text": "At Step S18, the resource assignment unit RA makes the setting of va=1. Thereafter, the operation of the resource assignment unit RA shifts to Step S21."
+   },
+   {
+    "n": 149,
+    "text": "At Step S21, since fout[0][0]=0, the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S22."
+   },
+   {
+    "n": 150,
+    "text": "At Step S22, since ofst_r=0 and vr=0, the resource assignment unit RA assigns the register REG (0) of the processing unit OP as an output destination of processed data of the 0th operation in the series 0. Thereafter, the operation of the resource assignment unit RA shifts to Step S24."
+   },
+   {
+    "n": 151,
+    "text": "At Step S24, the resource assignment unit RA makes the setting of vr=1. The resource assignment state and the internal variable state at this time are shown in FIG. 19<1>. Thereafter, the operation of the resource assignment unit RA shifts to Step S6."
+   },
+   {
+    "n": 152,
+    "text": "At Step S6, since vr=1 and exec_num[0]=6, the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S7. Then, similarly to the processing for the tth cycle on the 0th operation of the series 0, the processing for the tth cycle on a 1st operation of the series 0 is executed. The processing for the tth cycle on the 1st operation of the series 0 is different from the processing for the tth cycle on the 0th operation of the series 0 in that the kind of the 1st operation in the tth cycle is “subtraction” and therefore, Steps S16, S19 are executed instead of Steps S15, S18. The resource assignment state and the internal variable state after the execution of Step S24 in the processing for the tth cycle on the 1st operation of the series 0 are shown in FIG. 19<2>. Thereafter, the processing for the tth cycle on a 2nd operation a 5th operation˜of the series 0 is similarly executed in sequence. The resource assignment state and the internal variable state after the execution of Step S24 in the processing for the tth cycle on the 2nd to 5th operations of the series 0 are shown in FIG. 19<3> to FIG. 19<6>. After the execution of Step S24 in the processing for the tth cycle on the 5th operation of the series 0, the operation of the resource assignment unit RA shifts to Step S6."
+   },
+   {
+    "n": 153,
+    "text": "At Step S6, since vr=6 and exec_num[0]=6, the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit RA shifts to Step S25."
+   },
+   {
+    "n": 154,
+    "text": "At Step S25, the resource assignment unit RA outputs the access request AR0 in order to update the instruction information on the series 0. Consequently, the instruction information for the subsequent processing cycle (the t+1th cycle) is supplied from the instruction information memory INSM0 to the resource assignment unit RA. Thereafter, the operation of the resource assignment unit RA shifts to Step S26."
+   },
+   {
+    "n": 155,
+    "text": "At Step S26, since ofst_r=0, the resource assignment unit RA makes the setting of ofst_r_I[0]=0. Thereafter, the operation of the resource assignment unit RA shifts to Step S27."
+   },
+   {
+    "n": 156,
+    "text": "At Step S27, since vr=6, va=3, vb=3, vc=0, ofst_r=0, ofst_a=0, ofst_b=0, and ofst_c=0, the resource assignment unit RA makes the following setting: ofst_r=6, ofst_a=3, ofst_b=3, and ofst_c=0. Thereafter, the operation of the resource assignment unit RA shifts to Step S28."
+   },
+   {
+    "n": 157,
+    "text": "At Step S28, the resource assignment unit RA makes the setting of vr=0, va=0, vb=0, and vc=0. Thereafter, the operation of the resource assignment unit RA shifts to Step S29."
+   },
+   {
+    "n": 158,
+    "text": "At Step S29, the resource assignment unit RA makes the setting of pri=1. The internal variable state at this time is shown in FIG. 19<7>. Thereafter, the operation of the resource assignment unit RA shifts to Step S3."
+   },
+   {
+    "n": 159,
+    "text": "At Step S3, since pri=1 and the number of the series=2, the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit RA shifts to Step S4."
+   },
+   {
+    "n": 160,
+    "text": "At Step S4, since pri=1, a series 1 with a 1st priority is selected as a series to be processed. Thereafter, the operation of the resource assignment unit RA shifts to Step S5."
+   },
+   {
+    "n": 161,
+    "text": "At Step S5, since the number of the remaining resources (the number of the registers REG: 1018, the number of the adders ADD: 1021, the number of the subtracters SUB: 1021, the number of the multipliers MUL: 1024) is larger than the number of the resources necessary for executing operations indicated by the instruction information for the tth cycle on the series 1 (the number of the registers REG: 2, the number of the adders ADD: 2, the number of the subtracters SUB: 0, the number of the multipliers MUL: 0), the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S6."
+   },
+   {
+    "n": 162,
+    "text": "At Step S6, since vr=0 and exec_num[1]=2, the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S7. From this step onward, similarly to the processing for the tth cycle on the 0th to 5th operations of the series 0, processings for the tth cycle on a 0th operation and a 1st operation of the series 1 are executed in sequence. The resource assignment state and the internal variable state after the execution of Step S24 in the processing for the tth cycle on the 0th operation and the 1st operation of the series 1 are shown in FIG. 19<8> and FIG. 19<9>. After the execution of Step S24 in the processing for the tth cycle on the 1st operation of the series 1, the operation of the resource assignment unit shifts to Step S6."
+   },
+   {
+    "n": 163,
+    "text": "At Step S6, since vr=2 and exec_num[1]=2, the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit RA shifts to Step S25. Then, similarly to the case of the series 0, Steps S25 to S29 are sequentially executed. The internal variable state after the execution of Step S29 is shown in FIG. 19<10>. Thereafter, the operation of the resource assignment unit RA shifts to Step S3."
+   },
+   {
+    "n": 164,
+    "text": "At Step S3, since pri=2 and the number of the series is “2”, the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S30."
+   },
+   {
+    "n": 165,
+    "text": "At Step S30, the resource assignment unit RA outputs the connection information Cl indicating the result of the resource assignment determined so far and also outputs the input enable notifications IEN0, 1. Therefore, the 0th operation to 5th operation of the series 0 for the tth cycle and the 0th operation and the 1st operation of the series 1 for the tth cycle are executed in parallel by the processing unit OP in the tth cycle. Consequently, the processing for the tth cycle is completed. Thereafter, the operation of the resource assignment unit RA shifts to Step S2."
+   },
+   {
+    "n": 166,
+    "text": "At Step S2, the resource assignment unit RA makes the following setting: ofst_r=0, ofst_a=0, ofst_b=0, ofst_c=0, and pri=0. The internal variable state at this time is shown in FIG. 19<11>. Thereafter, the operation of the resource assignment unit RA shifts to Step S3. From this step onward, processing for the t+1th cycle, processing for the t+2th cycle, and processing for the t+3th cycle are executed in sequence, similarly to the processing for the tth cycle. The resource assignment state and the internal variable state in the above processing are shown in FIG. 19<12>˜<27>. Consequently, the first function simulation is completed."
+   },
+   {
+    "n": 167,
+    "text": "In the first function simulation, the parameter values of the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multipliers MUL are “1024”, while the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multipliers MUL actually used in the execution of the operations in each processing cycle are as follows. To allow the acquisition of these numbers, for example, the values of ofst_r, ofst_a, and ofst_b, ofst_c are stored every time Step S30 is executed. (the tth cycle) REG: 8, ADD: 5, SUB: 3, MUL: 0 (the t + 1th cycle) REG: 4, ADD: 1, SUB: 0, MUL: 3 (the t + 2th cycle) REG: 3, ADD: 1, SUB: 0, MUL: 1 (the t + 3th cycle) REG: 1, ADD: 1, SUB: 0, MUL: 0"
+   },
+   {
+    "n": 168,
+    "text": "Therefore, it is seen that in order to execute the arithmetic processing on the series 0, 1 under the resource assignment in the first function simulation, the sufficient numbers of the registers REG, the adders ADD, the subtracters SUB, and the multipliers MUL provided in the processing unit OP are 8, 5, 3, and 3 respectively. However, if the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multipliers MUL are thus determined as the peak values of the numbers required in the processing cycles, the arithmetic processing on the series 0, 1 is often executed at a higher speed than necessary relative to the throughput required for the processing device OPD."
+   },
+   {
+    "n": 169,
+    "text": "Therefore, in executing the second function simulation using the circuit description of the processing device OPD, the parameter values of the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multipliers MUL are set to values smaller than the values used in the execution of the operations in the first function simulation. For example, the parameter value of the number of the registers REG is set to “8”, the parameter value of the number of the adders ADD is set to “3”, the parameter value of the number of the subtracters SUB is set to “3”, and the parameter value of the number of the multipliers MUL is set to “3”."
+   },
+   {
+    "n": 170,
+    "text": "FIG. 20 shows the resource assignment state and the internal variable state in the second function simulation (function simulation where the number of the resources is set smaller). In the second function simulation, the resource assignment unit RA operates as follows."
+   },
+   {
+    "n": 171,
+    "text": "First, similarly to the first function simulation, the processing based on the instruction information for the tth cycle on the series 0 (the 0th operation to 5th operation) is executed. The resource assignment state and the internal variable state after the execution of Step S24 in the processing based on the instruction information for tth cycle on the series 0 are shown in FIG. 20<1> to <6>. The internal variable state after the execution of Step S29 in the processing based on the instruction information for the tth cycle on the series 0 is shown in FIG. 20<7>. Thereafter, the operation of the resource assignment unit RA shifts to Step S3."
+   },
+   {
+    "n": 172,
+    "text": "At Step S3, since pri=1 and the number of the series is “2”, the judgment by the resource assignment unit RA is “false”. Thereafter, the operation of the resource assignment unit RA shifts to Step S4."
+   },
+   {
+    "n": 173,
+    "text": "At Step S4, since pri=1, the resource assignment unit RA selects the series 1 with the 1st priority as a series to be processed. Thereafter, the operation of the resource assignment unit RA shifts to Step S5."
+   },
+   {
+    "n": 174,
+    "text": "At Step S5, the number of the remaining resources (the number of the registers REG: 2, the number of the adders ADD: 0, the number of the subtracters SUB: 0, the number of the multipliers MUL: 3) is smaller than the number of the resources (the number of the registers R: 2, the number of the adders ADD: 2, the number of the subtracters: 0, the number of the multipliers MUL: 0) necessary for executing the operations indicated by the instruction information for the tth cycle on the series, more specifically, the numbers of the registers REG, the subtracters SUB, and the multipliers MUL are large enough but the number of the adders ADD is smaller than necessary, and therefore, the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit RA shifts to Step S31."
+   },
+   {
+    "n": 175,
+    "text": "At Step 31, since the number of the remaining registers REG is “2” and opd_num[1][0]=0, the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit RA shifts to Step S32."
+   },
+   {
+    "n": 176,
+    "text": "At Step S32, since vr=0 and opd_num[1][0]=0, the judgment by the resource assignment unit RA is “false”. Therefore, the operation of the resource assignment unit shifts to Step S26. Then, Steps S26 to S29 are executed in sequence. The internal variable state after the execution of Step S29 is shown in FIG. 20<8>. At this time, since Step S25 is not executed, the instruction information for the subsequent cycle (the t+1th cycle) on the series 1 is not supplied. Therefore, the operation indicated by the instruction information for the current processing cycle (the tth cycle) is executed in the subsequent processing cycle (the t+1th cycle). Thereafter, the operation of the resource assignment unit RA shifts to Step S3."
+   },
+   {
+    "n": 177,
+    "text": "At Step S3, since pri=2 and the number of the series is “2”, the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S30."
+   },
+   {
+    "n": 178,
+    "text": "At Step S30, since the resources are assigned only to the operations indicated by the instruction information for the tth cycle on the series 0, only the 0th operation to the 5th operation of the series 0 for the tth cycle are executed in parallel in the tth cycle. Thereafter, the operation of the resource assignment unit RA shifts to Step S2."
+   },
+   {
+    "n": 179,
+    "text": "At Step S2, the resource assignment unit RA makes the following setting: ofst_r=0, ofst_a=0, ofst_b=0, ofst_c=0, and pri=0. The internal variable state at this time is shown in FIG. 20<9>. Thereafter, the operation of the resource assignment unit RA shifts to Step S3. Then, the processing based on the instruction information for the t+1th cycle on the series 0 is executed. The resource assignment state and the internal variable state in the processing based on the instruction information for the t+1th cycle on the series 0 are shown in FIG. 20<10> to <13>. After the execution of Step S29 in the processing based on the instruction information for the t+1th cycle on the series 0, the operation of the resource assignment unit RA shifts to Step S5."
+   },
+   {
+    "n": 180,
+    "text": "At Step S5, the number of the remaining resources (the number of the registers REG: 5, the number of the adders ADD: 3, the number of the subtracters SUB: 3, the number of the multipliers MUL: 0) is larger than the number of the resources necessary for executing the operations indicated by the instruction information for the tth cycle on the series 1 (the number of the registers: REG: 2, the number of the adders ADD: 2, the number of the subtracters SUB: 0, the number of the multipliers MUL: 0), that is, the numbers of all kinds of the resources are large enough, the judgment by the resource assignment unit RA is “true”. Therefore, the operation of the resource assignment unit RA shifts to Step S6. Then, the processing based on the instruction information for the tth cycle on the series 1 is executed. The resource assignment state and the internal variable state in the processing based on the instruction information for the tth cycle on the series 1 are shown in FIG. 20<14>˜<17>. Consequently, in the t+1th cycle, the operations indicated by the instruction information for the t+1th cycle on the series 0 are executed and the operations indicated by the instruction information for the tth cycle on the series 1 are also executed. From this step onward, the processing for the t+2th cycle and the processing for the t+3th cycle are executed in sequence. The resource assignment state and the internal variable state in the above processing are shown in FIG. 20<18> to <28>. Consequently, the second function simulation is completed."
+   },
+   {
+    "n": 181,
+    "text": "In the second function simulation, the parameter value of the number of the registers REG is “8”, the parameter value of the number of the adders ADD is “3”, the parameter value of the number of the subtracters is “3”, and the parameter value of the number of the multipliers MUL is “3”, while the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multipliers MUL actually used in the execution of the operations in each processing cycle are as follows. (the tth cycle) REG: 6, ADD: 3, SUB: 3, MUL: 0 (the t + 1th cycle) REG: 5, ADD: 2, SUB: 0, MUL: 3 (the t + 2th cycle) REG: 3, ADD: 2, SUB: 0, MUL: 0 (the t + 3th cycle) REG: 2, ADD: 1, SUB: 0, MUL: 1"
+   },
+   {
+    "n": 182,
+    "text": "Therefore, it is seen that in order to execute the arithmetic processing on the series 0, 1 under the resource assignment in the second function simulation, the sufficient numbers of the registers REG, the adders ADD, the subtracters SUB, and the multipliers MUL provided in the processing unit OP are 6, 3, 3, and 3 respectively. In this example, the operations indicated by the instruction information on the series 1 are shifted to the immediately subsequent cycle. However, even if the arithmetic processing on the series 1 is called many times to be continuously executed, this does not pose any problem, providing that the data output timing required for the output buffer unit OBI corresponding to the series 1 is satisfied. Specifically, in a case where data in the series 1 for one arithmetic processing are stored in the input FIFO unit IFI and outputted from the output FIFO unit OF1 once per 4 cycles, if the arithmetic processing on the series 1 processed in 3 cycles is executed in any 3 cycles out of the tth cycle˜the t+3th cycle, the throughput of the processing device OPD is maintained."
+   },
+   {
+    "n": 183,
+    "text": "This example has described the case where the priority sequence of the series 0 is always higher than the priority sequence of the series 1 in the priority sequence information P1 sent to the resource assignment unit RA from the arbiter unit ABT during the execution of the function simulation, but if the resource assignment for the series 1 is postponed one after another, input data of the series 1 are left unprocessed and output data of the series 1 decrease, and in course of time, the priority sequence of the series 1 becomes higher than the priority sequence of the series 0. In such a case, the resource assignment for the series 1 is first executed and the resource assignment for the series 0 is subsequently executed. In this manner, in the control operation, the resource assignment is executed in a well-balanced manner for both of them, so that the throughputs of both of the series are maintained."
+   },
+   {
+    "n": 184,
+    "text": "Thereafter, the parameter values of the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multipliers MUL are set to values smaller than the values used in the execution of the operations in the second function simulation, and then a third function simulation using the circuit description of the processing device OPD is executed. For example, the parameter value of the number of the registers REG is set to “8”, the parameter value of the number of the adders ADD is set to “2”, the parameter value of the number of the subtracters SUB is set to “3”, and the parameter value of the number of the multipliers MUL is set to “3”. Since the minimum necessary number of the adders ADD to be provided in the processing unit OP in order to allow the execution of the arithmetic processing on the series 0 is “3”, the third function simulation is forcibly terminated because the data output timing required for the output buffer unit OB0 corresponding to the series 0 cannot be satisfied."
+   },
+   {
+    "n": 185,
+    "text": "Therefore, the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multiplier MUL in the processing unit OP are finally determined as the number of the registers REG (6), the number of the adders ADD (3), the number of the subtracters SUB (3), and the number of the multipliers MUL (3) used in the execution of the operations in the second function simulation. This can minimize the number of the registers REG, the number of the adders ADD, the number of the subtracters SUB, and the number of the multipliers MUL in the processing unit OP without causing any deterioration in throughput of the processing device OPD. That is, it is possible to reduce a circuit area while maintaining processing performance of the processing device OPD. Incidentally, though the case where the number of the series is “2” has been described here, the present invention has a larger effect as the number of the series becomes larger. As the number of the series is larger, the number of opportunities where the resources (the registers REG, the adders ADD, the subtracters SUB, and the multipliers MUL) of the processing unit OP are assigned to the operations increases, and therefore, in a very long term, the registers REG, the adders ADD, the subtracters SUB, and the multipliers MUL are utilized to the maximum on the average and the numbers thereof can be minimized."
+   },
+   {
+    "n": 186,
+    "text": "FIG. 21 shows an application example of the processing device in FIG. 6. A multiprocessor 100 includes: processor cores 110˜113 in charge of arithmetic processings of series 0˜3 respectively; a common processing unit 120 provided in common to the processor cores 110˜113; a main CPU 130 controlling the entire multiprocessor 100; a memory 140 storing various kinds of data; a peripheral circuit 150 realizing a timer function, a communication interface function, and so on; an I/O circuit 160 exchanging data with an external part; and a network 170. The network 170 connects the processor cores 110˜113, the main CPU 130, the memory 140, the peripheral circuit 150, and the I/O circuit 160 to one another to enable data exchange there among. Note that in the multiprocessor 100, the processor cores 110˜113, the main CPU 130, the memory 140, the peripheral circuit 150, and the I/O circuit 160, though connected via the network 170, may be connected via a bus."
+   },
+   {
+    "n": 187,
+    "text": "The common processing unit 120 is constituted of the processing device OPD (n=3) in FIG. 6. In the common processing unit 120, the write commands WCMI1˜WCMI3 and the external input data DI0˜DI3 to the input buffer units IB0˜IB3 (FIG. 6), and the read commands RCMO0˜RCMO3 to the output buffer units OB0˜OB3 (FIG. 6) are supplied from the processor cores 110˜113 respectively. The external output data DO0˜DO3 from the output buffer units OB0˜OB3 are supplied to the processor cores 110˜113 respectively."
+   },
+   {
+    "n": 188,
+    "text": "In the multiprocessor 100 as structured above, each of the processor cores 110˜113 makes the common processing unit 120 execute arithmetic processing requiring high speed, among arithmetic processings assigned to itself. The common processing unit 120 executes the arithmetic processing in place of the processor cores 110˜113, according to processing requests from the processor cores 110˜113. At this time, in the common processing unit 120, the arithmetic processings are executed according to a priority sequence of the processing requests from the processor cores 110˜113, and balance is maintained so that delay in the required processing speed does not occur in any of the processor cores 110˜113, and consequently high optimization is realized as the entire multiprocessor 100 in terms of processing performance and resource usage efficiency."
+   },
+   {
+    "n": 189,
+    "text": "Further, in the multiprocessor 100, when application is installed in each of the processor cores 110˜113, the number of processing resources can be handled as very large in software design for each of the processor cores 110˜113. Owing to the optimization of the resource usage efficiency fulfilled by the common processing unit 120, software design is very much facilitated compared with software design in installing application in a conventional multiprocessor."
+   },
+   {
+    "n": 190,
+    "text": "FIG. 22 shows usage efficiency of resources in a multiprocessor. FIG. 22 shows usage efficiency of processing resources regarding a resource-unshared multiprocessor in which expansion processing units are provided in correspondence with four processor cores respectively (a first conventional example), a resource-unshared multiprocessor in which programmable expansion processing units are provided in correspondence with four processor cores respectively (a second conventional example), and a resource-shared multiprocessor in which a common processing unit is provided in common to four processor cores (the multiprocessor 100 in FIG. 21). In the drawing, the horizontal axis represents the number of resources (resource area) and the vertical axis represents the time. Further, portions with A˜D and without hatch correspond to resources in use for arithmetic processings A˜D of certain application. Portions with A′˜D′ and without hatch correspond to resources in use for arithmetic processings A′˜D′ of another application. Hatched portions correspond to resources not in use for any arithmetic processing."
+   },
+   {
+    "n": 191,
+    "text": "By referring to FIG. 22, it is seen that in the resource-unshared multiprocessor (the first conventional example), when the application is in a non-operation state, the processing resources are also in a non-usage state and thus resource usage efficiency is very low. It is also seen that in the resource-unshared multiprocessor (the second conventional example), the resource non-usage state often appears as the whole multiprocessor even when the arithmetic processings of the two applications are executed by a time-division multiplexing method since the processing resources are provided independently for each of the processor cores. On the other hand, it is seen that in the resource-shared multiprocessor (the multiprocessor 100 in FIG. 21), the number of the resources is reduced to a minimum and the resources are efficiently used since the processing resource (the common processing unit 120 in FIG. 21) is shared by the processor cores."
+   },
+   {
+    "n": 192,
+    "text": "Incidentally, the above embodiment has described the example where the memories MEM are not used as the resources assigned to the operations, but the present invention is not limited to such an embodiment. For example, in a case where the processed data of a certain operation is not used for a long period of time, the memory MEM instead of the register REG may be assigned as the storage destination of the processed data of this operation. Further, the above embodiment has described the case where Steps S2˜S34 shown in FIG. 17 and FIG. 18 are executed in the same processing cycle, but the present invention is not limited to such an embodiment. Higher efficiency of the processing may be realized by utilizing, for example, a pipeline method."
+   },
+   {
+    "n": 193,
+    "text": "The above embodiment has described the case where, in executing the function simulation, the parameter values of the number and capacities of the memories MEM in the memory group MGR, the capacity of the input FIFO unit IFi, the capacity of the output FIFO unit OFi, the threshold values VI0i to VI4i of the input priority level decision unit ILDi, and the threshold values VO0i VO4i of the output priority level decision unit OLDi are not changed, but the present invention is not limited to such an embodiment. For example, in order to further reduce the number of the resources of the processing unit OP, the function simulation may be executed while these parameter values are varied."
+   },
+   {
+    "n": 194,
+    "text": "The invention is not limited to the above embodiments and various modifications may be made without departing from the spirit and scope of the invention. Any improvement may be made in part or all of the components."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. An apparatus for sharing a function logic, the apparatus comprising:\na storage which is configured to store data which is received from at least two functional units in order to share at least one function logic; and\nan arbitrator which is configured to transmit the stored data to each of the at least one function logic, based on a scheduling rule.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An apparatus for sharing a function logic, the apparatus comprising",
+     "start": 3,
+     "end": 70,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a storage which is configured to store data which is received from at least two functional units in order to share at least one function logic",
+     "start": 72,
+     "end": 214,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "an arbitrator which is configured to transmit the stored data to each of the at least one function logic, based on a scheduling rule",
+     "start": 220,
+     "end": 352,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       20
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       14
+      ],
+      "quotes": [],
+      "figures": [
+       "6"
+      ]
+     },
+     "1[b]": {
+      "paragraphs": [
+       28,
+       90
+      ],
+      "quotes": [],
+      "figures": [
+       "14"
+      ]
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. An apparatus for sharing a function logic, the apparatus comprising:\na storage unit which is configured to store data which is received from at least two functional units, included in at least one reconfigurable processor, in order to share at least one function logic configured to perform a predetermined operation; and\nan arbitrator unit which is configured to transmit the stored data to each of the at least one function logic, based on a scheduling rule.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An apparatus for sharing a function logic, the apparatus comprising",
+     "start": 3,
+     "end": 70,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a storage unit which is configured to store data which is received from at least two functional units, included in at least one reconfigurable processor, in order to share at least one function logic configured to perform a predetermined operation",
+     "start": 72,
+     "end": 319,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "an arbitrator unit which is configured to transmit the stored data to each of the at least one function logic, based on a scheduling rule",
+     "start": 325,
+     "end": 462,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "changed",
+     "added_words": [
+      "includ",
+      "operat",
+      "perform",
+      "predetermin",
+      "processor",
+      "reconfigurable"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       20
+      ],
+      "quotes": [],
+      "figures": [],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[b]": {
+      "paragraphs": [
+       28,
+       90
+      ],
+      "quotes": [],
+      "figures": [
+       "14"
+      ],
+      "from_rejected_element": "1[b]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP14152782",
+   "claim": "rejected",
+   "reference": "US20070124563A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.17022720000000002,
+    "latency_ms": 18583,
+    "input_tokens": 37140,
+    "output_tokens": 2201,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1's shared processing device, with its input buffers fed by several processor cores and its priority arbiter and resource assignment unit, discloses every element of claim 1, so the claim is anticipated.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 20,
+       "quote": "The processing device as structured above is used as a sub processing unit in a processing system which includes a plurality of main processing units corresponding to a plurality of data series;",
+       "start": 0,
+       "end": 194
+      }
+     ],
+     "analysis": "D1's processing device is a common (shared) processing unit whose arithmetic resources are shared by several main processing units or processor cores. This is an apparatus for sharing a function logic.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 14,
+       "quote": "Each of the input buffer units stores corresponding external input data to output the external input data as data to be processed.",
+       "start": 280,
+       "end": 410
+      },
+      {
+       "paragraph": 188,
+       "quote": "The common processing unit 120 executes the arithmetic processing in place of the processor cores 110˜113, according to processing requests from the processor cores 110˜113.",
+       "start": 221,
+       "end": 394
+      }
+     ],
+     "analysis": "The input buffer units (FIFOs) are the claimed storage. They store the data supplied by the several processor cores (the functional units) so that the common processing unit's operators, registers and other components (the function logic) can process it.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 90,
+       "quote": "Concretely, in deciding the priority sequence of the series 0˜n, the arbiter unit ABT decides the priority sequence as higher for the series whose priority level indicated by the corresponding total priority level information is higher.",
+       "start": 344,
+       "end": 580
+      },
+      {
+       "paragraph": 126,
+       "quote": "when there exists an operation in which the input FIFO unit is assigned as input origins of operands 0, 1, the resource assignment unit RA outputs the input enable notification to the corresponding input FIFO unit.",
+       "start": 270,
+       "end": 484
+      }
+     ],
+     "analysis": "The arbiter unit sets the priority sequence, which is a scheduling rule. The resource assignment unit then assigns operators to each series in that order and sends input enable notifications so that the stored data is read out to the assigned operators. This is the claimed arbitrator transmitting the stored data to the function logic based on a scheduling rule.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP14152782",
+   "claim": "granted",
+   "reference": "US20070124563A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1727214,
+    "latency_ms": 20329,
+    "input_tokens": 37202,
+    "output_tokens": 2425,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses the shared-logic apparatus and the priority-based arbiter (1[pre] and 1[b]), but 1[a] is not fully disclosed because D1 does not describe the data-source functional units as part of a reconfigurable processor.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 188,
+       "quote": "The common processing unit 120 executes the arithmetic processing in place of the processor cores 110˜113, according to processing requests from the processor cores 110˜113.",
+       "start": 221,
+       "end": 394
+      },
+      {
+       "paragraph": 20,
+       "quote": "The processing device as structured above is used as a sub processing unit in a processing system which includes a plurality of main processing units corresponding to a plurality of data series; and the sub processing unit provided in common to the main processing units and executing arithmetic processing in place of the main processing units.",
+       "start": 0,
+       "end": 345
+      }
+     ],
+     "analysis": "D1's common processing unit is shared by several processor cores and performs arithmetic processing for them. This is an apparatus for sharing function logic (operators, registers).",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 14,
+       "quote": "Each of the input buffer units stores corresponding external input data to output the external input data as data to be processed.",
+       "start": 280,
+       "end": 410
+      },
+      {
+       "paragraph": 20,
+       "quote": "The processing device as structured above is used as a sub processing unit in a processing system which includes a plurality of main processing units corresponding to a plurality of data series; and the sub processing unit provided in common to the main processing units and executing arithmetic processing in place of the main processing units.",
+       "start": 0,
+       "end": 345
+      }
+     ],
+     "analysis": "The input buffer units (storage units) store data received from several main processing units (processor cores) so that the shared operators of the common processing unit can process it. D1 does not describe those cores or the multiprocessor as a reconfigurable processor; only the shared processing unit is reconfigurable.",
+     "missing": "the data-supplying functional units being included in a reconfigurable processor"
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 90,
+       "quote": "the arbiter unit ABT decides a priority sequence of the series 0˜n based on the total priority level information TLI0˜TLIn supplied from the total priority level decision units TLD0˜TLDn respectively",
+       "start": 21,
+       "end": 220
+      },
+      {
+       "paragraph": 15,
+       "quote": "In each processing cycle, the control unit executes control processing to a plurality of pieces of instruction information corresponding to the data series in a predetermined sequence",
+       "start": 199,
+       "end": 382
+      }
+     ],
+     "analysis": "The arbiter unit orders the data series by priority, and the control unit assigns the processing unit's operators and registers to each series' buffered data in that order. This is an arbitrator passing stored data to the function logic under a scheduling (priority) rule.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP14152782",
+   "claim": "granted",
+   "reference": "US20070124563A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1727214,
+    "latency_ms": 20329,
+    "input_tokens": 37202,
+    "output_tokens": 2425,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 188,
+       "quote": "The common processing unit 120 executes the arithmetic processing in place of the processor cores 110˜113, according to processing requests from the processor cores 110˜113.",
+       "start": 221,
+       "end": 394
+      },
+      {
+       "paragraph": 20,
+       "quote": "The processing device as structured above is used as a sub processing unit in a processing system which includes a plurality of main processing units corresponding to a plurality of data series; and the sub processing unit provided in common to the main processing units and executing arithmetic processing in place of the main processing units.",
+       "start": 0,
+       "end": 345
+      }
+     ],
+     "analysis": "D1's common processing unit is shared by several processor cores and performs arithmetic processing for them. This is an apparatus for sharing function logic (operators, registers).",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 55,
+       "quote": "Note that the operators of the processing unit are assumed to be two-input one-output operators (operators each performing an operation on two data to be processed and outputs one resultant data).",
+       "start": 629,
+       "end": 825
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 90,
+       "quote": "the arbiter unit ABT decides a priority sequence of the series 0˜n based on the total priority level information TLI0˜TLIn supplied from the total priority level decision units TLD0˜TLDn respectively",
+       "start": 21,
+       "end": 220
+      },
+      {
+       "paragraph": 15,
+       "quote": "In each processing cycle, the control unit executes control processing to a plurality of pieces of instruction information corresponding to the data series in a predetermined sequence",
+       "start": 199,
+       "end": 382
+      }
+     ],
+     "analysis": "The arbiter unit orders the data series by priority, and the control unit assigns the processing unit's operators and registers to each series' buffered data in that order. This is an arbitrator passing stored data to the function logic under a scheduling (priority) rule.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 3,
+     "rows": 3
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      194
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the input buffer units stores corresponding external input data to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      280,
+      410
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      221,
+      394
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Concretely, in deciding the priority sequence of the series 0˜n, the arbiter...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      344,
+      580
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when there exists an operation in which the input FIFO unit is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      270,
+      484
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      20
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the input buffer units stores corresponding external input data to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      188
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Concretely, in deciding the priority sequence of the series 0˜n, the arbiter...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      90
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when there exists an operation in which the input FIFO unit is...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      126
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      194
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the input buffer units stores corresponding external input data to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      280,
+      410
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      221,
+      394
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Concretely, in deciding the priority sequence of the series 0˜n, the arbiter...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      344,
+      580
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "when there exists an operation in which the input FIFO unit is...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      270,
+      484
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 3,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 5
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing unit in a processing",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An apparatus for sharing a function logic",
+       "found": true,
+       "quote": "the sub processing unit provided in common to the main processing units and executing arithmetic processing in place of the main processing units",
+       "grounded": true
+      },
+      {
+       "part": "the apparatus comprising (apparatus with components)",
+       "found": true,
+       "quote": "a common processing unit shared by the plural processor cores corresponds to the sub processing unit",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the input buffer units stores corresponding external input data to output the exte",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a storage configured to store data",
+       "found": true,
+       "quote": "Each of the input buffer units stores corresponding external input data to output the external input data as data to be processed.",
+       "grounded": true
+      },
+      {
+       "part": "data received from at least two functional units (plural data series / processor cores)",
+       "found": true,
+       "quote": "The input buffer units are provided in correspondence with a plurality of data series.",
+       "grounded": true
+      },
+      {
+       "part": "in order to share at least one function logic",
+       "found": true,
+       "quote": "each of the processor cores 110˜113 makes the common processing unit 120 execute arithmetic processing requiring high speed",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Arbiter transmitting stored data to the function logic is not described; the arbiter only decides priority and the resource assignment unit sends enable notifications.",
+    "evidence": "Concretely, in deciding the priority sequence of the series 0˜n, the arbiter unit ABT deci",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Arbiter transmitting stored data to the function logic is not described; the arbiter only decides priority and the resource assignment unit sends enable notifications",
+     "parts": [
+      {
+       "part": "an arbitrator",
+       "found": true,
+       "quote": "the arbiter unit ABT decides a priority sequence of the series 0˜n",
+       "grounded": true
+      },
+      {
+       "part": "transmit the stored data to each of the at least one function logic",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "based on a scheduling rule",
+       "found": true,
+       "quote": "decides the priority sequence as higher for the series whose priority level indicated by the corresponding total priority level information is higher",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 3,
+     "rows": 3
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      221,
+      394
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      345
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the input buffer units stores corresponding external input data to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      280,
+      410
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      345
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the arbiter unit ABT decides a priority sequence of the series 0˜n...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      21,
+      220
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In each processing cycle, the control unit executes control processing to a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      199,
+      382
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      188
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      20
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the input buffer units stores corresponding external input data to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      20
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the arbiter unit ABT decides a priority sequence of the series 0˜n...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      90
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In each processing cycle, the control unit executes control processing to a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      15
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      221,
+      394
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      345
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the input buffer units stores corresponding external input data to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      280,
+      410
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      345
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the arbiter unit ABT decides a priority sequence of the series 0˜n...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      21,
+      220
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In each processing cycle, the control unit executes control processing to a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      199,
+      382
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 2,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 6
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of the processo",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "apparatus for sharing a function logic",
+       "found": true,
+       "quote": "a common processing unit shared by the plural processor cores corresponds to the sub processing unit",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each of the input buffer units stores corresponding external input data to output the exte",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "Source units being part of a reconfigurable processor (the cores are not described as reconfigurable; only the shared processing unit is)",
+     "parts": [
+      {
+       "part": "storage unit storing data",
+       "found": true,
+       "quote": "Each of the input buffer units stores corresponding external input data to output the external input data as data to be processed.",
+       "grounded": true
+      },
+      {
+       "part": "data received from at least two functional units (plural data sources)",
+       "found": true,
+       "quote": "a plurality of processor cores connected to one another via a network or a bus correspond to the plural main processing units",
+       "grounded": true
+      },
+      {
+       "part": "functional units included in at least one reconfigurable processor",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "in order to share at least one function logic performing a predetermined operation",
+       "found": true,
+       "quote": "a common processing unit shared by the plural processor cores corresponds to the sub processing unit",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Arbiter transmitting the stored data to the function logic (it only outputs priority sequence information to the resource assignment unit).",
+    "evidence": "the arbiter unit ABT decides a priority sequence of the series 0˜n based on the total prio",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Arbiter transmitting the stored data to the function logic (it only outputs priority sequence information to the resource assignment unit)",
+     "parts": [
+      {
+       "part": "arbitrator unit",
+       "found": true,
+       "quote": "the arbiter unit ABT decides a priority sequence of the series 0˜n",
+       "grounded": true
+      },
+      {
+       "part": "scheduling rule",
+       "found": true,
+       "quote": "decides the priority sequence as higher for the series whose priority level indicated by the corresponding total priority level information is higher",
+       "grounded": true
+      },
+      {
+       "part": "transmitting the stored data to each function logic",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 3,
+     "rows": 3
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      221,
+      394
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      345
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Note that the operators of the processing unit are assumed to be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      629,
+      825
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the arbiter unit ABT decides a priority sequence of the series 0˜n...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      21,
+      220
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In each processing cycle, the control unit executes control processing to a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      199,
+      382
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      188
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      20
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Note that the operators of the processing unit are assumed to be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      55
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the arbiter unit ABT decides a priority sequence of the series 0˜n...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      90
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In each processing cycle, the control unit executes control processing to a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      15
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      221,
+      394
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The processing device as structured above is used as a sub processing...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      345
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Note that the operators of the processing unit are assumed to be...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      629,
+      825
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the arbiter unit ABT decides a priority sequence of the series 0˜n...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      21,
+      220
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In each processing cycle, the control unit executes control processing to a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      199,
+      382
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 3,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 5
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The common processing unit 120 executes the arithmetic processing in place of the processo",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An apparatus for sharing a function logic",
+       "found": true,
+       "quote": "a common processing unit shared by the plural processor cores corresponds to the sub processing unit",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose storage unit storing data received from at least two functional units of a reconfigurable processor; sharing of function logic (cited paragraph only describes breaking a program into operation elements).",
+    "evidence": "Note that the operators of the processing unit are assumed to be two-input one-output oper",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "storage unit storing data received from at least two functional units of a reconfigurable processor; sharing of function logic (cited paragraph only describes breaking a program into operation elements)",
+     "parts": [
+      {
+       "part": "a storage unit configured to store data",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "data received from at least two functional units included in at least one reconfigurable processor",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "in order to share at least one function logic configured to perform a predetermined operation",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose transmitting stored data to each function logic (arbiter only outputs priority sequence information to resource assignment unit).",
+    "evidence": "the arbiter unit ABT decides a priority sequence of the series 0˜n based on the total prio",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "transmitting stored data to each function logic (arbiter only outputs priority sequence information to resource assignment unit)",
+     "parts": [
+      {
+       "part": "an arbitrator unit",
+       "found": true,
+       "quote": "the arbiter unit ABT decides a priority sequence of the series 0˜n",
+       "grounded": true
+      },
+      {
+       "part": "transmit the stored data to each of the at least one function logic",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "based on a scheduling rule",
+       "found": true,
+       "quote": "decides the priority sequence as higher for the series whose priority level indicated by the corresponding total priority level information is higher",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "suggested"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "suggested",
+    "1[b]": "suggested"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

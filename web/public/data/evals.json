@@ -1,0 +1,712 @@
+{
+ "schema": "pinpoint.evals/1",
+ "generated": "2026-12-18T01:59:11Z",
+ "headline": [
+  {
+   "label": "Overclaimed citations flagged",
+   "value": "88.0%",
+   "detail": "233 amended elements charted as disclosed with D1's closest real passage, word for word at the right paragraph, so no quote check can catch them"
+  },
+  {
+   "label": "Gap found in the amended element",
+   "value": "93.8%",
+   "detail": "of 80 granted claims, each allowed over the same D1 that anticipated the original"
+  },
+  {
+   "label": "Quotes verified at the cited paragraph",
+   "value": "99.94%",
+   "detail": "1,669 quotes the chart writer produced, checked deterministically"
+  },
+  {
+   "label": "The price, elements the examiner accepted that get flagged",
+   "value": "43.2%",
+   "detail": "at the strict setting; 6.9% when the chart and the judge must both find a part absent, which still finds 52.5% of the gaps"
+  },
+  {
+   "label": "False alarms on clean charts",
+   "value": "0",
+   "detail": "860 charts built from the examiner's own citations, 4,029 citations, while every injected fault was caught"
+  }
+ ],
+ "stages": [
+  {
+   "id": "segmentation",
+   "title": "Claim segmentation",
+   "question": "Do the parsed elements line up with the features the examiner split the claim into?",
+   "dataset": "FiNE-Patents test split, rejected claim 1",
+   "n": 1590,
+   "columns": [
+    "Measure",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Examiner features matched by one parsed element",
+     "86.0%"
+    ],
+    [
+     "Parsed elements matched by one examiner feature",
+     "85.6%"
+    ],
+    [
+     "Claims split into the same number of parts",
+     "67.1%"
+    ],
+    [
+     "Examiner features",
+     "8,486"
+    ],
+    [
+     "Parsed elements",
+     "8,522"
+    ]
+   ],
+   "notes": "A match needs a character overlap (Jaccard) of at least 0.8. The parser is deterministic: preamble up to the transition, then semicolons and line breaks outside brackets, with the European two part form handled."
+  },
+  {
+   "id": "retrieval",
+   "title": "Finding the paragraph inside D1",
+   "question": "For each claim element, is a paragraph the examiner cited among the top k?",
+   "dataset": "FiNE-Patents test split, 300 cases sampled with seed 7",
+   "n": 979,
+   "columns": [
+    "Method",
+    "Recall@1",
+    "Recall@3",
+    "Recall@5",
+    "Recall@10",
+    "Recall@20",
+    "MRR",
+    "Recall@5, 95% interval"
+   ],
+   "rows": [
+    [
+     "BM25, paragraphs",
+     "13.4%",
+     "26.9%",
+     "35.0%",
+     "49.9%",
+     "69.8%",
+     "0.251",
+     "31.4 to 38.9"
+    ],
+    [
+     "BM25, best sentence",
+     "12.4%",
+     "25.7%",
+     "33.6%",
+     "46.8%",
+     "69.0%",
+     "0.239",
+     "29.6 to 37.6"
+    ],
+    [
+     "Dense, bge-base",
+     "13.4%",
+     "29.4%",
+     "39.0%",
+     "55.2%",
+     "70.2%",
+     "0.264",
+     "35.2 to 42.9"
+    ],
+    [
+     "Dense, PaECTER (patent citations)",
+     "11.8%",
+     "23.0%",
+     "32.1%",
+     "48.9%",
+     "66.9%",
+     "0.226",
+     "28.2 to 35.9"
+    ],
+    [
+     "Hybrid, BM25 + bge",
+     "15.4%",
+     "30.3%",
+     "41.5%",
+     "56.1%",
+     "74.9%",
+     "0.280",
+     "37.5 to 45.2"
+    ],
+    [
+     "Hybrid, sentence BM25 + bge",
+     "15.6%",
+     "29.3%",
+     "39.6%",
+     "55.6%",
+     "74.3%",
+     "0.277",
+     "35.6 to 43.7"
+    ],
+    [
+     "Hybrid, sentence BM25 + bge + PaECTER",
+     "15.8%",
+     "30.6%",
+     "41.0%",
+     "56.6%",
+     "75.0%",
+     "0.284",
+     "36.7 to 45.2"
+    ],
+    [
+     "Random order (chance)",
+     "2.9%",
+     "8.0%",
+     "12.6%",
+     "22.8%",
+     "39.7%",
+     "",
+     ""
+    ]
+   ],
+   "chart": {
+    "type": "bar",
+    "x": "Method",
+    "y": [
+     "Recall@5"
+    ]
+   },
+   "notes": "Median 1 examiner paragraph per element among a median 83 paragraphs in D1. An examiner cites what is enough to reject, so paragraphs the examiner did not cite are unjudged rather than wrong, and recall here is a lower bound. On 192 elements, a model reranking the hybrid top 20 reached 52.1% recall at 5 against 42.2% for the hybrid alone, at $0.002 per element."
+  },
+  {
+   "id": "quotes",
+   "title": "The quote checker on examiners' own quotes",
+   "question": "How often is a quote an examiner wrote into a rejection verbatim in D1, and what explains the rest?",
+   "dataset": "Quotes in the FiNE-Patents test split rejections",
+   "n": 3620,
+   "columns": [
+    "Match level",
+    "Quotes",
+    "Share"
+   ],
+   "rows": [
+    [
+     "Exact",
+     1625,
+     "44.9%"
+    ],
+    [
+     "After named normalizations (whitespace, quotes, dashes, first letter case)",
+     379,
+     "10.5%"
+    ],
+    [
+     "Extraction artifact named",
+     0,
+     "0.0%"
+    ],
+    [
+     "Brackets marking an alteration",
+     2,
+     "0.1%"
+    ],
+    [
+     "Fragments around an ellipsis, in order",
+     227,
+     "6.3%"
+    ],
+    [
+     "Near verbatim, differing words listed",
+     315,
+     "8.7%"
+    ],
+    [
+     "Found, but in a different paragraph than cited",
+     151,
+     "4.2%"
+    ],
+    [
+     "Not found in D1, mostly paraphrase",
+     921,
+     "25.4%"
+    ]
+   ],
+   "notes": "Each quote is matched against the cited paragraphs first and then the whole document, with every normalization named."
+  },
+  {
+   "id": "faults",
+   "title": "Deterministic checks on injected faults",
+   "question": "Does each fault trip the check it should, and do clean charts pass?",
+   "dataset": "Charts built only from the examiner's own citations, FiNE-Patents test split",
+   "n": 860,
+   "columns": [
+    "Fault",
+    "Expected check",
+    "Injected",
+    "Caught",
+    "Caught share",
+    "False alarms on clean charts"
+   ],
+   "rows": [
+    [
+     "Right quote, wrong paragraph",
+     "locator",
+     860,
+     860,
+     "100.0%",
+     0
+    ],
+    [
+     "Highlight on a different sentence",
+     "anchor",
+     841,
+     841,
+     "100.0%",
+     0
+    ],
+    [
+     "Extraction artifact inside a quote",
+     "quote",
+     833,
+     833,
+     "100.0%",
+     0
+    ],
+    [
+     "Line break hyphen inside a word (benign, must pass)",
+     "quote",
+     859,
+     859,
+     "100.0%",
+     0
+    ],
+    [
+     "Quote that is not in the document",
+     "locator",
+     860,
+     860,
+     "100.0%",
+     0
+    ],
+    [
+     "Real quote that does not support the element",
+     "support",
+     855,
+     "passed by every deterministic check (855 of 855)",
+     "see the support judge",
+     ""
+    ],
+    [
+     "Claim read that contradicts its elements",
+     "rollup",
+     858,
+     858,
+     "100.0%",
+     0
+    ],
+    [
+     "Same citation twice in one row",
+     "duplicate",
+     860,
+     860,
+     "100.0%",
+     0
+    ]
+   ],
+   "notes": "A real quote that does not support its element passes every deterministic check by design; only the support judge can catch it."
+  },
+  {
+   "id": "judge",
+   "title": "The support judge alone",
+   "question": "Given only an element and the paragraphs cited for it, does the judge accept the examiner's citations and flag the amended element that D1 lacks?",
+   "dataset": "FiNE-Patents test split sample",
+   "n": 512,
+   "columns": [
+    "Judge",
+    "Construction",
+    "Examiner citations accepted",
+    "Amended elements flagged",
+    "Near miss passages flagged",
+    "Judge quotes found in source",
+    "Cost per call",
+    "Latency per call"
+   ],
+   "rows": [
+    [
+     "Haiku 5.5",
+     "broad",
+     "38.2%",
+     "96.7%",
+     "80.1%",
+     "89.6%",
+     "$0.002",
+     "16.1 s"
+    ],
+    [
+     "Opus 5.5",
+     "broad",
+     "39.8%",
+     "90.0%",
+     "80.1%",
+     "97.7%",
+     "$0.048",
+     "20.7 s"
+    ],
+    [
+     "Sonnet 5.5",
+     "broad",
+     "41.9%",
+     "93.3%",
+     "81.3%",
+     "97.5%",
+     "$0.017",
+     "10.0 s"
+    ],
+    [
+     "Sonnet 5.5",
+     "narrow",
+     "20.3%",
+     "96.7%",
+     "90.9%",
+     "98.3%",
+     "$0.017",
+     "12.7 s"
+    ]
+   ],
+   "notes": "Examiner pairs pair an element with the paragraphs the examiner cited for it. Amended pairs pair the one amended element of a granted claim with the two closest D1 paragraphs. Near miss pairs use the closest paragraph the examiner cited for no element, a weak label because an uncited paragraph can still disclose the element."
+  },
+  {
+   "id": "endtoend",
+   "title": "The whole pipeline, claim by claim",
+   "question": "Does the checked chart read the rejected claim as anticipated, the granted claim as not anticipated, and find the gap in the amended element, and what does each model pairing cost?",
+   "dataset": "The 80 case test sample, both claim versions; Opus on a 40 case subset, compared with the others on the same 40",
+   "n": 80,
+   "columns": [
+    "Pipeline",
+    "Cases",
+    "Rejected read anticipated by the chart",
+    "after the support check",
+    "Granted read not anticipated",
+    "Gap found in the amended element",
+    "Elements the examiner accepted, flagged",
+    "Quotes verified",
+    "Cost per claim"
+   ],
+   "rows": [
+    [
+     "Sonnet writes, Sonnet checks",
+     80,
+     "36.2%",
+     "21.2%",
+     "96.2%",
+     "93.8%",
+     "43.2%",
+     "99.94% of 1,669",
+     "$0.137"
+    ],
+    [
+     "Haiku writes, Sonnet checks",
+     80,
+     "28.7%",
+     "21.2%",
+     "97.5%",
+     "92.5%",
+     "45.1%",
+     "99.95% of 2,010",
+     "$0.043"
+    ],
+    [
+     "Opus writes, Opus checks, the 40 case subset",
+     40,
+     "32.5%",
+     "25.0%",
+     "100.0%",
+     "92.5%",
+     "42.8%",
+     "100.0% of 1,021",
+     "$0.325"
+    ],
+    [
+     "Sonnet writes, Sonnet checks, the 40 case subset",
+     40,
+     "40.0%",
+     "22.5%",
+     "97.5%",
+     "95.0%",
+     "43.4%",
+     "99.9% of 868",
+     "$0.137"
+    ],
+    [
+     "Haiku writes, Sonnet checks, the 40 case subset",
+     40,
+     "30.0%",
+     "25.0%",
+     "97.5%",
+     "90.0%",
+     "45.9%",
+     "99.91% of 1,058",
+     "$0.045"
+    ]
+   ],
+   "notes": "The chart writer reads the whole of D1, with retrieval as hints. Cost is the API equivalent per claim for writing and checking the chart. Sonnet's median latency was 33.6 s per claim; the other runs shared the machine with parallel experiments, so their latencies are not comparable. Every pairing lands in the same place on the claim reads, so the model mostly changes the cost: Haiku writing for Sonnet costs a third as much, and Opus on both sides costs more than twice as much without a measurable gain."
+  },
+  {
+   "id": "operating_points",
+   "title": "Where to set the bar",
+   "question": "Which elements should the claim read count as not disclosed: any doubt from the chart or the judge, or only a part that both say is absent? Each rule is one operating point on the same runs.",
+   "dataset": "The test sample, the pipeline's charts and support checks of both claim versions",
+   "n": 80,
+   "columns": [
+    "Rule",
+    "Elements the examiner accepted, flagged",
+    "Gap found in the amended element",
+    "One amended element, flagged",
+    "Unchanged elements, flagged",
+    "Rejected claims read anticipated",
+    "Granted claims read not anticipated"
+   ],
+   "rows": [
+    [
+     "Flag when the chart or the judge is not sure (strict)",
+     "43.2%",
+     "93.8%",
+     "95.0%",
+     "48.5%",
+     "21.2%",
+     "96.2%"
+    ],
+    [
+     "Flag when the judge is not sure",
+     "41.0%",
+     "91.2%",
+     "90.0%",
+     "44.2%",
+     "23.8%",
+     "96.2%"
+    ],
+    [
+     "Flag when the chart is not sure",
+     "32.2%",
+     "90.0%",
+     "90.0%",
+     "39.3%",
+     "36.2%",
+     "95.0%"
+    ],
+    [
+     "Flag only when both are not sure",
+     "30.0%",
+     "87.5%",
+     "85.0%",
+     "35.0%",
+     "38.8%",
+     "95.0%"
+    ],
+    [
+     "Flag only an absent part (either says not disclosed)",
+     "26.5%",
+     "80.0%",
+     "72.5%",
+     "33.1%",
+     "46.2%",
+     "90.0%"
+    ],
+    [
+     "Flag only when both say not disclosed",
+     "6.9%",
+     "52.5%",
+     "40.0%",
+     "11.0%",
+     "76.2%",
+     "66.2%"
+    ]
+   ],
+   "notes": "The first two columns trade against each other. A reviewer tool wants the strict rows, which miss few gaps and ask a person about the rest; an automated claim read wants the bottom rows. The model reads claims more narrowly than a first office action does: reading the flags on rejected claims, most insist on a qualifier the examiner read broadly, such as a receiving rate where D1 monitors a buffer length."
+  },
+  {
+   "id": "overclaim",
+   "title": "Catching a chart that overclaims",
+   "question": "When a chart marks the amended elements disclosed and cites D1's closest real passage for them, word for word at the right paragraph, does the checker catch it?",
+   "dataset": "The pipeline's own charts of the granted claims in the test sample, with every amended element overclaimed",
+   "n": 81,
+   "columns": [
+    "Judge",
+    "Construction",
+    "Charts",
+    "Overclaimed rows",
+    "Charts failing a deterministic check",
+    "Overclaimed rows flagged",
+    "Charts whose read flips to not anticipated",
+    "Single amendment charts caught"
+   ],
+   "rows": [
+    [
+     "Haiku 5.5",
+     "broad",
+     81,
+     233,
+     0,
+     "80.7%",
+     "93.8%",
+     "90.2%"
+    ],
+    [
+     "Opus 5.5",
+     "broad",
+     81,
+     233,
+     0,
+     "88.8%",
+     "100.0%",
+     "97.6%"
+    ],
+    [
+     "Sonnet 5.5",
+     "broad",
+     81,
+     233,
+     0,
+     "88.0%",
+     "100.0%",
+     "95.1%"
+    ]
+   ],
+   "notes": "The examiner granted each of these claims over D1, so D1 lacks at least one amended element. The quotes are real and correctly located, so no deterministic check can catch them by design, which the zero in the fifth column confirms; this is the support judge's job alone."
+  }
+ ],
+ "gate": {
+  "status": "pass",
+  "rules": [
+   {
+    "metric": "retrieval.hybrid.recall@5",
+    "op": ">=",
+    "threshold": 0.39,
+    "why": "fusion of BM25 and bge keeps finding the examiner's paragraph",
+    "value": 0.4147,
+    "ok": true
+   },
+   {
+    "metric": "retrieval.hybrid3.recall@5",
+    "op": ">=",
+    "threshold": 0.39,
+    "why": "the three way fusion does too",
+    "value": 0.4096,
+    "ok": true
+   },
+   {
+    "metric": "faults.wrong_paragraph.caught",
+    "op": ">=",
+    "threshold": 1.0,
+    "why": "a quote cited at the wrong paragraph is always caught",
+    "value": 1.0,
+    "ok": true
+   },
+   {
+    "metric": "faults.prefix_anchor.caught",
+    "op": ">=",
+    "threshold": 1.0,
+    "why": "a highlight on another sentence is always caught",
+    "value": 1.0,
+    "ok": true
+   },
+   {
+    "metric": "faults.artifact_newline.caught",
+    "op": ">=",
+    "threshold": 1.0,
+    "why": "an extraction artifact inside a quote is always named",
+    "value": 1.0,
+    "ok": true
+   },
+   {
+    "metric": "faults.fabricated_quote.caught",
+    "op": ">=",
+    "threshold": 1.0,
+    "why": "a quote that is not in D1 is always caught",
+    "value": 1.0,
+    "ok": true
+   },
+   {
+    "metric": "faults.rollup_contradiction.caught",
+    "op": ">=",
+    "threshold": 1.0,
+    "why": "a claim read that contradicts its elements is always caught",
+    "value": 1.0,
+    "ok": true
+   },
+   {
+    "metric": "faults.duplicate_citation.caught",
+    "op": ">=",
+    "threshold": 1.0,
+    "why": "a repeated citation is always reported",
+    "value": 1.0,
+    "ok": true
+   },
+   {
+    "metric": "faults.hyphen_linebreak.caught",
+    "op": ">=",
+    "threshold": 1.0,
+    "why": "a benign line break hyphen never raises an alarm",
+    "value": 1.0,
+    "ok": true
+   },
+   {
+    "metric": "faults.unsupported_passage.deterministic_pass",
+    "op": ">=",
+    "threshold": 1.0,
+    "why": "deterministic checks never claim to judge support",
+    "value": 1.0,
+    "ok": true
+   },
+   {
+    "metric": "faults.clean.charts_with_a_fail",
+    "op": "<=",
+    "threshold": 0,
+    "why": "no false alarm on charts built from the examiner's citations",
+    "value": 0,
+    "ok": true
+   },
+   {
+    "metric": "pipeline.sonnet+sonnet_broad_final.citations_verified",
+    "op": ">=",
+    "threshold": 0.99,
+    "why": "the chart writer keeps quoting word for word",
+    "value": 0.9994,
+    "ok": true
+   },
+   {
+    "metric": "pipeline.sonnet+sonnet_broad_final.gap_found",
+    "op": ">=",
+    "threshold": 0.9,
+    "why": "the amended element keeps being found",
+    "value": 0.9375,
+    "ok": true
+   },
+   {
+    "metric": "overclaim.sonnet_broad.rows_flagged",
+    "op": ">=",
+    "threshold": 0.85,
+    "why": "the judge keeps catching overclaimed citations",
+    "value": 0.8798,
+    "ok": true
+   },
+   {
+    "metric": "overclaim.sonnet_broad.deterministic_failures",
+    "op": "<=",
+    "threshold": 0,
+    "why": "overclaimed charts stay invisible to the deterministic checks, so the test stays a test of the judge",
+    "value": 0,
+    "ok": true
+   },
+   {
+    "metric": "judge.sonnet_broad.amended_flagged",
+    "op": ">=",
+    "threshold": 0.9,
+    "why": "the judge flags the element the examiner's grant says D1 lacks",
+    "value": 0.9333,
+    "ok": true
+   },
+   {
+    "metric": "judge.sonnet_broad.examiner_accepted",
+    "op": ">=",
+    "threshold": 0.38,
+    "why": "the judge does not drift stricter against the examiner's citations",
+    "value": 0.41910000000000003,
+    "ok": true
+   }
+  ],
+  "checked": "2026-12-18T01:59:11Z"
+ }
+}

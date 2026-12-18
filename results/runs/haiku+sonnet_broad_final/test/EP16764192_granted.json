@@ -1,0 +1,1139 @@
+{
+ "case": "EP16764192",
+ "claim": "granted",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   6,
+   38,
+   34,
+   59,
+   57,
+   32,
+   51,
+   20
+  ],
+  "1[a]": [
+   6,
+   34,
+   51,
+   47,
+   32,
+   49,
+   58,
+   44
+  ],
+  "1[b]": [
+   6,
+   49,
+   4,
+   34,
+   50,
+   44,
+   51,
+   47
+  ],
+  "1[c]": [
+   4,
+   40,
+   42,
+   13,
+   50,
+   47,
+   11,
+   49
+  ],
+  "1[d]": [
+   8,
+   20,
+   18,
+   12,
+   56,
+   47,
+   19,
+   49
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP16764192",
+  "claim": "granted",
+  "reference": "US20060167886A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.009110440000000001,
+   "latency_ms": 44169,
+   "input_tokens": 15435,
+   "output_tokens": 9471,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Not anticipated: the preamble is disclosed, but 1[a] and 1[d] are not disclosed and 1[b] and 1[c] are only suggested, because D1 describes no creation request and no attribute-information flow from the blade, and its message to the blade is a hot-plug indication rather than the request itself.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 38,
+      "quote": "The program 62 executing within the operational local management system 24 emulates a mass storage device connected to a USB bus for each user-defined cluster including one or more blades within the local blade cabinet 16.",
+      "start": 245,
+      "end": 467
+     },
+     {
+      "paragraph": 34,
+      "quote": "which is additionally connected to each of the server blades 18 through a network interface circuit 38 and a local internal network 40, which is, for example, an Ethernet network",
+      "start": 582,
+      "end": 760
+     }
+    ],
+    "analysis": "D1 describes a multi-blade system in which a management system with a microprocessor (the CPU) emulates a virtual mass storage device for blades, connected over Ethernet, which is the same kind of system and method as the preamble.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 58,
+      "quote": "Server blades 204 not within such a cluster see their associated virtual devices 206 as mass storage devices without media.",
+      "start": 699,
+      "end": 822
+     }
+    ],
+    "analysis": "D1 has no step in which the client determines that no virtual storage medium has been created for the target blade. Its virtual devices are created for all blades, and the 'without media' state in paragraph 58 is not a determination by the client that nothing was created.",
+    "missing": "a determination by the client that no virtual storage medium has been created for the target blade"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 49,
+      "quote": "the program 62 proceeds to step 170, in which an additional determination is made of whether a configuration message has been received from the management network 22.",
+      "start": 147,
+      "end": 313
+     },
+     {
+      "paragraph": 49,
+      "quote": "Such a message would indicate that a user is adding one or more server blades 18 to one or more clusters, or deleting one or more server blades 18 therefrom, using one of the remote cabinets 20.",
+      "start": 314,
+      "end": 508
+     },
+     {
+      "paragraph": 40,
+      "quote": "The third text box 86 is used to enter an identifier of the particular server blade being added.",
+      "start": 990,
+      "end": 1086
+     }
+    ],
+    "analysis": "The management CPU receives over the management network a configuration message from a remote cabinet that identifies a server blade. D1 does not describe that message as a request to create a virtual storage medium: it adds a blade to a cluster, and the emulated device is created per cluster, not per request.",
+    "missing": "a creation request for a virtual storage medium; D1's message only adds a blade to a cluster"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 45,
+      "quote": "If it is, a hot-plug indication is transmitted in step 130 from the local internal network 40 to the server blade 18 being added.",
+      "start": 573,
+      "end": 702
+     },
+     {
+      "paragraph": 38,
+      "quote": "When a server blade 18 is added to a cluster, the program 62 transmits a code representing a hot-plug event to the server blade,",
+      "start": 468,
+      "end": 596
+     }
+    ],
+    "analysis": "The CPU sends a hot-plug indication to the blade identified by the added-blade information, which is a message derived from the request. D1 does not describe forwarding the creation request message itself to the target blade.",
+    "missing": "forwarding the request message itself to the target blade; D1 sends a hot-plug indication instead"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 57,
+      "quote": "each of which is connected to receive data from the microprocessor 36 within the management system 24 and to transmit data to a server blade 204 through a USB hub 208 and a USB channel 210",
+      "start": 327,
+      "end": 515
+     },
+     {
+      "paragraph": 38,
+      "quote": "so that the USB host 56 within the server blade 18 begins polling the emulated mass storage device to determine if data is available.",
+      "start": 597,
+      "end": 730
+     }
+    ],
+    "analysis": "Paragraph 57 shows a virtual device dedicated to one blade, which supports unique access. But D1 has no blade sending attribute information to the CPU, and no CPU relaying it to a client so the client can create the medium; the only blade-facing flow is hot-plug and polling from the CPU to the blade.",
+    "missing": "the target blade sending attribute information to the CPU, and the CPU sending it to the client so the client creates the medium"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The program 62 executing within the operational local management system 24 emulates...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     245,
+     467
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "which is additionally connected to each of the server blades 18 through...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     582,
+     760
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Server blades 204 not within such a cluster see their associated virtual...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     699,
+     822
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the program 62 proceeds to step 170, in which an additional determination...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     147,
+     313
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Such a message would indicate that a user is adding one or...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     314,
+     508
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The third text box 86 is used to enter an identifier of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     990,
+     1086
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If it is, a hot-plug indication is transmitted in step 130 from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     573,
+     702
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a server blade 18 is added to a cluster, the program...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     468,
+     596
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "each of which is connected to receive data from the microprocessor 36...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     327,
+     515
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "so that the USB host 56 within the server blade 18 begins...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     597,
+     730
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The program 62 executing within the operational local management system 24 emulates...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     38
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "which is additionally connected to each of the server blades 18 through...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Server blades 204 not within such a cluster see their associated virtual...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     58
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the program 62 proceeds to step 170, in which an additional determination...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     49
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Such a message would indicate that a user is adding one or...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     49
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The third text box 86 is used to enter an identifier of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     40
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If it is, a hot-plug indication is transmitted in step 130 from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     45
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a server blade 18 is added to a cluster, the program...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     38
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "each of which is connected to receive data from the microprocessor 36...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     57
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "so that the USB host 56 within the server blade 18 begins...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     38
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The program 62 executing within the operational local management system 24 emulates...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     245,
+     467
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "which is additionally connected to each of the server blades 18 through...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     582,
+     760
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Server blades 204 not within such a cluster see their associated virtual...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     699,
+     822
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the program 62 proceeds to step 170, in which an additional determination...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     147,
+     313
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Such a message would indicate that a user is adding one or...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     314,
+     508
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The third text box 86 is used to enter an identifier of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     990,
+     1086
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If it is, a hot-plug indication is transmitted in step 130 from...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     573,
+     702
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "When a server blade 18 is added to a cluster, the program...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     468,
+     596
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "each of which is connected to receive data from the microprocessor 36...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     327,
+     515
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "so that the USB host 56 within the server blade 18 begins...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     597,
+     730
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 1,
+    "suggested": 2,
+    "not_disclosed": 2
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 10
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose LAN switch (LSW) in management device; Ethernet connection between client and management device.",
+   "evidence": "The program 62 executing within the operational local management system 24 emulates a mass",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "LAN switch (LSW) in management device; Ethernet connection between client and management device",
+    "parts": [
+     {
+      "part": "multiple blade servers",
+      "found": true,
+      "quote": "each of the server blades 18 within a cluster",
+      "grounded": true
+     },
+     {
+      "part": "management device comprising a CPU",
+      "found": true,
+      "quote": "transmitting inputs from the switch 28 to a microprocessor 36",
+      "grounded": true
+     },
+     {
+      "part": "client",
+      "found": true,
+      "quote": "a user is adding one or more server blades 18 to one or more clusters",
+      "grounded": false
+     },
+     {
+      "part": "local area network switch (LSW) in the management device",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "Ethernet interfaces connecting blade servers to the management device",
+      "found": true,
+      "quote": "a local internal network 40, which is, for example, an Ethernet network",
+      "grounded": true
+     },
+     {
+      "part": "Ethernet interface connecting the client to the management device",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "method/system for creating a virtual non-volatile storage medium",
+      "found": true,
+      "quote": "emulates a mass storage device connected to a USB bus for each user-defined cluster",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Server blades 204 not within such a cluster see their associated virtual devices 206 as ma",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "client performing the determination; no determination step disclosed",
+    "parts": [
+     {
+      "part": "determination made by the client",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "that no virtual non-volatile storage medium has been created for the target blade server",
+      "found": true,
+      "quote": "Server blades 204 not within such a cluster see their associated virtual devices 206 as mass storage devices without media.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the program 62 proceeds to step 170, in which an additional determination is made of wheth",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "message is a request to create a virtual storage medium; it is only a cluster configuration message",
+    "parts": [
+     {
+      "part": "CPU receiving a message sent by the client",
+      "found": true,
+      "quote": "a configuration message has been received from the management network 22",
+      "grounded": true
+     },
+     {
+      "part": "message is a request for creating a virtual non-volatile storage medium corresponding to a physical medium",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "message carries a blade server identifier",
+      "found": true,
+      "quote": "The third text box 86 is used to enter an identifier of the particular server blade being added.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If it is, a hot-plug indication is transmitted in step 130 from the local internal network",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "forwarding of the request message itself; only a separate hot-plug indication is sent",
+    "parts": [
+     {
+      "part": "CPU forwarding the creation request message",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "to the target blade server identified by the blade server identifier",
+      "found": true,
+      "quote": "a hot-plug indication is transmitted in step 130 from the local internal network 40 to the server blade 18 being added",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "each of which is connected to receive data from the microprocessor 36 within the managemen",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "attribute information from the blade server; sending it to the client; client creating the virtual medium from it",
+    "parts": [
+     {
+      "part": "CPU receiving attribute information sent by the target blade server",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "sending the attribute information to the client",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "client creating a virtual storage medium according to the attribute information, uniquely accessible by the target blade server",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "not_disclosed",
+   "missing": "LAN switch (LSW) in management device; Ethernet connection between client and management device",
+   "parts": [
+    {
+     "part": "multiple blade servers",
+     "found": true,
+     "quote": "each of the server blades 18 within a cluster",
+     "grounded": true
+    },
+    {
+     "part": "management device comprising a CPU",
+     "found": true,
+     "quote": "transmitting inputs from the switch 28 to a microprocessor 36",
+     "grounded": true
+    },
+    {
+     "part": "client",
+     "found": true,
+     "quote": "a user is adding one or more server blades 18 to one or more clusters",
+     "grounded": false
+    },
+    {
+     "part": "local area network switch (LSW) in the management device",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "Ethernet interfaces connecting blade servers to the management device",
+     "found": true,
+     "quote": "a local internal network 40, which is, for example, an Ethernet network",
+     "grounded": true
+    },
+    {
+     "part": "Ethernet interface connecting the client to the management device",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "method/system for creating a virtual non-volatile storage medium",
+     "found": true,
+     "quote": "emulates a mass storage device connected to a USB bus for each user-defined cluster",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "client performing the determination; no determination step disclosed",
+   "parts": [
+    {
+     "part": "determination made by the client",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "that no virtual non-volatile storage medium has been created for the target blade server",
+     "found": true,
+     "quote": "Server blades 204 not within such a cluster see their associated virtual devices 206 as mass storage devices without media.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "message is a request to create a virtual storage medium; it is only a cluster configuration message",
+   "parts": [
+    {
+     "part": "CPU receiving a message sent by the client",
+     "found": true,
+     "quote": "a configuration message has been received from the management network 22",
+     "grounded": true
+    },
+    {
+     "part": "message is a request for creating a virtual non-volatile storage medium corresponding to a physical medium",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "message carries a blade server identifier",
+     "found": true,
+     "quote": "The third text box 86 is used to enter an identifier of the particular server blade being added.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "suggested",
+   "missing": "forwarding of the request message itself; only a separate hot-plug indication is sent",
+   "parts": [
+    {
+     "part": "CPU forwarding the creation request message",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "to the target blade server identified by the blade server identifier",
+     "found": true,
+     "quote": "a hot-plug indication is transmitted in step 130 from the local internal network 40 to the server blade 18 being added",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "attribute information from the blade server; sending it to the client; client creating the virtual medium from it",
+   "parts": [
+    {
+     "part": "CPU receiving attribute information sent by the target blade server",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "sending the attribute information to the client",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "client creating a virtual storage medium according to the attribute information, uniquely accessible by the target blade server",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "not_disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "suggested",
+   "1[c]": "suggested",
+   "1[d]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 15435,
+   "output_tokens": 9471,
+   "cost_usd": 0.009110440000000001,
+   "latency_ms": 44169,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 5640,
+   "output_tokens": 2017,
+   "cost_usd": 0.04043890000000001,
+   "latency_ms": 26282,
+   "cached": false
+  }
+ }
+}

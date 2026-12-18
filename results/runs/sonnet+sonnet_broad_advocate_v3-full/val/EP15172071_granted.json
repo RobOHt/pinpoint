@@ -1,0 +1,1334 @@
+{
+ "case": "EP15172071",
+ "claim": "granted",
+ "config": "sonnet+sonnet/broad/advocate",
+ "candidates": {
+  "1[pre]": [
+   12,
+   34,
+   20,
+   79,
+   2,
+   73,
+   82,
+   66
+  ],
+  "1[a]": [
+   18,
+   4,
+   5,
+   36,
+   71,
+   73,
+   25,
+   68
+  ],
+  "1[b]": [
+   23,
+   6,
+   7,
+   30,
+   79,
+   25,
+   35,
+   31
+  ],
+  "1[c]": [
+   46,
+   7,
+   30,
+   25,
+   31,
+   36,
+   34,
+   6
+  ],
+  "1[d]": [
+   30,
+   4,
+   31,
+   34,
+   72,
+   23,
+   65,
+   6
+  ],
+  "1[e]": [
+   3,
+   46,
+   4,
+   30,
+   65,
+   31,
+   34,
+   20
+  ],
+  "1[f]": [
+   30,
+   31,
+   34,
+   6,
+   65,
+   46,
+   81,
+   4
+  ],
+  "1[g]": [
+   72,
+   81,
+   36,
+   21,
+   25,
+   19,
+   30,
+   7
+  ],
+  "1[h]": [
+   72,
+   65,
+   9,
+   23,
+   8,
+   37,
+   6,
+   30
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP15172071",
+  "claim": "granted",
+  "reference": "US20080072322A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "advocate",
+   "context": "full",
+   "cost_usd": 0.11121869999999999,
+   "latency_ms": 21606,
+   "input_tokens": 19317,
+   "output_tokens": 3209,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 does not anticipate the claim because it lacks element 1[d] (static analysis of the deployment) and elements 1[f], 1[g] and 1[h] (the listed parameters, and the attack-surface metric computed from them), while 1[c] (protocol-to-port mapping) and 1[e] (collecting traffic at a port) are only partly disclosed.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 2,
+      "quote": "The present invention relates to automated delivery of attacks for security analysis of hardware and/or software.",
+      "start": 0,
+      "end": 113
+     }
+    ],
+    "analysis": "D1 describes a method of automated security analysis of software and hardware, which is the same kind of method as determining an attack surface of software.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 18,
+      "quote": "A security analyzer (a platform for analyzing the security of a device) 110 tests a device-under-analysis (DUA) 120 by sending one or more test messages 130 to the DUA",
+      "start": 0,
+      "end": 167
+     }
+    ],
+    "analysis": "The security analyzer is expressly a platform that tests a device or software under analysis, which maps to a platform for testing a deployment of software code. It is implemented in software on a computer, which supplies the processors.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 35,
+      "quote": "The security analyzer 110 identifies 210 a communication protocol for the DUA 120.",
+      "start": 0,
+      "end": 82
+     }
+    ],
+    "analysis": "The analyzer identifies the protocols supported by or used with the DUA, and elsewhere it discovers supported protocols, which maps to identifying protocols used by the deployment.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 46,
+      "quote": "For example, the determination of the state of network layer protocol (e.g., TPv4 or TPv6) can affect the determination of the port setting for the application layer protocol (e.g., FTP).",
+      "start": 278,
+      "end": 465
+     }
+    ],
+    "analysis": "D1 refers to a port setting for an application protocol, which is a weak link between a protocol and a port. It does not describe mapping the identified protocols to ports of the deployment.",
+    "missing": "explicit mapping of identified protocols to at least one port"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 4,
+      "quote": "As a result, it is not necessary to access the source code or object code comprising the DUA.",
+      "start": 581,
+      "end": 674
+     }
+    ],
+    "analysis": "D1 uses black-box testing through the DUA's external interfaces and expressly does not need the code. It describes no static analysis to find modules that open ports and deploy protocols.",
+    "missing": "static analysis of the deployment to determine modules that open ports and deploy protocols"
+   },
+   {
+    "element": "1[e]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 5,
+      "quote": "For example, a security analyzer sends one or more messages (test messages) to the DUA, and the DUA's response is observed.",
+      "start": 0,
+      "end": 123
+     }
+    ],
+    "analysis": "The analyzer observes response messages from the DUA, which is some collection of traffic. D1 does not describe collecting network traffic at a particular port of the deployment.",
+    "missing": "collecting network traffic at the port"
+   },
+   {
+    "element": "1[f]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 56,
+      "quote": "For example, suppose that the security analyzer 110 repeats the above process for all combinations of states in the graph in FIG. 3 and identifies two paths of states supported by the DUA 120.",
+      "start": 0,
+      "end": 192
+     }
+    ],
+    "analysis": "D1 identifies supported protocol-state combinations, but it does not determine the claimed parameters (unused or open port counts, external IP traffic volume, choke points, link traffic volume, percentage of paths to sensitive information, protocol-to-node mapping). It also does not base them on static analysis, mapping or traffic collection.",
+    "missing": "the claimed parameters (port counts, external traffic volume, choke points, link volume, sensitive-path percentage, protocol-to-node mapping)"
+   },
+   {
+    "element": "1[g]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 72,
+      "quote": "These tools can enable the user to perform, for example, reporting, trending, auditing, and comparative metrics on analysis results.",
+      "start": 104,
+      "end": 236
+     }
+    ],
+    "analysis": "D1 mentions comparative metrics on analysis results in general terms. It does not compute a metric for the deployment that includes the claimed parameters.",
+    "missing": "computing a metric that includes the plurality of parameters"
+   },
+   {
+    "element": "1[h]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 23,
+      "quote": "Based on the DUA 120's response, the security analyzer 110 can determine whether a vulnerability has been found.",
+      "start": 471,
+      "end": 583
+     }
+    ],
+    "analysis": "D1 determines whether a vulnerability is found from a response. It does not describe a metric that represents attack surface vulnerability.",
+    "missing": "a metric representing the attack surface vulnerability of the deployment"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 9,
+    "rows": 9
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to automated delivery of attacks for security analysis...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     113
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A security analyzer (a platform for analyzing the security of a device)...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     167
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The security analyzer 110 identifies 210 a communication protocol for the DUA...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     82
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determination of the state of network layer protocol (e.g.,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     278,
+     465
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As a result, it is not necessary to access the source code...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     581,
+     674
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, a security analyzer sends one or more messages (test messages)...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     123
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, suppose that the security analyzer 110 repeats the above process...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     192
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "These tools can enable the user to perform, for example, reporting, trending,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     104,
+     236
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Based on the DUA 120's response, the security analyzer 110 can determine...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     471,
+     583
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to automated delivery of attacks for security analysis...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A security analyzer (a platform for analyzing the security of a device)...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     18
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The security analyzer 110 identifies 210 a communication protocol for the DUA...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determination of the state of network layer protocol (e.g.,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     46
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As a result, it is not necessary to access the source code...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, a security analyzer sends one or more messages (test messages)...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, suppose that the security analyzer 110 repeats the above process...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     56
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "These tools can enable the user to perform, for example, reporting, trending,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     72
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Based on the DUA 120's response, the security analyzer 110 can determine...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     23
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention relates to automated delivery of attacks for security analysis...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     113
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A security analyzer (a platform for analyzing the security of a device)...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     167
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The security analyzer 110 identifies 210 a communication protocol for the DUA...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     82
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determination of the state of network layer protocol (e.g.,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     278,
+     465
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As a result, it is not necessary to access the source code...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     581,
+     674
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, a security analyzer sends one or more messages (test messages)...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     123
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, suppose that the security analyzer 110 repeats the above process...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     192
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "These tools can enable the user to perform, for example, reporting, trending,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     104,
+     236
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Based on the DUA 120's response, the security analyzer 110 can determine...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     471,
+     583
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 3,
+    "suggested": 2,
+    "not_disclosed": 4
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 9
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose attack surface determination of software; paragraph only states automated attack delivery for security analysis.",
+   "evidence": "The present invention relates to automated delivery of attacks for security analysis of ha",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "attack surface determination of software; paragraph only states automated attack delivery for security analysis",
+    "parts": [
+     {
+      "part": "method of determining an attack surface of software",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The cited passage only suggests processors not explicit; generating the platform not described.",
+   "evidence": "A security analyzer (a platform for analyzing the security of a device) 110 tests a device",
+   "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "suggested",
+    "missing": "processors not explicit; generating the platform not described",
+    "parts": [
+     {
+      "part": "generating a platform for testing",
+      "found": true,
+      "quote": "A security analyzer (a platform for analyzing the security of a device) 110 tests a device-under-analysis (DUA) 120",
+      "grounded": true
+     },
+     {
+      "part": "with one or more processors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "at least one deployment of software code as the tested item",
+      "found": true,
+      "quote": "tests a device-under-analysis (DUA) 120 by sending one or more test messages 130 to the DUA",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The cited passage only suggests processors not explicit (security analyzer implied).",
+   "evidence": "The security analyzer 110 identifies 210 a communication protocol for the DUA 120.",
+   "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "suggested",
+    "missing": "processors not explicit (security analyzer implied)",
+    "parts": [
+     {
+      "part": "identifying protocols used by the deployment",
+      "found": true,
+      "quote": "The security analyzer 110 identifies 210 a communication protocol for the DUA 120.",
+      "grounded": true
+     },
+     {
+      "part": "with one or more processors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determination of the state of network layer protocol (e.g., TPv4 or TPv6)",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "explicit mapping of protocols to ports by processors; only a port setting depending on protocol",
+    "parts": [
+     {
+      "part": "mapping protocols to at least one port",
+      "found": true,
+      "quote": "the determination of the state of network layer protocol (e.g., TPv4 or TPv6) can affect the determination of the port setting for the application layer protocol",
+      "grounded": true
+     },
+     {
+      "part": "with one or more processors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As a result, it is not necessary to access the source code or object code comprising the D",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "static analysis; modules that open ports and deploy protocols (passage describes black-box analysis without access to code)",
+    "parts": [
+     {
+      "part": "performing static analysis of the deployment",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "determining modules that open ports and deploy protocols",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, a security analyzer sends one or more messages (test messages) to the DUA, an",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "collection at a specific port not described",
+    "parts": [
+     {
+      "part": "collecting network traffic",
+      "found": true,
+      "quote": "The test messages and response messages can be analyzed to determine whether the DUA operated correctly.",
+      "grounded": true
+     },
+     {
+      "part": "at the at least one port in the deployment",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-7",
+   "check": "support",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, suppose that the security analyzer 110 repeats the above process for all comb",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "unused ports, open ports, external IP traffic volume, choke points, link traffic volume, percentage of sensitive paths, protocol-to-node mapping",
+    "parts": [
+     {
+      "part": "determining a plurality of parameters corresponding to the deployment based on analysis/mapping/identifying/traffic",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "number of unused ports",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "number of open ports",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "information about at least one protocol used",
+      "found": true,
+      "quote": "state of TCP for the Transport Layer Protocol, state of HELO for the Establishment Message",
+      "grounded": true
+     },
+     {
+      "part": "volume of traffic to external IP addresses",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "number of choke points",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "link traffic volume",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "percentage of paths that access sensitive information",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "mapping of protocols to nodes",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-8",
+   "check": "support",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "These tools can enable the user to perform, for example, reporting, trending, auditing, an",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "metric that includes the plurality of parameters",
+    "parts": [
+     {
+      "part": "computing a metric for the deployment",
+      "found": true,
+      "quote": "reporting, trending, auditing, and comparative metrics on analysis results",
+      "grounded": true
+     },
+     {
+      "part": "metric includes the plurality of parameters",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-9",
+   "check": "support",
+   "element": "1[h]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Based on the DUA 120's response, the security analyzer 110 can determine whether a vulnera",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "metric representing attack surface vulnerability; passage only describes determining whether a vulnerability has been found",
+    "parts": [
+     {
+      "part": "metric representing attack surface vulnerability of the deployment",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "not_disclosed",
+   "missing": "attack surface determination of software; paragraph only states automated attack delivery for security analysis",
+   "parts": [
+    {
+     "part": "method of determining an attack surface of software",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "suggested",
+   "missing": "processors not explicit; generating the platform not described",
+   "parts": [
+    {
+     "part": "generating a platform for testing",
+     "found": true,
+     "quote": "A security analyzer (a platform for analyzing the security of a device) 110 tests a device-under-analysis (DUA) 120",
+     "grounded": true
+    },
+    {
+     "part": "with one or more processors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "at least one deployment of software code as the tested item",
+     "found": true,
+     "quote": "tests a device-under-analysis (DUA) 120 by sending one or more test messages 130 to the DUA",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "processors not explicit (security analyzer implied)",
+   "parts": [
+    {
+     "part": "identifying protocols used by the deployment",
+     "found": true,
+     "quote": "The security analyzer 110 identifies 210 a communication protocol for the DUA 120.",
+     "grounded": true
+    },
+    {
+     "part": "with one or more processors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "suggested",
+   "missing": "explicit mapping of protocols to ports by processors; only a port setting depending on protocol",
+   "parts": [
+    {
+     "part": "mapping protocols to at least one port",
+     "found": true,
+     "quote": "the determination of the state of network layer protocol (e.g., TPv4 or TPv6) can affect the determination of the port setting for the application layer protocol",
+     "grounded": true
+    },
+    {
+     "part": "with one or more processors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "static analysis; modules that open ports and deploy protocols (passage describes black-box analysis without access to code)",
+   "parts": [
+    {
+     "part": "performing static analysis of the deployment",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "determining modules that open ports and deploy protocols",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "suggested",
+   "missing": "collection at a specific port not described",
+   "parts": [
+    {
+     "part": "collecting network traffic",
+     "found": true,
+     "quote": "The test messages and response messages can be analyzed to determine whether the DUA operated correctly.",
+     "grounded": true
+    },
+    {
+     "part": "at the at least one port in the deployment",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[f]": {
+   "verdict": "not_disclosed",
+   "missing": "unused ports, open ports, external IP traffic volume, choke points, link traffic volume, percentage of sensitive paths, protocol-to-node mapping",
+   "parts": [
+    {
+     "part": "determining a plurality of parameters corresponding to the deployment based on analysis/mapping/identifying/traffic",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "number of unused ports",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "number of open ports",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "information about at least one protocol used",
+     "found": true,
+     "quote": "state of TCP for the Transport Layer Protocol, state of HELO for the Establishment Message",
+     "grounded": true
+    },
+    {
+     "part": "volume of traffic to external IP addresses",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "number of choke points",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "link traffic volume",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "percentage of paths that access sensitive information",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "mapping of protocols to nodes",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[g]": {
+   "verdict": "not_disclosed",
+   "missing": "metric that includes the plurality of parameters",
+   "parts": [
+    {
+     "part": "computing a metric for the deployment",
+     "found": true,
+     "quote": "reporting, trending, auditing, and comparative metrics on analysis results",
+     "grounded": true
+    },
+    {
+     "part": "metric includes the plurality of parameters",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[h]": {
+   "verdict": "not_disclosed",
+   "missing": "metric representing attack surface vulnerability; passage only describes determining whether a vulnerability has been found",
+   "parts": [
+    {
+     "part": "metric representing attack surface vulnerability of the deployment",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "not_disclosed",
+   "1[a]": "suggested",
+   "1[b]": "suggested",
+   "1[c]": "suggested",
+   "1[d]": "not_disclosed",
+   "1[e]": "suggested",
+   "1[f]": "not_disclosed",
+   "1[g]": "not_disclosed",
+   "1[h]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 19317,
+   "output_tokens": 3209,
+   "cost_usd": 0.11121869999999999,
+   "latency_ms": 21606,
+   "cached": true
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 4490,
+   "output_tokens": 1521,
+   "cost_usd": 0.030760899999999997,
+   "latency_ms": 12379,
+   "cached": true
+  }
+ }
+}

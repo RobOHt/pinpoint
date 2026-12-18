@@ -1,0 +1,1079 @@
+{
+ "case": "EP20862189",
+ "claim": "granted",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   58,
+   104,
+   47,
+   57,
+   95,
+   19,
+   32,
+   101
+  ],
+  "1[a]": [
+   40,
+   45,
+   9,
+   60,
+   81,
+   69,
+   46,
+   43
+  ],
+  "1[b]": [
+   40,
+   60,
+   45,
+   76,
+   15,
+   81,
+   9,
+   42
+  ],
+  "1[c]": [
+   40,
+   80,
+   45,
+   73,
+   81,
+   60,
+   9,
+   78
+  ],
+  "1[d]": [
+   37,
+   104,
+   47,
+   81,
+   95,
+   103,
+   73,
+   93
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP20862189",
+  "claim": "granted",
+  "reference": "EP3441828A2",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.007262040000000001,
+   "latency_ms": 28965,
+   "input_tokens": 14278,
+   "output_tokens": 6462,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses the preamble and elements 1[a] and 1[b], but not 1[c], because it computes no relationship index for a pair of sensors from their data distribution, and 1[d] is only suggested, because D1 generates plant-state information from category assignments and map positions rather than from pairwise sensor relationship indices.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface.",
+      "start": 0,
+      "end": 173
+     }
+    ],
+    "analysis": "D1's plant operation support system 1 is a computer that processes operation data, which is the same kind of information processing apparatus as the claimed device.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 37,
+      "quote": "28 measurement instruments exemplified in FIG.2 have tags such as F1, P1, and T1 thereon.",
+      "start": 480,
+      "end": 569
+     },
+     {
+      "paragraph": 39,
+      "quote": "\"Operation data\" is a parameter set of time series data (data every date and time) on the plant 21.",
+      "start": 0,
+      "end": 99
+     },
+     {
+      "paragraph": 40,
+      "quote": "As an example of the operation data, measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data on the components of the plant.",
+      "start": 0,
+      "end": 197
+     }
+    ],
+    "analysis": "D1 obtains sensor measurement values from multiple instruments on the plant's equipment, recorded as time series over a period (one-minute intervals), which maps to obtaining output values of a plurality of sensors in a predetermined period provided in mechanical equipment.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 45,
+      "quote": "The classifier classifies (categorizes) the operation data into categories, for example, in the following manner according to a relationship of data values between data 1 and data 2.",
+      "start": 0,
+      "end": 182
+     },
+     {
+      "paragraph": 45,
+      "quote": "Category C1: a value for data 1: large, a value for data 2: small",
+      "start": 183,
+      "end": 248
+     }
+    ],
+    "analysis": "D1's classifier assigns each operation data record to one of several categories according to whether each value is large or small, which is a classification into a plurality of sets according to the size of each value.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 70,
+      "quote": "The \"Distance\" here represents a spatial distance between a first position in the multi-dimensional space to which the operation data of a category A is mapped and a second position in the multi-dimensional space to which the operation data of a category B is mapped.",
+      "start": 0,
+      "end": 267
+     },
+     {
+      "paragraph": 60,
+      "quote": "For example, if the number of data included in the category C1 is 100, the mean value for 100 pieces of data for each of the items such as the reactor 1 inlet flow rate and the reactor 1 inlet pressure is calculated.",
+      "start": 316,
+      "end": 532
+     }
+    ],
+    "analysis": "D1 computes distances between categories and counts the data in each category, but it never computes a relationship index for a pair of sensors from the distribution of their values, nor a separate index for each sensor pair within each set based on frequency. The inter-category distance is computed from whole-vector representative values, not from a two-sensor relationship.",
+    "missing": "relationship index for each sensor pair, calculated from the distribution of the two sensors' data and the frequency within each set"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 49,
+      "quote": "A \"current category\" represents a state of the operation data of a current place that is located after the initial category.",
+      "start": 288,
+      "end": 412
+     },
+     {
+      "paragraph": 52,
+      "quote": "The \"shifting degree\" of the current category is determined, for example, by the positional relation of the current category relative to a distance of the operation route.",
+      "start": 0,
+      "end": 171
+     }
+    ],
+    "analysis": "D1 generates information about the plant's current operating state over time, such as the current category, shifting degree, and deviation from the route. However, this information is derived from category assignments and map positions, and the claim's use of pairwise relationship indices is not described, so reading it in requires assuming that category positions are such indices.",
+    "missing": "state information generated from pairwise sensor relationship indices; D1 uses category assignment and map position of the whole operation data"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The plant operation support system 1 is configured as a computer having...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     173
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "28 measurement instruments exemplified in FIG.2 have tags such as F1, P1,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     480,
+     569
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "\"Operation data\" is a parameter set of time series data (data every...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     99
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As an example of the operation data, measurement data measured by a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     197
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     182
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Category C1: a value for data 1: large, a value for data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     183,
+     248
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The \"Distance\" here represents a spatial distance between a first position in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     267
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, if the number of data included in the category C1...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     316,
+     532
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A \"current category\" represents a state of the operation data of a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     288,
+     412
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The \"shifting degree\" of the current category is determined, for example, by...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     171
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The plant operation support system 1 is configured as a computer having...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "28 measurement instruments exemplified in FIG.2 have tags such as F1, P1,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     37
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "\"Operation data\" is a parameter set of time series data (data every...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     39
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As an example of the operation data, measurement data measured by a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     40
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     45
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Category C1: a value for data 1: large, a value for data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     45
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The \"Distance\" here represents a spatial distance between a first position in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     70
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, if the number of data included in the category C1...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     60
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A \"current category\" represents a state of the operation data of a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     49
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The \"shifting degree\" of the current category is determined, for example, by...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     52
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The plant operation support system 1 is configured as a computer having...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     173
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "28 measurement instruments exemplified in FIG.2 have tags such as F1, P1,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     480,
+     569
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "\"Operation data\" is a parameter set of time series data (data every...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     99
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As an example of the operation data, measurement data measured by a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     197
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     182
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Category C1: a value for data 1: large, a value for data...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     183,
+     248
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The \"Distance\" here represents a spatial distance between a first position in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     267
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, if the number of data included in the category C1...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     316,
+     532
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A \"current category\" represents a state of the operation data of a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     288,
+     412
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The \"shifting degree\" of the current category is determined, for example, by...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     171
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 3,
+    "suggested": 1,
+    "not_disclosed": 1
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 10
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The plant operation support system 1 is configured as a computer having CPU (Central Proce",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "An information processing device",
+      "found": true,
+      "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "28 measurement instruments exemplified in FIG.2 have tags such as F1, P1, and T1 thereon.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "data obtaining section configured to obtain sensor data",
+      "found": true,
+      "quote": "measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data",
+      "grounded": true
+     },
+     {
+      "part": "sensor data being output values of a plurality of sensors in a predetermined period or numerical values calculated from them",
+      "found": true,
+      "quote": "the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute.",
+      "grounded": true
+     },
+     {
+      "part": "plurality of sensors provided in mechanical equipment",
+      "found": true,
+      "quote": "28 measurement instruments exemplified in FIG.2 have tags such as F1, P1, and T1 thereon. Here, F, P, and T represent a flow meter, a pressure gauge, and thermometer",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The classifier classifies (categorizes) the operation data into categories, for example, i",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "classification section classifying sensor data into a plurality of sets",
+      "found": true,
+      "quote": "The classifier classifies (categorizes) the operation data into categories",
+      "grounded": true
+     },
+     {
+      "part": "classification according to the size of the value of each piece of sensor data",
+      "found": true,
+      "quote": "Category C1: a value for data 1: large, a value for data 2: small Category C2: a value for data 1: middle, a value for data 2: small",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The \"Distance\" here represents a spatial distance between a first position in the multi-di",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "Pairwise sensor relationship index; distribution-based; per set per sensor pair; frequency of data in the set (only a category distance and a mean value are described)",
+    "parts": [
+     {
+      "part": "relationship index indicative of a relationship of a group of two sensors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "calculated based on a state of distribution of sensor data from the two sensors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "plurality of relationship indices, one for each set of each combination of two sensors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "based on a frequency of the classified sensor data in the respective set",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A \"current category\" represents a state of the operation data of a current place that is l",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "Use of the plurality of relationship indices (none are disclosed in the cited passages)",
+    "parts": [
+     {
+      "part": "state information generating section generating information indicative of a state of the mechanical equipment in the predetermined period",
+      "found": true,
+      "quote": "A \"current category\" represents a state of the operation data of a current place that is located after the initial category.",
+      "grounded": true
+     },
+     {
+      "part": "with use of the plurality of relationship indices",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "An information processing device",
+     "found": true,
+     "quote": "The plant operation support system 1 is configured as a computer having CPU (Central Processing Unit), a memory, a storage unit such as a hard disk, and a network interface.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "data obtaining section configured to obtain sensor data",
+     "found": true,
+     "quote": "measurement data measured by a sensor of the plant 21 includes state data such as temperature data, pressure data, and flow data",
+     "grounded": true
+    },
+    {
+     "part": "sensor data being output values of a plurality of sensors in a predetermined period or numerical values calculated from them",
+     "found": true,
+     "quote": "the measurement data such as a reactor 1 inlet flow rate and a reactor 1 inlet pressure measured by each of the measurement instruments of the plant 21 is stored, for example, at intervals of one minute.",
+     "grounded": true
+    },
+    {
+     "part": "plurality of sensors provided in mechanical equipment",
+     "found": true,
+     "quote": "28 measurement instruments exemplified in FIG.2 have tags such as F1, P1, and T1 thereon. Here, F, P, and T represent a flow meter, a pressure gauge, and thermometer",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "classification section classifying sensor data into a plurality of sets",
+     "found": true,
+     "quote": "The classifier classifies (categorizes) the operation data into categories",
+     "grounded": true
+    },
+    {
+     "part": "classification according to the size of the value of each piece of sensor data",
+     "found": true,
+     "quote": "Category C1: a value for data 1: large, a value for data 2: small Category C2: a value for data 1: middle, a value for data 2: small",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "Pairwise sensor relationship index; distribution-based; per set per sensor pair; frequency of data in the set (only a category distance and a mean value are described)",
+   "parts": [
+    {
+     "part": "relationship index indicative of a relationship of a group of two sensors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "calculated based on a state of distribution of sensor data from the two sensors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "plurality of relationship indices, one for each set of each combination of two sensors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "based on a frequency of the classified sensor data in the respective set",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "Use of the plurality of relationship indices (none are disclosed in the cited passages)",
+   "parts": [
+    {
+     "part": "state information generating section generating information indicative of a state of the mechanical equipment in the predetermined period",
+     "found": true,
+     "quote": "A \"current category\" represents a state of the operation data of a current place that is located after the initial category.",
+     "grounded": true
+    },
+    {
+     "part": "with use of the plurality of relationship indices",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "disclosed",
+   "1[c]": "not_disclosed",
+   "1[d]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 14278,
+   "output_tokens": 6462,
+   "cost_usd": 0.007262040000000001,
+   "latency_ms": 28965,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3796,
+   "output_tokens": 1044,
+   "cost_usd": 0.0232801,
+   "latency_ms": 14117,
+   "cached": false
+  }
+ }
+}

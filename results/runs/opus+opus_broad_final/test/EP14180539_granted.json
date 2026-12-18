@@ -1,0 +1,1011 @@
+{
+ "case": "EP14180539",
+ "claim": "granted",
+ "config": "opus+opus/broad",
+ "candidates": {
+  "1[pre]": [
+   44,
+   34,
+   38,
+   15,
+   3,
+   43,
+   14,
+   45
+  ],
+  "1[a]": [
+   44,
+   23,
+   34,
+   11,
+   13,
+   47,
+   19,
+   22
+  ],
+  "1[b]": [
+   24,
+   38,
+   11,
+   36,
+   34,
+   14,
+   46,
+   33
+  ],
+  "1[c]": [
+   2,
+   24,
+   35,
+   1,
+   33,
+   11,
+   36,
+   10
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP14180539",
+  "claim": "granted",
+  "reference": "US20120079290A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-opus-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.13447849999999997,
+   "latency_ms": 23559,
+   "input_tokens": 11619,
+   "output_tokens": 2411,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Claim 1 is not anticipated by D1 because element 1[c] is missing: D1 only lowers per-core voltage/frequency within a TDP budget and does not force a running core into an inactive OSPM low power state in response to processor power exceeding a threshold, with two force signals and power to the core turned off.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 34,
+      "quote": "As shown in FIG. 4, processor 400 may be a multicore processor including a plurality of cores 410a-410n.",
+      "start": 124,
+      "end": 228
+     }
+    ],
+    "analysis": "D1 describes a multicore processor, the same kind of apparatus as the claimed processor.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 34,
+      "quote": "As shown in FIG. 4, processor 400 may be a multicore processor including a plurality of cores 410a-410n.",
+      "start": 124,
+      "end": 228
+     },
+     {
+      "paragraph": 39,
+      "quote": "As seen in FIG. 5, core 500 includes front end units 510, which may be used to fetch instructions to be executed and prepare them for use later in the processor.",
+      "start": 0,
+      "end": 161
+     },
+     {
+      "paragraph": 11,
+      "quote": "In this way, asymmetric workloads may be executed on the multiple cores to provide for deterministic performance.",
+      "start": 141,
+      "end": 254
+     }
+    ],
+    "analysis": "Cores 410a-410n are the plurality of cores. Each core has its own front end that fetches instructions for execution. Different (asymmetric) workloads run on the separate cores, so each core independently executes instructions.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 34,
+      "quote": "To this end, each core may be associated with a corresponding voltage regulator 412a-412n.",
+      "start": 459,
+      "end": 549
+     },
+     {
+      "paragraph": 35,
+      "quote": "Thus responsive to such calculations, power control unit 455 may generate a plurality of control signals to cause the voltage regulators to control the voltage provided to the corresponding cores accordingly.",
+      "start": 992,
+      "end": 1200
+     }
+    ],
+    "analysis": "The per-core voltage regulators 412a-412n provide voltage to their corresponding cores. Under the broadest reasonable interpretation they are a power delivery logic coupled to the plurality of cores.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 26,
+      "quote": "In some embodiments, for dynamic control of core V/F, the PCU can, independently of the OS, monitor micro-architectural activities and determine if one or more core's V/F can be dynamically changed to reduce/increase power, depending on the required load demand.",
+      "start": 0,
+      "end": 262
+     },
+     {
+      "paragraph": 35,
+      "quote": "Based on all of this information, power control unit 455 can dynamically and independently control a frequency and/or voltage to one or more cores to enable deterministic operation and provide for asymmetric workloads to the cores, while remaining within the TDP budget, and further without the need for opportunistic turbo mode operation.",
+      "start": 652,
+      "end": 991
+     },
+     {
+      "paragraph": 23,
+      "quote": "Control passes next to block 280 where a control signal for the new voltage may be sent to the voltage regulator associated with the core or cores to cause the FIVR associated with the core(s) to output a decreased voltage to the core.",
+      "start": 181,
+      "end": 416
+     }
+    ],
+    "analysis": "D1's power control unit can lower a core's voltage/frequency within a TDP budget independently of the OS, and it does so by signalling the core's voltage regulator. However, D1 only changes active-state P-state voltage and frequency. It never forces a core that is executing a thread into an inactive OSPM low power state when a power threshold is exceeded, never sends a first force signal to the core to prepare for that entry, and never sends a second force signal to make the regulator turn off power to the core.",
+    "missing": "forced inactive low power state entry on power threshold; two force signals; power-off of core"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     124,
+     228
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     124,
+     228
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As seen in FIG. 5, core 500 includes front end units 510,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     161
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this way, asymmetric workloads may be executed on the multiple cores...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     141,
+     254
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To this end, each core may be associated with a corresponding voltage...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     459,
+     549
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus responsive to such calculations, power control unit 455 may generate a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     992,
+     1200
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, for dynamic control of core V/F, the PCU can,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     262
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Based on all of this information, power control unit 455 can dynamically...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     652,
+     991
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Control passes next to block 280 where a control signal for the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     181,
+     416
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As seen in FIG. 5, core 500 includes front end units 510,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     39
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this way, asymmetric workloads may be executed on the multiple cores...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     11
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To this end, each core may be associated with a corresponding voltage...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus responsive to such calculations, power control unit 455 may generate a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, for dynamic control of core V/F, the PCU can,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     26
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Based on all of this information, power control unit 455 can dynamically...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     35
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Control passes next to block 280 where a control signal for the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     23
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     124,
+     228
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     124,
+     228
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As seen in FIG. 5, core 500 includes front end units 510,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     161
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this way, asymmetric workloads may be executed on the multiple cores...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     141,
+     254
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To this end, each core may be associated with a corresponding voltage...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     459,
+     549
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Thus responsive to such calculations, power control unit 455 may generate a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     992,
+     1200
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, for dynamic control of core V/F, the PCU can,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     262
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Based on all of this information, power control unit 455 can dynamically...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     652,
+     991
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Control passes next to block 280 where a control signal for the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     181,
+     416
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 3,
+    "suggested": 0,
+    "not_disclosed": 1
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 9
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor including a plurality of co",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "a processor",
+      "found": true,
+      "quote": "shown is a block diagram of a processor in accordance with an embodiment of the present invention",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As shown in FIG. 4, processor 400 may be a multicore processor including a plurality of co",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "a plurality of cores",
+      "found": true,
+      "quote": "processor 400 may be a multicore processor including a plurality of cores 410a-410n",
+      "grounded": true
+     },
+     {
+      "part": "each core to execute instructions",
+      "found": true,
+      "quote": "core 500 includes front end units 510, which may be used to fetch instructions to be executed",
+      "grounded": true
+     },
+     {
+      "part": "each core executes independently",
+      "found": true,
+      "quote": "asymmetric workloads may be executed on the multiple cores to provide for deterministic performance",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To this end, each core may be associated with a corresponding voltage regulator 412a-412n.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "a power delivery logic",
+      "found": true,
+      "quote": "each core may be associated with a corresponding voltage regulator 412a-412n",
+      "grounded": true
+     },
+     {
+      "part": "coupled to the plurality of cores",
+      "found": true,
+      "quote": "cause the voltage regulators to control the voltage provided to the corresponding cores accordingly",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, for dynamic control of core V/F, the PCU can, independently of the OS",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "threshold-triggered response; forced inactive OSPM low power state entry during thread execution without core request; first force signal to core to prepare; second force signal to power delivery logic to turn off core power after preparation (D1 only reduces V/F)",
+    "parts": [
+     {
+      "part": "a power controller including a first logic",
+      "found": true,
+      "quote": "power control unit 455 may generate a plurality of control signals to cause the voltage regulators to control the voltage",
+      "grounded": true
+     },
+     {
+      "part": "in response to processor power consumption level greater than a threshold level",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "cause a first core to enter a first inactive low power state of an OSPM scheme",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "independently of the OS",
+      "found": true,
+      "quote": "the PCU can, independently of the OS, monitor micro-architectural activities and determine if one or more core's V/F can be dynamically changed",
+      "grounded": true
+     },
+     {
+      "part": "during execution of at least one thread on the first core",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "without a request from the first core",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "send a first low power force signal to the first core to cause it to prepare for entry into the inactive low power state during thread execution",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "send a second low power force signal to the power delivery logic",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "to cause the power delivery logic to turn off power to the first core after the first core is prepared",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "a processor",
+     "found": true,
+     "quote": "shown is a block diagram of a processor in accordance with an embodiment of the present invention",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "a plurality of cores",
+     "found": true,
+     "quote": "processor 400 may be a multicore processor including a plurality of cores 410a-410n",
+     "grounded": true
+    },
+    {
+     "part": "each core to execute instructions",
+     "found": true,
+     "quote": "core 500 includes front end units 510, which may be used to fetch instructions to be executed",
+     "grounded": true
+    },
+    {
+     "part": "each core executes independently",
+     "found": true,
+     "quote": "asymmetric workloads may be executed on the multiple cores to provide for deterministic performance",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "a power delivery logic",
+     "found": true,
+     "quote": "each core may be associated with a corresponding voltage regulator 412a-412n",
+     "grounded": true
+    },
+    {
+     "part": "coupled to the plurality of cores",
+     "found": true,
+     "quote": "cause the voltage regulators to control the voltage provided to the corresponding cores accordingly",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "threshold-triggered response; forced inactive OSPM low power state entry during thread execution without core request; first force signal to core to prepare; second force signal to power delivery logic to turn off core power after preparation (D1 only reduces V/F)",
+   "parts": [
+    {
+     "part": "a power controller including a first logic",
+     "found": true,
+     "quote": "power control unit 455 may generate a plurality of control signals to cause the voltage regulators to control the voltage",
+     "grounded": true
+    },
+    {
+     "part": "in response to processor power consumption level greater than a threshold level",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "cause a first core to enter a first inactive low power state of an OSPM scheme",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "independently of the OS",
+     "found": true,
+     "quote": "the PCU can, independently of the OS, monitor micro-architectural activities and determine if one or more core's V/F can be dynamically changed",
+     "grounded": true
+    },
+    {
+     "part": "during execution of at least one thread on the first core",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "without a request from the first core",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "send a first low power force signal to the first core to cause it to prepare for entry into the inactive low power state during thread execution",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "send a second low power force signal to the power delivery logic",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "to cause the power delivery logic to turn off power to the first core after the first core is prepared",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "disclosed",
+   "1[c]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 11619,
+   "output_tokens": 2411,
+   "cost_usd": 0.13447849999999997,
+   "latency_ms": 23559,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 4742,
+   "output_tokens": 1573,
+   "cost_usd": 0.0643186,
+   "latency_ms": 21526,
+   "cached": false
+  }
+ }
+}

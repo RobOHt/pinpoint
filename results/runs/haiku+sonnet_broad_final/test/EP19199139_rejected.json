@@ -1,0 +1,1414 @@
+{
+ "case": "EP19199139",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   62,
+   13,
+   66,
+   23,
+   50,
+   57,
+   73,
+   68
+  ],
+  "1[a]": [
+   38,
+   70,
+   71,
+   62,
+   65,
+   66,
+   32,
+   64
+  ],
+  "1[b]": [
+   44,
+   34,
+   41,
+   52,
+   59,
+   58,
+   55,
+   43
+  ],
+  "1[c]": [
+   25,
+   72,
+   26,
+   38,
+   51,
+   60,
+   59,
+   53
+  ],
+  "1[d]": [
+   25,
+   38,
+   71,
+   72,
+   65,
+   26,
+   70,
+   68
+  ],
+  "1[e]": [
+   56,
+   38,
+   32,
+   49,
+   34,
+   52,
+   24,
+   43
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP19199139",
+  "claim": "rejected",
+  "reference": "US20190068690A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.01274364,
+   "latency_ms": 59257,
+   "input_tokens": 20732,
+   "output_tokens": 13556,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Not anticipated: D1 discloses the method preamble and the tag-rule policy and tag-criteria object identification, but it never selects a data center from an identified object (1[d] not disclosed), so the deployment on the selected data center (1[e]) is only suggested.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 62,
+      "quote": "The methods described herein may in various embodiments be implemented by any combination of hardware and software.",
+      "start": 0,
+      "end": 115
+     }
+    ],
+    "analysis": "D1 describes methods implemented by a computer system with processors executing instructions, which is the same kind of method claimed.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 43,
+      "quote": "Client 400 may send a request to create one or more resources 432 to network-based service(s) 420, in various embodiments. For example, clients may provision various compute instances, databases, storage volumes, data streams, or any other type of resource offered by provider network 402",
+      "start": 0,
+      "end": 288
+     },
+     {
+      "paragraph": 38,
+      "quote": "As noted above, a provider network may be implemented or distributed across multiple data centers, regions or other collections of systems or devices (which may be referred to herein as infrastructure regions).",
+      "start": 376,
+      "end": 586
+     },
+     {
+      "paragraph": 62,
+      "quote": "that includes one or more processors executing program instructions stored on a computer-readable storage medium coupled to the processors.",
+      "start": 239,
+      "end": 378
+     }
+    ],
+    "analysis": "D1 describes client requests for compute instances and storage volumes and a provider network distributed across data centers, executed by processors. However, the requests for compute or storage resources go to network-based services 420, not to a receiving orchestrator; the tag service receives only tagging requests.",
+    "missing": "an orchestrator receiving a request for compute or storage resources (D1's tag service receives tagging requests only)"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 59,
+      "quote": "requests to add, modify, and/or remove resource attributes may be persisted as resource attribute rules for a particular client.",
+      "start": 226,
+      "end": 354
+     },
+     {
+      "paragraph": 59,
+      "quote": "These resource attribute rules may preserve the resource metadata selection criteria (e.g., predicate values, Boolean expressions, or other means of selecting resources according to the resource metadata).",
+      "start": 355,
+      "end": 560
+     },
+     {
+      "paragraph": 59,
+      "quote": "Resource attribute rules may also preserve the tags to be applied, modified, or removed.",
+      "start": 561,
+      "end": 649
+     }
+    ],
+    "analysis": "D1's resource attribute rules specify tags to apply and selection criteria for them, which matches the policy's rule with a metadata tag and a criterion. However, these rules derive from tagging requests, not from a request for a compute or storage resource.",
+    "missing": "a policy associated with a resource request for compute or storage resources (D1's rules come from tagging requests)"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 53,
+      "quote": "resource metadata maintained for the resources in the provider network may be evaluated according to the resource metadata selection criteria provided in the attribution request, in order to identify resource(s) as the select resources that satisfy the resource metadata selection criteria",
+      "start": 143,
+      "end": 432
+     },
+     {
+      "paragraph": 39,
+      "quote": "resource tag discovery module 310 may be configured to identify those resources that satisfy selection criteria for attribution requests",
+      "start": 24,
+      "end": 160
+     },
+     {
+      "paragraph": 51,
+      "quote": "In at least some embodiments, a provider network may include multiple different regions or locations, each of which may maintain resource metadata for the resources implemented as part of the services within the respective region.",
+      "start": 709,
+      "end": 939
+     }
+    ],
+    "analysis": "D1's tag discovery module identifies resources whose maintained metadata satisfies the selection criteria, and the metadata is held as items with attribute values in regional stores. Because each region maintains metadata for its own resources, the collection covers resources in each of the multiple data centers.",
+    "missing": ""
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 43,
+      "quote": "Resource metadata, such as the type, location, account, owner/creator, and/or any other network-based service 420 generated resource attribute",
+      "start": 850,
+      "end": 992
+     },
+     {
+      "paragraph": 51,
+      "quote": "In at least some embodiments, a provider network may include multiple different regions or locations, each of which may maintain resource metadata for the resources implemented as part of the services within the respective region.",
+      "start": 709,
+      "end": 939
+     }
+    ],
+    "analysis": "D1's resource metadata includes a location, so an identified object is associated with a region or data center. D1 never selects a data center as a step, since location is only used as a search or selection criterion for tagging.",
+    "missing": "selecting a data center from the identified object; D1 uses location only as a filter and never chooses a data center"
+   },
+   {
+    "element": "1[e]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 43,
+      "quote": "The various network-based resources 420 responsible for implementing the resource may acknowledge the resources 434 back to the client 400 upon creation.",
+      "start": 337,
+      "end": 490
+     },
+     {
+      "paragraph": 32,
+      "quote": "Configurations of compute instances may also include their location, in a particular data center, availability zone,",
+      "start": 890,
+      "end": 1006
+     }
+    ],
+    "analysis": "D1 describes creating compute resources in response to a client request, and a compute instance's location in a particular data center is a configuration. D1 does not deploy the resource on a data center selected from an object model by tag criteria.",
+    "missing": "deployment on a data center selected by the orchestrator from the object model; D1's location is a client-chosen configuration"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 6,
+    "rows": 6
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The methods described herein may in various embodiments be implemented by any...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     115
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Client 400 may send a request to create one or more resources...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     288
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As noted above, a provider network may be implemented or distributed across...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     376,
+     586
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "that includes one or more processors executing program instructions stored on a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     239,
+     378
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "requests to add, modify, and/or remove resource attributes may be persisted as...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     226,
+     354
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "These resource attribute rules may preserve the resource metadata selection criteria (e.g.,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     355,
+     560
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Resource attribute rules may also preserve the tags to be applied, modified,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     561,
+     649
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "resource metadata maintained for the resources in the provider network may be...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     143,
+     432
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "resource tag discovery module 310 may be configured to identify those resources...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     24,
+     160
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In at least some embodiments, a provider network may include multiple different...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     709,
+     939
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Resource metadata, such as the type, location, account, owner/creator, and/or any other...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     850,
+     992
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-12",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In at least some embodiments, a provider network may include multiple different...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     709,
+     939
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-13",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The various network-based resources 420 responsible for implementing the resource may acknowledge...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     337,
+     490
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-14",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Configurations of compute instances may also include their location, in a particular...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     890,
+     1006
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The methods described herein may in various embodiments be implemented by any...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     62
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Client 400 may send a request to create one or more resources...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As noted above, a provider network may be implemented or distributed across...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     38
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "that includes one or more processors executing program instructions stored on a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     62
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "requests to add, modify, and/or remove resource attributes may be persisted as...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     59
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "These resource attribute rules may preserve the resource metadata selection criteria (e.g.,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     59
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Resource attribute rules may also preserve the tags to be applied, modified,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     59
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "resource metadata maintained for the resources in the provider network may be...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     53
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "resource tag discovery module 310 may be configured to identify those resources...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     39
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In at least some embodiments, a provider network may include multiple different...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     51
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Resource metadata, such as the type, location, account, owner/creator, and/or any other...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "L-12",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In at least some embodiments, a provider network may include multiple different...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     51
+    ]
+   }
+  },
+  {
+   "id": "L-13",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The various network-based resources 420 responsible for implementing the resource may acknowledge...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "L-14",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Configurations of compute instances may also include their location, in a particular...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     32
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The methods described herein may in various embodiments be implemented by any...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     115
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Client 400 may send a request to create one or more resources...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     288
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As noted above, a provider network may be implemented or distributed across...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     376,
+     586
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "that includes one or more processors executing program instructions stored on a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     239,
+     378
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "requests to add, modify, and/or remove resource attributes may be persisted as...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     226,
+     354
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "These resource attribute rules may preserve the resource metadata selection criteria (e.g.,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     355,
+     560
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Resource attribute rules may also preserve the tags to be applied, modified,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     561,
+     649
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "resource metadata maintained for the resources in the provider network may be...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     143,
+     432
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "resource tag discovery module 310 may be configured to identify those resources...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     24,
+     160
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In at least some embodiments, a provider network may include multiple different...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     709,
+     939
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Resource metadata, such as the type, location, account, owner/creator, and/or any other...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     850,
+     992
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-12",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In at least some embodiments, a provider network may include multiple different...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     709,
+     939
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-13",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The various network-based resources 420 responsible for implementing the resource may acknowledge...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     337,
+     490
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-14",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Configurations of compute instances may also include their location, in a particular...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     890,
+     1006
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 2,
+    "suggested": 4,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 14
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The methods described herein may in various embodiments be implemented by any combination ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A method",
+      "found": true,
+      "quote": "The various methods as illustrated in the figures and described herein represent example embodiments of methods.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The judge found every part of the element in the cited passage, but the chart says it is not disclosed.",
+   "evidence": "Client 400 may send a request to create one or more resources 432 to network-based service",
+   "fix": "Review the element and upgrade the verdict if the passage discloses it.",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "receiving a resource request for at least one compute or storage resource",
+      "found": true,
+      "quote": "Client 400 may send a request to create one or more resources 432 to network-based service(s) 420",
+      "grounded": true
+     },
+     {
+      "part": "by an orchestrator executed by one or more processors",
+      "found": true,
+      "quote": "the methods may be implemented by a computer system (e.g., a computer system as in FIG. 8) that includes one or more processors executing program instructions",
+      "grounded": true
+     },
+     {
+      "part": "distributed computing system distributed among multiple data centers",
+      "found": true,
+      "quote": "a provider network may be implemented or distributed across multiple data centers, regions or other collections of systems or devices",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "requests to add, modify, and/or remove resource attributes may be persisted as resource at",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "Resource policy being determined for/associated with the resource request. The cited rules relate to attribution requests for tagging, not to the request to create a resource.",
+    "parts": [
+     {
+      "part": "determining, by the orchestrator, a resource policy associated with the resource request",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "resource policy includes at least one rule",
+      "found": true,
+      "quote": "requests to add, modify, and/or remove resource attributes may be persisted as resource attribute rules for a particular client",
+      "grounded": true
+     },
+     {
+      "part": "rule specifying at least one metadata tag",
+      "found": true,
+      "quote": "Resource attribute rules may also preserve the tags to be applied, modified, or removed.",
+      "grounded": true
+     },
+     {
+      "part": "at least one criterion associated with the metadata tag",
+      "found": true,
+      "quote": "These resource attribute rules may preserve the resource metadata selection criteria (e.g., predicate values, Boolean expressions",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "resource metadata maintained for the resources in the provider network may be evaluated ac",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "identifying, by the orchestrator, at least one object in a resource object model that complies with the rule",
+      "found": true,
+      "quote": "resource metadata maintained for the resources in the provider network may be evaluated according to the resource metadata selection criteria provided in the attribution request, in order to identify resource(s)",
+      "grounded": true
+     },
+     {
+      "part": "object has an assigned value for the metadata tag that satisfies the criterion",
+      "found": true,
+      "quote": "identify those resources that satisfy selection criteria for attribution requests",
+      "grounded": true
+     },
+     {
+      "part": "resource object model includes objects for respective resources in each of the multiple data centers",
+      "found": true,
+      "quote": "each of which may maintain resource metadata for the resources implemented as part of the services within the respective region.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Resource metadata, such as the type, location, account, owner/creator, and/or any other ne",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "Selecting a data center based on the identified object. The passages only describe resource location as metadata and never select a data center.",
+    "parts": [
+     {
+      "part": "selecting, by the orchestrator, a data center of the distributed computing system",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "data center associated with the identified object from the resource object model",
+      "found": true,
+      "quote": "resource attributes may describe a particular resource identifier (e.g., which may be unique for the provider network), resource type, and/or location of the resource.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The various network-based resources 420 responsible for implementing the resource may ackn",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "Deployment on a selected data center (no selection is disclosed); deployment performed by an orchestrator",
+    "parts": [
+     {
+      "part": "deploying the at least one compute or storage resource in response to the resource request",
+      "found": true,
+      "quote": "clients may provision various compute instances, databases, storage volumes, data streams, or any other type of resource offered by provider network 402",
+      "grounded": true
+     },
+     {
+      "part": "deploying on the selected data center",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "deploying by the orchestrator",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A method",
+     "found": true,
+     "quote": "The various methods as illustrated in the figures and described herein represent example embodiments of methods.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "receiving a resource request for at least one compute or storage resource",
+     "found": true,
+     "quote": "Client 400 may send a request to create one or more resources 432 to network-based service(s) 420",
+     "grounded": true
+    },
+    {
+     "part": "by an orchestrator executed by one or more processors",
+     "found": true,
+     "quote": "the methods may be implemented by a computer system (e.g., a computer system as in FIG. 8) that includes one or more processors executing program instructions",
+     "grounded": true
+    },
+    {
+     "part": "distributed computing system distributed among multiple data centers",
+     "found": true,
+     "quote": "a provider network may be implemented or distributed across multiple data centers, regions or other collections of systems or devices",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "Resource policy being determined for/associated with the resource request. The cited rules relate to attribution requests for tagging, not to the request to create a resource.",
+   "parts": [
+    {
+     "part": "determining, by the orchestrator, a resource policy associated with the resource request",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "resource policy includes at least one rule",
+     "found": true,
+     "quote": "requests to add, modify, and/or remove resource attributes may be persisted as resource attribute rules for a particular client",
+     "grounded": true
+    },
+    {
+     "part": "rule specifying at least one metadata tag",
+     "found": true,
+     "quote": "Resource attribute rules may also preserve the tags to be applied, modified, or removed.",
+     "grounded": true
+    },
+    {
+     "part": "at least one criterion associated with the metadata tag",
+     "found": true,
+     "quote": "These resource attribute rules may preserve the resource metadata selection criteria (e.g., predicate values, Boolean expressions",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "identifying, by the orchestrator, at least one object in a resource object model that complies with the rule",
+     "found": true,
+     "quote": "resource metadata maintained for the resources in the provider network may be evaluated according to the resource metadata selection criteria provided in the attribution request, in order to identify resource(s)",
+     "grounded": true
+    },
+    {
+     "part": "object has an assigned value for the metadata tag that satisfies the criterion",
+     "found": true,
+     "quote": "identify those resources that satisfy selection criteria for attribution requests",
+     "grounded": true
+    },
+    {
+     "part": "resource object model includes objects for respective resources in each of the multiple data centers",
+     "found": true,
+     "quote": "each of which may maintain resource metadata for the resources implemented as part of the services within the respective region.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "Selecting a data center based on the identified object. The passages only describe resource location as metadata and never select a data center.",
+   "parts": [
+    {
+     "part": "selecting, by the orchestrator, a data center of the distributed computing system",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "data center associated with the identified object from the resource object model",
+     "found": true,
+     "quote": "resource attributes may describe a particular resource identifier (e.g., which may be unique for the provider network), resource type, and/or location of the resource.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "not_disclosed",
+   "missing": "Deployment on a selected data center (no selection is disclosed); deployment performed by an orchestrator",
+   "parts": [
+    {
+     "part": "deploying the at least one compute or storage resource in response to the resource request",
+     "found": true,
+     "quote": "clients may provision various compute instances, databases, storage volumes, data streams, or any other type of resource offered by provider network 402",
+     "grounded": true
+    },
+    {
+     "part": "deploying on the selected data center",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "deploying by the orchestrator",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "suggested",
+   "1[b]": "suggested",
+   "1[c]": "disclosed",
+   "1[d]": "not_disclosed",
+   "1[e]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 20732,
+   "output_tokens": 13556,
+   "cost_usd": 0.01274364,
+   "latency_ms": 59257,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 6063,
+   "output_tokens": 1272,
+   "cost_usd": 0.034722499999999996,
+   "latency_ms": 10665,
+   "cached": false
+  }
+ }
+}

@@ -1,0 +1,2302 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP15821756",
+ "title": "TRANSMISSION DEVICE, TRANSMISSION METHOD, RECEPTION DEVICE, AND RECEPTION METHOD",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20120016675A1",
+  "cited_as": "US 2012/016675 A1",
+  "title": "BROADCAST SYSTEM USING TEXT TO SPEECH CONVERSION",
+  "url": "https://patents.google.com/patent/US20120016675A1/en"
+ },
+ "document": {
+  "pub": "US20120016675A1",
+  "title": "BROADCAST SYSTEM USING TEXT TO SPEECH CONVERSION",
+  "source_url": "https://patents.google.com/patent/US20120016675A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "1. Field of the Invention"
+   },
+   {
+    "n": 2,
+    "text": "This invention relates to broadcast systems using text-to-speech (TTS) conversion."
+   },
+   {
+    "n": 3,
+    "text": "2. Description of the Prior Art"
+   },
+   {
+    "n": 4,
+    "text": "The invention is applicable to broadcast transmission and to various types of broadcast signal receiver, such as a television receiver or a mobile telephone handset. A problem will be described below in the context of television receivers merely in order to explain the technical"
+   },
+   {
+    "n": 5,
+    "text": "Television receivers have been proposed which make use of TTS conversion to assist blind or partially-sighted users. Two examples are disclosed in GB-A-2 405 018 and GB-A-2 395 388. In these examples, TTS techniques are used to reproduce data such as electronic programme guide (EPG) data and teletext data in an audible form."
+   },
+   {
+    "n": 6,
+    "text": "EPG data in this context means programme listings provided in advance by the broadcaster, to allow a user to select a programme for viewing and/or recording, and data defining a current and a next programme being broadcast on a particular channel. Teletext data refers to textual data provided by the broadcaster as part of an information service. Examples of teletext data might include pages of news text, weather information, cinema listings and the like. All of these data have features in common: they are normally made available to the user by displaying the text on the television screen, and in practical terms they have an unlimited lexicon (vocabulary; set of available words). It is this feature of an unlimited lexicon can cause difficulties for a TTS system."
+   },
+   {
+    "n": 7,
+    "text": "TTS techniques rely either on replaying pre-recorded voices relating to the words to be converted into speech by the TTS device, or by building full words from sub-elements of pronunciation known as phonemes. Phonemes are the basic units of speech sound, and basically represent the smallest phonetic units in a language that are capable of expressing a difference in meaning. TTS systems use sets of rules to generate successions of phonemes from the spellings of words to be converted into speech. In languages such as English, which contain many irregular pronunciations, these rules can be complex, especially when similar spellings have different pronunciations (for example: the set of characters “ough” in the English words “through”, “though”, “cough”, “rough”, “plough”, “ought”, “borough”, “lough” etc, all of which have different pronunciations of those four characters). But despite these complications, TTS systems based on phonemes or on pre-recorded voices are generally arranged to cope with the complexities of words that are known in advance to the system designers."
+   },
+   {
+    "n": 8,
+    "text": "However, it is practically impossible to predict in advance what words will appear in EPG data, teletext data and the like. For example, a broadcaster may introduce an abbreviation (for example “Spts” for a “sports” channel). In another example, a name of a programme presenter or a personality in the news may move into common use but might not normally have been included in the lexicon of a TTS system—for example “George Papandreou”, “Lembit Opik”, “Albus Dumbledore”."
+   },
+   {
+    "n": 9,
+    "text": "The Adobe® Captivate 4 TTS system provides the facility to customise TTS pronunciations, by the user rewriting a difficult-to-pronounce word in a more phonetic form which the TTS system can recognise and pronounce. But in the context of TTS conversion of EPG or teletext data, this arrangement would be of little use to a phoneme-based TTS system. Firstly, the EPG or teletext data is transient; the user might access it once only, and so the user would not choose to spend time designing and entering a replacement phonetic spelling to assist the TTS system. Secondly, the user might not even know how a particular word—for example an abbreviation such as “Spts”—should be pronounced. Thirdly, in a system aimed at the partially sighted or blind user, it would be an undue burden to expect the user to retype replacement phonetic spellings."
+   },
+   {
+    "n": 10,
+    "text": "The arrangement of Adobe Captivate 4 is not relevant to a TTS system based on pre-recorded pronunciations."
+   },
+   {
+    "n": 11,
+    "text": "This invention provides a broadcast signal receiver comprising a text data receiver for receiving broadcast text data for display to a user in relation to a user interface; a text-to-speech (TTS) converter for converting received text data into an audio speech signal, the TTS converter being operable to detect whether a word for conversion is included in a stored list of words for conversion and, if so, to convert that word according to a conversion defined by the stored list; and if not, to convert that word according to a set of predetermined conversion rules; a conversion memory storing the list of words for conversion by the TTS converter; and an update receiver for receiving additional words and associated conversions for storage in the conversion memory."
+   },
+   {
+    "n": 12,
+    "text": "Various further respective aspects and features of the invention are defined in the appended claims."
+   },
+   {
+    "n": 13,
+    "text": "The invention advantageously provides broadcast updates to the dictionary data used by TTS systems in, for example, television receivers."
+   },
+   {
+    "n": 24,
+    "text": "FIG. 1 schematically illustrates a television receiver as an example of a broadcast signal receiver. Much of the operation of the television receiver is conventional, and so those aspects will be described only in summary form. The example shown in FIG. 1 is a receiver operating according to one or more of the Digital Video Broadcasting (DVB) standards such as the DVB-T standard."
+   },
+   {
+    "n": 25,
+    "text": "An antenna 5, which may be a terrestrial or a satellite antenna, receives broadcast digital television signals. These are passed to a radio frequency (RF) detector 10 which demodulates the received RF signal down to baseband. Note that although the example uses antenna-based reception, the techniques described here are equally applicable to other broadcast delivery systems such as cable or IPTV (Internet protocol television) systems."
+   },
+   {
+    "n": 26,
+    "text": "The baseband signal is then passed to a DVB detector 20. This is a schematic representation of those parts of a known DVB receiver which derive so-called digital video transport streams (TS) from the baseband broadcast signal and also those parts which act as a text data receiver to derive teletext data and service information (DVB-SI) such as electronic programme guide (EPG) data from the baseband broadcast signal. The transport streams are passed to a channel selector 30 which, under the control of a channel controller 40, allows the user to select a particular channel for viewing. Audio and video data streams corresponding to the selected channel are passed respectively to an audio decoder 70 (and from there to an amplifier and loudspeaker arrangement 90) and to a video decoder 60 (and from there to a display screen 80)."
+   },
+   {
+    "n": 27,
+    "text": "The display screen 80 and the amplifier and loudspeaker 90 can be provided as part of the receiver, as would be the situation with an integrated digital television receiver, or could be in a separate unit, as would be the case with a set top box (STB) containing the digital receiver coupled to a television set for display of the received signals."
+   },
+   {
+    "n": 28,
+    "text": "The EPG data derived by the DVB detector 20 is buffered by the DVB detector and, when required, is passed to the channel controller 40. In response to an appropriate user command (for example using a remote commander, not shown in FIG. 1) the EPG data is displayed on the display screen 80, enabling the user to operate further controls to select one of the available channels for viewing."
+   },
+   {
+    "n": 29,
+    "text": "A further type of EPG data is so-called “now and next” data, which provides a frequently updated indication of the name (and brief details) of the current programme which is viewable on a channel, and the name (and brief details) of the next programme on that channel."
+   },
+   {
+    "n": 30,
+    "text": "An option which the user can select is the display of teletext information. Teletext is a low bit rate service (compared to the bit rate of a video service) which provides text and simple graphics for display. The term refers generally to broadcast textual services associated with broadcast audio and/or video systems, and includes teletext defined under analogue or digital broadcasting standards such as the DVB standard, text and interactive services defined by the Multimedia and Hypermedia information coding Expert Group (MHEG) or Multimedia Home Platform (MHP) systems including Java® applications and the like, and other such protocols for the delivery of textual and/or interactive services to broadcast receivers. Teletext services may be selectable as though they are individual channels in their own right, but another route into a teletext service provided by a broadcaster is to operate a particular user control while viewing a video channel provided by that broadcaster. When a teletext service is selected by the user, the channel selector routes the teletext data to the video decoder 60 to be rendered as a viewable page of information."
+   },
+   {
+    "n": 31,
+    "text": "Accordingly, the text data receiver is arranged so as to receive broadcast text data for display to a user in relation to a user interface."
+   },
+   {
+    "n": 32,
+    "text": "A text-to-speech (TTS) system 50 is also provided. This acts on certain categories of text displayed on the display screen 80 and converts the displayed (or the received) text data into an audio voice signal for output by the amplifier and loudspeaker 90. In the present example, the TTS system operates on EPG data (including now and next data) and teletext data. However, in other embodiments it would be possible for the TTS system to use known character recognition and to operate on any text displayed as part of the received video and/or data service."
+   },
+   {
+    "n": 33,
+    "text": "In the examples discussed here, the TTS operation is applied to text being displayed on the display screen. However, the TTS operations could apply to other text such as non-displayed text."
+   },
+   {
+    "n": 34,
+    "text": "In order to apply TTS techniques to the EPG and teletext data, the TTS system receives currently displayed EPG data, and the text of any selection (such as the text description of a particular programme at a particular time on a selected channel) made by the user, as text data from the channel controller 40. The TTS system receives any currently displayed teletext data, as text data, from the channel selector 30. The TTS system operates to convert these types of displayed text into a voice signal, starting (for example, at least in relation to English text) at the top left of the text as displayed, and progressing through the displayed text either in a normal reading order (in the case of teletext data) or in order of whichever portion of text the user is currently selecting (in the case of EPG data). In the latter case, it is common for a user to operate a movable cursor to navigate around EPG data, perhaps moving the cursor from the listing for one channel to the listing to another. The TTS operation can be set in a routine way according to the user interface in use on a particular television receiver. For example, if the user uses an “up/down” cursor control to move between channels and a “left/right” cursor control to change the time period for which information is displayed, the EPG listing, then after a predetermined pause (for example 0.8 seconds) in the cursor movement, the TTS system can start converting times and programme names for the currently selected channel and currently selected time period in the displayed EPG data."
+   },
+   {
+    "n": 35,
+    "text": "The TTS system 50 will now be described. FIGS. 2 to 4 are schematic diagrams illustrating the operation of the TTS system 50. The TTS system 50 comprises a TTS converter 100, a conversion dictionary 110, a rules database 120 and a digital to audio converter (DAC) 130."
+   },
+   {
+    "n": 36,
+    "text": "A TTS system converts normal language (rather than phonetic representations) into speech."
+   },
+   {
+    "n": 37,
+    "text": "Speech can be synthesized in various ways. In a system with a limited lexicon or vocabulary (such as an automotive satellite navigation system), entire words or even phrases can be pre-recorded, which provides a high quality output for the limited set of words and phrases in use. In systems with a wider lexicon, the synthesized speech may be created by concatenating speech components such as phonemes. A further alternative is for the TTS system to model the operation of the human vocal tract and other voice characteristics. The example to be discussed with reference to FIGS. 2 to 4 is a phoneme-based TTS system."
+   },
+   {
+    "n": 38,
+    "text": "The fundamental speech synthesis process as shown in FIGS. 2 to 3 operates in a generally conventional way and so will be described only in summary form here. As a first stage 102 (FIG. 3), the TTS system attempts to convert incoming text into words which can be correctly processed by later stages. This process is sometimes called text normalisation, pre-processing or tokenisation. For example, the number “5” appearing alone in a stream of incoming text would be converted to “five”, whereas the group of adjacent symbols “523” might be converted to “five hundred and twenty three”. The symbol “+” would be converted to the word “plus”. All of these conversions are carried out on the basis of a look-up table which (for the purposes of FIG. 3) is considered part of the rules database 120. Text which cannot be parsed as a word might be converted into a set of initials: for example, “Spts” would be converted to the four successive initials “S P T S”."
+   },
+   {
+    "n": 39,
+    "text": "The output of the pre-processing stage 102 is passed to a linguistic analyser 104, which assigns phonetic transcriptions to each pre-processed word. As mentioned above, phonemes are individual speech components which are considered the smallest components capable of indicating differences in meaning. The linguistic analyser 104 selects a set or sequence of one or more phonemes or other speech components for each pre-processed word, with associated phasing, intonation and duration values."
+   },
+   {
+    "n": 40,
+    "text": "Of course, for particularly commonly used words, or perhaps for words which have been sponsored by an advertiser, a digitised version of the whole word could be stored for selection by the linguistic analyser as a single component (rather than having to build the word from individual phonemes). An example here might be the name of a broadcaster or a channel, or the name of the television manufacturer."
+   },
+   {
+    "n": 41,
+    "text": "The linguistic analyser assigns the phonemes using a combination of two general approaches. The first is a stored list- or dictionary-based approach, in which a large dictionary (implemented as the conversion dictionary 110, and in practice providing a stored list of words for conversion) contains, effectively, a look-up table mapping words to sets of phonemes. The linguistic analyser looks up each word in the dictionary and retrieves the correct set of phonemes. This approach is quick and accurate if a word is found in the dictionary; otherwise it fails. The other approach is a rules-based approach, in which a set of predetermined pronunciation rules (stored in the rules database 120) are applied to words to determine their pronunciations based on their spellings and to some extent their context, that is to say, the surrounding words. The rules-based approach can at least attempt to deal with any word, but as the system attempts to deal with more words, the rules themselves become more and more complicated. Therefore, many TTS systems (including that shown as the present embodiment) use a combination of these approaches. In simple terms this could mean that a dictionary based approach is used if a word is found in the stored list of words for conversion, in the conversion dictionary, and a rules-based approach is used otherwise, but that would not cope with heteronyms, which are spellings which are pronounced differently based on their context. Simple examples of English heteronyms include the words “close”, “rebel”, “moped” and “desert”. Accordingly, in the present embodiment words of this nature are provided with rules-based assistance to select one of two or more dictionary-based pronunciations depending on the word's context, that is to say, the words surrounding that particular word. However, if the linguistic analyser does not find the word in the dictionary, it uses just the rules-based approach to make a best attempt at pronunciation."
+   },
+   {
+    "n": 42,
+    "text": "The selected phonemes are then passed to a waveform generator 106 which concatenates or assembles the speech components or phonemes into an output digitized waveform relating to that word, according to the phasing, intonation and duration values set by the linguistic analyser 104. The phonemes are generally arranged so as to segue from one to the next, that is to say, to continue without a pause in the middle of an individual word. The waveform is converted to an analogue form for output by (for example) the amplifier and loudspeaker 90 by the DAC 130."
+   },
+   {
+    "n": 43,
+    "text": "In summary terms, therefore, the TTS conversion system 50 makes use of information stored in the conversion dictionary 110 (acting as a conversion memory) and information stored in the rules database 120 during both of the pre-processing and the linguistic analysis stages."
+   },
+   {
+    "n": 44,
+    "text": "FIG. 4 schematically illustrates the conversion dictionary 110 or the rules database 120, demonstrating features relevant to the update of the device's stored data. In schematic terms, the conversion dictionary and the rules database can be considered as having memory storage for initial data 150 and also an update memory 140 for receiving and storing updates to the initial data. The way in which updates are received will be described below. But in basic terms, when the conversion dictionary or the rules database receives a query (in the form of a word to be converted), the query is tested against the initial data first, and then against the data stored in the update memory. If any response is provided by the initial data, that response may be over-ridden by a response provided in respect of the update data."
+   },
+   {
+    "n": 45,
+    "text": "Of course, the arrangement shown in FIGS. 2 and 4 is schematic. The conversion dictionary 110 and the rules database 120 need not be separate memories or separate data repositories, but could be embodied as a single data repository which returns rules and conversions relating to a queried word. Similarly, the initial data and the update data need not be stored separately; the update data could be incorporated into the initial data so as to form a combined data structure. Where the update data relates to a word which was not included in the initial data, the update data would simply be additional data. Where the update data relates to a word which was included in the initial data, the update data can be arranged to supplement or replace the corresponding initial data."
+   },
+   {
+    "n": 46,
+    "text": "The update data can be received from a conversion repository as broadcast data or by a network (internet) connection. In either case, the issuing of the update data can be solely by the decision of the data provider (for example the broadcaster) or in response to an automated or manual request from the television receiver or its user. For example, the update can be handled as broadcast data using techniques defined by the DVB System Software Update standard ETSI TS 102 006 (see for example http://broadcasting.ru/pdf-standard-specifications/multiplexing/dvb-ssu/ts102006.v1.3.1.pdf)"
+   },
+   {
+    "n": 47,
+    "text": "The provision of update data via a network connection can in fact be indirect, for example by the broadcaster providing an internet link (e.g. a uniform resource identifier or URI) from which the update data is downloadable as a separate operation. Where for example the broadcast signal receiver has no network or internet browser capability or otherwise, the user could download the update data to a data carrier, such as a memory with a USB interface (not shown), using a personal computer (not shown) and plug the data carrier into a corresponding interface (not shown) of the broadcast signal receiver. This could be a USB interface or a serial port of the broadcast receiver."
+   },
+   {
+    "n": 48,
+    "text": "FIG. 5 schematically illustrates a television receiver 200 similar to the receiver described in connection with FIG. 1. The receiver 200 is connected to the display screen 80. In addition to features already described, the television receiver 200 comprises a detector 210 and an interface 220 connected to a network connection 230 such as an internet connection."
+   },
+   {
+    "n": 49,
+    "text": "The detector 210 interacts with the TTS system an in particular with the interaction between the TTS converter 100, the conversion dictionary 110 and the rules database 120. The detector 210 detects instances of a word for conversion not being included in the conversion dictionary, and either sends a message to the broadcaster, via the network connection 230, to request update data to be issued in respect of that word, or accesses a remote conversion repository (not shown) to search for conversion data relating to that word, which the detector can then download as update data. In this context, therefore, the detector acts as an update receiver."
+   },
+   {
+    "n": 50,
+    "text": "The remote conversion repository could be, for example, a website operated by the broadcaster, by the television receiver manufacturer, or by a visual disability charity."
+   },
+   {
+    "n": 51,
+    "text": "FIG. 6 schematically illustrates another embodiment, in which a remote commander 300 interacts wirelessly with a television receiver 200′. In FIG. 6 the remote commander is drawn larger than the television receiver 200′, but it will be appreciated that this is just a schematic view and that in reality the remote commander would probably be a hand-held device. The wireless interaction can be via an interface 220′ (having the functions of the interface 220 of FIG. 5, plus a wireless interface to interact with the remote commander 300) and a corresponding interface device (not shown) in the remote commander. The wireless interaction could be by known infra-red, wireless Ethernet, Bluetooth® or ZigBee® protocols."
+   },
+   {
+    "n": 52,
+    "text": "The remote commander comprises an audio output device, such as a loudspeaker 310 (with a corresponding amplifier, not shown), one or more user operable controls (user control buttons 320) for operating conventional user remote control functions such as channel changes or other operations of the receiver, and a problem button 330."
+   },
+   {
+    "n": 53,
+    "text": "The loudspeaker 310 is arranged to receive, via the wireless connection between the remote commander 300 and the television receiver 200′, the speech output of the TTS system 50. That is to say, the generated speech is reproduced by the loudspeaker 310 rather than by the amplifier and loudspeaker 90. This has the advantage that in a mixed viewing environment, in which one user needs to use the TTS system 50 but other users can manage without, the speech output of the TTS system 50 is not imposed on all users but is directed only at the user that requires it."
+   },
+   {
+    "n": 54,
+    "text": "The user presses the problem button 330 when the user hears a word which has not been successfully or correctly converted to speech by the TTS system 50. This could be a word which the user can recognise but which is pronounced incorrectly. Or it could be a word which the user simply cannot recognise because it has been given a nonsensical pronunciation. Pressing the problem button causes the remote commander to instruct a message generator 240 in the television receiver to send a message (for example to the broadcaster) to request update data. The message generator 240 composes the message, which may indicate a conversion problem and may indicate text converted at the time that the problem button was operated, and sends it to the broadcaster via the interface 220′ and the network connection 230."
+   },
+   {
+    "n": 55,
+    "text": "But there is a difficulty here, the solution to which is illustrated by FIG. 7, a schematic representation of the operations relating to the problem button 330."
+   },
+   {
+    "n": 56,
+    "text": "The difficulty is that different users have different reaction times, and all users have a non-zero reaction time. This means that the word which is currently being converted and voiced, that is to say, at the time that the problem button 330 is pressed, is almost certainly not the word which triggered the pressing of the problem button."
+   },
+   {
+    "n": 57,
+    "text": "Referring to FIG. 7, in this embodiment the TTS system 50 maintains a rolling buffer 400 of most-recently-converted words. This could be a buffer covering a certain predetermined time period, for example all words converted in the last ten seconds, or it could be based on a predetermined number of words, for example the thirty most-recently converted words, or even on the number of characters or letters relating to recently converted words, for example the most recently converted 200 characters. The word which is currently being converted is shown by a box 410."
+   },
+   {
+    "n": 58,
+    "text": "When the problem button 330 is pressed by the user, the remote commander provides a function 420 of detecting that button operation and issuing an instruction to the message generator 240. The message generator then prepares a message (430) with reference to the buffer 400, and then sends the message (440) via the interface 220′ (FIG. 6)."
+   },
+   {
+    "n": 59,
+    "text": "The message generator refers to the buffer 400 at the instant that the problem button is pressed. It selects text from the buffer 400 for inclusion in the message. The text can be selected in various ways:"
+   },
+   {
+    "n": 60,
+    "text": "(a) The message generator could select the whole of the text in the buffer 400; or"
+   },
+   {
+    "n": 61,
+    "text": "(b) The message generator could select any words in the buffer 400 other than the most recently converted n words, on the basis that the user's reactions would not be quick enough to have indicated a problem in the most recently converted n words. The value n could be, for example, five. A schematic representation of the value n is shown in FIG. 7; or"
+   },
+   {
+    "n": 62,
+    "text": "(c) In a similar way to (b), the message generator could use all words in the buffer except those corresponding to the most recent time period t of conversion. The value of t could be, for example, 0.1 seconds, and t is shown schematically in FIG. 7; or"
+   },
+   {
+    "n": 63,
+    "text": "(d) The message generator could select the most recently converted word (amongst those in the buffer 400) which made use of a rules-based conversion based on the rules database rather than a dictionary-based conversion using the conversion dictionary. In order to achieve this, the buffer 400 may store metadata associated with each word, for example in the form of a single flag bit for each word, indicating whether that word was converted using the conversion dictionary. Alternatively, the receiver may derive such information only as it is required (that is to say, in response to the pressing of the problem button) by checking whether each word stored in the buffer 400, starting with the most recently converted word and progressing back in time, is found in the conversion dictionary. In any of these situations, words which were converted within a threshold time (for example 0.1 second) leading up to the time at which the problem button was pressed may be excluded from the search for the most recently converted word which used only the rules database. As before, this is to take into account the reaction time of the user—the user would not normally be able to press the problem button sooner than the threshold time after the voicing of the problem word."
+   },
+   {
+    "n": 64,
+    "text": "In either of cases (b) or (c), the words included in the message represent words converted during a predetermined time period, or a predetermined number of words, preceding the time at which the button was pressed. The set of words does not however immediately precede the time at which the button was pressed."
+   },
+   {
+    "n": 65,
+    "text": "FIGS. 8 and 9 schematically illustrate operations by the broadcaster which prompt the preparation of update data in the form described above."
+   },
+   {
+    "n": 66,
+    "text": "FIG. 8 refers to the situation described above in which the television receiver has functionality to allow an automated and/or a manually triggered message to be sent to the broadcaster indicating a conversion problem. The steps shown in FIG. 8 are carried out automatically, for example by a computer operating under program control."
+   },
+   {
+    "n": 67,
+    "text": "At a step 500, the broadcaster receives a message (via a message receiver, not shown) indicative of a conversion problem noted by a user and requesting provision of TTS conversion information, the message indicating text which had been converted at the time that the user noted a conversion problem. As discussed above, the problem could relate to a single word (in the case of an automatically generated message) or alternatively in the case of a manually generated message there could well be some uncertainty as to which word of a group of words has a conversion problem."
+   },
+   {
+    "n": 68,
+    "text": "In either situation, at a step 510, the broadcaster compares (using a detector, not shown) the text contained in the current message with the text contained in previously received messages, as stored in a message store 520. This step has various benefits:"
+   },
+   {
+    "n": 69,
+    "text": "(a) if the broadcaster has a policy of always providing an update after just one notification of a problem word, then the presence of the word in the message store 520 would indicate that the problem has already been dealt with. No further action is required and the process could jump to the step 560. If the word is not in the message store then control passes to a step 530."
+   },
+   {
+    "n": 70,
+    "text": "(b) the broadcaster could defer providing an update until at least a threshold number (for example 20) of problem notifications has been exceeded. In this case, the comparison at the step 510 with the message store 520 has the function of detecting how many times the word has been flagged as a problem. If it is fewer than the threshold, then no action need be taken and the process jumps to the step 560. If the number is greater than the threshold+1 (the +1 being an optional safety margin to be sure that the threshold was exceeded), then the broadcaster can assume that the problem has already been addressed, and again no action is needed. If on the other hand the number is equal to the threshold or the threshold+1, then control can pass to the step 530."
+   },
+   {
+    "n": 71,
+    "text": "(c) if manually generated messages are received with multiple words, one of which may represent a problem, then a correlation of messages stored in the message store 520 can indicate the problem word amongst the group, especially if the problem word occurred in various different contexts. If a word is found at the step 510 to be in common between the current message and at least (say) five previous messages, then it is assumed that a conversion problem exists in relation to the word(s) in common, and control can pass to the step 530. Otherwise, control passes to the step 560."
+   },
+   {
+    "n": 72,
+    "text": "Control passing to the step 530 therefore assumes that a problem word (or words) has been identified and needs to be dealt with. At the step 530 the broadcaster orders an update from an update provider 540. The generation of the update is the only part of FIG. 8 which may need to be done manually, though it might be possible for the broadcaster to access a repository of digital pronunciation information to generate the update automatically. The update provider could be an employee of the broadcaster, a visual disability charity or the like."
+   },
+   {
+    "n": 73,
+    "text": "At a step 550 the update is broadcast by an update transmitter (not shown) which, in response to a received message, transmits words and associated TTS conversions for storage at a receiver. In this way, the fact that one user (or a relatively small number of users) has indicated a problem leads to the provision of the update to all users. This is particularly advantageous in the example of EPG data, which often has a lifetime of over a week, so if a TTS pronunciation problem is resolved promptly in response to the first notification, or the first few notifications, it is possible that the majority of users will simply hear the correct pronunciation from the first time they access that EPG data."
+   },
+   {
+    "n": 74,
+    "text": "Finally, at the step 560, the current message (or at least the problem text part of it) is stored in the message store 520, and control is passed back to the step 500 to await receipt of the next message."
+   },
+   {
+    "n": 75,
+    "text": "FIG. 9 schematically illustrates a set of operations carried out by the broadcaster to pre-emptively detect potential problem words and issue updates to users."
+   },
+   {
+    "n": 76,
+    "text": "At a step 600, the broadcaster prepares text (such as EPG text or teletext information) for broadcast. But before the text is actually broadcast, the steps 610 to 660 are performed."
+   },
+   {
+    "n": 77,
+    "text": "At the step 610, the words used in the prepared text are compared with a text store providing a lexicon or list 620 of all previously used words. That is to say, the broadcaster maintains the lexicon 620 as an ordered list (for example an alphabetical list) of all words that have appeared in previously broadcast EPG and teletext information. The lexicon needs only one entry for each word—the important factor is whether a word has been used before, not how many times it has been used."
+   },
+   {
+    "n": 78,
+    "text": "As an alternative to maintaining a list of all words that the broadcaster has ever used, the broadcaster could instead maintain a list of all words which appear in the latest updated conversion dictionary as supplied to users in that territory."
+   },
+   {
+    "n": 79,
+    "text": "If a comparator (not shown) detects that a word in the currently prepared text is not found in the lexicon 620, then at a step 630 the broadcaster orders update information from an update provider 640 similar to the update provider 540 described above. The update includes words and associated TTS conversions for storage at a receiver."
+   },
+   {
+    "n": 80,
+    "text": "At a step 650 the broadcaster broadcasts the update information using an update transmitter (not shown) and also adds the word to the lexicon 620."
+   },
+   {
+    "n": 81,
+    "text": "Finally, once the update information has been first broadcast, the broadcaster broadcasts the prepared text at the step 660 using a text data transmitter (not shown). In general the text data transmitter broadcasts text data for display to the user in relation to a user interface at a receiver."
+   },
+   {
+    "n": 82,
+    "text": "The broadcaster could apply a threshold number of occurrences before issuing an update. This would require the broadcaster to maintain a provisional list of words for updating (not shown). A word is not stored in the lexicon 620, and the update information is not broadcast at the step 550, until the word has newly occurred at least the threshold number of times in EPG text or teletext. The threshold might be three, for example. When a word in the provisional list has occurred for at least the threshold number of times, an update is broadcast 550, the word is stored in the lexicon 620 and the word is deleted (step not shown) from the provisional list."
+   },
+   {
+    "n": 83,
+    "text": "As mentioned before, the updates comprise entries for the conversion dictionary and/or the rules database. The updates are actually broadcast (as a broadcast update signal) in private or user data fields associated with the particular broadcasting standard in use and are received by the DVB detector acting as an update receiver. The updates are broadcast multiple times, for example as part of a rotating feed of update information, so that a newly prepared update can be added to all previous updates in a carousel. The updates could be arranged so that the frequency of recurrence of an update in the carousel broadcast is related to the newness of the update, so that newer updates are rebroadcast more frequently than older updates."
+   },
+   {
+    "n": 84,
+    "text": "The text data transmitter is a conventional part of a broadcast transmitter system. The update transmitter may be a conventional part of the broadcast transmitter system or may be implemented as an internet-based server as described above. The remaining items discussed in connection with FIGS. 8 and 9 (for example the text store, the comparator etc) may be implemented by a general purpose computer operating under software control."
+   },
+   {
+    "n": 85,
+    "text": "Specific embodiments have been discussed in connection with DVB systems, but the techniques are also applicable to broadcast systems operating according to standards defined by (for example) the ATSC (Advanced Television Systems Committee), the ARIB (Association of Radio Industries and Businesses) which use textual service information, or to the PAL, NTSC or related standards for analogue broadcast with associated digital data (for example teletext data). Similarly, the techniques are applicable to broadcast systems other than television broadcast systems, for example radio broadcast systems such as digital radio systems according to the DAB (Digital Audio Broadcasting) standards, in which anciliary text defining current and future programmes is broadcast alongside the audio signals, and analogue radio systems such as FM broadcasts with associated text being sent via a Radio Data System (RDS) arrangement. The techniques are also applicable to text-only broadcast systems, for example radiopager, alarm or mobile telephony systems using broadcast text information to pass status or other broadcast messages to users."
+   },
+   {
+    "n": 86,
+    "text": "The techniques are also applicable to subtitling systems. It may at first appear that TTS techniques (which are primarily intended for users with impaired sight but adequate hearing) are not directly applicable to subtitling arrangements (which are primarily intended for users with adequate sight but impaired hearing). However, there are situations in which the present techniques can in fact be very useful in a subtitling system. For example, in a dual language situation, a programme may be broadcast with audio only in a single language (for example English language), but with dual language subtitles (for example English subtitles for hearing-impaired users, and Welsh language subtitles for Welsh-speaking users irrespective of whether or not they have adequate hearing). A TTS system as described above may be used to output audio in Welsh to simulate a Welsh language audio stream."
+   },
+   {
+    "n": 87,
+    "text": "Such a subtitling/TTS feature may therefore be useful, not only for visually impaired users, but also when a foreign language movie is broadcast. Teletext or similar subtitles (which are generally broadcast as encoded text characters) may be passed to the TTS system. DVB or similar subtitles are generally provided in a bitmap form and so would require further processing (such as known character recognition (OCR) techniques) prior to input to the TTS system."
+   },
+   {
+    "n": 88,
+    "text": "The embodiments described above can be implemented in hardware, software, programmable hardware (such as ASICs, FPGAs etc), software-controlled computers or combinations of these."
+   },
+   {
+    "n": 89,
+    "text": "In the case of embodiments involving software, it will be appreciated that the software itself, and a computer program product such as a storage medium carrying such software, are considered to be embodiments of the invention."
+   },
+   {
+    "n": 90,
+    "text": "The techniques described above are applicable to broadcast systems and receivers other than television systems, for example digital radio broadcasts and receivers, where TTS techniques can be used to voice the metadata describing a programme, and mobile telephony systems, where user menus or even text messages can be handled by TTS systems in the same manner as described above."
+   },
+   {
+    "n": 91,
+    "text": "Although illustrative embodiments of the invention have been described in detail herein with reference to the accompanying drawings, it is to be understood that the invention is not limited to those precise embodiments, and that various changes and modifications can be effected therein by one skilled in the art without departing from the scope and spirit of the invention as defined by the appended claims."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A transmission device comprising:\na metadata generation unit that generates metadata about text-to-speech utterance of display information, the text-to-speech utterance being performed as a producer intends;\nan electronic program information generation unit that generates electronic program information including the metadata; and\na transmission unit that transmits the electronic program information to a reception device capable of displaying the display information.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A transmission device comprising",
+     "start": 3,
+     "end": 35,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a metadata generation unit that generates metadata about text-to-speech utterance of display information, the text-to-speech utterance being performed as a producer intends",
+     "start": 37,
+     "end": 209,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "an electronic program information generation unit that generates electronic program information including the metadata",
+     "start": 211,
+     "end": 329,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a transmission unit that transmits the electronic program information to a reception device capable of displaying the display information",
+     "start": 335,
+     "end": 472,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       36
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       59,
+       63
+      ],
+      "quotes": [],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": [
+       "9"
+      ]
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A transmission device comprising:\na metadata generation unit that is configured to generate data describing address information indicating an address to acquire metadata about text-to-speech utterance of display information, the metadata about text-to-speech utterance being configured to enable a text-to-speech reading aloud unit of a reception device capable of displaying the display information to read the display information aloud with an utterance according to the text-to-speech utterance;\nan electronic program information generation unit that is configured to generate electronic program information on a broadcast program, the electronic program information complying with Electronic Service Guide prescribed in Open Mobile Alliance - Mobile Broadcast Services Enabler Suite, and to include the address information in a predetermined fragment of the ESG; and\na transmission unit that is configured to transmit the electronic program information including the address information together with a content as a digital broadcast signal to the reception device.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A transmission device comprising",
+     "start": 3,
+     "end": 35,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a metadata generation unit that is configured to generate data describing address information indicating an address to acquire metadata about text-to-speech utterance of display information, the metadata about text-to-speech utterance being configured to enable a text-to-speech reading aloud unit of a reception device capable of displaying the display information to read the display information aloud with an utterance according to the text-to-speech utterance",
+     "start": 37,
+     "end": 500,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "an electronic program information generation unit that is configured to generate electronic program information on a broadcast program, the electronic program information complying with Electronic Service Guide prescribed in Open Mobile Alliance - Mobile Broadcast Services Enabler Suite, and to include the address information in a predetermined fragment of the ESG",
+     "start": 502,
+     "end": 868,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a transmission unit that is configured to transmit the electronic program information including the address information together with a content as a digital broadcast signal to the reception device",
+     "start": 874,
+     "end": 1071,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "changed",
+     "added_words": [
+      "accord",
+      "acquire",
+      "addres",
+      "aloud",
+      "capable",
+      "configur",
+      "data",
+      "describ",
+      "device",
+      "enable",
+      "generate",
+      "indicat",
+      "read",
+      "recept"
+     ]
+    },
+    "1[b]": {
+     "status": "new",
+     "added_words": [
+      "addres",
+      "alliance",
+      "broadcast",
+      "comply",
+      "configur",
+      "electronic",
+      "enabler",
+      "esg",
+      "fragment",
+      "generat",
+      "generate",
+      "guide",
+      "include",
+      "informat",
+      "mobile",
+      "open",
+      "predetermin",
+      "prescrib",
+      "program",
+      "servic",
+      "service",
+      "suite",
+      "unit"
+     ]
+    },
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "addres",
+      "broadcast",
+      "configur",
+      "content",
+      "digital",
+      "includ",
+      "signal",
+      "together"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]",
+     "1[b]",
+     "1[c]"
+    ],
+    "elements": {}
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15821756",
+   "claim": "rejected",
+   "reference": "US20120016675A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0755892,
+    "latency_ms": 17166,
+    "input_tokens": 14147,
+    "output_tokens": 2164,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses a broadcaster transmitter that sends TTS conversion data and EPG text to receivers, but element 1[b] is not disclosed because D1 does not put the TTS metadata inside the electronic program information.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 84,
+       "quote": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+       "start": 0,
+       "end": 83
+      }
+     ],
+     "analysis": "D1's broadcaster side, with its text data transmitter and update transmitter, is a transmission device for broadcast signals.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 79,
+       "quote": "The update includes words and associated TTS conversions for storage at a receiver.",
+       "start": 253,
+       "end": 336
+      },
+      {
+       "paragraph": 72,
+       "quote": "At the step 530 the broadcaster orders an update from an update provider 540.",
+       "start": 129,
+       "end": 206
+      }
+     ],
+     "analysis": "The broadcaster-side update supplies words and their TTS conversions (pronunciations), which is metadata about how displayed EPG or teletext text is to be spoken. The broadcaster or its provider defines these conversions, so they are the way the producer intends the text to be uttered.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 76,
+       "quote": "At a step 600, the broadcaster prepares text (such as EPG text or teletext information) for broadcast.",
+       "start": 0,
+       "end": 102
+      },
+      {
+       "paragraph": 83,
+       "quote": "The updates are actually broadcast (as a broadcast update signal) in private or user data fields associated with the particular broadcasting standard in use and are received by the DVB detector acting as an update receiver.",
+       "start": 107,
+       "end": 330
+      }
+     ],
+     "analysis": "D1 prepares EPG text and separately broadcasts TTS update data in private or user data fields. It does not say the update data is generated as part of, or included in, the electronic program information.",
+     "missing": "TTS metadata included within the generated electronic program information"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 81,
+       "quote": "In general the text data transmitter broadcasts text data for display to the user in relation to a user interface at a receiver.",
+       "start": 167,
+       "end": 295
+      },
+      {
+       "paragraph": 80,
+       "quote": "At a step 650 the broadcaster broadcasts the update information using an update transmitter (not shown) and also adds the word to the lexicon 620.",
+       "start": 0,
+       "end": 146
+      }
+     ],
+     "analysis": "The broadcaster's transmitters send the prepared EPG or teletext text and the update information to receivers that display the text.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15821756",
+   "claim": "granted",
+   "reference": "US20120016675A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0780922,
+    "latency_ms": 16284,
+    "input_tokens": 14482,
+    "output_tokens": 2277,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[b] is not disclosed: D1 has no OMA BCAST Electronic Service Guide and no address placed in a fragment of one, and 1[c] is only suggested for the same reason.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 84,
+       "quote": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+       "start": 0,
+       "end": 83
+      }
+     ],
+     "analysis": "D1 describes a broadcaster-side transmitter system that sends text data and TTS updates to receivers, which is the same kind of apparatus as the claimed transmission device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "The provision of update data via a network connection can in fact be indirect, for example by the broadcaster providing an internet link (e.g. a uniform resource identifier or URI) from which the update data is downloadable as a separate operation.",
+       "start": 0,
+       "end": 248
+      },
+      {
+       "paragraph": 79,
+       "quote": "The update includes words and associated TTS conversions for storage at a receiver.",
+       "start": 253,
+       "end": 336
+      }
+     ],
+     "analysis": "The broadcaster-provided URI is address information for acquiring update data. That data, words with their TTS conversions, is metadata about TTS utterance that lets the receiver's TTS converter read the displayed text aloud with the defined pronunciation. Providing the link implies the broadcaster generates it.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "also those parts which act as a text data receiver to derive teletext data and service information (DVB-SI) such as electronic programme guide (EPG) data from the baseband broadcast signal.",
+       "start": 230,
+       "end": 419
+      },
+      {
+       "paragraph": 83,
+       "quote": "The updates are actually broadcast (as a broadcast update signal) in private or user data fields associated with the particular broadcasting standard in use and are received by the DVB detector acting as an update receiver.",
+       "start": 107,
+       "end": 330
+      }
+     ],
+     "analysis": "D1 has DVB-SI EPG data and carries TTS updates in private or user data fields. It does not mention an OMA BCAST Electronic Service Guide, and it does not put address information in a fragment of any EPG.",
+     "missing": "ESG complying with OMA BCAST, with the address information included in a predetermined ESG fragment"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 81,
+       "quote": "Finally, once the update information has been first broadcast, the broadcaster broadcasts the prepared text at the step 660 using a text data transmitter (not shown).",
+       "start": 0,
+       "end": 166
+      }
+     ],
+     "analysis": "D1's broadcaster transmits EPG or teletext text and TTS update information as a broadcast signal. D1 does not describe transmitting electronic program information that contains the address information together with content.",
+     "missing": "Transmission of the electronic program information containing the address information together with content"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP15821756",
+   "claim": "granted",
+   "reference": "US20120016675A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0780922,
+    "latency_ms": 16284,
+    "input_tokens": 14482,
+    "output_tokens": 2277,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]",
+     "1[b]",
+     "1[c]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 84,
+       "quote": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+       "start": 0,
+       "end": 83
+      }
+     ],
+     "analysis": "D1 describes a broadcaster-side transmitter system that sends text data and TTS updates to receivers, which is the same kind of apparatus as the claimed transmission device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 30,
+       "quote": "An option which the user can select is the display of teletext information.",
+       "start": 0,
+       "end": 75
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "This is a schematic representation of those parts of a known DVB receiver which derive so-called digital video transport streams (TS) from the baseband broadcast signal and also those parts which act as a text data receiver to derive teletext data and service information (DVB-SI) such as electronic programme guide",
+       "start": 57,
+       "end": 372
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 26,
+       "quote": "This is a schematic representation of those parts of a known DVB receiver which derive so-called digital video transport streams (TS) from the baseband broadcast signal and also those parts which act as a text data receiver to derive teletext data and service information (DVB-SI) such as electronic programme guide",
+       "start": 57,
+       "end": 372
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      83
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The update includes words and associated TTS conversions for storage at a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      253,
+      336
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At the step 530 the broadcaster orders an update from an update...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      129,
+      206
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At a step 600, the broadcaster prepares text (such as EPG text...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The updates are actually broadcast (as a broadcast update signal) in private...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      107,
+      330
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In general the text data transmitter broadcasts text data for display to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      167,
+      295
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At a step 650 the broadcaster broadcasts the update information using an...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      146
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      84
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The update includes words and associated TTS conversions for storage at a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      79
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At the step 530 the broadcaster orders an update from an update...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      72
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At a step 600, the broadcaster prepares text (such as EPG text...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      76
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The updates are actually broadcast (as a broadcast update signal) in private...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      83
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In general the text data transmitter broadcasts text data for display to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      81
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At a step 650 the broadcaster broadcasts the update information using an...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      80
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      83
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The update includes words and associated TTS conversions for storage at a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      253,
+      336
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At the step 530 the broadcaster orders an update from an update...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      129,
+      206
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At a step 600, the broadcaster prepares text (such as EPG text...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The updates are actually broadcast (as a broadcast update signal) in private...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      107,
+      330
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In general the text data transmitter broadcasts text data for display to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      167,
+      295
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At a step 650 the broadcaster broadcasts the update information using an...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      146
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A transmission device",
+       "found": true,
+       "quote": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The update includes words and associated TTS conversions for storage at a receiver.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a metadata generation unit that generates metadata",
+       "found": true,
+       "quote": "The update includes words and associated TTS conversions for storage at a receiver.",
+       "grounded": true
+      },
+      {
+       "part": "metadata about text-to-speech utterance of display information",
+       "found": true,
+       "quote": "The update includes words and associated TTS conversions for storage at a receiver.",
+       "grounded": true
+      },
+      {
+       "part": "the text-to-speech utterance being performed as a producer intends",
+       "found": true,
+       "quote": "the broadcaster orders an update from an update provider 540",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "At a step 600, the broadcaster prepares text (such as EPG text or teletext information) fo",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "EPG text including the TTS update metadata (updates are broadcast separately in private/user data fields, not within EPG text)",
+     "parts": [
+      {
+       "part": "an electronic program information generation unit that generates electronic program information",
+       "found": true,
+       "quote": "the broadcaster prepares text (such as EPG text or teletext information) for broadcast.",
+       "grounded": true
+      },
+      {
+       "part": "the electronic program information including the metadata",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In general the text data transmitter broadcasts text data for display to the user in relat",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a transmission unit that transmits the electronic program information",
+       "found": true,
+       "quote": "the broadcaster broadcasts the prepared text at the step 660 using a text data transmitter",
+       "grounded": true
+      },
+      {
+       "part": "to a reception device capable of displaying the display information",
+       "found": true,
+       "quote": "the text data transmitter broadcasts text data for display to the user in relation to a user interface at a receiver.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      83
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The provision of update data via a network connection can in fact...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      248
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The update includes words and associated TTS conversions for storage at a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      253,
+      336
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "also those parts which act as a text data receiver to derive...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      230,
+      419
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The updates are actually broadcast (as a broadcast update signal) in private...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      107,
+      330
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Finally, once the update information has been first broadcast, the broadcaster broadcasts...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      166
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      84
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The provision of update data via a network connection can in fact...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The update includes words and associated TTS conversions for storage at a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      79
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "also those parts which act as a text data receiver to derive...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The updates are actually broadcast (as a broadcast update signal) in private...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      83
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Finally, once the update information has been first broadcast, the broadcaster broadcasts...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      81
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      83
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The provision of update data via a network connection can in fact...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      248
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The update includes words and associated TTS conversions for storage at a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      253,
+      336
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "also those parts which act as a text data receiver to derive...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      230,
+      419
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The updates are actually broadcast (as a broadcast update signal) in private...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      107,
+      330
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Finally, once the update information has been first broadcast, the broadcaster broadcasts...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      166
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 2,
+     "suggested": 1,
+     "not_disclosed": 1
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 6
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A transmission device",
+       "found": true,
+       "quote": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose unit that generates data describing the address information (URI is only mentioned as an optional link, not generated by a metadata generation unit).",
+    "evidence": "The provision of update data via a network connection can in fact be indirect, for example",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "unit that generates data describing the address information (URI is only mentioned as an optional link, not generated by a metadata generation unit)",
+     "parts": [
+      {
+       "part": "metadata generation unit configured to generate data describing address information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "address indicates where to acquire metadata about text-to-speech utterance of display information",
+       "found": true,
+       "quote": "the broadcaster providing an internet link (e.g. a uniform resource identifier or URI) from which the update data is downloadable",
+       "grounded": true
+      },
+      {
+       "part": "metadata enables TTS reading aloud unit of a display-capable reception device to read display information aloud according to the utterance metadata",
+       "found": true,
+       "quote": "The update includes words and associated TTS conversions for storage at a receiver.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "also those parts which act as a text data receiver to derive teletext data and service inf",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "EPG generation unit at transmitter; OMA BCAST ESG compliance; address information in an ESG fragment (EPG only mentioned at receiver side; updates sent in private/user data fields)",
+     "parts": [
+      {
+       "part": "electronic program information generation unit generating electronic program information on a broadcast program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "electronic program information complying with ESG of OMA BCAST",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "address information included in a predetermined fragment of the ESG",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Finally, once the update information has been first broadcast, the broadcaster broadcasts ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "transmission of electronic program information including the address information together with content",
+     "parts": [
+      {
+       "part": "transmission unit transmitting as a digital broadcast signal to the reception device",
+       "found": true,
+       "quote": "the broadcaster broadcasts the prepared text at the step 660 using a text data transmitter",
+       "grounded": true
+      },
+      {
+       "part": "transmitting electronic program information including the address information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "together with a content",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      83
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An option which the user can select is the display of teletext...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      75
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This is a schematic representation of those parts of a known DVB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      57,
+      372
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This is a schematic representation of those parts of a known DVB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      57,
+      372
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      84
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An option which the user can select is the display of teletext...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      30
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This is a schematic representation of those parts of a known DVB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This is a schematic representation of those parts of a known DVB...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      26
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      83
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "An option which the user can select is the display of teletext...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      75
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This is a schematic representation of those parts of a known DVB...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      57,
+      372
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This is a schematic representation of those parts of a known DVB...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      57,
+      372
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 4,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 4
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A transmission device",
+       "found": true,
+       "quote": "The text data transmitter is a conventional part of a broadcast transmitter system.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose metadata generation unit; address information; text-to-speech utterance metadata; TTS reading aloud unit.",
+    "evidence": "An option which the user can select is the display of teletext information.",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "metadata generation unit; address information; text-to-speech utterance metadata; TTS reading aloud unit",
+     "parts": [
+      {
+       "part": "metadata generation unit configured to generate data describing address information indicating an address to acquire metadata",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "metadata about text-to-speech utterance of display information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "metadata enables a text-to-speech reading aloud unit of a reception device capable of displaying to read the display information aloud with an utterance",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose OMA BCAST ESG compliance; address information in ESG fragment; generation unit on transmit side.",
+    "evidence": "This is a schematic representation of those parts of a known DVB receiver which derive so-",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "OMA BCAST ESG compliance; address information in ESG fragment; generation unit on transmit side",
+     "parts": [
+      {
+       "part": "electronic program information generation unit generating electronic program information on a broadcast program",
+       "found": true,
+       "quote": "service information (DVB-SI) such as electronic programme guide (EPG) data from the baseband broadcast signal",
+       "grounded": true
+      },
+      {
+       "part": "complying with Electronic Service Guide prescribed in OMA BCAST",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "including the address information in a predetermined fragment of the ESG",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose address information included in the transmitted electronic program information.",
+    "evidence": "This is a schematic representation of those parts of a known DVB receiver which derive so-",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "address information included in the transmitted electronic program information",
+     "parts": [
+      {
+       "part": "transmission unit transmitting electronic program information as a digital broadcast signal together with content to the reception device",
+       "found": true,
+       "quote": "derive teletext data and service information (DVB-SI) such as electronic programme guide (EPG) data from the baseband broadcast signal",
+       "grounded": true
+      },
+      {
+       "part": "electronic program information includes the address information",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "suggested",
+    "1[c]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

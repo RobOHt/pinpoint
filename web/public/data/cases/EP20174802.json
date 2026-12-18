@@ -1,0 +1,5253 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP20174802",
+ "title": "DIFFERENT PROFILES FOR SELECTING DIFFERENT NETWORK INTERFACES FOR COMMUNICATIONS OF AN ELECTRONIC DEVICE",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20180007211A1",
+  "cited_as": "US 2018/007211 A1",
+  "title": "METHOD AND SYSTEM FOR TRANSITION OF APPLICATIONS TO A SECOND CELLULAR DATA NETWORKING INTERFACE FOR A VIRTUAL SIM SERVICE",
+  "url": "https://patents.google.com/patent/US20180007211A1/en"
+ },
+ "document": {
+  "pub": "US20180007211A1",
+  "title": "METHOD AND SYSTEM FOR TRANSITION OF APPLICATIONS TO A SECOND CELLULAR DATA NETWORKING INTERFACE FOR A VIRTUAL SIM SERVICE",
+  "source_url": "https://patents.google.com/patent/US20180007211A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present disclosure relates to mobile devices and in particular relates to mobile devices having both work and personal applications."
+   },
+   {
+    "n": 2,
+    "text": "The use of user equipment (UE) or mobile devices, including smartphones, cellphones, laptops, digital pagers, among others, is becoming more prevalent. Many of these UEs have at least one cellular connection which may be used for both circuit switch and packet switch calls. Such cellular connections are usually based on a subscription or pre-paid plan with a cellular provider."
+   },
+   {
+    "n": 3,
+    "text": "In order to access the cellular provider's network, a smart card such as a universal integrated circuit card (UICC) is typically found on such devices, where the UICC has one or more applications used for subscriber identity verification. Such applications may, for example, include a subscriber identity module (SIM) application or a universal subscriber identity module (USIM) application for the global system for mobile communication (GSM) networks, for a universal mobile telecommunications system (UMTS system) or long term evolution (LTE) system, a code division multiple access (CDMA) subscriber identity module application (CSIM application) for a CDMA 2000 network, a remote-user identity module (RUIM) for a CDMA network, international mobile services (IMS) subscriber identity module (SIM) for IMS services, among others. Once authenticated to the network, the user equipment may then exchange voice or data, depending on the subscription with the cellular network."
+   },
+   {
+    "n": 4,
+    "text": "One trend in the workplace is to bring your own device (BYOD) policy for employers, where employees may bring their own device and be connected to enterprise services on that device. However, allocation of resources and billing for such systems is complex, since it is difficult to distinguish between personal and work phone calls, text messages, and data usage and the associated costs and billing between the two."
+   },
+   {
+    "n": 18,
+    "text": "The present disclosure provides a method at a user equipment to facilitate splitting of data billing between at least two parties, the method comprising: assigning a first subset of application to a first forwarding information base (“FIB”) on the user equipment; associating the first FIB with a first cellular data interface; activating the splitting of data billing on the user equipment; and replacing the association in the first FIB to the first cellular interface with an association between a second cellular data interface and the first FIB."
+   },
+   {
+    "n": 19,
+    "text": "The present disclosure further provides a user equipment configured to facilitate splitting of data billing between at least two parties, the user equipment comprising a processor; and a communications subsystem, wherein the user equipment is configured to: assign a first subset of application to a first forwarding information base (“FIB”) on the user equipment; associate the first FIB with a first cellular data interface; activate the splitting of data billing on the user equipment; and replace the association in the first FIB to the first cellular interface with an association between a second cellular data interface and the first FIB."
+   },
+   {
+    "n": 20,
+    "text": "The present disclosure further provides a non-transitory computer readable medium comprising instructions that, when executed by a processor of a user equipment, are configured to facilitate splitting of data billing between at least two parties, the instructions providing: assigning a first subset of application to a first forwarding information base (“FIB”) on the user equipment; associating the first FIB with a first cellular data interface; activating the splitting of data billing on the user equipment; and replace the association in the first FIB to the first cellular interface with an association between a second cellular data interface and the first FIB."
+   },
+   {
+    "n": 21,
+    "text": "Specifically, the present disclosure relates to the addition of one or more identities on a device to allow split billing between such identities. For example, a work and personal plan can be added to a single device, where work phone calls, text messages and data used for work applications may be billed to an employer, whereas personal phone calls, text messages and data usage may be billed to an individual user of the device. However, the present disclosure is not limited to a work and personal split, and the addition of multiple plans to a device is contemplated by the present disclosure. For example, in another embodiment a device may be split between two users and each user may have a separate plan on the device."
+   },
+   {
+    "n": 22,
+    "text": "In accordance with one embodiment of the present disclosure, multiple billing plans are implemented utilizing a virtual SIM platform (VSP) at a carrier which allows the user to have multiple phone lines in a single SIM in a phone. As used herein, a SIM can be any identity module. Further, two cellular data networks or dual access point names (APNs) may be used, where one APN is for personal cellular traffic and the other APN is for work cellular traffic. Such split allows a user to have voice and data split billing between the work and personal lines."
+   },
+   {
+    "n": 23,
+    "text": "In accordance with one embodiment of the present disclosure, if a billing split is enabled, data traffic should be sent over the correct interface. Specifically, in a personal/work split, all work traffic should correctly select the work cellular data network or APN. Such traffic could, for example, include data to enterprise networks, as well as personal networking for work purposes when the work APN has performance issues."
+   },
+   {
+    "n": 24,
+    "text": "Applications on a mobile device typically include a forwarding information base (FIB) that is used for routing data traffic to an interface. Thus, to minimize impact on application code and system changes, networking changes to direct traffic to the correct cellular interface should, in one embodiment, be below the application's knowledge."
+   },
+   {
+    "n": 25,
+    "text": "Thus, in one embodiment, a new cellular interface is added to the system to represent work traffic sent of a new data APN. The group identifier (GID) of a process will determine which FIB the process is able to access. The sockets of a process typically use the default interface on the FIB. In accordance with the present disclosure, a new FIB is added to a user equipment to house a new work cellular data network interface."
+   },
+   {
+    "n": 26,
+    "text": "The new FIB will, by default, include all Wi-Fi and cellular interfaces from the personal FIB. On activation of split billing, the personal cellular interface is removed from the new FIB and the work cellular interface is added."
+   },
+   {
+    "n": 27,
+    "text": "In one embodiment, personal data could be allowed over the work FIB by also copying the work interfaces added to the personal FIB to the new FIB."
+   },
+   {
+    "n": 28,
+    "text": "Applications that use the new FIB for networking may automatically use the correct cellular interface. Enterprise applications that need to send work traffic via the personal FIB have two options. A first is to start the application in the new FIB. A second it to have the new FIB's GID added to the application GID list based on system authorization. This allows the application to migrate to the new FIB when appropriate."
+   },
+   {
+    "n": 29,
+    "text": "System services that select a particular interface to use for creating connections into the enterprise are updated to select the work cellular interface for those cases where cellular connection is only available from the device and the split billing is enabled."
+   },
+   {
+    "n": 30,
+    "text": "Reference is now made to FIG. 1, which shows an exemplary simplified diagram of a communications system. The communications system includes user equipment 102 communicably coupled to a public network 104 and an enterprise network 106. The UE 102 comprises a network stack 107 including multiple forwarding information bases (FIBs)."
+   },
+   {
+    "n": 31,
+    "text": "In some implementations, a forwarding information base is a data structure that associates destination with communication interface information. Such communication interface information may for example include a physical interface."
+   },
+   {
+    "n": 32,
+    "text": "A UE may have multiple FIBs (MFIBs). In this case, the UE may route communication based on various criteria. For example, different FIBs may be assigned to different applications. In other cases, different FIBs may be used for different prioritization of shared network resources. For example, one FIB may be associated with a trust domain or perimeter for work applications and may give higher priority to certain interfaces within the FIB. In other cases, different FIBs may prioritize networks by type based on a policy decision made external to the UE, such as by a user, corporation, among others."
+   },
+   {
+    "n": 33,
+    "text": "In the example of FIG. 1, a UE 102 includes two FIBs, namely FIB 108a and FIB 108b. However, this is merely an example and in other cases more FIBs could be included on the device. For example, a device may have a FIB for personal applications, a FIB for work and secure applications, a FIB for tethering, and a FIB for enterprise administration."
+   },
+   {
+    "n": 34,
+    "text": "Each FIB is associated with a communication channel (110a and 110b) from applications (112a and 112b)."
+   },
+   {
+    "n": 35,
+    "text": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102."
+   },
+   {
+    "n": 36,
+    "text": "The Network Stack 107 may receive requests to access the FIB 108a, 108b. If access to the requested FIB 108a, 108b is granted, the FIB 108a, 108b may provide routing information to the Application 112a, 112b from which the request originated. In some cases, the Network Stack 107 may merely receive a communication and determine which FIB 108a, 108b is mapped to the Communication Channel 110a, 110b."
+   },
+   {
+    "n": 37,
+    "text": "In FIG. 1, communication channel 110a routes communication for application 112a based on the routing information provided by FIB 108a, and the communication channel 110b routes communication for application 112b based on the routing information provided by FIB 108b. Applications 112a and 112b may be configured to provide services to one or more users, and each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106."
+   },
+   {
+    "n": 38,
+    "text": "UE 102 may comprise a tablet, mobile device, personal computer, laptop computer, among others. The embodiment of FIG. 1 is however not meant to be limiting and other devices could be used."
+   },
+   {
+    "n": 39,
+    "text": "UE 102 generally includes a processor which controls the overall operation of the device. Processor interacts with device subsystems such as for example a display, memory, auxiliary input/output (I/O) subsystems, serial port, one or more keyboards or keypads, where keyboard or keypad may comprise a physical keyboard or a virtual keyboard or both, one or more speakers, microphone, other communication subsystem such as a short-range communications subsystem, including Bluetooth and near field communications, and any other device subsystems. Serial port could include a USB port or other port."
+   },
+   {
+    "n": 40,
+    "text": "Memory of UE 102 may be segregated into various modes of operation, sometimes referred to as perimeters, as described below. Such segregation may be physical or logical. Operating system software used by the processor may be stored in such memory. The operating system, specific device applications, or parts thereof, may be temporarily loaded into a volatile memory such as random access memory (RAM)."
+   },
+   {
+    "n": 41,
+    "text": "Applications may be loaded onto the device and associated with a mode of operation (also called a ‘perimeter’) in some cases. In some embodiments, such applications and data for the application may be stored in memory and associated with the perimeter. For example, separate areas of memory may be used to store the applications or data for each perimeter in some embodiments. In other embodiments, applications or data may be encrypted with a key associated with a perimeter and applications or data for a plurality of perimeters may be stored together. Other options are possible."
+   },
+   {
+    "n": 42,
+    "text": "In the example of FIG. 1, network stack 107 may include any software, hardware, firmware or combination thereof configured to coordinate communication with applications 112a and 112b using the FIBs 108a and 108b and the physical interfaces 114a-d. For example, the network stack 107 may verify whether a requesting application 112a has been granted permissions for access to FIB 108a and, if so, provide the application 112a access to the FIB 108a. In some cases, the network stack 107 may manage FIBs 108a and 108b and manage connection of communication channels 110a and 110b with FIBs 108a and 108b."
+   },
+   {
+    "n": 43,
+    "text": "FIBs 108a and 108b may include any parameters, variables, policies, algorithms, instructions, settings or rules for routing communication to at least one of the Public Network 104 or the Enterprise Network 106. For example, the FIB 108a, 108b may map a destination address to a Physical Interface 114a-d, another FIB, another communication channel or others. In general, the FIB 108a, 108b may be any data structure configured to map or otherwise associate a destination address to a Physical Interface 114a-d. However, FIBs 108a, 108b may equally be comprised of any other data structure and still be within the scope of the present disclosure."
+   },
+   {
+    "n": 44,
+    "text": "In some cases, FIBs 108a, 108b may include or otherwise identify one or more of the following: destination network address (destination; address of the outgoing interface (gateway); state of the route (flag); current number of active uses for the route (refs); count of the number of packets sent using that rough (use); maximum transmission unit (Mtu); physical interface (interface); or others."
+   },
+   {
+    "n": 45,
+    "text": "The communication channel 110a, 110b can include any software, hardware, firmware or combination thereof configured to route communication from application 112a, 112b to at least one of the public network 104 or the enterprise network 106. For example, the communication channel 110a, 110b may be an inter-process communication (IPC) channel between the application and the network stack configured to determine a physical interface 114a-d to route communication based on the FIB 108a, 108b."
+   },
+   {
+    "n": 46,
+    "text": "In some implementations, the communication channel 110a, 110b may be one endpoint of a two-way communication link between an application 112a, 112b and an application running in the public network 104 or the enterprise network 106. For example, the communication channel 110a, 110b may be bound to a port number for a physical interface 114a-d so that the transmission control protocol (TCP) layer can identify the application 112a, 112b to which data is destined to be sent. In some cases, an application 112a, 112b may access the same communication channel 110a, 110b for all communications and the communication channel 110a, 110b may switch between accessing the different FIBs 108a, 108b."
+   },
+   {
+    "n": 47,
+    "text": "The applications 112a, 112b may be any application, program, module, process or software that may execute, change, delete, generate or otherwise manage information, such as business information, according to the present disclosure. For example, the application 112a, 112b may include a notification application, a contacts application, a calendar application, a messaging application or others. Further, while illustrated as internal to UE 102, one or more processes associated with the application 112a, 112b may be stored, references or executed remotely."
+   },
+   {
+    "n": 48,
+    "text": "In some cases, applications 112a, 112b may be configured to access different perimeters, such as a personal perimeter or an enterprise perimeter."
+   },
+   {
+    "n": 49,
+    "text": "In connection with determining an interface 114a-d, the application 112a, 112b may execute one or more of the following: determine a FIB 108a, 108b based on MFIBs assigned to the application 112a, 112b; transmit a request for access to a FIB 108a, 108b to the network stack 107; determine a physical interface 114a-d for the destination based on an assigned FIB 108a, 108b; determine whether an assigned FIB 108a, 108b identifies a further FIB 108a, 108b to use to identify the physical interface 114; determine the physical interface 114 to be used based on the destination of a communication and the further FIB 108a, 108b; or others."
+   },
+   {
+    "n": 50,
+    "text": "UE 102 may include interfaces 114a-d for communication with other computer systems over at least one of the public network 104 or the enterprise network 106 in a client-server or other distributed environment. In certain implementations, the UE 102 receives data form internal or external senders through interfaces 114a-d for local storage, processing or both."
+   },
+   {
+    "n": 51,
+    "text": "Generally, interfaces 114a-d comprise logic encoded in software, hardware, firmware or a combination thereof operable to communication with at least one of the public network 104 or the enterprise network 106. More specifically, the interfaces 114a-d may comprise software supporting one or more communication protocols associated with the public network 104 or the private or enterprise network 106, or comprise hardware operable to communicate physical signals."
+   },
+   {
+    "n": 52,
+    "text": "The examples of interfaces 114a-d in FIG. 1 are merely illustrative, and other interfaces are possible. The present disclosure is not limited to the particular interfaces shown in the figure."
+   },
+   {
+    "n": 53,
+    "text": "Reference is now made to FIG. 2, which illustrates an example FIB 108a. In particular, FIB 108a comprises a routing table which may include a destination column 202, a gateway column 204, flags column 206, refs column 208, use column 210, Mtu column 212 and interface 114. The destination column 202 may identify a destination network address. The gateway 204 may identify an address of the outgoing interface. The flags column 206 may identify a state of the route. The use column 210 may identify a count of the number of packets sent using that route. The Mtu column 212 may identify a maximum transmission unit. The interface 114 may identify a physical interface."
+   },
+   {
+    "n": 54,
+    "text": "Thus, for example, FIB 108a may map or otherwise associate a destination network address to a physical interface 114. As illustrated in the example of FIG. 2, the address “25.48.90.204/30” maps to the “msm0” at the physical interface. In addition to interfaces 114, the FIB 108a may map or associate a destination network address to a different FIB, another communication channel 110, or other elements."
+   },
+   {
+    "n": 55,
+    "text": "The above device may be used with various networks. Reference is now made to FIG. 3, which shows a block diagram of an example wireless data network in accordance with the present disclosure and with which the various embodiments of the methods of the instant disclosure may cooperate."
+   },
+   {
+    "n": 56,
+    "text": "In the example of FIG. 3, UEs 302 are connected over a mobile carrier network 303 for communication through a firewall 305 to a relay 307 within a network operation center 308. A device that receives policies through an enterprise mobility management server, such as a BlackBerry Enterprise Service, may use such infrastructure. As seen in FIG. 3, communication from one of UEs 302 is received at relay 307 and passed via a secure channel 309 through firewall 311 to a corporate enterprise server 313 and corporate mobile data system (MDS) server 315."
+   },
+   {
+    "n": 57,
+    "text": "Similarly, policies and data may be pushed from enterprise server 313 to a UE 302 through firewall 311, over secure channel 309 to relay 307, where the policies and data are pushed through firewall 305, over carrier network 303 to a UE 302."
+   },
+   {
+    "n": 58,
+    "text": "A device that includes both personal and work spaces or applications may interact both with the enterprise servers, such as server 313 and MDS server 315, as well as over carrier network 303 to the internet 320, for example for personal applications."
+   },
+   {
+    "n": 59,
+    "text": "A module within a network operation center that is carrier controlled is shown in FIG. 3 as virtual SIM platform (VSP) 330, which may provide a virtual SIM for a UE 302. In particular, VSP 330 may allow a UE 302 to have a real SIM from the carrier, as well as a virtual SIM. The combination of the real SIM and virtual SIM allow a device 302 to have a plurality of voice and data connections to a cellular network as described below."
+   },
+   {
+    "n": 60,
+    "text": "Utilizing the above architecture, data billings split can be provided in two ways. A first method is to use a dual access point name (APN) in which there are two APNs provided by a carrier. A carrier may then track how much data is utilized on each APN."
+   },
+   {
+    "n": 61,
+    "text": "In a second embodiment, counters may be used. In this case, the carrier only has one APN but needs to count on the device how much data is sent via the work or personal spaces. While the counter may be used in certain circumstances, the description below will utilize the dual APN process."
+   },
+   {
+    "n": 62,
+    "text": "In order to support split billing on a device in accordance with the embodiments described below, the device will need to support a VSP service. Once the VSP service is configured for both voice and data, interactions with the network through the carrier may be routed on different interfaces, allowing the carrier to bill the circuit switched or packet switched calls correctly. Specifically, on a VSP device activation, a second data APN can be added along with a work cellular logical interface. Data over the second APN may then be considered work data and billed appropriately."
+   },
+   {
+    "n": 63,
+    "text": "Reference is now made to FIG. 4. In FIG. 4, a data flow is shown for enabling the virtual number and data connection for a UE 410. In particular, an enterprise may wish to have both a work and a personal billing enabled on a UE 410. In this case, an enterprise server 412 obtains, from a VSP server 330, a virtual phone number from the VSP. The enterprise server 412 may then send VSP information for a UE 410, including the virtual phone number, as well as other information. Such information may include, for example, an identifier, such as an international mobile subscriber identity (IMSI), that was obtained from UE 410 when a SIM card was inserted."
+   },
+   {
+    "n": 64,
+    "text": "The enterprise server 412 communicates with an enterprise management agent (EMA) 414 on UE 410. Enterprise server 412 may push the previously obtained VSP information to the enterprise management agent 414, as shown by message 430. In one embodiment, an identifier is also pushed to the UE 410. For example, such identifier may be an international mobile subscriber identity (IMSI) created for the virtual SIM."
+   },
+   {
+    "n": 65,
+    "text": "The enterprise management agent 414 may receive the message 430 from enterprise server 412 and consider this to be a policy of the enterprise and cause actions to be taken on UE 410. Further, enterprise management agent 414 sends acknowledgement message 432 back to the enterprise server 412."
+   },
+   {
+    "n": 66,
+    "text": "Enterprise management agent 414 may store the persistent objects found within message 430 on the device for future use. For example, enterprise management agent 414 may store VSP information within its own database or in a persistent object store for the enterprise management agent 414."
+   },
+   {
+    "n": 67,
+    "text": "The carrier policy manager 416 communicates with a database that may be located on an actual SIM within device 410. Such database is shown with reference 418 in the embodiment of FIG. 4. In other embodiments, the database 418 may be located on the device but may be populated when a SIM is inserted into device 410. As part of the carrier's configuration of UE 410, the carrier policy manager 416 may receive the second APN cellular configuration."
+   },
+   {
+    "n": 68,
+    "text": "A virtual preload (VPL) of a VSP application may then occur. The virtual preload (VPL) may, in some embodiments, be provided to a user for the user's approval. In particular, as shown in FIG. 4, user 420 will receive message 436 asking whether or not the virtual preload for the VSP service is okay and if the user approves, as shown by message 438, then the procedure for installing the VSP service may continue."
+   },
+   {
+    "n": 69,
+    "text": "The carrier information manager 416 may then request, from an application server 422, the VSP service application. Such request is shown by message 440. Application server 422 may be any remote server providing application data to a mobile device (i.e UE 410)."
+   },
+   {
+    "n": 70,
+    "text": "The application server 422 returns the VSP service application, as shown by message 442. Message 442 causes the application to be launched and installed on the device."
+   },
+   {
+    "n": 71,
+    "text": "The launching may involve several processes. For example, VSP service 424 may, once launched, listen to the enterprise management agent 414 to determine whether the VSP information provided by the enterprise server 412 is okay, as shown by block 444. If yes, then the process may proceed to block 450 in which the VSP application is started."
+   },
+   {
+    "n": 72,
+    "text": "As used herein, a VSP application is the entity that communicates with the VSP network component for virtual SIM information, including the virtual phone number. The VSP service interfaces with the system to give deep integration into the device. Such VSP service includes the user interface components, SMS, the second APN being brought up, among other functionality."
+   },
+   {
+    "n": 73,
+    "text": "Referring again to FIG. 4, if the application is started successfully, as shown by block 452, then the VSP service 424 will activate a second APN interface, as shown by message 460. From FIG. 4, the virtual lines and bill split are now set up and ready to use."
+   },
+   {
+    "n": 74,
+    "text": "The second data APN that is added to the enterprise_unsecure FIB may be represented as a logical interface in the system. The new work cellular interface is not secure since it is not pushed from an enterprise server and is over an unsecured carrier network."
+   },
+   {
+    "n": 75,
+    "text": "The new interface may be assigned a type or label such as “cellular_work”. This type allows the system services that deal directly with interfaces to be able to differentiate personal cellular and work cellular interfaces. In order to support such new interface, a new routing domain or FIB may be added in a multi-FIB device. For example, such new FIB may be considered a “enterprise_unsecure” FIB since it is was pushed by a carrier and is therefore considered by the enterprise to be an unsecure connection."
+   },
+   {
+    "n": 76,
+    "text": "In this case, secure data may be sent over a separate interface, labelled as “enterprise_secure”. Previously all unsecured communication would go over a personal connection. However, for billing purposes, now an enterprise_unsecure routing domain is provided to allow for certain data communications to be processed over such unsecured communication. The work cellular interface is then added to this FIB and other interfaces such as Wi-Fi or VPN interfaces from the Personal FIB may also be added to the new FIB."
+   },
+   {
+    "n": 77,
+    "text": "Applications may then be assigned to the new FIB based on a group identifier associated with the application. Specifically, applications are assigned a group ID associated with a FIB. In many cases, an application will have a single group ID associated with a single FIB. However, in some cases hybrid applications or services may access multiple FIBs by having multiple group IDs associated with such application. Further, applications may be hybrid in which case they would permit communications over the enterprise_unsecure FIB or personal FIB."
+   },
+   {
+    "n": 78,
+    "text": "In some situations, preference may be given to a particular FIB for hybrid applications. Such preference may be utilized, for example, to select a Enterprise FIB first. However, if the Enterprise FIB is overly busy or causes significant delay then a personal FIB may be utilized instead."
+   },
+   {
+    "n": 79,
+    "text": "After such enterprise_unsecured FIB has been put on to the device, all data traffic that is routed over this FIB may then be accurately captured by the carrier and billed to the enterprise rather than to the personal account of the mobile device holder."
+   },
+   {
+    "n": 80,
+    "text": "By using multiple routing domains or forward information bases, each perimeter or personality on the device may have its own routing table or domain, its own interface and its own interface priorities. In this case, traffic that proceeds over a personal FIB has different routing in place than traffic over other FIBs. Separate interface priorities allow a default route interface to be different for each FIB. This architecture also adds an extra level of security by not exposing interfaces to other FIBs."
+   },
+   {
+    "n": 81,
+    "text": "Reference is now made to FIG. 5, which is a data flow diagram showing the enablement of voice on the VSP service. In particular, as seen in FIG. 5, a carrier includes a VSP server 330 which may communicate with UE 512."
+   },
+   {
+    "n": 82,
+    "text": "UE 512 includes a VSP service 520 and a VSP application 522. A user 524 may in some cases be required to approve the services or activation of the services on the UE 512."
+   },
+   {
+    "n": 83,
+    "text": "In particular, as seen in FIG. 5, a VSP service 520, when starting, may provide a notification to the user 524 as shown by message 530. Such message may be provided to the user to indicate whether or not it is acceptable to start the service. If the user approves, as shown by message 532, then the VSP application 522 may provide a notification 540 to the VSP server 330."
+   },
+   {
+    "n": 84,
+    "text": "Once notification 540 is received, VSP server 330 may then, optionally, provide verification messages to user 524. These are shown by message 542 providing a text message to user 524 to confirm a PIN. A user confirmation is shown by message 544."
+   },
+   {
+    "n": 85,
+    "text": "Messages 542 and 544 are optional. In other embodiments, when notification 540 is received by VSP server 330, VSP server 330 may automatically indicate to the VSP application 522 to continue."
+   },
+   {
+    "n": 86,
+    "text": "In the embodiment of FIG. 5, if the PIN is okay then a message to continue is sent, as shown by message 550. VSP application 522 receives message 550 and requests a VSP profile for the UE 512, as shown by message 552."
+   },
+   {
+    "n": 87,
+    "text": "VSP profile may include the secondary (or virtual) phone number and other information for the device and may be pushed to the device in message 554."
+   },
+   {
+    "n": 88,
+    "text": "VSP application 522 receives message 554 and stores the VSP profile in a VSP profile database 560. Such storing is shown by message 562."
+   },
+   {
+    "n": 89,
+    "text": "The VSP application 522 may then provide the VSP profile to the VSP service 520, as shown by message 564. The VSP service 520 may then store the VSP profile as a persistent object in the operating system of the UE 512, shown by message 570. The persistent object store is shown by block 572 in the embodiment of FIG. 5."
+   },
+   {
+    "n": 90,
+    "text": "At this point, the line provider is up, as shown by block 580 and the secondary phone number may be utilized."
+   },
+   {
+    "n": 91,
+    "text": "In some cases, the VSP profile of message 554 may be enabled by the enterprise server. In particular, the enterprise server may request certain phone numbers or reserve certain phone numbers and other information from the VSP server 330 to be pushed to UE 512."
+   },
+   {
+    "n": 92,
+    "text": "The persistent objects within the operating system at block 572 may control the profile for certain uses. For example, the user interface may be changed on the device to allow for the calling from different numbers. Thus, an option may be given to user to phone from a first number from a second number. Further, text messaging or SMS applications may also be provided with two different numbers, and in some cases two different inboxes or application spaces may be provided for such separate SMS numbers. In some cases the first number may be used for a first bill and the second number may be used for a second bill."
+   },
+   {
+    "n": 93,
+    "text": "Reference is now made to FIG. 6 which shows data enablement for the second APN. In particular, work data may flow over the second APN, as described above."
+   },
+   {
+    "n": 94,
+    "text": "As seen in FIG. 6, a UE 610 includes the VSP service 612 that was installed, for example, as described in regards to FIG. 4. The device further includes a cellular services module 614, as well as a network stack 616."
+   },
+   {
+    "n": 95,
+    "text": "In the embodiment of FIG. 6, once the second phone line is activated, the VSP service 612 may request the activation of the second APN interface from the cellular services module 614, as shown by message 620."
+   },
+   {
+    "n": 96,
+    "text": "Cellular services module 614 receives message 620 and initiates the creation of the interface for the FIB as described above with the network stack 616, as shown by message 622. Message 622 may include information such as the interface, the FIB, and the type label, for example."
+   },
+   {
+    "n": 97,
+    "text": "Once the persistent object has been stored, an acknowledgement 626 may be provided. The interface is then provided from the cellular service 614 to the VSP service 612, as shown by message 630."
+   },
+   {
+    "n": 98,
+    "text": "The creation of the interface and the FIB may result in several factors. For data, once the data is enabled over the second APN, certain applications may select connections with the cellular work FIB as needed. For example, a VPN manager may be set to prefer the cellular work interface."
+   },
+   {
+    "n": 99,
+    "text": "Further, certain device specific connections may also be set to select work cell connections as needed."
+   },
+   {
+    "n": 100,
+    "text": "Further, as described in more detail below, enterprise_unsecured FIBs may have the personal cellular interface removed and the work cellular interface added, thereby ensuring that enterprise_unsecured messages are billed to the cellular work bill. Until the service is activated, exiting applications that normally would send enterprise_unsecure traffic would use a personal cellular interface in the enterprise_unsecure FIB to ensure they still have connectivity. In this way, when the VSP service is enabled, the application does not need to change."
+   },
+   {
+    "n": 101,
+    "text": "While the above describes the creation and setting up of the second phone line and data APN, the device also may have procedures for power up and deletion of the services."
+   },
+   {
+    "n": 102,
+    "text": "In particular, reference is now made to FIG. 7, which shows a process on a device for power up. As seen in FIG. 7, UE 710 includes VSP service 712. On power up, the device first checks and listens to the enterprise management agent, for example enterprise management agent 412 from FIG. 4 above, to determine whether or not the VSP information is okay, as shown by block 720."
+   },
+   {
+    "n": 103,
+    "text": "If yes, the process of FIG. 7 proceeds to block 722 in which a check is made to determine whether the VSP information and the VSP profile are okay against the particular SIM that is inserted in the device. If yes, the process proceeds to block 724 in which the persistent objects are added and the line provider is brought up."
+   },
+   {
+    "n": 104,
+    "text": "Once the line is active, the APN information is then checked as shown by block 626 in FIG. 6. If the second APN is okay then VSP status is set to enabled."
+   },
+   {
+    "n": 105,
+    "text": "The process then proceeds to block 730 in which and the second APN interface is activated."
+   },
+   {
+    "n": 106,
+    "text": "If any of the steps fail, then the VSP service is disabled and the device may consider that it is waiting for new VSP information from the enterprise server."
+   },
+   {
+    "n": 107,
+    "text": "If, for example, a new SIM is inserted into the device, the new SIM may also be enabled for VSP. In this case, the enterprise server may also provide any new identifier such as the IMSI and the process as outlined in FIG. 4 may proceed to initialize the VSP service."
+   },
+   {
+    "n": 108,
+    "text": "In a further embodiment, a VSP service may need to be deleted from a device. Reference is now made to FIG. 8. In particular, UE 810 may no longer be needed to be used by an enterprise. For example, the employee may leave the workplace and the employer may wish to remove the VSP service from the device."
+   },
+   {
+    "n": 109,
+    "text": "In this regard, UE 810 communicates with enterprise server 814 using EMA 816 on the UE."
+   },
+   {
+    "n": 110,
+    "text": "UE 810 further includes VSP service 812."
+   },
+   {
+    "n": 111,
+    "text": "Enterprise server 814 may send a delete VSP command with information regarding the VSP service to the enterprise management agent 816, as shown by message 820. Enterprise management agent 816 may acknowledge message 820, as shown by message 822."
+   },
+   {
+    "n": 112,
+    "text": "Enterprise management agent 816 then triggers the VSP service 812 to perform the deletion of the VSP application and settings. In particular, as shown by FIG. 8, the VSP service 812 listens to the enterprise management agent for VSP information and sees a deletion request, as shown by block 830. The VSP service 812 then sets the enablement of the VSP service to false as shown by block 832."
+   },
+   {
+    "n": 113,
+    "text": "The VSP service 812 may then de-activate the second APN interface as shown by arrow 840 and may then delete the VSP profiles, take down line providers, remove the persistent objects in the operating system (including received SMS texts), among other tasks, as shown by block 842."
+   },
+   {
+    "n": 114,
+    "text": "In one embodiment, the app may not be deleted. In other embodiments, the app may be deleted and may need to be retrieved again upon the device being connected to an enterprise server requiring the VSP services."
+   },
+   {
+    "n": 115,
+    "text": "From FIG. 8 above, the deactivating of the second APN may be accomplished in accordance with FIG. 9. As seen in FIG. 9, UE 910 includes VSP service 912, cellular services modules 914 and the network stack 916."
+   },
+   {
+    "n": 116,
+    "text": "In disabling the dual APN data, the VSP service 912 sends a message 920 to the cellular services module 914 to deactivate the second APN interface."
+   },
+   {
+    "n": 117,
+    "text": "Cellular services module 914 then sends the network stack 916 a message to disconnect the interface FIB and parameters as shown by message 930."
+   },
+   {
+    "n": 118,
+    "text": "The persistence manager may then acknowledge the message, as shown by message 926."
+   },
+   {
+    "n": 119,
+    "text": "As will be appreciated, FIG. 9 shows the device side functionality. The carrier network (server side) functionality may include cleaning up the connection for the UE 910 once the VSP service is deactivated."
+   },
+   {
+    "n": 120,
+    "text": "With the above, the insertion or removal of a SIM may cause the VSP to be activated or deactivated. In particular, the VSP service, upon hot SIM insertion, removes the VSP persistent objects in the operating system and disables the VSP service, removing any state with the second APN if the new SIM inserted does not match with the SIM the service was activated on. This way, if a user pulls the SIM and reinserts it, re-registration is not required and information with not be lost."
+   },
+   {
+    "n": 121,
+    "text": "A hot SIM insertion would include the power on scenario as described above with regard to FIG. 7."
+   },
+   {
+    "n": 122,
+    "text": "For a single APN, a counter may be introduced on the device. Thus, data travelling over a cellular interface would have a counter to indicate the amount of data that is sent/received for personal versus the amount of data that would be sent/received for work. As will be appreciated by those skilled in the art, for Wi-Fi connection, data counters are not needed since the Wi-Fi connection is not typically billed for data usage."
+   },
+   {
+    "n": 123,
+    "text": "The data is recorded from device start up and keeps records of all applications that were run until shutdown. These records could then be harvested and reconciled for VSP infrastructure so that carrier billing may be achieved."
+   },
+   {
+    "n": 124,
+    "text": "In an alternative embodiment to the above, a work device may be adapted to include a personal space. In this case, a bring your own number (BYON) or Corporate Owner Personal Enabled (COPE) scenario may exist in which the physical SIM is related to the work number and the virtual SIM created through the VSP is utilized for the personal services. In this manner, the correct cellular interface may be added to the appropriate FIB for data tracking."
+   },
+   {
+    "n": 125,
+    "text": "In accordance with the above, one aspect of the present disclosure is the use of a work cellular interface for applications having work data."
+   },
+   {
+    "n": 126,
+    "text": "As indicated above, knowledge of the interface is below an application layer."
+   },
+   {
+    "n": 127,
+    "text": "For example, reference is now made to FIG. 10, which shows a process for migrating an enterprise_unsecure FIB from a personal cellular interface to a work cellular interface. The process of FIG. 10 starts at block 1010 and has a precondition that the enterprise_unsecure FIB has been created on the UE, as shown by block 1012. As will be appreciated by those in the art, in embodiments where the split billing is not work/personal then the FIB may have a different name."
+   },
+   {
+    "n": 128,
+    "text": "The process proceeds to block 1020 in which split billing is started. This may be, for example, the creation of the second APN as described above with reference to FIGS. 6 and 7."
+   },
+   {
+    "n": 129,
+    "text": "The process then proceeds to block 1030 in which the personal cellular interface in the enterprise_unsecure FIB is replaced with the new work cellular interface for the device. In this way, prior to split billing being initiated, an application that is designated as a work application may utilize the enterprise_unsecure FIB which will use the personal cellular interface. By replacing this interface with the work cellular interface, split billing is achieved without an application having knowledge of the change. Thus, the enterprise_unsecure FIB could reside on the device both before and after split billing is activated."
+   },
+   {
+    "n": 130,
+    "text": "From block 1030 the process proceeds to block 1040 and ends."
+   },
+   {
+    "n": 131,
+    "text": "The process of FIG. 10 may further include restoring the association to the personal cellular interface if the split billing is deactivated. Specifically, if the second APN is disabled, the enterprise_unsecure FIB may use the personal cellular interface as the default interface again."
+   },
+   {
+    "n": 132,
+    "text": "Reference is now made to FIG. 11, which shows a process on a UE for utilizing the work cellular interface by an application. In particular, the process starts at block 1110 and proceeds to block 1120 at which a check is made to determine whether the application already uses the enterprise_unsecure FIB. If an application already uses the enterprise_unsecure FIB then no change is needed and the split billing is achieved and is transparent to the application. Thus, from block 1120, if the enterprise_unsecure FIB is used the process proceeds to block 1122 and ends."
+   },
+   {
+    "n": 133,
+    "text": "Conversely, if the application does not use the enterprise_unsecure FIB then the process proceeds to block 1124 in which a check is made to determine whether the application uses the personal FIB. If yes, the process proceeds to block 1130 at which the GID of the enterprise_unsecure FIB is added to the application, allowing the application to migrate to the enterprise_unsecure FIB when appropriate. From block 1130 the process proceeds to block 1122 and ends."
+   },
+   {
+    "n": 134,
+    "text": "Further, if the application does not use the personal FIB, as determined at block 1124, then the application is using another FIB besides the enterprise_unsecure FIB and personal FIB, and therefore no change is made to the application. Therefore the process proceeds from block 1124 to block 1122 and ends."
+   },
+   {
+    "n": 135,
+    "text": "Therefore, in accordance with FIGS. 10 and 11, applications that are designated as work applications are migrated to the enterprise_unsecure FIB and can then seamlessly permit the split billing between the personal and work APNs."
+   },
+   {
+    "n": 136,
+    "text": "While the above is described with regards to a work and personal space, the split billing could equally be used for a device having two or more users, where each user has application associated with them. In this way, each user could obtain a bill for the voice and data each uses on the device."
+   },
+   {
+    "n": 137,
+    "text": "Further, while the above is described with regards to two spaces, in some embodiments more than two APNs and phone numbers could be associated with a device, and more than two bills generated. The startup and shut down procedures for a many identities is similar to that described above with regards to FIGS. 4 to 11."
+   },
+   {
+    "n": 138,
+    "text": "The above may be implemented on any computing device. If the above is implemented on a user equipment, one example is provided with regard to FIG. 12."
+   },
+   {
+    "n": 139,
+    "text": "UE 1200 may be a two-way wireless communication device having voice and data communication capabilities. Depending on the exact functionality provided, the UE may be referred to as a data messaging device, a two-way pager, a wireless e-mail device, a cellular telephone with data messaging capabilities, a wireless Internet appliance, a wireless device, a mobile device, or a data communication device, as examples."
+   },
+   {
+    "n": 140,
+    "text": "Where UE 1200 is enabled for two-way communication, it may incorporate a communication subsystem 1211, including both a receiver 1212 and a transmitter 1214, as well as associated components such as one or more antenna elements 1216 and 1218, local oscillators (LOs) 1213, and a processing module such as a digital signal processor (DSP) 1220. Although not shown, communication subsystem 1211 may include additional components. For example, UE 1200 may comprise multiple receivers 1212 and/or transmitters 1214 to allow for simultaneous radio activity. In addition, as will be apparent to those skilled in the field of communications, the particular design of the communication subsystem 1211 will be dependent upon the communication network in which the device is intended to operate."
+   },
+   {
+    "n": 141,
+    "text": "Network access requirements will also vary depending upon the type of network 1219. In some networks network access is associated with a subscriber or user of UE 1200. A UE may require one or more smart cards which can contain different applications such as a USIM, RUIM or a SIM application in order to operate on a network. The smart card interface 1244 is normally similar to a card-slot into which a smart card can be inserted and ejected. The smart card can have memory and hold many key configurations 1251, and other information 1253 such as identification, and subscriber related information."
+   },
+   {
+    "n": 142,
+    "text": "When required network registration or activation procedures have been completed, UE 1200 may send and receive communication signals over the network 1219. As illustrated in FIG. 12, network 1219 can consist of multiple base stations communicating with the UE."
+   },
+   {
+    "n": 143,
+    "text": "Signals received by antenna 1216 through communication network 1219 are input to receiver 1212, which may perform such common receiver functions as signal amplification, frequency down conversion, filtering, channel selection and the like. A/D conversion of a received signal allows more complex communication functions such as demodulation and decoding to be performed in the DSP 1220. In a similar manner, signals to be transmitted are processed, including modulation and encoding for example, by DSP 1220 and input to transmitter 1214 for digital to analog conversion, frequency up conversion, filtering, amplification and transmission over the communication network 1219 via antenna 1218. DSP 1220 not only processes communication signals, but also provides for receiver and transmitter control. For example, the gains applied to communication signals in receiver 1212 and transmitter 1214 may be adaptively controlled through automatic gain control algorithms implemented in DSP 1220."
+   },
+   {
+    "n": 144,
+    "text": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device. Communication functions, including data and voice communications, are performed through communication subsystem 1211. Processor 1238 also interacts with further device subsystems such as the display 1222, flash memory 1224, random access memory (RAM) 1226, auxiliary input/output (I/O) subsystems 1228, serial port 1230, one or more keyboards or keypads 1232, speaker 1234, microphone 1236, other communication subsystem 1240 such as a short-range communications subsystem and any other device subsystems generally designated as 1242. Serial port 1230 could include a USB port or other port known to those in the art."
+   },
+   {
+    "n": 145,
+    "text": "Some of the subsystems shown in FIG. 12 perform communication-related functions, whereas other subsystems may provide “resident” or on-device functions. Notably, some subsystems, such as keyboard 1232 and display 1222, for example, may be used for both communication-related functions, such as entering a text message for transmission over a communication network, and device-resident functions such as a calculator or task list."
+   },
+   {
+    "n": 146,
+    "text": "Operating system software used by the processor 1238 may be stored in a persistent store such as flash memory 1224, which may instead be a read-only memory (ROM) or similar storage element (not shown). Those skilled in the art will appreciate that the operating system, specific device applications, or parts thereof, may be temporarily loaded into a volatile memory such as RAM 1226. Received communication signals may also be stored in RAM 1226."
+   },
+   {
+    "n": 147,
+    "text": "As shown, flash memory 1224 can be segregated into different areas for both computer programs 1258 and program data storage 1250, 1252, 1254 and 1256. These different storage types indicate that each program can allocate a portion of flash memory 1224 for their own data storage requirements. Processor 1238, in addition to its operating system functions, may enable execution of software applications on the mobile device. A predetermined set of applications that control basic operations, including at least data and voice communication applications for example, will normally be installed on UE 1200 during manufacturing. Other applications could be installed subsequently or dynamically."
+   },
+   {
+    "n": 148,
+    "text": "Applications and software may be stored on any computer readable storage medium. The computer readable storage medium may be a tangible or in transitory/non-transitory medium such as optical (e.g., CD, DVD, etc.), magnetic (e.g., tape) or other memory known in the art."
+   },
+   {
+    "n": 149,
+    "text": "One software application may be a personal information manager (PIM) application having the ability to organize and manage data items relating to the user of the UE such as, but not limited to, e-mail, calendar events, voice mails, appointments, and task items. Naturally, one or more memory stores would be available on the UE to facilitate storage of PIM data items. Such PIM application may have the ability to send and receive data items, via the wireless network 1219. Further applications may also be loaded onto the UE 1200 through the network 1219, an auxiliary I/O subsystem 1228, serial port 1230, short-range communications subsystem 1240 or any other suitable subsystem 1242, and installed by a user in the RAM 1226 or a non-volatile store (not shown) for execution by the processor 1238. Such flexibility in application installation increases the functionality of the device and may provide enhanced on-device functions, communication-related functions, or both. For example, secure communication applications may enable electronic commerce functions and other such financial transactions to be performed using the UE 1200."
+   },
+   {
+    "n": 150,
+    "text": "In a data communication mode, a received signal such as a text message or web page download will be processed by the communication subsystem 1211 and input to the processor 1238, which may further process the received signal for output to the display 1222, or alternatively to an auxiliary I/O device 1228."
+   },
+   {
+    "n": 151,
+    "text": "A user of UE 1200 may also compose data items such as email messages for example, using the keyboard 1232, which may be a complete alphanumeric keyboard or telephone-type keypad, whether virtual or real, among others, in conjunction with the display 1222 and possibly an auxiliary I/O device 1228. Such composed items may then be transmitted over a communication network through the communication subsystem 1211."
+   },
+   {
+    "n": 152,
+    "text": "For voice communications, overall operation of UE 1200 is similar, except that received signals would typically be output to a speaker 1234 and signals for transmission would be generated by a microphone 1236. Alternative voice or audio I/O subsystems, such as a voice message recording subsystem, may also be implemented on UE 1200. Although voice or audio signal output is generally accomplished primarily through the speaker 1234, display 1222 may also be used to provide an indication of the identity of a calling party, the duration of a voice call, or other voice call related information for example."
+   },
+   {
+    "n": 153,
+    "text": "Serial port 1230 in FIG. 12 would normally be implemented in a personal digital assistant (PDA)-type UE for which synchronization with a user's desktop computer (not shown) may be desirable, but is an optional device component. Such a port 1230 would enable a user to set preferences through an external device or software application and would extend the capabilities of UE 1200 by providing for information or software downloads to UE 1200 other than through a wireless communication network. The alternate download path may for example be used to load an encryption key onto the device through a direct and thus reliable and trusted connection to thereby enable secure device communication. As will be appreciated by those skilled in the art, serial port 1230 can further be used to connect the UE to a computer to act as a modem."
+   },
+   {
+    "n": 154,
+    "text": "Other communications subsystems 1240, such as a short-range communications subsystem, is a further optional component which may provide for communication between UE 1200 and different systems or devices, which need not necessarily be similar devices. For example, the subsystem 1240 may include an infrared device and associated circuits and components or a Bluetooth™ communication module to provide for communication with similarly enabled systems and devices. Subsystem 1240 may further include non-cellular communications such as Wi-Fi or WiMAX."
+   },
+   {
+    "n": 155,
+    "text": "The structure, features, accessories, and alternatives of specific embodiments described herein and shown in the Figures are intended to apply generally to all of the teachings of the present disclosure, including to all of the embodiments described and illustrated herein, insofar as they are compatible. In other words, the structure, features, accessories, and alternatives of a specific embodiment are not intended to be limited to only that specific embodiment unless so indicated."
+   },
+   {
+    "n": 156,
+    "text": "This written description may enable those skilled in the art to make and use embodiments having alternative elements that likewise correspond to the elements of the techniques of this application. The intended scope of the techniques of this application thus includes other structures, systems or methods that do not differ from the techniques of this application as described herein, and further includes other structures, systems or methods with insubstantial differences from the techniques of this application as described herein."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. An electronic device comprising:\na plurality of network interfaces to communicate over respective different networks;\na storage medium to store information associating a first application of the electronic device with a first profile, and associating a second application of the electronic device with a second profile, the first profile selecting a first network interface of the plurality of network interfaces to use for communications, and the second profile selecting a second network interface of the plurality of network interfaces to use for communications; and\nat least one processor configured to:\nduring execution of the first application, select, based on the first profile associated with the first application, the first network interface for communication of the first application over the first network, and\nduring execution of the second application, select, based on the second profile associated with the second application, the second network interface for communication of the second application over the second network.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An electronic device comprising",
+     "start": 3,
+     "end": 34,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a plurality of network interfaces to communicate over respective different networks",
+     "start": 36,
+     "end": 119,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a storage medium to store information associating a first application of the electronic device with a first profile, and associating a second application of the electronic device with a second profile, the first profile selecting a first network interface of the plurality of network interfaces to use for communications, and the second profile selecting a second network interface of the plurality of network interfaces to use for communications",
+     "start": 121,
+     "end": 567,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "at least one processor configured to",
+     "start": 573,
+     "end": 609,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "during execution of the first application, select, based on the first profile associated with the first application, the first network interface for communication of the first application over the first network",
+     "start": 611,
+     "end": 821,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "during execution of the second application, select, based on the second profile associated with the second application, the second network interface for communication of the second application over the second network",
+     "start": 827,
+     "end": 1043,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       1,
+       35
+      ],
+      "quotes": [
+       "mobile devices",
+       "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102"
+      ],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       35
+      ],
+      "quotes": [
+       "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102"
+      ],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       24,
+       49
+      ],
+      "quotes": [
+       "Applications on a mobile device typically include a forwarding information base (FIB) that is used for routing data traffic to an interface",
+       "In connection with determining an interface 114a-d, the application 112a, 112b may execute one or more of the following: [...] determine a physical interface 114a-d for the destination based on an assigned FIB 108a, 108b"
+      ],
+      "figures": [
+       "12"
+      ]
+     },
+     "1[c]": {
+      "paragraphs": [],
+      "quotes": [],
+      "figures": [
+       "12"
+      ]
+     },
+     "1[d]": {
+      "paragraphs": [
+       45
+      ],
+      "quotes": [
+       "route communication from application 112a, 112b to at least one of the public network 104 or the enterprise network 106 [...] determine a physical interface 114a-d to route communication based on the FIB 108a, 108b"
+      ],
+      "figures": []
+     },
+     "1[e]": {
+      "paragraphs": [
+       45
+      ],
+      "quotes": [
+       "route communication from application 112a, 112b to at least one of the public network 104 or the enterprise network 106 [...] determine a physical interface 114a-d to route communication based on the FIB 108a, 108b"
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. An electronic device comprising:\na plurality of network interfaces to communicate over respective different networks;\na plurality of subscriber identity modules, SIMs;\na storage medium to store association information associating a first application of the electronic device with a first profile, and associating a second application of the electronic device with a second profile, the first profile selecting a first network interface of the plurality of network interfaces to use for communications based on the first profile containing first information specifying use of a first SIM from among the plurality of SIMs, and the second profile selecting a second network interface of the plurality of network interfaces to use for communications based on the second profile containing second information specifying use of a second SIM from among the plurality of SIMs; and\nat least one processor configured to:\nduring execution of the first application, select, based on the first profile associated by the association information with the first application, the first network interface for communication of the first application over a first network, the selecting of the first network interface responsive to the first profile containing the first information specifying use of the first SIM, and\nduring execution of the second application, select, based on the second profile associated by the association information with the second application, the second network interface for communication of the second application over the second network, the selecting of the second network interface responsive to the second profile containing the second information specifying use of the second SIM;\nwherein the first network is a secure network and the second network is an outside network distinct from the secure network, and wherein the first network interface is different from the second network interface and each of the network interfaces include network interface hardware to allow communication over a respective network according to one or more network protocols;\nthe first application is executable to access resources of the secure network whereas the second application is executable in the electronic device to access resources of the outside network;\nsuch that the at least one processor is configured to:\nallow the first application to use the first network interface to access resources of the secure network based on the first profile; and\nprevent the second application from using the first network interface to access resources of the secure network while allowing the second application to use the second interface to access resources of the outside network based on the second profile.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An electronic device comprising",
+     "start": 3,
+     "end": 34,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "a plurality of network interfaces to communicate over respective different networks",
+     "start": 36,
+     "end": 119,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "a plurality of subscriber identity modules, SIMs",
+     "start": 121,
+     "end": 169,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "a storage medium to store association information associating a first application of the electronic device with a first profile, and associating a second application of the electronic device with a second profile, the first profile selecting a first network interface of the plurality of network interfaces to use for communications based on the first profile containing first information specifying use of a first SIM from among the plurality of SIMs, and the second profile selecting a second network interface of the plurality of network interfaces to use for communications based on the second profile containing second information specifying use of a second SIM from among the plurality of SIMs",
+     "start": 171,
+     "end": 870,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "at least one processor configured to",
+     "start": 876,
+     "end": 912,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "during execution of the first application, select, based on the first profile associated by the association information with the first application, the first network interface for communication of the first application over a first network, the selecting of the first network interface responsive to the first profile containing the first information specifying use of the first SIM",
+     "start": 914,
+     "end": 1296,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "during execution of the second application, select, based on the second profile associated by the association information with the second application, the second network interface for communication of the second application over the second network, the selecting of the second network interface responsive to the second profile containing the second information specifying use of the second SIM",
+     "start": 1302,
+     "end": 1696,
+     "part": "body"
+    },
+    {
+     "id": "1[g]",
+     "label": "g",
+     "text": "wherein the first network is a secure network and the second network is an outside network distinct from the secure network, and wherein the first network interface is different from the second network interface and each of the network interfaces include network interface hardware to allow communication over a respective network according to one or more network protocols",
+     "start": 1698,
+     "end": 2071,
+     "part": "body"
+    },
+    {
+     "id": "1[h]",
+     "label": "h",
+     "text": "the first application is executable to access resources of the secure network whereas the second application is executable in the electronic device to access resources of the outside network",
+     "start": 2073,
+     "end": 2263,
+     "part": "body"
+    },
+    {
+     "id": "1[i]",
+     "label": "i",
+     "text": "such that the at least one processor is configured to",
+     "start": 2265,
+     "end": 2318,
+     "part": "body"
+    },
+    {
+     "id": "1[j]",
+     "label": "j",
+     "text": "allow the first application to use the first network interface to access resources of the secure network based on the first profile",
+     "start": 2320,
+     "end": 2451,
+     "part": "body"
+    },
+    {
+     "id": "1[k]",
+     "label": "k",
+     "text": "prevent the second application from using the first network interface to access resources of the secure network while allowing the second application to use the second interface to access resources of the outside network based on the second profile",
+     "start": 2457,
+     "end": 2705,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[b]": {
+     "status": "new",
+     "added_words": [
+      "identity",
+      "modul",
+      "plurality",
+      "sims",
+      "subscriber"
+     ]
+    },
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "among",
+      "based",
+      "contain",
+      "sim",
+      "sims",
+      "specify"
+     ]
+    },
+    "1[e]": {
+     "status": "changed",
+     "added_words": [
+      "contain",
+      "informat",
+      "responsive",
+      "sim",
+      "specify",
+      "use"
+     ]
+    },
+    "1[f]": {
+     "status": "changed",
+     "added_words": [
+      "contain",
+      "informat",
+      "responsive",
+      "sim",
+      "specify",
+      "use"
+     ]
+    },
+    "1[g]": {
+     "status": "new",
+     "added_words": [
+      "accord",
+      "allow",
+      "communicat",
+      "different",
+      "distinct",
+      "first",
+      "hardware",
+      "include",
+      "interfac",
+      "interface",
+      "more",
+      "network",
+      "outside",
+      "over",
+      "protocol",
+      "respective",
+      "second",
+      "secure"
+     ]
+    },
+    "1[h]": {
+     "status": "new",
+     "added_words": [
+      "acces",
+      "applicat",
+      "device",
+      "electronic",
+      "executable",
+      "first",
+      "network",
+      "outside",
+      "resourc",
+      "second",
+      "secure",
+      "wherea"
+     ]
+    },
+    "1[j]": {
+     "status": "changed",
+     "added_words": [
+      "acces",
+      "allow",
+      "resourc",
+      "secure",
+      "use"
+     ]
+    },
+    "1[k]": {
+     "status": "new",
+     "added_words": [
+      "acces",
+      "allow",
+      "applicat",
+      "based",
+      "first",
+      "interface",
+      "network",
+      "outside",
+      "prevent",
+      "profile",
+      "resourc",
+      "second",
+      "secure",
+      "use",
+      "using",
+      "while"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[b]",
+     "1[c]",
+     "1[e]",
+     "1[f]",
+     "1[g]",
+     "1[h]",
+     "1[j]",
+     "1[k]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       1,
+       35
+      ],
+      "quotes": [
+       "mobile devices",
+       "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[a]": {
+      "paragraphs": [
+       35
+      ],
+      "quotes": [
+       "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20174802",
+   "claim": "rejected",
+   "reference": "US20180007211A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.100989,
+    "latency_ms": 20406,
+    "input_tokens": 19101,
+    "output_tokens": 2673,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1 discloses every element of claim 1: a UE with several network interfaces, per-application FIB associations stored on the device, and a processor that routes each application's traffic over the interface its FIB selects.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 139,
+       "quote": "UE 1200 may be a two-way wireless communication device having voice and data communication capabilities.",
+       "start": 0,
+       "end": 104
+      }
+     ],
+     "analysis": "D1's user equipment is an electronic device of the claimed kind, namely a mobile communication device.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 37,
+       "quote": "each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106.",
+       "start": 358,
+       "end": 487
+      },
+      {
+       "paragraph": 22,
+       "quote": "two cellular data networks or dual access point names (APNs) may be used, where one APN is for personal cellular traffic and the other APN is for work cellular traffic.",
+       "start": 290,
+       "end": 458
+      }
+     ],
+     "analysis": "The UE has several physical interfaces (Wi-Fi, cellular, LAN, Bluetooth) that communicate over different networks, such as the public and enterprise networks or the personal and work cellular networks. These are the claimed plurality of network interfaces for respective different networks.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 77,
+       "quote": "Specifically, applications are assigned a group ID associated with a FIB.",
+       "start": 110,
+       "end": 183
+      },
+      {
+       "paragraph": 43,
+       "quote": "In general, the FIB 108a, 108b may be any data structure configured to map or otherwise associate a destination address to a Physical Interface 114a-d.",
+       "start": 359,
+       "end": 510
+      },
+      {
+       "paragraph": 41,
+       "quote": "In some embodiments, such applications and data for the application may be stored in memory and associated with the perimeter.",
+       "start": 126,
+       "end": 252
+      }
+     ],
+     "analysis": "Each application is associated with a FIB, which acts as the claimed profile. Each FIB is a data structure held in the device memory that maps traffic to a particular physical interface, so different applications are tied to different FIBs and thus to different interfaces.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 144,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "start": 0,
+       "end": 95
+      }
+     ],
+     "analysis": "The UE includes a processor that controls device operation, including the network stack routing. This is the claimed at least one processor.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 37,
+       "quote": "In FIG. 1, communication channel 110a routes communication for application 112a based on the routing information provided by FIB 108a, and the communication channel 110b routes communication for application 112b based on the routing information provided by FIB 108b.",
+       "start": 0,
+       "end": 266
+      },
+      {
+       "paragraph": 49,
+       "quote": "determine a physical interface 114a-d for the destination based on an assigned FIB 108a, 108b",
+       "start": 279,
+       "end": 372
+      }
+     ],
+     "analysis": "Communication from the first application 112a is routed according to its assigned FIB 108a, which determines the physical interface used. That is selecting the first network interface based on the first application's profile, and it happens while the application communicates.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 37,
+       "quote": "In FIG. 1, communication channel 110a routes communication for application 112a based on the routing information provided by FIB 108a, and the communication channel 110b routes communication for application 112b based on the routing information provided by FIB 108b.",
+       "start": 0,
+       "end": 266
+      },
+      {
+       "paragraph": 28,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "start": 0,
+       "end": 102
+      }
+     ],
+     "analysis": "Communication from the second application 112b is routed according to its own FIB 108b, which selects a different interface. An example is a work application using the work cellular interface, so the second interface is selected based on the second application's profile.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20174802",
+   "claim": "granted",
+   "reference": "US20180007211A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1244459,
+    "latency_ms": 29323,
+    "input_tokens": 20110,
+    "output_tokens": 4605,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because elements 1[c], 1[e] and 1[f] are not fully disclosed: D1 ties applications to interfaces through FIBs but does not have a profile containing information specifying use of a particular SIM.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 139,
+       "quote": "UE 1200 may be a two-way wireless communication device having voice and data communication capabilities.",
+       "start": 0,
+       "end": 104
+      }
+     ],
+     "analysis": "D1's user equipment is an electronic device with communication capabilities.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 35,
+       "quote": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102.",
+       "start": 0,
+       "end": 127
+      },
+      {
+       "paragraph": 37,
+       "quote": "Applications 112a and 112b may be configured to provide services to one or more users, and each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106.",
+       "start": 267,
+       "end": 487
+      }
+     ],
+     "analysis": "The UE has several physical interfaces (Wi-Fi, cellular, LAN, Bluetooth) that communicate with different networks (public network 104 and enterprise network 106).",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 59,
+       "quote": "In particular, VSP 330 may allow a UE 302 to have a real SIM from the carrier, as well as a virtual SIM.",
+       "start": 170,
+       "end": 274
+      },
+      {
+       "paragraph": 22,
+       "quote": "As used herein, a SIM can be any identity module.",
+       "start": 231,
+       "end": 280
+      }
+     ],
+     "analysis": "The device holds a real SIM and a virtual SIM, which is a plurality of SIMs, and D1 defines a SIM as any identity module.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 77,
+       "quote": "Specifically, applications are assigned a group ID associated with a FIB.",
+       "start": 110,
+       "end": 183
+      },
+      {
+       "paragraph": 62,
+       "quote": "Specifically, on a VSP device activation, a second data APN can be added along with a work cellular logical interface.",
+       "start": 380,
+       "end": 498
+      },
+      {
+       "paragraph": 87,
+       "quote": "VSP profile may include the secondary (or virtual) phone number and other information for the device and may be pushed to the device in message 554.",
+       "start": 0,
+       "end": 148
+      }
+     ],
+     "analysis": "Stored group-ID/FIB assignments associate applications with a FIB (profile) that selects a cellular interface, and the work cellular interface comes with the virtual-SIM line. D1 never says that the FIB contains information specifying use of a particular SIM.",
+     "missing": "Profile or FIB containing information specifying use of a particular SIM"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 144,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "start": 0,
+       "end": 95
+      }
+     ],
+     "analysis": "The UE includes a processor that controls the device.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "start": 0,
+       "end": 102
+      },
+      {
+       "paragraph": 49,
+       "quote": "determine a physical interface 114a-d for the destination based on an assigned FIB 108a, 108b",
+       "start": 279,
+       "end": 372
+      }
+     ],
+     "analysis": "An application's assigned FIB determines the interface it uses, which maps to selecting the interface based on the associated profile. D1 does not describe the selection as responsive to the profile specifying use of a first SIM.",
+     "missing": "Selection responsive to profile information specifying use of the first SIM"
+    },
+    {
+     "element": "1[f]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "start": 0,
+       "end": 102
+      },
+      {
+       "paragraph": 49,
+       "quote": "determine a physical interface 114a-d for the destination based on an assigned FIB 108a, 108b",
+       "start": 279,
+       "end": 372
+      }
+     ],
+     "analysis": "The second application's assigned FIB likewise determines its interface. D1 does not tie that selection to profile information specifying use of a second SIM.",
+     "missing": "Selection responsive to profile information specifying use of the second SIM"
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 76,
+       "quote": "In this case, secure data may be sent over a separate interface, labelled as “enterprise_secure”.",
+       "start": 0,
+       "end": 97
+      },
+      {
+       "paragraph": 37,
+       "quote": "Applications 112a and 112b may be configured to provide services to one or more users, and each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106.",
+       "start": 267,
+       "end": 487
+      },
+      {
+       "paragraph": 51,
+       "quote": "More specifically, the interfaces 114a-d may comprise software supporting one or more communication protocols associated with the public network 104 or the private or enterprise network 106, or comprise hardware operable to communicate physical signals.",
+       "start": 210,
+       "end": 463
+      }
+     ],
+     "analysis": "The enterprise network is the secure network and the public network is the outside network. The interfaces are separate and include hardware communicating under network protocols.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 48,
+       "quote": "In some cases, applications 112a, 112b may be configured to access different perimeters, such as a personal perimeter or an enterprise perimeter.",
+       "start": 0,
+       "end": 145
+      },
+      {
+       "paragraph": 32,
+       "quote": "For example, one FIB may be associated with a trust domain or perimeter for work applications and may give higher priority to certain interfaces within the FIB.",
+       "start": 281,
+       "end": 441
+      }
+     ],
+     "analysis": "Work applications access the enterprise (secure) perimeter and network, while personal applications access the public (outside) network.",
+     "missing": ""
+    },
+    {
+     "element": "1[i]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 144,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "start": 0,
+       "end": 95
+      }
+     ],
+     "analysis": "The processor of the UE performs the configured functions.",
+     "missing": ""
+    },
+    {
+     "element": "1[j]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 42,
+       "quote": "For example, the network stack 107 may verify whether a requesting application 112a has been granted permissions for access to FIB 108a and, if so, provide the application 112a access to the FIB 108a.",
+       "start": 248,
+       "end": 448
+      }
+     ],
+     "analysis": "An application with permission for its FIB is given access to that FIB and its interface for enterprise (secure) network communication.",
+     "missing": ""
+    },
+    {
+     "element": "1[k]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 80,
+       "quote": "This architecture also adds an extra level of security by not exposing interfaces to other FIBs.",
+       "start": 411,
+       "end": 507
+      },
+      {
+       "paragraph": 42,
+       "quote": "For example, the network stack 107 may verify whether a requesting application 112a has been granted permissions for access to FIB 108a and, if so, provide the application 112a access to the FIB 108a.",
+       "start": 248,
+       "end": 448
+      }
+     ],
+     "analysis": "Interfaces are not exposed to other FIBs and access requires granted permission. An application without that permission is therefore prevented from using the secure interface and uses its own FIB's interface for the outside network.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20174802",
+   "claim": "granted",
+   "reference": "US20180007211A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.1244459,
+    "latency_ms": 29323,
+    "input_tokens": 20110,
+    "output_tokens": 4605,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[b]",
+     "1[c]",
+     "1[e]",
+     "1[f]",
+     "1[g]",
+     "1[h]",
+     "1[j]",
+     "1[k]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 139,
+       "quote": "UE 1200 may be a two-way wireless communication device having voice and data communication capabilities.",
+       "start": 0,
+       "end": 104
+      }
+     ],
+     "analysis": "D1's user equipment is an electronic device with communication capabilities.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 35,
+       "quote": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102.",
+       "start": 0,
+       "end": 127
+      },
+      {
+       "paragraph": 37,
+       "quote": "Applications 112a and 112b may be configured to provide services to one or more users, and each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106.",
+       "start": 267,
+       "end": 487
+      }
+     ],
+     "analysis": "The UE has several physical interfaces (Wi-Fi, cellular, LAN, Bluetooth) that communicate with different networks (public network 104 and enterprise network 106).",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 64,
+       "quote": "For example, such identifier may be an international mobile subscriber identity (IMSI) created for the virtual SIM.",
+       "start": 295,
+       "end": 410
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 88,
+       "quote": "VSP application 522 receives message 554 and stores the VSP profile in a VSP profile database 560.",
+       "start": 0,
+       "end": 98
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 144,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "start": 0,
+       "end": 95
+      }
+     ],
+     "analysis": "The UE includes a processor that controls the device.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "start": 0,
+       "end": 102
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "start": 0,
+       "end": 102
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[g]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 51,
+       "quote": "More specifically, the interfaces 114a-d may comprise software supporting one or more communication protocols associated with the public network 104 or the private or enterprise network 106, or comprise hardware operable to communicate physical signals.",
+       "start": 210,
+       "end": 463
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[h]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 32,
+       "quote": "In other cases, different FIBs may be used for different prioritization of shared network resources.",
+       "start": 180,
+       "end": 280
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[i]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 144,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "start": 0,
+       "end": 95
+      }
+     ],
+     "analysis": "The processor of the UE performs the configured functions.",
+     "missing": ""
+    },
+    {
+     "element": "1[j]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "start": 0,
+       "end": 102
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[k]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 28,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "start": 0,
+       "end": 102
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 6,
+     "rows": 6
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      104
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "each of the physical interfaces 114a-d may communicate with at least one...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      358,
+      487
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "two cellular data networks or dual access point names (APNs) may be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      290,
+      458
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, applications are assigned a group ID associated with a FIB.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      110,
+      183
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In general, the FIB 108a, 108b may be any data structure configured...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      359,
+      510
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, such applications and data for the application may be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      126,
+      252
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      95
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In FIG. 1, communication channel 110a routes communication for application 112a based...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      266
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      279,
+      372
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In FIG. 1, communication channel 110a routes communication for application 112a based...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      266
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      139
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "each of the physical interfaces 114a-d may communicate with at least one...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "two cellular data networks or dual access point names (APNs) may be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, applications are assigned a group ID associated with a FIB.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      77
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In general, the FIB 108a, 108b may be any data structure configured...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      43
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, such applications and data for the application may be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      144
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In FIG. 1, communication channel 110a routes communication for application 112a based...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In FIG. 1, communication channel 110a routes communication for application 112a based...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      104
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "each of the physical interfaces 114a-d may communicate with at least one...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      358,
+      487
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "two cellular data networks or dual access point names (APNs) may be...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      290,
+      458
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, applications are assigned a group ID associated with a FIB.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      110,
+      183
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In general, the FIB 108a, 108b may be any data structure configured...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      359,
+      510
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some embodiments, such applications and data for the application may be...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      126,
+      252
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      95
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In FIG. 1, communication channel 110a routes communication for application 112a based...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      266
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      279,
+      372
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In FIG. 1, communication channel 110a routes communication for application 112a based...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      266
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 6,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 11
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and data communication",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An electronic device",
+       "found": true,
+       "quote": "UE 1200 may be a two-way wireless communication device having voice and data communication capabilities.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "each of the physical interfaces 114a-d may communicate with at least one of the public net",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a plurality of network interfaces",
+       "found": true,
+       "quote": "each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106",
+       "grounded": true
+      },
+      {
+       "part": "to communicate over respective different networks",
+       "found": true,
+       "quote": "each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, applications are assigned a group ID associated with a FIB.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a storage medium storing information",
+       "found": true,
+       "quote": "such applications and data for the application may be stored in memory and associated with the perimeter",
+       "grounded": true
+      },
+      {
+       "part": "associating a first application with a first profile and a second application with a second profile",
+       "found": true,
+       "quote": "applications are assigned a group ID associated with a FIB",
+       "grounded": true
+      },
+      {
+       "part": "the first profile selecting a first network interface and the second profile selecting a second network interface",
+       "found": true,
+       "quote": "the FIB 108a, 108b may map a destination address to a Physical Interface 114a-d",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation of the de",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "at least one processor configured to",
+       "found": true,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In FIG. 1, communication channel 110a routes communication for application 112a based on t",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "during execution of the first application",
+       "found": true,
+       "quote": "the application 112a, 112b may execute one or more of the following",
+       "grounded": true
+      },
+      {
+       "part": "select the first network interface based on the first profile associated with the first application",
+       "found": true,
+       "quote": "determine a physical interface 114a-d for the destination based on an assigned FIB 108a, 108b",
+       "grounded": true
+      },
+      {
+       "part": "for communication of the first application over the first network",
+       "found": true,
+       "quote": "communication channel 110a routes communication for application 112a based on the routing information provided by FIB 108a",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In FIG. 1, communication channel 110a routes communication for application 112a based on t",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "during execution of the second application",
+       "found": true,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "grounded": true
+      },
+      {
+       "part": "select the second network interface based on the second profile associated with the second application",
+       "found": true,
+       "quote": "the communication channel 110b routes communication for application 112b based on the routing information provided by FIB 108b",
+       "grounded": true
+      },
+      {
+       "part": "for communication of the second application over the second network",
+       "found": true,
+       "quote": "each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 12,
+     "rows": 12
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      104
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      127
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      267,
+      487
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, VSP 330 may allow a UE 302 to have a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      170,
+      274
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As used herein, a SIM can be any identity module.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      231,
+      280
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, applications are assigned a group ID associated with a FIB.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      110,
+      183
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, on a VSP device activation, a second data APN can be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      380,
+      498
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "VSP profile may include the secondary (or virtual) phone number and other...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      148
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      95
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      279,
+      372
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      279,
+      372
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-14",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In this case, secure data may be sent over a separate interface,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      97
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-15",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      267,
+      487
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-16",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the interfaces 114a-d may comprise software supporting one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      210,
+      463
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-17",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some cases, applications 112a, 112b may be configured to access different...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      145
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-18",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, one FIB may be associated with a trust domain or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      281,
+      441
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-19",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      95
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-20",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the network stack 107 may verify whether a requesting application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      248,
+      448
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-21",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This architecture also adds an extra level of security by not exposing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      411,
+      507
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-22",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the network stack 107 may verify whether a requesting application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      248,
+      448
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      139
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      35
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, VSP 330 may allow a UE 302 to have a...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      59
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As used herein, a SIM can be any identity module.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      22
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, applications are assigned a group ID associated with a FIB.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      77
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, on a VSP device activation, a second data APN can be...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      62
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "VSP profile may include the secondary (or virtual) phone number and other...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      87
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      144
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      49
+     ]
+    }
+   },
+   {
+    "id": "L-14",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In this case, secure data may be sent over a separate interface,...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      76
+     ]
+    }
+   },
+   {
+    "id": "L-15",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-16",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the interfaces 114a-d may comprise software supporting one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      51
+     ]
+    }
+   },
+   {
+    "id": "L-17",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some cases, applications 112a, 112b may be configured to access different...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      48
+     ]
+    }
+   },
+   {
+    "id": "L-18",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, one FIB may be associated with a trust domain or...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      32
+     ]
+    }
+   },
+   {
+    "id": "L-19",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      144
+     ]
+    }
+   },
+   {
+    "id": "L-20",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the network stack 107 may verify whether a requesting application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      42
+     ]
+    }
+   },
+   {
+    "id": "L-21",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This architecture also adds an extra level of security by not exposing...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      80
+     ]
+    }
+   },
+   {
+    "id": "L-22",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the network stack 107 may verify whether a requesting application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      42
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      104
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      127
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      267,
+      487
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, VSP 330 may allow a UE 302 to have a...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      170,
+      274
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "As used herein, a SIM can be any identity module.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      231,
+      280
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, applications are assigned a group ID associated with a FIB.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      110,
+      183
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, on a VSP device activation, a second data APN can be...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      380,
+      498
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "VSP profile may include the secondary (or virtual) phone number and other...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      148
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      95
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      279,
+      372
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "determine a physical interface 114a-d for the destination based on an assigned...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      279,
+      372
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-14",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In this case, secure data may be sent over a separate interface,...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      97
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-15",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      267,
+      487
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-16",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the interfaces 114a-d may comprise software supporting one or more...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      210,
+      463
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-17",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some cases, applications 112a, 112b may be configured to access different...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      145
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-18",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, one FIB may be associated with a trust domain or...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      281,
+      441
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-19",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      95
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-20",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the network stack 107 may verify whether a requesting application...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      248,
+      448
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-21",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This architecture also adds an extra level of security by not exposing...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      411,
+      507
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-22",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the network stack 107 may verify whether a requesting application...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      248,
+      448
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 9,
+     "suggested": 3,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 22
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and data communication",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An electronic device",
+       "found": true,
+       "quote": "UE 1200 may be a two-way wireless communication device having voice and data communication capabilities.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "plurality of network interfaces",
+       "found": true,
+       "quote": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102.",
+       "grounded": true
+      },
+      {
+       "part": "to communicate over respective different networks",
+       "found": true,
+       "quote": "each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In particular, VSP 330 may allow a UE 302 to have a real SIM from the carrier, as well as ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "plurality of SIMs",
+       "found": true,
+       "quote": "VSP 330 may allow a UE 302 to have a real SIM from the carrier, as well as a virtual SIM.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Specifically, applications are assigned a group ID associated with a FIB.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Profile containing information specifying use of a particular SIM (the FIB/VSP profile is not tied to selecting an interface via a SIM)",
+     "parts": [
+      {
+       "part": "storage medium storing association information",
+       "found": true,
+       "quote": "applications are assigned a group ID associated with a FIB",
+       "grounded": true
+      },
+      {
+       "part": "first application associated with first profile and second application with second profile",
+       "found": true,
+       "quote": "applications are assigned a group ID associated with a FIB",
+       "grounded": true
+      },
+      {
+       "part": "profile selects network interface",
+       "found": true,
+       "quote": "communication channel 110a routes communication for application 112a based on the routing information provided by FIB 108a",
+       "grounded": false
+      },
+      {
+       "part": "profile contains information specifying use of a first/second SIM among the plurality",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation of the de",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "at least one processor",
+       "found": true,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the correct cellula",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Selection responsive to profile information specifying use of the first SIM",
+     "parts": [
+      {
+       "part": "during execution of first application, select first network interface based on associated first profile",
+       "found": true,
+       "quote": "determine a physical interface 114a-d for the destination based on an assigned FIB 108a, 108b",
+       "grounded": true
+      },
+      {
+       "part": "for communication over a first network",
+       "found": true,
+       "quote": "determine the physical interface 114 to be used based on the destination of a communication",
+       "grounded": true
+      },
+      {
+       "part": "selection responsive to profile containing information specifying use of first SIM",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the correct cellula",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Selection responsive to profile information specifying use of the second SIM",
+     "parts": [
+      {
+       "part": "during execution of second application, select second network interface based on associated second profile",
+       "found": true,
+       "quote": "determine a physical interface 114a-d for the destination based on an assigned FIB 108a, 108b",
+       "grounded": true
+      },
+      {
+       "part": "for communication over the second network",
+       "found": true,
+       "quote": "determine the physical interface 114 to be used based on the destination of a communication",
+       "grounded": true
+      },
+      {
+       "part": "selection responsive to profile containing information specifying use of second SIM",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In this case, secure data may be sent over a separate interface, labelled as “enterprise_s",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "first network is a secure network and second is a distinct outside network",
+       "found": true,
+       "quote": "secure data may be sent over a separate interface, labelled as “enterprise_secure”.",
+       "grounded": true
+      },
+      {
+       "part": "first interface different from second interface",
+       "found": true,
+       "quote": "communication channel 110b routes communication for application 112b based on the routing information provided by FIB 108b",
+       "grounded": true
+      },
+      {
+       "part": "each interface includes network interface hardware allowing communication per network protocols",
+       "found": true,
+       "quote": "comprise hardware operable to communicate physical signals",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In some cases, applications 112a, 112b may be configured to access different perimeters, s",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "first application executable to access secure network resources",
+       "found": true,
+       "quote": "one FIB may be associated with a trust domain or perimeter for work applications",
+       "grounded": true
+      },
+      {
+       "part": "second application executable to access outside network resources",
+       "found": true,
+       "quote": "applications 112a, 112b may be configured to access different perimeters, such as a personal perimeter or an enterprise perimeter.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation of the de",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "processor configured to",
+       "found": true,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, the network stack 107 may verify whether a requesting application 112a has be",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "allow first application to use first network interface to access secure network resources based on first profile",
+       "found": true,
+       "quote": "the network stack 107 may verify whether a requesting application 112a has been granted permissions for access to FIB 108a and, if so, provide the application 112a access to the FIB 108a.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-12",
+    "check": "support",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "This architecture also adds an extra level of security by not exposing interfaces to other",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "prevent second application from using first interface to access secure network resources",
+       "found": true,
+       "quote": "This architecture also adds an extra level of security by not exposing interfaces to other FIBs.",
+       "grounded": true
+      },
+      {
+       "part": "while allowing second application to use second interface to access outside network based on second profile",
+       "found": true,
+       "quote": "each perimeter or personality on the device may have its own routing table or domain, its own interface and its own interface priorities.",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 12,
+     "rows": 12
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      104
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      127
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      267,
+      487
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, such identifier may be an international mobile subscriber identity (IMSI)...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      295,
+      410
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "VSP application 522 receives message 554 and stores the VSP profile in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      98
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      95
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the interfaces 114a-d may comprise software supporting one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      210,
+      463
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In other cases, different FIBs may be used for different prioritization of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      180,
+      280
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-11",
+    "check": "quote",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      95
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-12",
+    "check": "quote",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-13",
+    "check": "quote",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      102
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      139
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      35
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      37
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, such identifier may be an international mobile subscriber identity (IMSI)...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      64
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "VSP application 522 receives message 554 and stores the VSP profile in...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      88
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      144
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the interfaces 114a-d may comprise software supporting one or more...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      51
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In other cases, different FIBs may be used for different prioritization of...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      32
+     ]
+    }
+   },
+   {
+    "id": "L-11",
+    "check": "locator",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      144
+     ]
+    }
+   },
+   {
+    "id": "L-12",
+    "check": "locator",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "L-13",
+    "check": "locator",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      28
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      104
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      127
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications 112a and 112b may be configured to provide services to one...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      267,
+      487
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "For example, such identifier may be an international mobile subscriber identity (IMSI)...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      295,
+      410
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "VSP application 522 receives message 554 and stores the VSP profile in...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      98
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      95
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "More specifically, the interfaces 114a-d may comprise software supporting one or more...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      210,
+      463
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "In other cases, different FIBs may be used for different prioritization of...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      180,
+      280
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-11",
+    "check": "anchor",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      95
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-12",
+    "check": "anchor",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-13",
+    "check": "anchor",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      102
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 12,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[e], 1[f], 1[j] and 1[k].",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "Cite a passage that discloses 1[j] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[e]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[e]",
+       "citation": 0
+      },
+      {
+       "element": "1[f]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 0
+      },
+      {
+       "element": "1[k]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "D-2",
+    "check": "duplicate",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The same quote is cited for 1[e], 1[f], 1[j] and 1[k].",
+    "evidence": "Applications that use the new FIB for networking may automatically use the...",
+    "fix": "Cite a passage that discloses 1[k] itself.",
+    "details": {
+     "kind": "reused_across_elements",
+     "first": {
+      "element": "1[e]",
+      "citation": 0
+     },
+     "uses": [
+      {
+       "element": "1[e]",
+       "citation": 0
+      },
+      {
+       "element": "1[f]",
+       "citation": 0
+      },
+      {
+       "element": "1[j]",
+       "citation": 0
+      },
+      {
+       "element": "1[k]",
+       "citation": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 may be a two-way wireless communication device having voice and data communication",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An electronic device",
+       "found": true,
+       "quote": "UE 1200 may be a two-way wireless communication device having voice and data communication capabilities.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "a plurality of network interfaces",
+       "found": true,
+       "quote": "Various interfaces, including Wi-Fi 114a, cellular 114b, local area network (LAN) 114c and Bluetooth™ 114d are shown in UE 102.",
+       "grounded": true
+      },
+      {
+       "part": "to communicate over respective different networks",
+       "found": true,
+       "quote": "each of the physical interfaces 114a-d may communicate with at least one of the public network 104 or the enterprise network 106",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Only a single virtual SIM identifier (IMSI) is described; a plurality of SIMs is not disclosed in the cited paragraph.",
+    "evidence": "For example, such identifier may be an international mobile subscriber identity (IMSI) cre",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Only a single virtual SIM identifier (IMSI) is described; a plurality of SIMs is not disclosed in the cited paragraph",
+     "parts": [
+      {
+       "part": "a plurality of subscriber identity modules, SIMs",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose application-to-profile association; profile selecting interface; profile specifying use of first/second SIM.",
+    "evidence": "VSP application 522 receives message 554 and stores the VSP profile in a VSP profile datab",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "application-to-profile association; profile selecting interface; profile specifying use of first/second SIM",
+     "parts": [
+      {
+       "part": "storage medium storing association information associating first and second applications with first and second profiles",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "profiles selecting network interfaces based on information specifying use of first/second SIM",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "storage medium/storing profiles",
+       "found": true,
+       "quote": "VSP application 522 receives message 554 and stores the VSP profile in a VSP profile database 560.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation of the de",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "at least one processor",
+       "found": true,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose profile containing information specifying use of first SIM; selection responsive to it.",
+    "evidence": "Applications that use the new FIB for networking may automatically use the correct cellula",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "profile containing information specifying use of first SIM; selection responsive to it",
+     "parts": [
+      {
+       "part": "during execution of first application, selecting first network interface based on first profile associated with the first application",
+       "found": true,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "grounded": true
+      },
+      {
+       "part": "selecting responsive to first profile containing first information specifying use of first SIM",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose profile containing information specifying use of second SIM; selection responsive to it.",
+    "evidence": "Applications that use the new FIB for networking may automatically use the correct cellula",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "profile containing information specifying use of second SIM; selection responsive to it",
+     "parts": [
+      {
+       "part": "during execution of second application, selecting second network interface based on second profile associated with the second application",
+       "found": true,
+       "quote": "Applications that use the new FIB for networking may automatically use the correct cellular interface.",
+       "grounded": true
+      },
+      {
+       "part": "selecting responsive to second profile containing second information specifying use of second SIM",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-8",
+    "check": "support",
+    "element": "1[g]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose secure vs. outside network designation in the cited paragraph; distinct first/second interfaces.",
+    "evidence": "More specifically, the interfaces 114a-d may comprise software supporting one or more comm",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "secure vs. outside network designation in the cited paragraph; distinct first/second interfaces",
+     "parts": [
+      {
+       "part": "first network is a secure network and second network is an outside network distinct from it",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "first interface different from second interface",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "each interface includes network interface hardware allowing communication per one or more network protocols",
+       "found": true,
+       "quote": "the interfaces 114a-d may comprise software supporting one or more communication protocols associated with the public network 104 or the private or enterprise network 106, or comprise hardware operable to communicate physical signals.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-9",
+    "check": "support",
+    "element": "1[h]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests explicit second application accessing outside network resources.",
+    "evidence": "In other cases, different FIBs may be used for different prioritization of shared network ",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "explicit second application accessing outside network resources",
+     "parts": [
+      {
+       "part": "first application executable to access secure network resources",
+       "found": true,
+       "quote": "one FIB may be associated with a trust domain or perimeter for work applications",
+       "grounded": true
+      },
+      {
+       "part": "second application executable to access outside network resources",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-10",
+    "check": "support",
+    "element": "1[i]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "UE 1200 generally includes a processor 1238 which controls the overall operation of the de",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "at least one processor configured to",
+       "found": true,
+       "quote": "UE 1200 generally includes a processor 1238 which controls the overall operation of the device.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-11",
+    "check": "support",
+    "element": "1[j]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests allowance based on first profile; paragraph concerns enterprise apps using the personal FIB.",
+    "evidence": "Applications that use the new FIB for networking may automatically use the correct cellula",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "allowance based on first profile; paragraph concerns enterprise apps using the personal FIB",
+     "parts": [
+      {
+       "part": "allow first application to use first network interface to access secure network resources",
+       "found": true,
+       "quote": "Enterprise applications that need to send work traffic via the personal FIB have two options.",
+       "grounded": true
+      },
+      {
+       "part": "based on the first profile",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-12",
+    "check": "support",
+    "element": "1[k]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose preventing second application from using first interface; second profile-based access to outside network.",
+    "evidence": "Applications that use the new FIB for networking may automatically use the correct cellula",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "preventing second application from using first interface; second profile-based access to outside network",
+     "parts": [
+      {
+       "part": "prevent second application from using first interface to access secure network resources",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "allowing second application to use second interface to access outside network resources based on second profile",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "not_disclosed",
+    "1[f]": "not_disclosed",
+    "1[g]": "disclosed",
+    "1[h]": "disclosed",
+    "1[i]": "disclosed",
+    "1[j]": "disclosed",
+    "1[k]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "suggested",
+    "1[c]": "not_disclosed",
+    "1[d]": "disclosed",
+    "1[e]": "not_disclosed",
+    "1[f]": "not_disclosed",
+    "1[g]": "not_disclosed",
+    "1[h]": "suggested",
+    "1[i]": "disclosed",
+    "1[j]": "suggested",
+    "1[k]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": true,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

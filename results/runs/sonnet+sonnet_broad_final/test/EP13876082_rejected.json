@@ -1,0 +1,884 @@
+{
+ "case": "EP13876082",
+ "claim": "rejected",
+ "config": "sonnet+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   49,
+   1,
+   72,
+   11,
+   40,
+   41,
+   51,
+   106
+  ],
+  "1[a]": [
+   45,
+   55,
+   88,
+   54,
+   66,
+   90,
+   38,
+   108
+  ],
+  "1[b]": [
+   90,
+   80,
+   108,
+   79,
+   88,
+   58,
+   54,
+   45
+  ],
+  "1[c]": [
+   88,
+   49,
+   14,
+   17,
+   58,
+   55,
+   98,
+   77
+  ],
+  "1[d]": [
+   14,
+   49,
+   17,
+   98,
+   88,
+   53,
+   58,
+   55
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP13876082",
+  "claim": "rejected",
+  "reference": "US20060149840A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.1209948,
+   "latency_ms": 19892,
+   "input_tokens": 24804,
+   "output_tokens": 2335,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses a publish/subscribe method with topic-based routing, but it has no dummy topic, no routing rule between dummy and actual topics, and no path search between publisher and subscriber dummy topics, so elements 1[b], 1[c] and 1[d] are not fully disclosed.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 45,
+      "quote": "A second logical function is routing the messages from publishers to subscribers.",
+      "start": 338,
+      "end": 419
+     }
+    ],
+    "analysis": "D1 describes a publish/subscribe messaging method that routes messages from publishers to subscribers, which is the same kind of method as a message publishing method.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 57,
+      "quote": "Messages published from an application are sent via the API to the core MA 108c",
+      "start": 569,
+      "end": 648
+     },
+     {
+      "paragraph": 78,
+      "quote": "The topic might be defined as a token-based string, such as NYSE.RTF.IBM 376 which is the topic string for messages containing the real time quote of the IBM stock.",
+      "start": 533,
+      "end": 697
+     }
+    ],
+    "analysis": "A publisher's message is received by an MA through its API and carries a topic. D1 does not describe an intermediate dummy topic that corresponds to the publisher and receives the message.",
+    "missing": "dummy topic corresponding to the publisher"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 108,
+      "quote": "Whenever a message is generated locally in and routed by the MA or is forwarded via the MA, the message routing engine (MRE) 620 searches for channels that have subscriptions matching the topic of the message.",
+      "start": 0,
+      "end": 209
+     },
+     {
+      "paragraph": 87,
+      "quote": "The mapping of the topic subscription to the channel defines the route and is used to propagate messages throughout the publish/subscribe network.",
+      "start": 377,
+      "end": 523
+     }
+    ],
+    "analysis": "D1's routing table maps topic subscriptions to channels, and the MRE looks up matching channels. It has no stored rule between dummy and actual topics, no dummy topics acting as forwarders, and no search for all paths from a publisher dummy topic to subscriber dummy topics.",
+    "missing": "dummy/actual topic routing rule and search for paths between publisher and subscriber dummy topics"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 48,
+      "quote": "In a typical system, the core MAs 108a-c route the published messages internally within the system towards the edge MAs or APIs (e.g., APIs 110a-b).",
+      "start": 0,
+      "end": 148
+     }
+    ],
+    "analysis": "Messages are transmitted along routed paths through the MAs toward subscribers. D1 does not say the path starts and ends at dummy topics corresponding to the publisher and the subscriber.",
+    "missing": "transmission path whose start and end points are dummy topics"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 46,
+      "quote": "A fourth function is delivering these messages to the subscribers.",
+      "start": 193,
+      "end": 259
+     }
+    ],
+    "analysis": "D1 delivers messages to subscribers after routing. It does not describe delivery after the message reaches the end point of each path, where that end point is a subscriber's dummy topic.",
+    "missing": "delivery after transmission to a subscriber dummy-topic end point of each path"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A second logical function is routing the messages from publishers to subscribers.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     338,
+     419
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Messages published from an application are sent via the API to the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     569,
+     648
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The topic might be defined as a token-based string, such as NYSE.RTF.IBM...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     533,
+     697
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Whenever a message is generated locally in and routed by the MA...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     209
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The mapping of the topic subscription to the channel defines the route...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     377,
+     523
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In a typical system, the core MAs 108a-c route the published messages...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     148
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A fourth function is delivering these messages to the subscribers.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     193,
+     259
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A second logical function is routing the messages from publishers to subscribers.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     45
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Messages published from an application are sent via the API to the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     57
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The topic might be defined as a token-based string, such as NYSE.RTF.IBM...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     78
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Whenever a message is generated locally in and routed by the MA...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     108
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The mapping of the topic subscription to the channel defines the route...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     87
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In a typical system, the core MAs 108a-c route the published messages...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A fourth function is delivering these messages to the subscribers.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     46
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A second logical function is routing the messages from publishers to subscribers.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     338,
+     419
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Messages published from an application are sent via the API to the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     569,
+     648
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The topic might be defined as a token-based string, such as NYSE.RTF.IBM...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     533,
+     697
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Whenever a message is generated locally in and routed by the MA...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     209
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The mapping of the topic subscription to the channel defines the route...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     377,
+     523
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In a typical system, the core MAs 108a-c route the published messages...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     148
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A fourth function is delivering these messages to the subscribers.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     193,
+     259
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 1,
+    "suggested": 3,
+    "not_disclosed": 1
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 7
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A second logical function is routing the messages from publishers to subscribers.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A message publishing method (publishing messages from publishers to subscribers)",
+      "found": true,
+      "quote": "A second logical function is routing the messages from publishers to subscribers.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Messages published from an application are sent via the API to the core MA 108c",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "dummy topic corresponding to the publisher",
+    "parts": [
+     {
+      "part": "obtaining a message that a publisher has sent",
+      "found": true,
+      "quote": "Messages published from an application are sent via the API to the core MA 108c to which the API is ‘registered’.",
+      "grounded": true
+     },
+     {
+      "part": "to a dummy topic corresponding to the publisher",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Whenever a message is generated locally in and routed by the MA or is forwarded via the MA",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "dummy topics, actual topic, start/end point path search, forwarding roles",
+    "parts": [
+     {
+      "part": "searching according to a stored routing rule (routing table)",
+      "found": true,
+      "quote": "the message routing engine (MRE) 620 searches for channels that have subscriptions matching the topic of the message.",
+      "grounded": true
+     },
+     {
+      "part": "routing rule between a dummy topic and an actual topic",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "all transmission paths from the publisher's dummy topic as start point to a subscriber's dummy topic as end point",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "dummy topic forwards messages between actual topic and publisher/subscriber; actual topic forwards between publisher and subscriber",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In a typical system, the core MAs 108a-c route the published messages internally within th",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "dummy-topic start/end transmission path being found",
+    "parts": [
+     {
+      "part": "when a transmission path from publisher dummy topic to subscriber dummy topic is found",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "transmitting the message or its identification information on the found path",
+      "found": true,
+      "quote": "the core MAs 108a-c route the published messages internally within the system towards the edge MAs or APIs",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A fourth function is delivering these messages to the subscribers.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "transmission path end point (dummy topic) preceding delivery",
+    "parts": [
+     {
+      "part": "after the message is transmitted to the end point of each transmission path",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "sending the message to a subscriber corresponding to the end point",
+      "found": true,
+      "quote": "an API 106a-b delivers messages to subscribing applications 112i-n.",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A message publishing method (publishing messages from publishers to subscribers)",
+     "found": true,
+     "quote": "A second logical function is routing the messages from publishers to subscribers.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "dummy topic corresponding to the publisher",
+   "parts": [
+    {
+     "part": "obtaining a message that a publisher has sent",
+     "found": true,
+     "quote": "Messages published from an application are sent via the API to the core MA 108c to which the API is ‘registered’.",
+     "grounded": true
+    },
+    {
+     "part": "to a dummy topic corresponding to the publisher",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "dummy topics, actual topic, start/end point path search, forwarding roles",
+   "parts": [
+    {
+     "part": "searching according to a stored routing rule (routing table)",
+     "found": true,
+     "quote": "the message routing engine (MRE) 620 searches for channels that have subscriptions matching the topic of the message.",
+     "grounded": true
+    },
+    {
+     "part": "routing rule between a dummy topic and an actual topic",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "all transmission paths from the publisher's dummy topic as start point to a subscriber's dummy topic as end point",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "dummy topic forwards messages between actual topic and publisher/subscriber; actual topic forwards between publisher and subscriber",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "dummy-topic start/end transmission path being found",
+   "parts": [
+    {
+     "part": "when a transmission path from publisher dummy topic to subscriber dummy topic is found",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "transmitting the message or its identification information on the found path",
+     "found": true,
+     "quote": "the core MAs 108a-c route the published messages internally within the system towards the edge MAs or APIs",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "suggested",
+   "missing": "transmission path end point (dummy topic) preceding delivery",
+   "parts": [
+    {
+     "part": "after the message is transmitted to the end point of each transmission path",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "sending the message to a subscriber corresponding to the end point",
+     "found": true,
+     "quote": "an API 106a-b delivers messages to subscribing applications 112i-n.",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "not_disclosed",
+   "1[d]": "suggested"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 24804,
+   "output_tokens": 2335,
+   "cost_usd": 0.1209948,
+   "latency_ms": 19892,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3941,
+   "output_tokens": 809,
+   "cost_usd": 0.0215085,
+   "latency_ms": 10608,
+   "cached": false
+  }
+ }
+}

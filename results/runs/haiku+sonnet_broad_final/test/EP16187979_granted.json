@@ -1,0 +1,1433 @@
+{
+ "case": "EP16187979",
+ "claim": "granted",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   11,
+   28,
+   12,
+   25,
+   13,
+   17,
+   21,
+   24
+  ],
+  "1[a]": [
+   11,
+   13,
+   24,
+   26,
+   28,
+   12,
+   21,
+   25
+  ],
+  "1[b]": [
+   28,
+   13,
+   15,
+   57,
+   44,
+   54,
+   25,
+   30
+  ],
+  "1[c]": [
+   8,
+   15,
+   25,
+   57,
+   14,
+   61,
+   28,
+   35
+  ],
+  "1[d]": [
+   19,
+   36,
+   43,
+   34,
+   35,
+   15,
+   18,
+   60
+  ],
+  "1[e]": [
+   25,
+   30,
+   8,
+   28,
+   31,
+   14,
+   17,
+   44
+  ],
+  "1[f]": [
+   60,
+   13,
+   8,
+   44,
+   52,
+   16,
+   17,
+   20
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP16187979",
+  "claim": "granted",
+  "reference": "US20150071075A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.009738440000000001,
+   "latency_ms": 52325,
+   "input_tokens": 16888,
+   "output_tokens": 9851,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses the preamble, the intermediate headend placement, directing a client to a different quality variant, determining bandwidth, and applying it, but it does not disclose monitoring Layer 4 or 3 flows to size Layer 7 responses (1[b]) or categorising the flow by those sizes (1[c]).",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 57,
+      "quote": "Having described various components of certain embodiments of system 100, a method 400 implemented by bit rate processor 106 will now be described with reference to FIG. 4.",
+      "start": 0,
+      "end": 172
+     },
+     {
+      "paragraph": 17,
+      "quote": "Embodiments of the present disclosure may maximize yet equalize average quality or maximize minimum quality across a plurality of clients on a shared data link with a defined bandwidth.",
+      "start": 0,
+      "end": 185
+     }
+    ],
+    "analysis": "D1 describes a method implemented by bit rate processor 106 that controls bandwidth shared among clients receiving content streams. This matches the claimed method for controlling bandwidth between a client and a content server.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 28,
+      "quote": "Content server 102 may be configured to receive the request data from the plurality of client devices, process the request data accordingly, and return the response data back to the plurality of client devices, through headend 104.",
+      "start": 0,
+      "end": 231
+     },
+     {
+      "paragraph": 21,
+      "quote": "Headend 104 may include a CMTS 110 in which bit rate processor 106 may be disposed.",
+      "start": 214,
+      "end": 297
+     }
+    ],
+    "analysis": "The bit rate processor sits in the headend, and responses from content server 102 pass through the headend to the clients, so the processor is an intermediate network entity between client and server.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 57,
+      "quote": "The bit rate of the content streams may be monitored by monitoring manifest files for the representation of the content streams.",
+      "start": 457,
+      "end": 585
+     },
+     {
+      "paragraph": 2,
+      "quote": "current adaptive streaming technologies may use Hypertext Transfer Protocol (HTTP)",
+      "start": 227,
+      "end": 309
+     }
+    ],
+    "analysis": "D1 monitors the bit rate of content streams being delivered to a client, and the streams are HTTP-based. D1 does not describe analysing the dataflow at Layer 4 or 3 to determine the size or estimated size of each Layer 7 response, since it monitors manifest files instead.",
+    "missing": "determining the size or estimated size of each Layer 7 response by analysing the Layer 4 or 3 dataflow; D1 monitors bit rate from manifest files"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 36,
+      "quote": "Processor 128 may be further configured by the encoding logic 132 to segment each of the plural representations into chunks of different quality levels.",
+      "start": 0,
+      "end": 152
+     },
+     {
+      "paragraph": 15,
+      "quote": "in particular, has different sizes requiring different amounts of bandwidth to deliver to one or more client devices",
+      "start": 613,
+      "end": 729
+     }
+    ],
+    "analysis": "D1 describes adaptive streams whose chunks exist at different quality levels and have different sizes. D1 does not describe categorising a dataflow as ABR based on Layer 4 or 3 monitoring or on the sizes of Layer 7 responses, since it identifies streams from manifest and quality metric information.",
+    "missing": "categorising the dataflow based on Layer 4 or 3 monitoring and on the determined sizes of Layer 7 responses; D1 identifies streams from manifests"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 32,
+      "quote": "Bit rate processor 106 may also direct one of the plurality of clients to upshift to a specified profile for which bit rate processor 106 is able to allocate bandwidth for and thereby improves the quality of video seen by that client.",
+      "start": 0,
+      "end": 234
+     },
+     {
+      "paragraph": 19,
+      "quote": "As an example, the bit rate processor may advise the client device to upgrade a bit rate of one of the content streams.",
+      "start": 399,
+      "end": 518
+     }
+    ],
+    "analysis": "The bit rate processor directs a client to a specified, higher-quality profile that differs from its current one, which is selecting a different quality variant as the target. This is the selection step.",
+    "missing": ""
+   },
+   {
+    "element": "1[e]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 19,
+      "quote": "As another example, the bit rate processor may assign additional bandwidth to the client device or assign unused bandwidth from another client device, and advise the client device to request streams at higher bit rate, thereby increasing the video quality.",
+      "start": 519,
+      "end": 775
+     },
+     {
+      "paragraph": 63,
+      "quote": "Bit rate processor 106 may allocate a part of assigned bandwidth from first client device 118 to second client device 120 based on the bandwidth usage, the buffer level, and the video quality.",
+      "start": 348,
+      "end": 540
+     }
+    ],
+    "analysis": "The bit rate processor determines how much bandwidth to assign to a client and advises the client to request higher-bit-rate streams, which is the claimed step of determining a bandwidth value intended to cause the client to request the target quality variant.",
+    "missing": ""
+   },
+   {
+    "element": "1[f]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 20,
+      "quote": "The mechanism may include dynamically adjusting, by the CMTS, bandwidth being provided to multiple client devices sharing a link to improve a minimum video quality for the client devices.",
+      "start": 245,
+      "end": 432
+     },
+     {
+      "paragraph": 63,
+      "quote": "Bit rate processor 106 may allocate a part of assigned bandwidth from first client device 118 to second client device 120 based on the bandwidth usage, the buffer level, and the video quality.",
+      "start": 348,
+      "end": 540
+     }
+    ],
+    "analysis": "The CMTS dynamically adjusts the bandwidth provided to client devices and their streams, which applies the determined bandwidth value to the client's dataflow.",
+    "missing": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 7,
+    "rows": 7
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Having described various components of certain embodiments of system 100, a method...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     172
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Embodiments of the present disclosure may maximize yet equalize average quality or...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     185
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Content server 102 may be configured to receive the request data from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     231
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Headend 104 may include a CMTS 110 in which bit rate processor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     214,
+     297
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The bit rate of the content streams may be monitored by monitoring...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     457,
+     585
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "current adaptive streaming technologies may use Hypertext Transfer Protocol (HTTP)",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     227,
+     309
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Processor 128 may be further configured by the encoding logic 132 to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     152
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "in particular, has different sizes requiring different amounts of bandwidth to deliver...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     613,
+     729
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may also direct one of the plurality of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     234
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As an example, the bit rate processor may advise the client device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     399,
+     518
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As another example, the bit rate processor may assign additional bandwidth to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     519,
+     775
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-12",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may allocate a part of assigned bandwidth from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     348,
+     540
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-13",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The mechanism may include dynamically adjusting, by the CMTS, bandwidth being provided...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     245,
+     432
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-14",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may allocate a part of assigned bandwidth from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     348,
+     540
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Having described various components of certain embodiments of system 100, a method...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     57
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Embodiments of the present disclosure may maximize yet equalize average quality or...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     17
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Content server 102 may be configured to receive the request data from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     28
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Headend 104 may include a CMTS 110 in which bit rate processor...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     21
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The bit rate of the content streams may be monitored by monitoring...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     57
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "current adaptive streaming technologies may use Hypertext Transfer Protocol (HTTP)",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Processor 128 may be further configured by the encoding logic 132 to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     36
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "in particular, has different sizes requiring different amounts of bandwidth to deliver...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     15
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may also direct one of the plurality of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     32
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As an example, the bit rate processor may advise the client device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     19
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As another example, the bit rate processor may assign additional bandwidth to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     19
+    ]
+   }
+  },
+  {
+   "id": "L-12",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may allocate a part of assigned bandwidth from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     63
+    ]
+   }
+  },
+  {
+   "id": "L-13",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The mechanism may include dynamically adjusting, by the CMTS, bandwidth being provided...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     20
+    ]
+   }
+  },
+  {
+   "id": "L-14",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may allocate a part of assigned bandwidth from...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     63
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Having described various components of certain embodiments of system 100, a method...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     172
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Embodiments of the present disclosure may maximize yet equalize average quality or...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     185
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Content server 102 may be configured to receive the request data from...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     231
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Headend 104 may include a CMTS 110 in which bit rate processor...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     214,
+     297
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The bit rate of the content streams may be monitored by monitoring...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     457,
+     585
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "current adaptive streaming technologies may use Hypertext Transfer Protocol (HTTP)",
+   "fix": "",
+   "details": {
+    "anchor": [
+     227,
+     309
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Processor 128 may be further configured by the encoding logic 132 to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     152
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "in particular, has different sizes requiring different amounts of bandwidth to deliver...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     613,
+     729
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may also direct one of the plurality of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     234
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As an example, the bit rate processor may advise the client device...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     399,
+     518
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As another example, the bit rate processor may assign additional bandwidth to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     519,
+     775
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-12",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may allocate a part of assigned bandwidth from...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     348,
+     540
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-13",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The mechanism may include dynamically adjusting, by the CMTS, bandwidth being provided...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     245,
+     432
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-14",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may allocate a part of assigned bandwidth from...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     348,
+     540
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 5,
+    "suggested": 2,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 14
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Having described various components of certain embodiments of system 100, a method 400 imp",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "method for controlling bandwidth between a client and a content server in a data network",
+      "found": true,
+      "quote": "the methods and systems described herein may provide a mechanism for a headend (e.g., a CMTS located at the headend) to manage bandwidth to be assigned to different client devices",
+      "grounded": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Content server 102 may be configured to receive the request data from the plurality of cli",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "method implemented by an intermediate network entity",
+      "found": true,
+      "quote": "Headend 104 may include a CMTS 110 in which bit rate processor 106 may be disposed.",
+      "grounded": true
+     },
+     {
+      "part": "entity is between the client and the content server in the data network",
+      "found": true,
+      "quote": "return the response data back to the plurality of client devices, through headend 104",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The bit rate of the content streams may be monitored by monitoring manifest files for the ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "Layer 4/3 monitoring; determining Layer 7 response sizes by analysing the dataflow",
+    "parts": [
+     {
+      "part": "monitoring a dataflow between content server and client",
+      "found": true,
+      "quote": "bit rate processor 106 may be configured to monitor a bit rate of each content streams being delivered to a client device",
+      "grounded": true
+     },
+     {
+      "part": "monitoring at Layer 4 or 3",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "dataflow comprises data of Layer 7 responses to Layer 7 requests from the client",
+      "found": true,
+      "quote": "current adaptive streaming technologies may use Hypertext Transfer Protocol (HTTP)",
+      "grounded": true
+     },
+     {
+      "part": "determining size or estimate of size of each Layer 7 response by analysing dataflow at layer 4 or 3",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Processor 128 may be further configured by the encoding logic 132 to segment each of the p",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "categorising based on L3/L4 monitoring; use of Layer 7 response sizes for categorising",
+    "parts": [
+     {
+      "part": "categorising the dataflow as an ABR streaming dataflow with segments of a particular quality variant of a plurality of variants",
+      "found": true,
+      "quote": "Adaptive streaming (e.g., adaptive video streaming) generally structures a content stream as a multi-dimensional array of content chunks",
+      "grounded": true
+     },
+     {
+      "part": "categorising based on monitoring at Layer 4 or 3",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "categorising uses determined sizes or estimates of sizes of Layer 7 responses",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Bit rate processor 106 may also direct one of the plurality of clients to upshift to a spe",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "selecting a different quality variant of the plurality as a target quality variant",
+      "found": true,
+      "quote": "bit rate processor 106 may direct a client device to request a higher video quality stream",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As another example, the bit rate processor may assign additional bandwidth to the client d",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "determining a bandwidth value to apply to the dataflow",
+      "found": true,
+      "quote": "bit rate processor may assign additional bandwidth to the client device or assign unused bandwidth from another client device",
+      "grounded": true
+     },
+     {
+      "part": "to try to cause the client to request segments of the target quality variant",
+      "found": true,
+      "quote": "advise the client device to request streams at higher bit rate, thereby increasing the video quality",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-7",
+   "check": "support",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The mechanism may include dynamically adjusting, by the CMTS, bandwidth being provided to ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "applying the determined bandwidth value to the dataflow",
+      "found": true,
+      "quote": "dynamically adjusting, by the CMTS, bandwidth being provided to multiple client devices sharing a link",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "method for controlling bandwidth between a client and a content server in a data network",
+     "found": true,
+     "quote": "the methods and systems described herein may provide a mechanism for a headend (e.g., a CMTS located at the headend) to manage bandwidth to be assigned to different client devices",
+     "grounded": false
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "method implemented by an intermediate network entity",
+     "found": true,
+     "quote": "Headend 104 may include a CMTS 110 in which bit rate processor 106 may be disposed.",
+     "grounded": true
+    },
+    {
+     "part": "entity is between the client and the content server in the data network",
+     "found": true,
+     "quote": "return the response data back to the plurality of client devices, through headend 104",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "Layer 4/3 monitoring; determining Layer 7 response sizes by analysing the dataflow",
+   "parts": [
+    {
+     "part": "monitoring a dataflow between content server and client",
+     "found": true,
+     "quote": "bit rate processor 106 may be configured to monitor a bit rate of each content streams being delivered to a client device",
+     "grounded": true
+    },
+    {
+     "part": "monitoring at Layer 4 or 3",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "dataflow comprises data of Layer 7 responses to Layer 7 requests from the client",
+     "found": true,
+     "quote": "current adaptive streaming technologies may use Hypertext Transfer Protocol (HTTP)",
+     "grounded": true
+    },
+    {
+     "part": "determining size or estimate of size of each Layer 7 response by analysing dataflow at layer 4 or 3",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "categorising based on L3/L4 monitoring; use of Layer 7 response sizes for categorising",
+   "parts": [
+    {
+     "part": "categorising the dataflow as an ABR streaming dataflow with segments of a particular quality variant of a plurality of variants",
+     "found": true,
+     "quote": "Adaptive streaming (e.g., adaptive video streaming) generally structures a content stream as a multi-dimensional array of content chunks",
+     "grounded": true
+    },
+    {
+     "part": "categorising based on monitoring at Layer 4 or 3",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "categorising uses determined sizes or estimates of sizes of Layer 7 responses",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "selecting a different quality variant of the plurality as a target quality variant",
+     "found": true,
+     "quote": "bit rate processor 106 may direct a client device to request a higher video quality stream",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "determining a bandwidth value to apply to the dataflow",
+     "found": true,
+     "quote": "bit rate processor may assign additional bandwidth to the client device or assign unused bandwidth from another client device",
+     "grounded": true
+    },
+    {
+     "part": "to try to cause the client to request segments of the target quality variant",
+     "found": true,
+     "quote": "advise the client device to request streams at higher bit rate, thereby increasing the video quality",
+     "grounded": true
+    }
+   ]
+  },
+  "1[f]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "applying the determined bandwidth value to the dataflow",
+     "found": true,
+     "quote": "dynamically adjusting, by the CMTS, bandwidth being provided to multiple client devices sharing a link",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "not_disclosed",
+   "1[d]": "disclosed",
+   "1[e]": "disclosed",
+   "1[f]": "disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 16888,
+   "output_tokens": 9851,
+   "cost_usd": 0.009738440000000001,
+   "latency_ms": 52325,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 6660,
+   "output_tokens": 1240,
+   "cost_usd": 0.0368529,
+   "latency_ms": 13190,
+   "cached": false
+  }
+ }
+}

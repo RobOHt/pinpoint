@@ -1,0 +1,1199 @@
+{
+ "case": "EP21866370",
+ "claim": "rejected",
+ "config": "sonnet+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   20,
+   2,
+   19,
+   4,
+   120,
+   124,
+   81,
+   54
+  ],
+  "1[a]": [
+   43,
+   60,
+   103,
+   44,
+   59,
+   126,
+   135,
+   52
+  ],
+  "1[b]": [
+   18,
+   58,
+   140,
+   45,
+   47,
+   60,
+   34,
+   59
+  ],
+  "1[c]": [
+   49,
+   5,
+   22,
+   51,
+   3,
+   40,
+   58,
+   47
+  ],
+  "1[d]": [
+   66,
+   98,
+   79,
+   80,
+   5,
+   82,
+   4,
+   3
+  ],
+  "1[e]": [
+   66,
+   45,
+   103,
+   18,
+   106,
+   89,
+   52,
+   129
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP21866370",
+  "claim": "rejected",
+  "reference": "US20180054306A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.1022776,
+   "latency_ms": 20467,
+   "input_tokens": 18281,
+   "output_tokens": 3138,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 does not anticipate claim 1 because element 1[e] is missing: D1 never notifies a user or the application of the key accumulation amount.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 20,
+      "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+      "start": 492,
+      "end": 644
+     }
+    ],
+    "analysis": "D1 describes a communication system that exchanges encrypted data using quantum-generated shared keys, which is a cryptography communication system.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 43,
+      "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+      "start": 0,
+      "end": 101
+     },
+     {
+      "paragraph": 45,
+      "quote": "The application module 15a uses an encryption process (in the case of transmitting encrypted data to the communication device 10b) by the encryption processor 17a and a decryption process (in the case of receiving the encrypted data from the communication device 10b) through the virtual IF 16a.",
+      "start": 0,
+      "end": 295
+     }
+    ],
+    "analysis": "The application module operating on the communication device (OS plus virtual IF) is the application execution environment, and it transmits and receives data to and from the other device over the network.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 140,
+      "quote": "The encryption processor 17 encrypts the data by using the transmission key 132 and decrypts the data encrypted by the other device by using the reception key 131.",
+      "start": 352,
+      "end": 515
+     },
+     {
+      "paragraph": 51,
+      "quote": "The OTP is a method where encryption and decryption are performed by using a shared key having the same length as that of the data which are to be transmitted and received and a shared key once used is discarded without further use.",
+      "start": 188,
+      "end": 420
+     }
+    ],
+    "analysis": "The encryption processor encrypts the application's data and decrypts received encrypted data. With OTP, each key is used up for data of the same length, so the key is consumed per unit of data (a predetermined processing unit).",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 23,
+      "quote": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution.",
+      "start": 0,
+      "end": 128
+     },
+     {
+      "paragraph": 34,
+      "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+      "start": 0,
+      "end": 72
+     }
+    ],
+    "analysis": "The generation devices, together with the receiver and storage of the communication device, generate the key, share it with the counterpart and accumulate the shared keys. This reads as the key exchange node.",
+    "missing": ""
+   },
+   {
+    "element": "1[d]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 66,
+      "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+      "start": 0,
+      "end": 170
+     },
+     {
+      "paragraph": 63,
+      "quote": "The acquirer 191 acquires state information indicating the state of the communication device 10 from at least one of the one or more functional blocks of the communication device 10 and the generation device 20.",
+      "start": 0,
+      "end": 211
+     }
+    ],
+    "analysis": "The acquirer of the controller acquires the amount of stored keys, and the determiner and calculator use it to track depletion. This is a unit that monitors the key accumulation amount.",
+    "missing": ""
+   },
+   {
+    "element": "1[e]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 66,
+      "quote": "The state information acquired from the storage 13a is, for example, the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored.",
+      "start": 0,
+      "end": 170
+     },
+     {
+      "paragraph": 70,
+      "quote": "the error of a case where data are input from the application module 15a to the encryption processor 17a through the virtual IF 16a but the transmission key 132a for encryption does not exist in the storage 13a",
+      "start": 93,
+      "end": 303
+     }
+    ],
+    "analysis": "D1 uses the key amount internally in the controller to control key allocation and traffic. It never notifies the application or a user of the amount, and the application is described as unconcerned with the encryption. The depletion error in [0070] is counted in the interface statistics, not reported to the application or user.",
+    "missing": "notification of the key accumulation amount to the application program or its user"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 6,
+    "rows": 6
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The communication system 100 according to the embodiment is a system that...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     492,
+     644
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The application module 15a is an arbitrary application that operates on the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     101
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The application module 15a uses an encryption process (in the case of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     295
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The encryption processor 17 encrypts the data by using the transmission key...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     352,
+     515
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The OTP is a method where encryption and decryption are performed by...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     188,
+     420
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     128
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     72
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The state information acquired from the storage 13a is, for example, the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     170
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The acquirer 191 acquires state information indicating the state of the communication...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     211
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The state information acquired from the storage 13a is, for example, the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     170
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the error of a case where data are input from the application...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     93,
+     303
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The communication system 100 according to the embodiment is a system that...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     20
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The application module 15a is an arbitrary application that operates on the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     43
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The application module 15a uses an encryption process (in the case of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     45
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The encryption processor 17 encrypts the data by using the transmission key...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     140
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The OTP is a method where encryption and decryption are performed by...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     51
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     23
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     34
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The state information acquired from the storage 13a is, for example, the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     66
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The acquirer 191 acquires state information indicating the state of the communication...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     63
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The state information acquired from the storage 13a is, for example, the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     66
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the error of a case where data are input from the application...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     70
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The communication system 100 according to the embodiment is a system that...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     492,
+     644
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The application module 15a is an arbitrary application that operates on the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     101
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The application module 15a uses an encryption process (in the case of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     295
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The encryption processor 17 encrypts the data by using the transmission key...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     352,
+     515
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The OTP is a method where encryption and decryption are performed by...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     188,
+     420
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The generation device 20a and the generation device 20b generate shared keys...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     128
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The storage 13a stores a reception key 131a and a transmission key...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     72
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The state information acquired from the storage 13a is, for example, the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     170
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The acquirer 191 acquires state information indicating the state of the communication...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     211
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The state information acquired from the storage 13a is, for example, the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     170
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the error of a case where data are input from the application...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     93,
+     303
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 5,
+    "suggested": 0,
+    "not_disclosed": 1
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The same quote is cited for 1[d] and 1[e].",
+   "evidence": "The state information acquired from the storage 13a is, for example, the...",
+   "fix": "Cite a passage that discloses 1[e] itself.",
+   "details": {
+    "kind": "reused_across_elements",
+    "first": {
+     "element": "1[d]",
+     "citation": 0
+    }
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The communication system 100 according to the embodiment is a system that communicates bet",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A cryptography communication system",
+      "found": true,
+      "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The application module 15a is an arbitrary application that operates on the communication ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "application execution environment",
+      "found": true,
+      "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+      "grounded": true
+     },
+     {
+      "part": "application program transmits and receives data via a network",
+      "found": true,
+      "quote": "in the case of transmitting encrypted data to the communication device 10b) by the encryption processor 17a and a decryption process (in the case of receiving the encrypted data from the communication device 10b)",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The encryption processor 17 encrypts the data by using the transmission key 132 and decryp",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "encryption/decryption environment encrypts transmission data and decrypts encrypted reception data of the application",
+      "found": true,
+      "quote": "The encryption processor 17 encrypts the data by using the transmission key 132 and decrypts the data encrypted by the other device by using the reception key 131.",
+      "grounded": true
+     },
+     {
+      "part": "consuming an encryption key for each predetermined processing unit",
+      "found": true,
+      "quote": "a shared key having the same length as that of the data which are to be transmitted and received and a shared key once used is discarded without further use",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The generation device 20a and the generation device 20b generate shared keys shared with e",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "key exchange node generates the encryption key",
+      "found": true,
+      "quote": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution.",
+      "grounded": true
+     },
+     {
+      "part": "shares the generated key with a communication counterpart",
+      "found": true,
+      "quote": "generate shared keys shared with each other by quantum key distribution",
+      "grounded": true
+     },
+     {
+      "part": "accumulates the shared key",
+      "found": true,
+      "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The state information acquired from the storage 13a is, for example, the amount of the rec",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "key accumulation amount monitoring function unit in the key exchange node",
+      "found": true,
+      "quote": "The acquirer 191 acquires state information indicating the state of the communication device 10 from at least one of the one or more functional blocks of the communication device 10 and the generation device 20.",
+      "grounded": true
+     },
+     {
+      "part": "monitors an accumulation amount of the encryption key",
+      "found": true,
+      "quote": "the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The state information acquired from the storage 13a is, for example, the amount of the rec",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "notification unit in the application environment; notifying the user or application of the key amount",
+    "parts": [
+     {
+      "part": "key accumulation amount notification function unit in the application execution environment",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "notifies a user of the application or the application program",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "notifies the accumulation amount acquired by the monitoring unit",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A cryptography communication system",
+     "found": true,
+     "quote": "The communication system 100 according to the embodiment is a system that communicates between the site A and the site B on the basis of encrypted data.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "application execution environment",
+     "found": true,
+     "quote": "The application module 15a is an arbitrary application that operates on the communication device 10a.",
+     "grounded": true
+    },
+    {
+     "part": "application program transmits and receives data via a network",
+     "found": true,
+     "quote": "in the case of transmitting encrypted data to the communication device 10b) by the encryption processor 17a and a decryption process (in the case of receiving the encrypted data from the communication device 10b)",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "encryption/decryption environment encrypts transmission data and decrypts encrypted reception data of the application",
+     "found": true,
+     "quote": "The encryption processor 17 encrypts the data by using the transmission key 132 and decrypts the data encrypted by the other device by using the reception key 131.",
+     "grounded": true
+    },
+    {
+     "part": "consuming an encryption key for each predetermined processing unit",
+     "found": true,
+     "quote": "a shared key having the same length as that of the data which are to be transmitted and received and a shared key once used is discarded without further use",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "key exchange node generates the encryption key",
+     "found": true,
+     "quote": "The generation device 20a and the generation device 20b generate shared keys shared with each other by quantum key distribution.",
+     "grounded": true
+    },
+    {
+     "part": "shares the generated key with a communication counterpart",
+     "found": true,
+     "quote": "generate shared keys shared with each other by quantum key distribution",
+     "grounded": true
+    },
+    {
+     "part": "accumulates the shared key",
+     "found": true,
+     "quote": "The storage 13a stores a reception key 131a and a transmission key 132a.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "key accumulation amount monitoring function unit in the key exchange node",
+     "found": true,
+     "quote": "The acquirer 191 acquires state information indicating the state of the communication device 10 from at least one of the one or more functional blocks of the communication device 10 and the generation device 20.",
+     "grounded": true
+    },
+    {
+     "part": "monitors an accumulation amount of the encryption key",
+     "found": true,
+     "quote": "the amount of the reception key(s) 131a stored and the amount of the transmission key(s) 132a stored",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "not_disclosed",
+   "missing": "notification unit in the application environment; notifying the user or application of the key amount",
+   "parts": [
+    {
+     "part": "key accumulation amount notification function unit in the application execution environment",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "notifies a user of the application or the application program",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "notifies the accumulation amount acquired by the monitoring unit",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "disclosed",
+   "1[c]": "disclosed",
+   "1[d]": "disclosed",
+   "1[e]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 18281,
+   "output_tokens": 3138,
+   "cost_usd": 0.1022776,
+   "latency_ms": 20467,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3730,
+   "output_tokens": 2593,
+   "cost_usd": 0.038368599999999996,
+   "latency_ms": 20836,
+   "cached": false
+  }
+ }
+}

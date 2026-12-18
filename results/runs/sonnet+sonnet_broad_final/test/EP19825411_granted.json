@@ -1,0 +1,1235 @@
+{
+ "case": "EP19825411",
+ "claim": "granted",
+ "config": "sonnet+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   97,
+   85,
+   7,
+   84,
+   83,
+   103,
+   82,
+   14
+  ],
+  "1[a]": [
+   36,
+   34,
+   48,
+   46,
+   101,
+   52,
+   50,
+   54
+  ],
+  "1[b]": [
+   68,
+   60,
+   67,
+   69,
+   43,
+   38,
+   3,
+   46
+  ],
+  "1[c]": [
+   60,
+   38,
+   14,
+   68,
+   79,
+   3,
+   67,
+   7
+  ],
+  "1[d]": [
+   36,
+   64,
+   90,
+   68,
+   46,
+   72,
+   75,
+   34
+  ],
+  "1[e]": [
+   50,
+   95,
+   46,
+   88,
+   68,
+   10,
+   43,
+   101
+  ],
+  "1[f]": [
+   36,
+   79,
+   68,
+   69,
+   80,
+   43,
+   47,
+   48
+  ],
+  "1[g]": [
+   68,
+   38,
+   3,
+   43,
+   60,
+   48,
+   47,
+   34
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP19825411",
+  "claim": "granted",
+  "reference": "US20130031544A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.11313349999999998,
+   "latency_ms": 24662,
+   "input_tokens": 20036,
+   "output_tokens": 3504,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses a source host that receives a packet addressed to a migrated VM, rewrites it and forwards it to the destination host, but it does not disclose the virtual NIC identifier (1[c]) or the VXLAN special-VNI header (1[d]); the jump-off point elements (1[e], 1[f]) are also not disclosed.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 7,
+      "quote": "The present invention provides methods and apparatus for controlling live migration of a virtual machine from a first host to a second host in a data center.",
+      "start": 0,
+      "end": 157
+     }
+    ],
+    "analysis": "D1 describes a method handling data packets in connection with live migration of a virtual machine, which is the same kind of data processing method.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 73,
+      "quote": "In act 304, first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30 (arrow (2) in FIG. 11).",
+      "start": 289,
+      "end": 440
+     }
+    ],
+    "analysis": "The source host (first host 12) receives a packet, with its data, addressed to virtual machine 30, which is the first virtual machine before migration.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 48,
+      "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m and forwards the received packet to second host 14",
+      "start": 156,
+      "end": 343
+     }
+    ],
+    "analysis": "The source host produces a modified packet that keeps the original data and carries the provider address LA18 of migrated virtual machine 30m, which is the first VM after live migration. Under the broadest reading, that address is an identifier of the second virtual machine.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 38,
+      "quote": "The customer address AA corresponds to the IP address of the virtual machine, and the provider address LA corresponds to the physical location of the virtual machine in one of the hosts.",
+      "start": 158,
+      "end": 344
+     }
+    ],
+    "analysis": "D1's identifier is the provider address LA, a location address of the VM in a host. D1 does not describe a virtual network interface card identifier used as the identifier of the migrated VM.",
+    "missing": "identifier being the virtual network interface card identifier of the second virtual machine"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 48,
+      "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+      "start": 156,
+      "end": 292
+     }
+    ],
+    "analysis": "D1 rewrites an address field of the forwarded packet. It does not describe a VXLAN header, a special VNI, or an indication of uplink jump-off point traffic.",
+    "missing": "VXLAN header carrying a special VNI indicating uplink jump-off point traffic"
+   },
+   {
+    "element": "1[e]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 68,
+      "quote": "The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address.",
+      "start": 125,
+      "end": 280
+     }
+    ],
+    "analysis": "The source host has a data forwarding function. D1 does not describe a jump-off point as such, and the claim ties it to the special-VNI traffic that D1 lacks.",
+    "missing": "a jump-off point (as defined by the VXLAN uplink jump-off traffic)"
+   },
+   {
+    "element": "1[f]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 80,
+      "quote": "implementing the forwarding policy, implementing the reverse tunneling policy",
+      "start": 299,
+      "end": 376
+     },
+     {
+      "paragraph": 48,
+      "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+      "start": 156,
+      "end": 292
+     }
+    ],
+    "analysis": "A virtualization module in the source host implements forwarding and the address field of the packet is modified. D1 does not describe a jump-off point module of a virtual switch re-encapsulating the inner packet by adding the VM identifier.",
+    "missing": "jump-off point module of a virtual switch re-encapsulating the inner packet by adding the identifier"
+   },
+   {
+    "element": "1[g]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 48,
+      "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+      "start": 297,
+      "end": 365
+     }
+    ],
+    "analysis": "The source host (first host 12) sends the modified packet to second host 14, the destination host where migrated virtual machine 30m runs.",
+    "missing": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 8,
+    "rows": 8
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     157
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     289,
+     440
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     156,
+     343
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The customer address AA corresponds to the IP address of the virtual...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     158,
+     344
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     156,
+     292
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The purpose of the forwarding policy is to forward to the new...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     125,
+     280
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "implementing the forwarding policy, implementing the reverse tunneling policy",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     299,
+     376
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     156,
+     292
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     297,
+     365
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     73
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The customer address AA corresponds to the IP address of the virtual...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     38
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The purpose of the forwarding policy is to forward to the new...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     68
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "implementing the forwarding policy, implementing the reverse tunneling policy",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     80
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention provides methods and apparatus for controlling live migration of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     157
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In act 304, first host 12 receives the packet sent from virtual...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     289,
+     440
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     156,
+     343
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The customer address AA corresponds to the IP address of the virtual...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     158,
+     344
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     156,
+     292
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The purpose of the forwarding policy is to forward to the new...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     125,
+     280
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "implementing the forwarding policy, implementing the reverse tunneling policy",
+   "fix": "",
+   "details": {
+    "anchor": [
+     299,
+     376
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     156,
+     292
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG....",
+   "fix": "",
+   "details": {
+    "anchor": [
+     297,
+     365
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 4,
+    "suggested": 2,
+    "not_disclosed": 2
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The same quote is cited for 1[d] and 1[f].",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "Cite a passage that discloses 1[f] itself.",
+   "details": {
+    "kind": "reused_across_elements",
+    "first": {
+     "element": "1[d]",
+     "citation": 0
+    }
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The present invention provides methods and apparatus for controlling live migration of a v",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A data processing method",
+      "found": true,
+      "quote": "methods and apparatus for controlling live migration of a virtual machine from a first host to a second host in a data center",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In act 304, first host 12 receives the packet sent from virtual machine 40 in third host 1",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "receiving by a source physical machine a first data packet",
+      "found": true,
+      "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+      "grounded": true
+     },
+     {
+      "part": "first data packet comprises first data",
+      "found": true,
+      "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+      "grounded": true
+     },
+     {
+      "part": "destination address of the first data is a first virtual machine",
+      "found": true,
+      "quote": "addressed to virtual machine 30 (arrow (2) in FIG. 11)",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet to reflect the provide",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "source physical machine generates a second data packet",
+      "found": true,
+      "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+      "grounded": true
+     },
+     {
+      "part": "second packet comprises the first data",
+      "found": true,
+      "quote": "modifies the address field of the received packet",
+      "grounded": true
+     },
+     {
+      "part": "second packet comprises an identifier of the second virtual machine",
+      "found": true,
+      "quote": "reflect the provider address LA18 of migrated virtual machine 30m",
+      "grounded": true
+     },
+     {
+      "part": "second VM is the first VM after live migration from source to destination host",
+      "found": true,
+      "quote": "forwards the received packet to second host 14",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The customer address AA corresponds to the IP address of the virtual machine, and the prov",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "virtual network interface card identifier",
+    "parts": [
+     {
+      "part": "identifier is used to identify the second VM on the destination physical machine",
+      "found": true,
+      "quote": "the provider address LA corresponds to the physical location of the virtual machine in one of the hosts",
+      "grounded": true
+     },
+     {
+      "part": "identifier is the virtual network interface card identifier of the second VM",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet to reflect the provide",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "VXLAN header; special VNI indicating uplink jump-off point traffic",
+    "parts": [
+     {
+      "part": "VXLAN header in the second data packet",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "special VNI carried to indicate uplink jump-off point traffic",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The judge found every part of the element in the cited passage, but the chart says it is not disclosed.",
+   "evidence": "The purpose of the forwarding policy is to forward to the new physical address packet traf",
+   "fix": "Review the element and upgrade the verdict if the passage discloses it.",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "jump-off point",
+      "found": true,
+      "quote": "The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address.",
+      "grounded": true
+     },
+     {
+      "part": "has a data forwarding function",
+      "found": true,
+      "quote": "forward to the new physical address packet traffic addressed to the virtual machine at the old physical address",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-7",
+   "check": "support",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "implementing the forwarding policy, implementing the reverse tunneling policy",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "re-encapsulation of the inner packet is not described; only the address field is modified",
+    "parts": [
+     {
+      "part": "jump-off point module of a virtual switch in the source physical machine",
+      "found": true,
+      "quote": "VM switch 402 routes packets to and from virtual machine 30",
+      "grounded": true
+     },
+     {
+      "part": "re-encapsulates the inner packet of the second data packet",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "by adding the identifier of the second virtual machine",
+      "found": true,
+      "quote": "modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-8",
+   "check": "support",
+   "element": "1[g]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "source physical machine sends the second data packet",
+      "found": true,
+      "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+      "grounded": true
+     },
+     {
+      "part": "to the destination physical machine on which the second VM is located",
+      "found": true,
+      "quote": "forwards the received packet to second host 14",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A data processing method",
+     "found": true,
+     "quote": "methods and apparatus for controlling live migration of a virtual machine from a first host to a second host in a data center",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "receiving by a source physical machine a first data packet",
+     "found": true,
+     "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+     "grounded": true
+    },
+    {
+     "part": "first data packet comprises first data",
+     "found": true,
+     "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+     "grounded": true
+    },
+    {
+     "part": "destination address of the first data is a first virtual machine",
+     "found": true,
+     "quote": "addressed to virtual machine 30 (arrow (2) in FIG. 11)",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "source physical machine generates a second data packet",
+     "found": true,
+     "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+     "grounded": true
+    },
+    {
+     "part": "second packet comprises the first data",
+     "found": true,
+     "quote": "modifies the address field of the received packet",
+     "grounded": true
+    },
+    {
+     "part": "second packet comprises an identifier of the second virtual machine",
+     "found": true,
+     "quote": "reflect the provider address LA18 of migrated virtual machine 30m",
+     "grounded": true
+    },
+    {
+     "part": "second VM is the first VM after live migration from source to destination host",
+     "found": true,
+     "quote": "forwards the received packet to second host 14",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "virtual network interface card identifier",
+   "parts": [
+    {
+     "part": "identifier is used to identify the second VM on the destination physical machine",
+     "found": true,
+     "quote": "the provider address LA corresponds to the physical location of the virtual machine in one of the hosts",
+     "grounded": true
+    },
+    {
+     "part": "identifier is the virtual network interface card identifier of the second VM",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "VXLAN header; special VNI indicating uplink jump-off point traffic",
+   "parts": [
+    {
+     "part": "VXLAN header in the second data packet",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "special VNI carried to indicate uplink jump-off point traffic",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "jump-off point",
+     "found": true,
+     "quote": "The purpose of the forwarding policy is to forward to the new physical address packet traffic addressed to the virtual machine at the old physical address.",
+     "grounded": true
+    },
+    {
+     "part": "has a data forwarding function",
+     "found": true,
+     "quote": "forward to the new physical address packet traffic addressed to the virtual machine at the old physical address",
+     "grounded": true
+    }
+   ]
+  },
+  "1[f]": {
+   "verdict": "suggested",
+   "missing": "re-encapsulation of the inner packet is not described; only the address field is modified",
+   "parts": [
+    {
+     "part": "jump-off point module of a virtual switch in the source physical machine",
+     "found": true,
+     "quote": "VM switch 402 routes packets to and from virtual machine 30",
+     "grounded": true
+    },
+    {
+     "part": "re-encapsulates the inner packet of the second data packet",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "by adding the identifier of the second virtual machine",
+     "found": true,
+     "quote": "modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+     "grounded": true
+    }
+   ]
+  },
+  "1[g]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "source physical machine sends the second data packet",
+     "found": true,
+     "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+     "grounded": true
+    },
+    {
+     "part": "to the destination physical machine on which the second VM is located",
+     "found": true,
+     "quote": "forwards the received packet to second host 14",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "disclosed",
+   "1[c]": "not_disclosed",
+   "1[d]": "not_disclosed",
+   "1[e]": "suggested",
+   "1[f]": "suggested",
+   "1[g]": "disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 20036,
+   "output_tokens": 3504,
+   "cost_usd": 0.11313349999999998,
+   "latency_ms": 24662,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 4602,
+   "output_tokens": 1395,
+   "cost_usd": 0.0300956,
+   "latency_ms": 11399,
+   "cached": false
+  }
+ }
+}

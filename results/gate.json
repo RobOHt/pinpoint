@@ -1,0 +1,106 @@
+{
+ "rules": [
+  {
+   "metric": "retrieval.hybrid.recall@5",
+   "op": ">=",
+   "threshold": 0.39,
+   "why": "fusion of BM25 and bge keeps finding the examiner's paragraph"
+  },
+  {
+   "metric": "retrieval.hybrid3.recall@5",
+   "op": ">=",
+   "threshold": 0.39,
+   "why": "the three way fusion does too"
+  },
+  {
+   "metric": "faults.wrong_paragraph.caught",
+   "op": ">=",
+   "threshold": 1.0,
+   "why": "a quote cited at the wrong paragraph is always caught"
+  },
+  {
+   "metric": "faults.prefix_anchor.caught",
+   "op": ">=",
+   "threshold": 1.0,
+   "why": "a highlight on another sentence is always caught"
+  },
+  {
+   "metric": "faults.artifact_newline.caught",
+   "op": ">=",
+   "threshold": 1.0,
+   "why": "an extraction artifact inside a quote is always named"
+  },
+  {
+   "metric": "faults.fabricated_quote.caught",
+   "op": ">=",
+   "threshold": 1.0,
+   "why": "a quote that is not in D1 is always caught"
+  },
+  {
+   "metric": "faults.rollup_contradiction.caught",
+   "op": ">=",
+   "threshold": 1.0,
+   "why": "a claim read that contradicts its elements is always caught"
+  },
+  {
+   "metric": "faults.duplicate_citation.caught",
+   "op": ">=",
+   "threshold": 1.0,
+   "why": "a repeated citation is always reported"
+  },
+  {
+   "metric": "faults.hyphen_linebreak.caught",
+   "op": ">=",
+   "threshold": 1.0,
+   "why": "a benign line break hyphen never raises an alarm"
+  },
+  {
+   "metric": "faults.unsupported_passage.deterministic_pass",
+   "op": ">=",
+   "threshold": 1.0,
+   "why": "deterministic checks never claim to judge support"
+  },
+  {
+   "metric": "faults.clean.charts_with_a_fail",
+   "op": "<=",
+   "threshold": 0,
+   "why": "no false alarm on charts built from the examiner's citations"
+  },
+  {
+   "metric": "pipeline.sonnet+sonnet_broad_final.citations_verified",
+   "op": ">=",
+   "threshold": 0.99,
+   "why": "the chart writer keeps quoting word for word"
+  },
+  {
+   "metric": "pipeline.sonnet+sonnet_broad_final.gap_found",
+   "op": ">=",
+   "threshold": 0.9,
+   "why": "the amended element keeps being found"
+  },
+  {
+   "metric": "overclaim.sonnet_broad.rows_flagged",
+   "op": ">=",
+   "threshold": 0.85,
+   "why": "the judge keeps catching overclaimed citations"
+  },
+  {
+   "metric": "overclaim.sonnet_broad.deterministic_failures",
+   "op": "<=",
+   "threshold": 0,
+   "why": "overclaimed charts stay invisible to the deterministic checks, so the test stays a test of the judge"
+  },
+  {
+   "metric": "judge.sonnet_broad.amended_flagged",
+   "op": ">=",
+   "threshold": 0.9,
+   "why": "the judge flags the element the examiner's grant says D1 lacks"
+  },
+  {
+   "metric": "judge.sonnet_broad.examiner_accepted",
+   "op": ">=",
+   "threshold": 0.38,
+   "why": "the judge does not drift stricter against the examiner's citations"
+  }
+ ]
+}

@@ -1,0 +1,817 @@
+{
+ "case": "EP19825411",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   97,
+   85,
+   7,
+   84,
+   83,
+   103,
+   82,
+   14
+  ],
+  "1[a]": [
+   36,
+   34,
+   48,
+   46,
+   101,
+   52,
+   50,
+   54
+  ],
+  "1[b]": [
+   68,
+   60,
+   38,
+   43,
+   3,
+   67,
+   69,
+   48
+  ],
+  "1[c]": [
+   68,
+   38,
+   3,
+   43,
+   52,
+   34,
+   64,
+   60
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP19825411",
+  "claim": "rejected",
+  "reference": "US20130031544A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.00900394,
+   "latency_ms": 34996,
+   "input_tokens": 19479,
+   "output_tokens": 6424,
+   "contract_repairs": []
+  },
+  "read": "anticipated",
+  "summary": "Every element other than the preamble is disclosed by D1's source-host packet handling in [0047]-[0048] and [0073], with live migration described in [0041], so the claim is anticipated.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 14,
+      "quote": "a method is provided for controlling live migration of a virtual machine from a first host to a second host",
+      "start": 41,
+      "end": 148
+     }
+    ],
+    "analysis": "D1 describes a method for controlling live migration of a virtual machine between hosts, in which packets addressed to the migrating VM are handled, which is the same kind of data processing method as the preamble. D1 also states that the invention may be embodied as a method.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 73,
+      "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+      "start": 301,
+      "end": 416
+     },
+     {
+      "paragraph": 45,
+      "quote": "first host 12 may be considered the source host for the live migration",
+      "start": 26,
+      "end": 96
+     }
+    ],
+    "analysis": "First host 12, which D1 calls the source host, receives a packet addressed to virtual machine 30, the first VM, so the destination address of the received data is the first virtual machine. The packet carries data as ordinary payload.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 41,
+      "quote": "virtual machine 30 is transferred by live migration, as indicated by arrow 48, from first host 12 to second host 14 to become migrated virtual machine 30m",
+      "start": 28,
+      "end": 182
+     },
+     {
+      "paragraph": 48,
+      "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+      "start": 156,
+      "end": 292
+     },
+     {
+      "paragraph": 48,
+      "quote": "In act 108, second host 14 translates the destination address of the received packet and routes the packet to migrated virtual machine 30m",
+      "start": 456,
+      "end": 594
+     }
+    ],
+    "analysis": "The source host modifies the received packet, keeping its data, so that its address field carries provider address LA18 of migrated VM 30m, which is the second VM on the destination host. Second host 14 then uses that address to route the packet to 30m, so the address identifies the migrated VM on the destination host. Under the broad reading, modifying the received packet counts as generating a second packet.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 48,
+      "quote": "and forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+      "start": 293,
+      "end": 365
+     }
+    ],
+    "analysis": "The source host, first host 12, forwards the modified packet to second host 14, the destination physical machine. This is sending by the source machine of the packet generated in the previous step.",
+    "missing": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a method is provided for controlling live migration of a virtual machine...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     41,
+     148
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "first host 12 receives the packet sent from virtual machine 40 in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     301,
+     416
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "first host 12 may be considered the source host for the live...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     26,
+     96
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "virtual machine 30 is transferred by live migration, as indicated by arrow...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     28,
+     182
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     156,
+     292
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In act 108, second host 14 translates the destination address of the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     456,
+     594
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and forwards the received packet to second host 14 (arrow (3) in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     293,
+     365
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a method is provided for controlling live migration of a virtual machine...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     14
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "first host 12 receives the packet sent from virtual machine 40 in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     73
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "first host 12 may be considered the source host for the live...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     45
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "virtual machine 30 is transferred by live migration, as indicated by arrow...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     41
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In act 108, second host 14 translates the destination address of the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and forwards the received packet to second host 14 (arrow (3) in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     48
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a method is provided for controlling live migration of a virtual machine...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     41,
+     148
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "first host 12 receives the packet sent from virtual machine 40 in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     301,
+     416
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "first host 12 may be considered the source host for the live...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     26,
+     96
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "virtual machine 30 is transferred by live migration, as indicated by arrow...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     28,
+     182
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the first host 12 modifies the address field of the received packet...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     156,
+     292
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In act 108, second host 14 translates the destination address of the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     456,
+     594
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and forwards the received packet to second host 14 (arrow (3) in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     293,
+     365
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "anticipated",
+   "fix": "",
+   "details": {
+    "read": "anticipated",
+    "disclosed": 4,
+    "suggested": 0,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 7
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a method is provided for controlling live migration of a virtual machine from a first host",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A data processing method",
+      "found": true,
+      "quote": "a method is provided for controlling live migration of a virtual machine from a first host to a second host",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addres",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "receiving, by a source physical machine (first host), a first data packet",
+      "found": true,
+      "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+      "grounded": true
+     },
+     {
+      "part": "first data packet comprises first data",
+      "found": true,
+      "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+      "grounded": true
+     },
+     {
+      "part": "destination address of the first data is a first virtual machine",
+      "found": true,
+      "quote": "virtual machine 40 in third host 16 sends a packet addressed to virtual machine 30 using the stale mapping policy",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "virtual machine 30 is transferred by live migration, as indicated by arrow 48, from first ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "generating, by the source physical machine, a second data packet comprising the first data",
+      "found": true,
+      "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+      "grounded": true
+     },
+     {
+      "part": "second packet comprises an identifier of a second virtual machine (the migrated VM)",
+      "found": true,
+      "quote": "modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+      "grounded": true
+     },
+     {
+      "part": "second VM is the first VM after live migration from source to destination physical machine",
+      "found": true,
+      "quote": "virtual machine 30 is transferred by live migration, as indicated by arrow 48, from first host 12 to second host 14 to become migrated virtual machine 30m",
+      "grounded": true
+     },
+     {
+      "part": "identifier identifies the second VM on the destination physical machine",
+      "found": true,
+      "quote": "provider address LA18 of migrated virtual machine 30m",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "and forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "sending, by the source physical machine, the second data packet to the destination physical machine",
+      "found": true,
+      "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A data processing method",
+     "found": true,
+     "quote": "a method is provided for controlling live migration of a virtual machine from a first host to a second host",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "receiving, by a source physical machine (first host), a first data packet",
+     "found": true,
+     "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+     "grounded": true
+    },
+    {
+     "part": "first data packet comprises first data",
+     "found": true,
+     "quote": "first host 12 receives the packet sent from virtual machine 40 in third host 12 and addressed to virtual machine 30",
+     "grounded": true
+    },
+    {
+     "part": "destination address of the first data is a first virtual machine",
+     "found": true,
+     "quote": "virtual machine 40 in third host 16 sends a packet addressed to virtual machine 30 using the stale mapping policy",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "generating, by the source physical machine, a second data packet comprising the first data",
+     "found": true,
+     "quote": "the first host 12 modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+     "grounded": true
+    },
+    {
+     "part": "second packet comprises an identifier of a second virtual machine (the migrated VM)",
+     "found": true,
+     "quote": "modifies the address field of the received packet to reflect the provider address LA18 of migrated virtual machine 30m",
+     "grounded": true
+    },
+    {
+     "part": "second VM is the first VM after live migration from source to destination physical machine",
+     "found": true,
+     "quote": "virtual machine 30 is transferred by live migration, as indicated by arrow 48, from first host 12 to second host 14 to become migrated virtual machine 30m",
+     "grounded": true
+    },
+    {
+     "part": "identifier identifies the second VM on the destination physical machine",
+     "found": true,
+     "quote": "provider address LA18 of migrated virtual machine 30m",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "sending, by the source physical machine, the second data packet to the destination physical machine",
+     "found": true,
+     "quote": "forwards the received packet to second host 14 (arrow (3) in FIG. 4)",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "disclosed",
+   "1[c]": "disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 19479,
+   "output_tokens": 6424,
+   "cost_usd": 0.00900394,
+   "latency_ms": 34996,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3256,
+   "output_tokens": 798,
+   "cost_usd": 0.018628400000000003,
+   "latency_ms": 8021,
+   "cached": false
+  }
+ }
+}

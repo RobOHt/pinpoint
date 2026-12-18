@@ -1,0 +1,915 @@
+{
+ "case": "EP17926390",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   101,
+   31,
+   27,
+   24,
+   7,
+   29,
+   3,
+   2
+  ],
+  "1[a]": [
+   27,
+   24,
+   31,
+   53,
+   2,
+   26,
+   7,
+   28
+  ],
+  "1[b]": [
+   68,
+   53,
+   118,
+   106,
+   60,
+   111,
+   112,
+   65
+  ],
+  "1[c]": [
+   27,
+   2,
+   24,
+   31,
+   26,
+   68,
+   7,
+   6
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP17926390",
+  "claim": "rejected",
+  "reference": "US20170208019A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.009623940000000001,
+   "latency_ms": 34766,
+   "input_tokens": 19594,
+   "output_tokens": 7658,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses the preamble and, only in part, a per-slice utilization measure and threshold-triggered resource reduction, but it does not disclose determining a difference between the utility values of two slices (1[b]), so claim 1 is not anticipated; 1[a] and 1[c] are also only suggested.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 7,
+      "quote": "A slice management method according to one embodiment of the present invention is a slice management method executed in a slice management system that manages a slice being a virtual network created on a network infrastructure",
+      "start": 0,
+      "end": 226
+     },
+     {
+      "paragraph": 31,
+      "quote": "The NFVO 30 is an overall management node (functional entity) that performs management of all virtual networks (slices) constructed on the NFVI 60, which is a physical resource.",
+      "start": 0,
+      "end": 177
+     }
+    ],
+    "analysis": "D1 describes a slice management method executed by a management system for virtual networks on a network infrastructure, which is the same kind of method as the preamble recites. The NFVO 30, a management node that runs on physical servers, supplies the network-device context.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 53,
+      "quote": "The resource utilization rate indicates the utilization rate of resources allocated in the current node.",
+      "start": 187,
+      "end": 291
+     },
+     {
+      "paragraph": 55,
+      "quote": "the CPU utilization rate is the ratio of a CPU core and a clock frequency used in a slice to the allocated CPU core and clock frequency.",
+      "start": 752,
+      "end": 888
+     },
+     {
+      "paragraph": 39,
+      "quote": "Note that a plurality of services may be allocated to each slice.",
+      "start": 255,
+      "end": 320
+     }
+    ],
+    "analysis": "D1 keeps a per-slice utilization rate for each slice, which can stand in for a slice's utility value, and it allocates services to slices. However, that rate is the ratio of resources used to resources allocated, not a value expressing demand by the slice's set of services, and the association of the slice with a set of network functions is only inferred.",
+    "missing": "D1 has no utility value expressing demand for system resources by a slice's services; it measures utilization of allocated resources, and the link to a set of network functions and services is inferred."
+   },
+   {
+    "element": "1[b]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 68,
+      "quote": "a difference value between the amount of resources required for creation of a new slice or extension of an existing slice and the excess resources, for example.",
+      "start": 1063,
+      "end": 1223
+     },
+     {
+      "paragraph": 71,
+      "quote": "determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold",
+      "start": 192,
+      "end": 404
+     }
+    ],
+    "analysis": "D1's only difference is between the resources required for a new or extended slice and the excess resources, not between the utility values of two slices. Its comparisons in paragraph 71 test a single slice's utilization rate against a threshold, so no difference between two slices' values is determined.",
+    "missing": "No determination of a difference between the utility values of a first slice and a second slice; D1 only computes required resources minus excess resources and compares single utilization rates to a threshold."
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 114,
+      "quote": "reduce resources in a slice when it is determined that the probability of insufficient resources is high (e.g., when the amount of resources required to create a new slice is larger than a prestored threshold etc.)",
+      "start": 476,
+      "end": 690
+     },
+     {
+      "paragraph": 9,
+      "quote": "it is possible to create a new slice or extend an existing slice by reducing the amount of resources of an existing slice.",
+      "start": 516,
+      "end": 638
+     }
+    ],
+    "analysis": "D1 updates slice resources in response to a threshold condition, reducing resources in a slice when the amount required for a new slice exceeds a prestored threshold, which matches the threshold-triggered update of system resources. The trigger in D1 is not a difference between two slices' utility values, and the update reduces one existing slice rather than resources for a plurality of network slices.",
+    "missing": "The trigger is not a difference between two slices' utility values exceeding a threshold; D1 uses required resource amounts or single utilization rates. The update is described for one existing slice, not for a plurality of slices."
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A slice management method according to one embodiment of the present invention...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     226
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The NFVO 30 is an overall management node (functional entity) that performs...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     177
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The resource utilization rate indicates the utilization rate of resources allocated in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     187,
+     291
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the CPU utilization rate is the ratio of a CPU core and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     752,
+     888
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Note that a plurality of services may be allocated to each slice.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     255,
+     320
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a difference value between the amount of resources required for creation of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1063,
+     1223
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "determines a slice where at least one utilization rate of the memory...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     192,
+     404
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "reduce resources in a slice when it is determined that the probability...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     476,
+     690
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "it is possible to create a new slice or extend an existing...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     516,
+     638
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A slice management method according to one embodiment of the present invention...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The NFVO 30 is an overall management node (functional entity) that performs...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     31
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The resource utilization rate indicates the utilization rate of resources allocated in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     53
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the CPU utilization rate is the ratio of a CPU core and...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     55
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Note that a plurality of services may be allocated to each slice.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     39
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a difference value between the amount of resources required for creation of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     68
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "determines a slice where at least one utilization rate of the memory...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     71
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "reduce resources in a slice when it is determined that the probability...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     114
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "it is possible to create a new slice or extend an existing...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A slice management method according to one embodiment of the present invention...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     226
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The NFVO 30 is an overall management node (functional entity) that performs...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     177
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The resource utilization rate indicates the utilization rate of resources allocated in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     187,
+     291
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the CPU utilization rate is the ratio of a CPU core and...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     752,
+     888
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Note that a plurality of services may be allocated to each slice.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     255,
+     320
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a difference value between the amount of resources required for creation of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1063,
+     1223
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "determines a slice where at least one utilization rate of the memory...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     192,
+     404
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "reduce resources in a slice when it is determined that the probability...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     476,
+     690
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "it is possible to create a new slice or extend an existing...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     516,
+     638
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 1,
+    "suggested": 2,
+    "not_disclosed": 1
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 9
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A slice management method according to one embodiment of the present invention is a slice ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A method implemented at a network device in a communication network",
+      "found": true,
+      "quote": "a slice management method executed in a slice management system that manages a slice being a virtual network created on a network infrastructure",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The judge found every part of the element in the cited passage, but the chart says it is not disclosed.",
+   "evidence": "The resource utilization rate indicates the utilization rate of resources allocated in the",
+   "fix": "Review the element and upgrade the verdict if the passage discloses it.",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "determining a first utility value of a first network slice and a second utility value of a second network slice",
+      "found": true,
+      "quote": "The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate, a storage utilization rate, and a bandwidth utilization rate.",
+      "grounded": true
+     },
+     {
+      "part": "a network slice corresponding to a set of network functions for a set of services",
+      "found": true,
+      "quote": "the NFVO 30 allocates the service 1 to the slice 1, and allocates the service 2 to the slice 2.",
+      "grounded": true
+     },
+     {
+      "part": "utility value indicating a level of demand for system resources by the set of services associated with the slice",
+      "found": true,
+      "quote": "the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a difference value between the amount of resources required for creation of a new slice or",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "difference between utility values of two slices",
+    "parts": [
+     {
+      "part": "determining a difference between the first utility value and the second utility value",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "reduce resources in a slice when it is determined that the probability of insufficient res",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "difference between slice utility values exceeding a threshold as trigger",
+    "parts": [
+     {
+      "part": "in response to the difference exceeding a threshold utility value",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "updating system resources for a plurality of network slices",
+      "found": true,
+      "quote": "reduce resources in a slice when it is determined that the probability of insufficient resources is high",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A method implemented at a network device in a communication network",
+     "found": true,
+     "quote": "a slice management method executed in a slice management system that manages a slice being a virtual network created on a network infrastructure",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "determining a first utility value of a first network slice and a second utility value of a second network slice",
+     "found": true,
+     "quote": "The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate, a storage utilization rate, and a bandwidth utilization rate.",
+     "grounded": true
+    },
+    {
+     "part": "a network slice corresponding to a set of network functions for a set of services",
+     "found": true,
+     "quote": "the NFVO 30 allocates the service 1 to the slice 1, and allocates the service 2 to the slice 2.",
+     "grounded": true
+    },
+    {
+     "part": "utility value indicating a level of demand for system resources by the set of services associated with the slice",
+     "found": true,
+     "quote": "the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "difference between utility values of two slices",
+   "parts": [
+    {
+     "part": "determining a difference between the first utility value and the second utility value",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "difference between slice utility values exceeding a threshold as trigger",
+   "parts": [
+    {
+     "part": "in response to the difference exceeding a threshold utility value",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "updating system resources for a plurality of network slices",
+     "found": true,
+     "quote": "reduce resources in a slice when it is determined that the probability of insufficient resources is high",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "suggested",
+   "1[b]": "not_disclosed",
+   "1[c]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 19594,
+   "output_tokens": 7658,
+   "cost_usd": 0.009623940000000001,
+   "latency_ms": 34766,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 4197,
+   "output_tokens": 643,
+   "cost_usd": 0.0209076,
+   "latency_ms": 8806,
+   "cached": false
+  }
+ }
+}

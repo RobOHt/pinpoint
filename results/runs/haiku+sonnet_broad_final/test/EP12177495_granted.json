@@ -1,0 +1,1091 @@
+{
+ "case": "EP12177495",
+ "claim": "granted",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   5,
+   94,
+   103,
+   70,
+   83,
+   66,
+   33,
+   139
+  ],
+  "1[a]": [
+   85,
+   92,
+   5,
+   39,
+   50,
+   59,
+   130,
+   49
+  ],
+  "1[b]": [
+   4,
+   131,
+   34,
+   107,
+   132,
+   83,
+   127,
+   108
+  ],
+  "1[c]": [
+   85,
+   50,
+   64,
+   53,
+   5,
+   59,
+   62,
+   49
+  ],
+  "1[d]": [
+   5,
+   85,
+   84,
+   87,
+   92,
+   59,
+   53,
+   64
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP12177495",
+  "claim": "granted",
+  "reference": "US20110032832A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.015067539999999999,
+   "latency_ms": 62788,
+   "input_tokens": 33503,
+   "output_tokens": 10537,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Not anticipated: D1 discloses the preamble and an access apparatus receiving broadcast multimedia from a server (1[a]), but it monitors buffer length and NACK history rather than a terminal's receiving rate (1[b]), and it chooses multicast or unicast by device status and buffer state rather than by comparing the receiving rate to the multicast sending rate (1[c], 1[d]).",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 83,
+      "quote": "FIG. 4 illustrates a method 400 for delivering broadcast multimedia though a unicast connection in accordance with an aspect.",
+      "start": 0,
+      "end": 125
+     },
+     {
+      "paragraph": 137,
+      "quote": "Further, such wireless communication systems may additionally include peer-to-peer (e.g., mobile-to-mobile) ad hoc network systems often using unpaired unlicensed spectrums, 802.xx wireless LAN, BLUETOOTH and any other short- or long-range, wireless communication techniques.",
+      "start": 1212,
+      "end": 1487
+     }
+    ],
+    "analysis": "D1 describes a method of delivering broadcast multimedia to a mobile device as a multimedia service over a wireless network. Paragraph [0137] names 802.xx wireless LAN as a wireless system that may be included, so the WLAN context is disclosed.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 39,
+      "quote": "However, in accordance with some aspects, base stations controllers communicate (e.g., over the Internet) with servers owned by or leased by the multimedia providers in order to obtain the media stream.",
+      "start": 573,
+      "end": 775
+     },
+     {
+      "paragraph": 5,
+      "quote": "A typical base station can concurrently transmit multiple data streams for broadcast, multicast, and/or unicast services, wherein a data stream is a stream of data that can be of independent reception interest to a mobile terminal.",
+      "start": 280,
+      "end": 511
+     }
+    ],
+    "analysis": "The base station (access apparatus) obtains the media stream from a server, which is the claimed receipt of a stream sent by a data server. D1's broadcast multimedia stream is a one-to-many stream, which a skilled reader would take as a multicast data stream, and D1 expressly treats multicast streams as data streams a base station transmits.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 57,
+      "quote": "While receiving the second subset of packets 216 at the second data rate, server 202 and/or mobile device 204 monitor buffer length 206 and, if buffer length 206 drops below the first buffer threshold length 208, a second notification 222 is transmitted to server 202.",
+      "start": 0,
+      "end": 268
+     },
+     {
+      "paragraph": 46,
+      "quote": "For example, evaluation module 120 can review parameters, such as QAM (Quadrature Amplitude Modulation) alphabet level and coding rate and the recent rate at which mobile device 108 has been sending NACKs (Negative Acknowledgements).",
+      "start": 1050,
+      "end": 1283
+     }
+    ],
+    "analysis": "D1 has the server monitor the terminal's buffer length and the recent NACK rate, which are reception-related measures. Nothing describes the access apparatus monitoring the terminal's receiving rate itself, nor doing so in real time; buffer length and NACK history are different quantities.",
+    "missing": "monitoring the terminal's receiving rate in real time by the access apparatus (D1 monitors buffer length and NACK rate)"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 44,
+      "quote": "However, in accordance with other aspects, the broadcast multimedia 106 is transmitted to mobile device 108 at real-time rates in multicast mode.",
+      "start": 203,
+      "end": 348
+     },
+     {
+      "paragraph": 93,
+      "quote": "In some cases, it might be advantageous to shift the transmission parameters of the multicast group down to the level of the new (most disadvantaged) joining device.",
+      "start": 425,
+      "end": 590
+     }
+    ],
+    "analysis": "D1 sends the broadcast multimedia in multicast mode to devices that can join the group, and it admits a device to the group when that device is not the most disadvantaged user, so its reception level is at or above the group's level. However, that test compares NACK rate, QAM level and coding rate, not the terminal's receiving rate against the multicast sending rate.",
+    "missing": "a condition comparing the terminal's receiving rate with the multicast sending rate (D1 compares NACK rate, QAM level and coding rate to the most disadvantaged user)"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 49,
+      "quote": "Memory 124 retains instructions related to receiving a second indication that buffer length of the mobile device has dropped below first threshold length and sending a plurality of additional packets of the multimedia to mobile device at first data rate in unicast mode.",
+      "start": 95,
+      "end": 365
+     },
+     {
+      "paragraph": 93,
+      "quote": "However, if mobile device is the most disadvantaged user (“YES”), device should not join the multicast group and device is kept on unicast, at 614.",
+      "start": 979,
+      "end": 1126
+     }
+    ],
+    "analysis": "D1 switches a multicast session to unicast and sends additional packets of the same multimedia in unicast when the device's buffer drops below a threshold or when the device is the most disadvantaged user. The trigger is buffer depletion or disadvantaged status, not a receiving rate lower than the multicast sending rate, and D1 does not describe converting the multicast stream itself into a unicast stream.",
+    "missing": "a switch to unicast triggered by the terminal's receiving rate being lower than the multicast sending rate, and conversion of the multicast stream itself (D1 triggers on buffer depletion or disadvantaged status)"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 4 illustrates a method 400 for delivering broadcast multimedia though a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     125
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Further, such wireless communication systems may additionally include peer-to-peer (e.g., mobile-to-mobile) ad...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1212,
+     1487
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, in accordance with some aspects, base stations controllers communicate (e.g., over...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     573,
+     775
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A typical base station can concurrently transmit multiple data streams for broadcast,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     280,
+     511
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "While receiving the second subset of packets 216 at the second data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     268
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, evaluation module 120 can review parameters, such as QAM (Quadrature...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1050,
+     1283
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, in accordance with other aspects, the broadcast multimedia 106 is transmitted...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     203,
+     348
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some cases, it might be advantageous to shift the transmission parameters...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     425,
+     590
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Memory 124 retains instructions related to receiving a second indication that buffer...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     95,
+     365
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, if mobile device is the most disadvantaged user (“YES”), device should...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     979,
+     1126
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 4 illustrates a method 400 for delivering broadcast multimedia though a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     83
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Further, such wireless communication systems may additionally include peer-to-peer (e.g., mobile-to-mobile) ad...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     137
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, in accordance with some aspects, base stations controllers communicate (e.g., over...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     39
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A typical base station can concurrently transmit multiple data streams for broadcast,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "While receiving the second subset of packets 216 at the second data...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     57
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, evaluation module 120 can review parameters, such as QAM (Quadrature...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     46
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, in accordance with other aspects, the broadcast multimedia 106 is transmitted...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     44
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some cases, it might be advantageous to shift the transmission parameters...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     93
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Memory 124 retains instructions related to receiving a second indication that buffer...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     49
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, if mobile device is the most disadvantaged user (“YES”), device should...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     93
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 4 illustrates a method 400 for delivering broadcast multimedia though a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     125
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Further, such wireless communication systems may additionally include peer-to-peer (e.g., mobile-to-mobile) ad...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1212,
+     1487
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, in accordance with some aspects, base stations controllers communicate (e.g., over...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     573,
+     775
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A typical base station can concurrently transmit multiple data streams for broadcast,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     280,
+     511
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "While receiving the second subset of packets 216 at the second data...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     268
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, evaluation module 120 can review parameters, such as QAM (Quadrature...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1050,
+     1283
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, in accordance with other aspects, the broadcast multimedia 106 is transmitted...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     203,
+     348
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some cases, it might be advantageous to shift the transmission parameters...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     425,
+     590
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Memory 124 retains instructions related to receiving a second indication that buffer...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     95,
+     365
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, if mobile device is the most disadvantaged user (“YES”), device should...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     979,
+     1126
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 2,
+    "suggested": 3,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 10
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "FIG. 4 illustrates a method 400 for delivering broadcast multimedia though a unicast conne",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A method for carrying out a multimedia service",
+      "found": true,
+      "quote": "FIG. 4 illustrates a method 400 for delivering broadcast multimedia though a unicast connection in accordance with an aspect.",
+      "grounded": true
+     },
+     {
+      "part": "in a wireless local area network",
+      "found": true,
+      "quote": "802.xx wireless LAN, BLUETOOTH and any other short- or long-range, wireless communication techniques.",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, in accordance with some aspects, base stations controllers communicate (e.g., ove",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "receiving a multicast data stream",
+      "found": true,
+      "quote": "A typical base station can concurrently transmit multiple data streams for broadcast, multicast, and/or unicast services",
+      "grounded": true
+     },
+     {
+      "part": "by an access apparatus (base station)",
+      "found": true,
+      "quote": "base stations controllers communicate (e.g., over the Internet) with servers owned by or leased by the multimedia providers in order to obtain the media stream",
+      "grounded": true
+     },
+     {
+      "part": "sent by a data server",
+      "found": true,
+      "quote": "communicate (e.g., over the Internet) with servers owned by or leased by the multimedia providers in order to obtain the media stream",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "While receiving the second subset of packets 216 at the second data rate, server 202 and/o",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "",
+    "parts": [
+     {
+      "part": "monitoring in real time a receiving rate of a terminal",
+      "found": true,
+      "quote": "server 202 and/or mobile device 204 monitor buffer length 206 and, if buffer length 206 drops below the first buffer threshold length 208",
+      "grounded": true
+     },
+     {
+      "part": "by the access apparatus",
+      "found": true,
+      "quote": "server 202 can autonomously determine that buffer length of mobile device 204 is below the first threshold length (e.g., based on the number of NACKs received",
+      "grounded": true
+     },
+     {
+      "part": "terminal connected to the access apparatus",
+      "found": true,
+      "quote": "the recent rate at which mobile device 108 has been sending NACKs (Negative Acknowledgements)",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, in accordance with other aspects, the broadcast multimedia 106 is transmitted to ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "Condition comparing terminal receiving rate to multicast sending rate; passages base mode on buffer length, NACK/most-disadvantaged-user status",
+    "parts": [
+     {
+      "part": "condition: receiving rate of terminal is higher than or equal to the multicast sending rate",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "sending in multicast mode the multicast data stream from the data server to the terminal",
+      "found": true,
+      "quote": "the broadcast multimedia 106 is transmitted to mobile device 108 at real-time rates in multicast mode",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Memory 124 retains instructions related to receiving a second indication that buffer lengt",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "Condition comparing terminal receiving rate to multicast sending rate; passages use buffer-length drop or most-disadvantaged status as trigger",
+    "parts": [
+     {
+      "part": "condition: receiving rate of terminal is lower than the multicast sending rate",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "converting the multicast stream from the data server into a unicast stream by the access apparatus",
+      "found": true,
+      "quote": "sending a plurality of additional packets of the multimedia to mobile device at first data rate in unicast mode",
+      "grounded": true
+     },
+     {
+      "part": "sending the unicast data stream to the terminal",
+      "found": true,
+      "quote": "device is kept on unicast, at 614",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A method for carrying out a multimedia service",
+     "found": true,
+     "quote": "FIG. 4 illustrates a method 400 for delivering broadcast multimedia though a unicast connection in accordance with an aspect.",
+     "grounded": true
+    },
+    {
+     "part": "in a wireless local area network",
+     "found": true,
+     "quote": "802.xx wireless LAN, BLUETOOTH and any other short- or long-range, wireless communication techniques.",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "receiving a multicast data stream",
+     "found": true,
+     "quote": "A typical base station can concurrently transmit multiple data streams for broadcast, multicast, and/or unicast services",
+     "grounded": true
+    },
+    {
+     "part": "by an access apparatus (base station)",
+     "found": true,
+     "quote": "base stations controllers communicate (e.g., over the Internet) with servers owned by or leased by the multimedia providers in order to obtain the media stream",
+     "grounded": true
+    },
+    {
+     "part": "sent by a data server",
+     "found": true,
+     "quote": "communicate (e.g., over the Internet) with servers owned by or leased by the multimedia providers in order to obtain the media stream",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "",
+   "parts": [
+    {
+     "part": "monitoring in real time a receiving rate of a terminal",
+     "found": true,
+     "quote": "server 202 and/or mobile device 204 monitor buffer length 206 and, if buffer length 206 drops below the first buffer threshold length 208",
+     "grounded": true
+    },
+    {
+     "part": "by the access apparatus",
+     "found": true,
+     "quote": "server 202 can autonomously determine that buffer length of mobile device 204 is below the first threshold length (e.g., based on the number of NACKs received",
+     "grounded": true
+    },
+    {
+     "part": "terminal connected to the access apparatus",
+     "found": true,
+     "quote": "the recent rate at which mobile device 108 has been sending NACKs (Negative Acknowledgements)",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "Condition comparing terminal receiving rate to multicast sending rate; passages base mode on buffer length, NACK/most-disadvantaged-user status",
+   "parts": [
+    {
+     "part": "condition: receiving rate of terminal is higher than or equal to the multicast sending rate",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "sending in multicast mode the multicast data stream from the data server to the terminal",
+     "found": true,
+     "quote": "the broadcast multimedia 106 is transmitted to mobile device 108 at real-time rates in multicast mode",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "Condition comparing terminal receiving rate to multicast sending rate; passages use buffer-length drop or most-disadvantaged status as trigger",
+   "parts": [
+    {
+     "part": "condition: receiving rate of terminal is lower than the multicast sending rate",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "converting the multicast stream from the data server into a unicast stream by the access apparatus",
+     "found": true,
+     "quote": "sending a plurality of additional packets of the multimedia to mobile device at first data rate in unicast mode",
+     "grounded": true
+    },
+    {
+     "part": "sending the unicast data stream to the terminal",
+     "found": true,
+     "quote": "device is kept on unicast, at 614",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "suggested",
+   "1[c]": "not_disclosed",
+   "1[d]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 33503,
+   "output_tokens": 10537,
+   "cost_usd": 0.015067539999999999,
+   "latency_ms": 62788,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 5776,
+   "output_tokens": 1143,
+   "cost_usd": 0.0323879,
+   "latency_ms": 22413,
+   "cached": false
+  }
+ }
+}

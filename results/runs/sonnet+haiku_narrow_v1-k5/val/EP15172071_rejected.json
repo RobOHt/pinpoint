@@ -1,0 +1,460 @@
+{
+ "case": "EP15172071",
+ "claim": "rejected",
+ "config": "sonnet+haiku/narrow",
+ "candidates": {
+  "1[pre]": [
+   12,
+   34,
+   20,
+   79,
+   2
+  ],
+  "1[a]": [
+   18,
+   4,
+   5,
+   36,
+   71
+  ],
+  "1[b]": [
+   23,
+   6,
+   7,
+   30,
+   79
+  ],
+  "1[c]": [
+   46,
+   7,
+   30,
+   25,
+   31
+  ],
+  "1[d]": [
+   72,
+   81,
+   36,
+   21,
+   25
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP15172071",
+  "claim": "rejected",
+  "reference": "US20080072322A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 5,
+   "construction": "narrow",
+   "cost_usd": 0.0423046,
+   "latency_ms": 20679,
+   "input_tokens": 5923,
+   "output_tokens": 2148,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 does not anticipate claim 1: elements 1[a], 1[c] and 1[d] are only suggested (no generated testing platform, no protocol-to-port mapping, no computed metric of parameters), although the preamble and 1[b] are met.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 2,
+      "quote": "The present invention relates to automated delivery of attacks for security analysis of hardware and/or software.",
+      "start": 0,
+      "end": 113
+     }
+    ],
+    "analysis": "D1 describes a method and system for security analysis of software by delivering attacks, which is the same kind of method as determining an attack surface of software.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 18,
+      "quote": "A security analyzer (a platform for analyzing the security of a device) 110 tests a device-under-analysis (DUA) 120 by sending one or more test messages 130 to the DUA",
+      "start": 0,
+      "end": 167
+     }
+    ],
+    "analysis": "D1's security analyzer is a platform that tests a device-under-analysis, which corresponds to a testing platform. D1 does not describe generating that platform for testing a deployment of software code.",
+    "missing": "generating the platform; testing a deployment of software code"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 20,
+      "quote": "In one embodiment, the security analyzer 110 can discover the protocols supported by a DUA 120 in addition to testing them.",
+      "start": 741,
+      "end": 864
+     }
+    ],
+    "analysis": "The analyzer, which is software run on a processor, discovers the protocols of the device-under-analysis. D1 defines the \"protocol deployment\" as the implementation and configuration used by the DUA, so this corresponds to identifying protocols used by the deployment.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 46,
+      "quote": "For example, the determination of the state of network layer protocol (e.g., TPv4 or TPv6) can affect the determination of the port setting for the application layer protocol (e.g., FTP).",
+      "start": 278,
+      "end": 465
+     }
+    ],
+    "analysis": "D1 relates an application-layer protocol to a port setting, which is loosely analogous to the claimed mapping. D1 does not expressly map identified protocols to at least one port in the deployment.",
+    "missing": "express mapping of the identified protocols to a port in the deployment"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 72,
+      "quote": "These tools can enable the user to perform, for example, reporting, trending, auditing, and comparative metrics on analysis results.",
+      "start": 104,
+      "end": 236
+     }
+    ],
+    "analysis": "D1 mentions generic comparative metrics on analysis results. It does not describe computing a metric made up of parameters for the deployment.",
+    "missing": "computing a metric comprising parameters for the deployment"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose attack surface.",
+   "evidence": "The present invention relates to automated delivery of attacks for security analysis of ha",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "attack surface",
+    "parts": [
+     {
+      "part": "method of determining the security of software",
+      "found": true,
+      "quote": "automated delivery of attacks for security analysis of hardware and/or software",
+      "grounded": true
+     },
+     {
+      "part": "attack surface",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A security analyzer (a platform for analyzing the security of a device) 110 tests a device",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "generating with processors; deployment of software code",
+    "parts": [
+     {
+      "part": "platform for testing",
+      "found": true,
+      "quote": "A security analyzer (a platform for analyzing the security of a device) 110 tests a device-under-analysis (DUA) 120",
+      "grounded": true
+     },
+     {
+      "part": "generating, with one or more processors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "deployment of software code (D1 tests a device, not a software deployment)",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose protocols used by a deployment; processors.",
+   "evidence": "In one embodiment, the security analyzer 110 can discover the protocols supported by a DUA",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "protocols used by a deployment; processors",
+    "parts": [
+     {
+      "part": "identifying protocols",
+      "found": true,
+      "quote": "the security analyzer 110 can discover the protocols supported by a DUA 120",
+      "grounded": true
+     },
+     {
+      "part": "protocols used by at least one deployment (D1 says supported by a DUA, not used by a deployment)",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "with one or more processors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, the determination of the state of network layer protocol (e.g., TPv4 or TPv6)",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "explicit mapping of protocols to a port; processors",
+    "parts": [
+     {
+      "part": "protocol associated with a port setting",
+      "found": true,
+      "quote": "the determination of the port setting for the application layer protocol (e.g., FTP)",
+      "grounded": true
+     },
+     {
+      "part": "mapping the protocols to a port",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "with one or more processors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "These tools can enable the user to perform, for example, reporting, trending, auditing, an",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "parameters for the deployment; processors",
+    "parts": [
+     {
+      "part": "computing a metric",
+      "found": true,
+      "quote": "reporting, trending, auditing, and comparative metrics on analysis results",
+      "grounded": true
+     },
+     {
+      "part": "metric comprising parameters for the deployment",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "with one or more processors",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "not_disclosed",
+   "missing": "attack surface",
+   "parts": [
+    {
+     "part": "method of determining the security of software",
+     "found": true,
+     "quote": "automated delivery of attacks for security analysis of hardware and/or software",
+     "grounded": true
+    },
+    {
+     "part": "attack surface",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "generating with processors; deployment of software code",
+   "parts": [
+    {
+     "part": "platform for testing",
+     "found": true,
+     "quote": "A security analyzer (a platform for analyzing the security of a device) 110 tests a device-under-analysis (DUA) 120",
+     "grounded": true
+    },
+    {
+     "part": "generating, with one or more processors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "deployment of software code (D1 tests a device, not a software deployment)",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "protocols used by a deployment; processors",
+   "parts": [
+    {
+     "part": "identifying protocols",
+     "found": true,
+     "quote": "the security analyzer 110 can discover the protocols supported by a DUA 120",
+     "grounded": true
+    },
+    {
+     "part": "protocols used by at least one deployment (D1 says supported by a DUA, not used by a deployment)",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "with one or more processors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "explicit mapping of protocols to a port; processors",
+   "parts": [
+    {
+     "part": "protocol associated with a port setting",
+     "found": true,
+     "quote": "the determination of the port setting for the application layer protocol (e.g., FTP)",
+     "grounded": true
+    },
+    {
+     "part": "mapping the protocols to a port",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "with one or more processors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "parameters for the deployment; processors",
+   "parts": [
+    {
+     "part": "computing a metric",
+     "found": true,
+     "quote": "reporting, trending, auditing, and comparative metrics on analysis results",
+     "grounded": true
+    },
+    {
+     "part": "metric comprising parameters for the deployment",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "with one or more processors",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "not_disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "not_disclosed",
+   "1[d]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 5923,
+   "output_tokens": 2148,
+   "cost_usd": 0.0423046,
+   "latency_ms": 20679,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2588,
+   "output_tokens": 3688,
+   "cost_usd": 0.0025994699999999996,
+   "latency_ms": 20987,
+   "cached": false
+  }
+ }
+}

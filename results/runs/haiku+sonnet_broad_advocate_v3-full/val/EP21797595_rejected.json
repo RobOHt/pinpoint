@@ -1,0 +1,843 @@
+{
+ "case": "EP21797595",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad/advocate",
+ "candidates": {
+  "1[pre]": [
+   32,
+   28,
+   24,
+   16,
+   34,
+   25,
+   165,
+   143
+  ],
+  "1[a]": [
+   54,
+   17,
+   21,
+   87,
+   151,
+   56,
+   67,
+   14
+  ],
+  "1[b]": [
+   21,
+   87,
+   151,
+   57,
+   14,
+   88,
+   148,
+   67
+  ],
+  "1[c]": [
+   10,
+   55,
+   51,
+   116,
+   38,
+   141,
+   44,
+   17
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP21797595",
+  "claim": "rejected",
+  "reference": "EP3514689A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "advocate",
+   "context": "full",
+   "cost_usd": 0.010319659999999998,
+   "latency_ms": 29793,
+   "input_tokens": 23736,
+   "output_tokens": 6967,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses the preamble, the LRU-based selection of a first page, and batched sequential swap-out to a swap partition, but does not disclose that the second swap-out page is determined based on the first, so element 1[b] is missing.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 32,
+      "quote": "A memory management method provided in the embodiments of the present invention is mainly applied to a terminal device that uses a Linux-kernel operating system and that has a multi-core CPU.",
+      "start": 0,
+      "end": 191
+     },
+     {
+      "paragraph": 4,
+      "quote": "To be specific, data of a least recently used application is swapped out from the memory to a swap (swap) partition.",
+      "start": 560,
+      "end": 676
+     }
+    ],
+    "analysis": "D1 describes a memory management (page swap-out) method on a terminal with a multi-core CPU (processor), RAM (memory device) and a swap partition (swap device), where the data of applications is swapped out. This is the same kind of method as the preamble.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 54,
+      "quote": "For each page frame (page frame) in a least recently used (Least Recently Used, LRU for short) linked list in the memory, if it is determined that the page frame is dirty and can be written back, or can be swapped out, a memory page in the page frame is determined as the memory page that needs to be swapped out.",
+      "start": 10,
+      "end": 323
+     }
+    ],
+    "analysis": "D1 determines, from an LRU linked list in memory, a memory page that needs to be swapped out, which corresponds to determining a to-be-swapped-out first swap-out page of the memory device from an LRU linked list.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 21,
+      "quote": "for a currently traversed VMA, determining a page frame corresponding to a page table entry corresponding to the currently traversed VMA, isolating the determined page frame from an LRU linked list",
+      "start": 295,
+      "end": 492
+     }
+    ],
+    "analysis": "D1 determines several page frames from the LRU linked list by walking the page table entries of the same VMA, so a second page is selected from the LRU list in the same traversal. D1 does not describe the second page being determined based on the first page; that dependence must be read in.",
+    "missing": "second swap-out page determined based on the first swap-out page; D1 selects each page from the VMA page-table walk with no described dependence on the first page"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 92,
+      "quote": "Then, the linked list of isolated pages in the work task is traversed to sequentially obtain each page frame descriptor and attempt to reclaim the page frame.",
+      "start": 266,
+      "end": 424
+     },
+     {
+      "paragraph": 100,
+      "quote": "The quantity of pages in a single swap is usually 32 by default.",
+      "start": 133,
+      "end": 197
+     },
+     {
+      "paragraph": 19,
+      "quote": "writing data in the page frame to a swap partition or back to a file system",
+      "start": 872,
+      "end": 947
+     }
+    ],
+    "analysis": "D1 swaps out a batch of isolated pages in one work task, traversing the list sequentially to reclaim each page, and writes the page data to a swap partition, so the first and second pages are swapped out consecutively to the swap device. The batch ordering is inherent in the sequential traversal.",
+    "missing": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A memory management method provided in the embodiments of the present invention...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     191
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To be specific, data of a least recently used application is swapped...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     560,
+     676
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For each page frame (page frame) in a least recently used (Least...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     10,
+     323
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "for a currently traversed VMA, determining a page frame corresponding to a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     295,
+     492
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Then, the linked list of isolated pages in the work task is...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     266,
+     424
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The quantity of pages in a single swap is usually 32 by...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     133,
+     197
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "writing data in the page frame to a swap partition or back...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     872,
+     947
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A memory management method provided in the embodiments of the present invention...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     32
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To be specific, data of a least recently used application is swapped...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For each page frame (page frame) in a least recently used (Least...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     54
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "for a currently traversed VMA, determining a page frame corresponding to a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     21
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Then, the linked list of isolated pages in the work task is...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     92
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The quantity of pages in a single swap is usually 32 by...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     100
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "writing data in the page frame to a swap partition or back...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     19
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A memory management method provided in the embodiments of the present invention...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     191
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To be specific, data of a least recently used application is swapped...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     560,
+     676
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For each page frame (page frame) in a least recently used (Least...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     10,
+     323
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "for a currently traversed VMA, determining a page frame corresponding to a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     295,
+     492
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Then, the linked list of isolated pages in the work task is...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     266,
+     424
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The quantity of pages in a single swap is usually 32 by...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     133,
+     197
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "writing data in the page frame to a swap partition or back...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     872,
+     947
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 3,
+    "suggested": 1,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 7
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A memory management method provided in the embodiments of the present invention is mainly ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A page swap method applied to a storage system",
+      "found": true,
+      "quote": "the memory management method provided in the embodiments of the present invention may also be applied to other types of computer systems, for example, a household appliance or a server",
+      "grounded": true
+     },
+     {
+      "part": "processor",
+      "found": true,
+      "quote": "a terminal device that uses a Linux-kernel operating system and that has a multi-core CPU",
+      "grounded": true
+     },
+     {
+      "part": "memory device",
+      "found": true,
+      "quote": "data of a least recently used application is swapped out from the memory to a swap (swap) partition",
+      "grounded": true
+     },
+     {
+      "part": "swap device",
+      "found": true,
+      "quote": "swapped out from the memory to a swap (swap) partition",
+      "grounded": true
+     },
+     {
+      "part": "memory stores a plurality of pages of different applications",
+      "found": true,
+      "quote": "there are a large quantity of system services and applications at a background",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For each page frame (page frame) in a least recently used (Least Recently Used, LRU for sh",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "determining from an LRU linked list",
+      "found": true,
+      "quote": "For each page frame (page frame) in a least recently used (Least Recently Used, LRU for short) linked list in the memory",
+      "grounded": true
+     },
+     {
+      "part": "a to-be-swapped-out first swap-out page of the memory device",
+      "found": true,
+      "quote": "a memory page in the page frame is determined as the memory page that needs to be swapped out",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "for a currently traversed VMA, determining a page frame corresponding to a page table entr",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "Second page determined based on the first swap-out page; D1 selects pages by traversing VMAs, not by reference to a first page",
+    "parts": [
+     {
+      "part": "determining a second swap-out page from the LRU linked list",
+      "found": true,
+      "quote": "determining a page frame corresponding to a page table entry corresponding to the currently traversed VMA, isolating the determined page frame from an LRU linked list",
+      "grounded": true
+     },
+     {
+      "part": "based on the first swap-out page",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Then, the linked list of isolated pages in the work task is traversed to sequentially obta",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "when the first swap-out page is swapped out of the memory device",
+      "found": true,
+      "quote": "writing data in the page frame to a swap partition or back to a file system",
+      "grounded": true
+     },
+     {
+      "part": "consecutively swapping out the first and second swap-out pages to the swap device",
+      "found": true,
+      "quote": "Check whether a quantity of page frames in the linked list of isolated pages reaches a quantity of pages in a single swap.",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A page swap method applied to a storage system",
+     "found": true,
+     "quote": "the memory management method provided in the embodiments of the present invention may also be applied to other types of computer systems, for example, a household appliance or a server",
+     "grounded": true
+    },
+    {
+     "part": "processor",
+     "found": true,
+     "quote": "a terminal device that uses a Linux-kernel operating system and that has a multi-core CPU",
+     "grounded": true
+    },
+    {
+     "part": "memory device",
+     "found": true,
+     "quote": "data of a least recently used application is swapped out from the memory to a swap (swap) partition",
+     "grounded": true
+    },
+    {
+     "part": "swap device",
+     "found": true,
+     "quote": "swapped out from the memory to a swap (swap) partition",
+     "grounded": true
+    },
+    {
+     "part": "memory stores a plurality of pages of different applications",
+     "found": true,
+     "quote": "there are a large quantity of system services and applications at a background",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "determining from an LRU linked list",
+     "found": true,
+     "quote": "For each page frame (page frame) in a least recently used (Least Recently Used, LRU for short) linked list in the memory",
+     "grounded": true
+    },
+    {
+     "part": "a to-be-swapped-out first swap-out page of the memory device",
+     "found": true,
+     "quote": "a memory page in the page frame is determined as the memory page that needs to be swapped out",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "Second page determined based on the first swap-out page; D1 selects pages by traversing VMAs, not by reference to a first page",
+   "parts": [
+    {
+     "part": "determining a second swap-out page from the LRU linked list",
+     "found": true,
+     "quote": "determining a page frame corresponding to a page table entry corresponding to the currently traversed VMA, isolating the determined page frame from an LRU linked list",
+     "grounded": true
+    },
+    {
+     "part": "based on the first swap-out page",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "when the first swap-out page is swapped out of the memory device",
+     "found": true,
+     "quote": "writing data in the page frame to a swap partition or back to a file system",
+     "grounded": true
+    },
+    {
+     "part": "consecutively swapping out the first and second swap-out pages to the swap device",
+     "found": true,
+     "quote": "Check whether a quantity of page frames in the linked list of isolated pages reaches a quantity of pages in a single swap.",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": [
+   "judge reply held more than one JSON object; used the most complete one"
+  ]
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 23736,
+   "output_tokens": 6967,
+   "cost_usd": 0.010319659999999998,
+   "latency_ms": 29793,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3579,
+   "output_tokens": 1686,
+   "cost_usd": 0.028677700000000004,
+   "latency_ms": 9827,
+   "cached": false
+  }
+ }
+}

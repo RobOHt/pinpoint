@@ -1,0 +1,488 @@
+{
+ "schema": "pinpoint.faults/1",
+ "generated": "2026-12-18T01:09:10Z",
+ "seed": 20261217,
+ "dataset": "FiNE-Patents test split, rejected claim 1, charts built from the examiner's citations",
+ "cases": 1594,
+ "charted": 860,
+ "preamble_from_closest_paragraph": 380,
+ "documents_missing": 1,
+ "charts_not_built": 733,
+ "clean": {
+  "charts": 860,
+  "citations": 4029,
+  "charts_with_a_fail": 0,
+  "fails": {
+   "coverage": 0,
+   "quote": 0,
+   "locator": 0,
+   "anchor": 0,
+   "rollup": 0,
+   "duplicate": 0
+  },
+  "warns": {
+   "coverage": 0,
+   "quote": 0,
+   "locator": 0,
+   "anchor": 0,
+   "rollup": 0,
+   "duplicate": 205
+  }
+ },
+ "kinds": [
+  {
+   "kind": "wrong_paragraph",
+   "title": "Right quote, wrong paragraph",
+   "seen_in_practice": "A citation that points one paragraph off, or a PDF page index instead of the printed page.",
+   "expected_check": "locator",
+   "expected_status": "fail",
+   "expected_certainty": "Definite",
+   "n": 860,
+   "caught": 860,
+   "caught_any": 860,
+   "false_alarms": 0,
+   "false_alarms_on_clean": 0,
+   "skipped": 0,
+   "example": {
+    "case": "EP13876082",
+    "element": "1[d]",
+    "change": "Moved the citation of 1[d] from paragraph [0087] to [0085], keeping the quote.",
+    "before": {
+     "paragraph": 87,
+     "quote": "FIG. 5 shows topic-based message routing.",
+     "start": 0,
+     "end": 41
+    },
+    "after": {
+     "paragraph": 85,
+     "quote": "FIG. 5 shows topic-based message routing.",
+     "start": 0,
+     "end": 41
+    },
+    "result": {
+     "id": "L-5",
+     "check": "locator",
+     "element": "1[d]",
+     "citation": 0,
+     "status": "fail",
+     "certainty": "Definite",
+     "issue": "The quote is in paragraph [0087], not [0085].",
+     "evidence": "FIG. 5 shows topic-based message routing.",
+     "fix": "Cite paragraph [0087].",
+     "details": {
+      "match": "not_found",
+      "found_in": [
+       87
+      ],
+      "match_elsewhere": "exact"
+     }
+    },
+    "paragraphs": {
+     "85": "Example #4: A string with a wildcard of T1.T2*.T3.T4 would match T1.T2a.T3.T4 and T1.T2b.T3.T4 but would not match T1.T5a.T3.T4",
+     "87": "FIG. 5 shows topic-based message routing. As indicated, a topic might be defined as a token-based string, such as T1.T2.T3.T4, where T1, T2, T3 and T4 are strings of variable lengths. As can be seen, incoming messages with particular topic notations 400 are selectively routed to communications channels 404, and the routing determination is made based on a routing table 402. The mapping of the topic subscription to the channel defines the route and is used to propagate messages throughout the publish/subscribe network. The superset of all these routes, or mapping between subscriptions and channels, defines the routing table. The routing table is also referred to as the subscription table. The subscription table for routing via string-based topics can be structured in a number of ways, but is preferably configured for optimizing its size as well as the routing lookup speed. In one implementation, the subscription table may be defined as a dynamic hash map structure, and in another implementation the subscription table may be arranged in a tree structure as shown in the diagram of FIG. 5"
+    },
+    "element_text": "after the message or the identification information corresponding to the message is transmitted to an end point of each transmission path, sending the message to a subscriber corresponding to the end point of the transmission path",
+    "reference": "US20060149840A1"
+   }
+  },
+  {
+   "kind": "prefix_anchor",
+   "title": "Highlight on a different sentence",
+   "seen_in_practice": "The highlight lands on another sentence that starts with the same words as the quote.",
+   "expected_check": "anchor",
+   "expected_status": "fail",
+   "expected_certainty": "Definite",
+   "n": 841,
+   "caught": 841,
+   "caught_any": 841,
+   "false_alarms": 0,
+   "false_alarms_on_clean": 0,
+   "skipped": 19,
+   "example": {
+    "case": "EP16153890",
+    "element": "1[a]",
+    "change": "Moved the highlight of 1[a] to another sentence of the same paragraph.",
+    "before": {
+     "paragraph": 98,
+     "quote": "The BLE communication unit 111 supports a BLE communication function.",
+     "start": 0,
+     "end": 69
+    },
+    "after": {
+     "paragraph": 98,
+     "quote": "The BLE communication unit 111 supports a BLE communication function.",
+     "start": 225,
+     "end": 349
+    },
+    "result": {
+     "id": "A-2",
+     "check": "anchor",
+     "element": "1[a]",
+     "citation": 0,
+     "status": "fail",
+     "certainty": "Definite",
+     "issue": "The highlight is on a different sentence that shares only its first 5 words with the quote.",
+     "evidence": "The BLE communication unit 111 may scan the BLE device 200 for...",
+     "fix": "Move the highlight to characters 0 to 69.",
+     "details": {
+      "reason": "different_sentence",
+      "given": true,
+      "anchor": [
+       225,
+       349
+      ],
+      "expected": [
+       0,
+       69
+      ],
+      "shared_words": 5
+     }
+    },
+    "paragraphs": {
+     "98": "The BLE communication unit 111 supports a BLE communication function. For example, the BLE communication unit 111 may receive a signal which is broadcast from the external BLE device 200 in the form of an advertising packet. The BLE communication unit 111 may scan the BLE device 200 for a predetermined period of time or upon a request from a user."
+    },
+    "element_text": "at least one processor",
+    "reference": "US20140073252A1"
+   }
+  },
+  {
+   "kind": "artifact_newline",
+   "title": "Extraction artifact inside a quote",
+   "seen_in_practice": "A bullet break that became a stray n between two sentences.",
+   "expected_check": "quote",
+   "expected_status": "warn",
+   "expected_certainty": "Definite",
+   "n": 833,
+   "caught": 833,
+   "caught_any": 833,
+   "false_alarms": 0,
+   "false_alarms_on_clean": 0,
+   "skipped": 27,
+   "example": {
+    "case": "EP18151872",
+    "element": "1[pre]",
+    "change": "Inserted a stray \"n\" between two sentences or clauses of the quote of 1[pre].",
+    "before": {
+     "paragraph": 43,
+     "quote": "At 701, an acoustic signal may be received at a first device.",
+     "start": 94,
+     "end": 155
+    },
+    "after": {
+     "paragraph": 43,
+     "quote": "At 701, n an acoustic signal may be received at a first device.",
+     "start": 94,
+     "end": 155
+    },
+    "result": {
+     "id": "Q-1",
+     "check": "quote",
+     "element": "1[pre]",
+     "citation": 0,
+     "status": "warn",
+     "certainty": "Definite",
+     "issue": "The quote contains an extraction artifact, a stray \"n\" between two sentences or clauses.",
+     "evidence": "701, n an",
+     "fix": "Remove the stray \"n\" from the quote.",
+     "details": {
+      "match": "artifact",
+      "span": [
+       94,
+       154
+      ],
+      "normalizations": [
+       "edge_punctuation"
+      ],
+      "artifacts": [
+       {
+        "kind": "stray_letter",
+        "text": "n"
+       }
+      ]
+     }
+    },
+    "paragraphs": {
+     "43": "FIG. 7 illustrates an example of a process for a pairing manager, according to some examples. At 701, an acoustic signal may be received at a first device. The acoustic signal may be received at a microphone coupled to the first device. The acoustic signal may be encoded with data representing a first parameter associated with a second device. At 702, an electromagnetic signal may be received at the first device. The electromagnetic signal may be received at an antenna coupled to the first device. The electromagnetic signal may be encoded with data representing a second parameter associated with the second device. At 703, a match may be determined between the first parameter and the second parameter. The match may be determined based on an exact match, a substantial similarity, a best match, a process of elimination, a mismatch, and the like. Based on the match, the second device may be identified or authenticated to be the device with which the first device is to pair. At 704, a pairing of the first device and the second device may be established. Data representing a key may be generated, and the key may be used to authenticate the pairing of the first device and the second device. A pairing may be an ad hoc network between the first device and the second device. A pairing may be a secure connection between the first device and the second device. The key may be used to encrypt or decrypt data exchanged between the first device and the second device. The key may be a basis for creating additional encryption keys for securing the communications between the first device and the second device. Generation of the key may be a function of other information in addition to the first parameter and the second parameter, such as keys, nonces, and the like. Based on the pairing, the first device and the second device may communicate in an ad hoc or peer-to-peer network. The first device and the second device may have a secure connection. The first device and the second device may have a link key, which may be used to authenticate the secure connection."
+    },
+    "element_text": "A method for verifying whether an electronic device is one of a group of known devices, comprising",
+    "reference": "US20150318874A1"
+   }
+  },
+  {
+   "kind": "hyphen_linebreak",
+   "title": "Line break hyphen inside a word",
+   "seen_in_practice": "A word split across two lines of a PDF, copied as \"detec- tor\"; benign, so it must not raise an alarm.",
+   "expected_check": "quote",
+   "expected_status": "pass",
+   "expected_certainty": null,
+   "n": 859,
+   "caught": 859,
+   "caught_any": 0,
+   "false_alarms": 0,
+   "false_alarms_on_clean": 0,
+   "skipped": 1,
+   "example": {
+    "case": "EP12857699",
+    "element": "1[pre]",
+    "change": "Split the word \"benefits\" in the quote of 1[pre] with a line break hyphen.",
+    "before": {
+     "paragraph": 3,
+     "quote": "Global control offers several benefits.",
+     "start": 0,
+     "end": 39
+    },
+    "after": {
+     "paragraph": 3,
+     "quote": "Global control offers several ben- efits.",
+     "start": 0,
+     "end": 39
+    },
+    "result": {
+     "id": "Q-1",
+     "check": "quote",
+     "element": "1[pre]",
+     "citation": 0,
+     "status": "pass",
+     "certainty": null,
+     "issue": "",
+     "evidence": "Global control offers several ben- efits.",
+     "fix": "",
+     "details": {
+      "match": "normalized",
+      "span": [
+       0,
+       39
+      ],
+      "normalizations": [
+       "hyphenated_line_break"
+      ]
+     }
+    },
+    "paragraphs": {
+     "3": "Global control offers several benefits. One benefit is the consistent implementation of global policies. For example, instead of having to ensure that firewall rules at each individual router are consistent across the network, in an OpenFlow network the global controller requires only one description of an global access control policy. Another benefit is that the global controller, by participating in all flow-setup decisions, has better visibility of network conditions, and can make globally sound admission-control and quality of service (QoS) decisions."
+    },
+    "element_text": "A method for generating an entry, comprising",
+    "reference": "US20110273988A1"
+   },
+   "note": "Benign: caught counts the injections that every check still passes."
+  },
+  {
+   "kind": "fabricated_quote",
+   "title": "Quote that is not in the document",
+   "seen_in_practice": "A plausible sentence the model wrote, presented as a quotation.",
+   "expected_check": "locator",
+   "expected_status": "fail",
+   "expected_certainty": "Definite",
+   "n": 860,
+   "caught": 860,
+   "caught_any": 860,
+   "false_alarms": 0,
+   "false_alarms_on_clean": 0,
+   "skipped": 0,
+   "example": {
+    "case": "EP23152602",
+    "element": "1[e]",
+    "change": "Replaced the quote of 1[e] with a sentence that D1 does not contain.",
+    "before": {
+     "paragraph": 28,
+     "quote": "Δt = The time between two samples of meter data time series MD.",
+     "start": 98,
+     "end": 161
+    },
+    "after": {
+     "paragraph": 28,
+     "quote": "In this embodiment, the analysis data is provided."
+    },
+    "result": {
+     "id": "L-6",
+     "check": "locator",
+     "element": "1[e]",
+     "citation": 0,
+     "status": "fail",
+     "certainty": "Definite",
+     "issue": "The quote is not in D1.",
+     "evidence": "In this embodiment, the analysis data is provided.",
+     "fix": "Quote a passage that is in D1.",
+     "details": {
+      "match": "not_found",
+      "found_in": []
+     }
+    },
+    "paragraphs": {
+     "28": "Where: Q_AVGn = The average flow to the time n. T_VOLn = Flow-weighted temperature to the time n. Δt = The time between two samples of meter data time series MD. Vn = The accumulated volume at time v. εn = The integrated flow temperature product ITFP at time n."
+    },
+    "element_text": "the analysis data",
+    "reference": "EP3531368A1"
+   }
+  },
+  {
+   "kind": "unsupported_passage",
+   "title": "Real quote that does not support the element",
+   "seen_in_practice": "A verbatim passage about a different component, cited as evidence.",
+   "expected_check": "support",
+   "expected_status": "fail",
+   "expected_certainty": "Probable",
+   "n": 855,
+   "caught": null,
+   "caught_any": 0,
+   "false_alarms": 0,
+   "false_alarms_on_clean": null,
+   "skipped": 5,
+   "example": {
+    "case": "EP19750263",
+    "element": "1[b]",
+    "change": "Replaced the citation of 1[b] with a sentence of paragraph [0010], which the examiner did not cite.",
+    "before": {
+     "paragraph": 47,
+     "quote": "(c) Similar to (A) or (B) wherein c-RNTI values are allocated in blocks.",
+     "start": 0,
+     "end": 72
+    },
+    "after": {
+     "paragraph": 10,
+     "quote": "The RNC provides control functionalities for one or more Node Bs.",
+     "start": 588,
+     "end": 653
+    },
+    "result": {
+     "id": "Q-3",
+     "check": "quote",
+     "element": "1[b]",
+     "citation": 0,
+     "status": "pass",
+     "certainty": null,
+     "issue": "",
+     "evidence": "The RNC provides control functionalities for one or more Node Bs.",
+     "fix": "",
+     "details": {
+      "match": "exact",
+      "span": [
+       588,
+       653
+      ],
+      "normalizations": []
+     }
+    },
+    "paragraphs": {
+     "10": "Universal Mobile Telecommunications System (UMTS) is one of the third-generation (3G) cell phone technologies. UTRAN, short for UMTS Terrestrial Radio Access Network, is a collective term for the base nodes (Node-B′s) and Radio Network Controllers (RNC) which make up the UMTS core network. This communications network can carry many traffic types from real-time Circuit Switched to IP based Packet Switched. The UTRAN allows connectivity between the UE (user equipment) and the core network. The UTRAN contains the base stations, which are called Node Bs, and Radio Network Controllers. The RNC provides control functionalities for one or more Node Bs. A Node B and an RNC can be the same device, although typical implementations have a separate RNC located in a central office serving multiple Node B′s. Despite the fact that they do not have to be physically separated, there is a logical interface between them known as the Iub. The RNC and its corresponding Node Bs are called the Radio Network Subsystem (RNS). There can be more than one RNS present in an UTRAN.",
+     "47": "(c) Similar to (A) or (B) wherein c-RNTI values are allocated in blocks. For instance, a cell can allocate a contiguous block of N c-RNTI values from the above sequence and select the values from this block. When N values are in use, the cell allocates another contiguous block of N values and so forth. Likewise, the cell can de-allocate a block when the number of c-RNTI being in use becomes (substantially) smaller that the number of c-RNTI values in use."
+    },
+    "element_text": "a first electrode electrically coupled to the photoelectric conversion film and provided to each pixel",
+    "reference": "US20150003397A1"
+   },
+   "deterministic_pass": 855,
+   "note": "Only the support judge can catch this; the deterministic checks must pass it."
+  },
+  {
+   "kind": "rollup_contradiction",
+   "title": "Claim read that contradicts its elements",
+   "seen_in_practice": "A claim read as matched while an element is marked as lacking evidence.",
+   "expected_check": "rollup",
+   "expected_status": "fail",
+   "expected_certainty": "Definite",
+   "n": 858,
+   "caught": 858,
+   "caught_any": 858,
+   "false_alarms": 0,
+   "false_alarms_on_clean": 0,
+   "skipped": 2,
+   "example": {
+    "case": "EP13876082",
+    "element": "1[d]",
+    "change": "Marked 1[d] not disclosed while the claim stays read as anticipated.",
+    "before": {
+     "paragraph": 87,
+     "quote": "FIG. 5 shows topic-based message routing.",
+     "start": 0,
+     "end": 41
+    },
+    "after": {
+     "paragraph": 87,
+     "quote": "FIG. 5 shows topic-based message routing.",
+     "start": 0,
+     "end": 41
+    },
+    "result": {
+     "id": "R-1",
+     "check": "rollup",
+     "element": "1[d]",
+     "citation": null,
+     "status": "fail",
+     "certainty": "Definite",
+     "issue": "The claim is read as anticipated, but 1[d] is marked not disclosed.",
+     "evidence": "not_disclosed",
+     "fix": "Read the claim as not anticipated, or cite where D1 discloses 1[d].",
+     "details": {
+      "rule": "anticipated_needs_every_element_disclosed",
+      "read": "anticipated",
+      "verdict": "not_disclosed"
+     }
+    },
+    "row_before": {
+     "verdict": "disclosed",
+     "missing": ""
+    },
+    "row_after": {
+     "verdict": "not_disclosed",
+     "missing": "D1 does not disclose what 1[d] requires."
+    },
+    "paragraphs": {
+     "87": "FIG. 5 shows topic-based message routing. As indicated, a topic might be defined as a token-based string, such as T1.T2.T3.T4, where T1, T2, T3 and T4 are strings of variable lengths. As can be seen, incoming messages with particular topic notations 400 are selectively routed to communications channels 404, and the routing determination is made based on a routing table 402. The mapping of the topic subscription to the channel defines the route and is used to propagate messages throughout the publish/subscribe network. The superset of all these routes, or mapping between subscriptions and channels, defines the routing table. The routing table is also referred to as the subscription table. The subscription table for routing via string-based topics can be structured in a number of ways, but is preferably configured for optimizing its size as well as the routing lookup speed. In one implementation, the subscription table may be defined as a dynamic hash map structure, and in another implementation the subscription table may be arranged in a tree structure as shown in the diagram of FIG. 5"
+    },
+    "element_text": "after the message or the identification information corresponding to the message is transmitted to an end point of each transmission path, sending the message to a subscriber corresponding to the end point of the transmission path",
+    "reference": "US20060149840A1"
+   }
+  },
+  {
+   "kind": "duplicate_citation",
+   "title": "Same citation twice in one row",
+   "seen_in_practice": "A row that lists the same passage twice, which makes the evidence look stronger than it is.",
+   "expected_check": "duplicate",
+   "expected_status": "warn",
+   "expected_certainty": "Review",
+   "n": 860,
+   "caught": 860,
+   "caught_any": 860,
+   "false_alarms": 0,
+   "false_alarms_on_clean": 0,
+   "skipped": 0,
+   "example": {
+    "case": "EP13876082",
+    "element": "1[c]",
+    "change": "Repeated citation 1 of 1[c] in the same row.",
+    "before": {
+     "paragraph": 87,
+     "quote": "FIG. 5 shows topic-based message routing.",
+     "start": 0,
+     "end": 41
+    },
+    "after": {
+     "paragraph": 87,
+     "quote": "FIG. 5 shows topic-based message routing.",
+     "start": 0,
+     "end": 41
+    },
+    "result": {
+     "id": "D-1",
+     "check": "duplicate",
+     "element": "1[c]",
+     "citation": 1,
+     "status": "warn",
+     "certainty": "Review",
+     "issue": "Citation 2 of 1[c] repeats citation 1.",
+     "evidence": "FIG. 5 shows topic-based message routing.",
+     "fix": "Remove citation 2 from the row.",
+     "details": {
+      "kind": "repeat_in_row",
+      "first": 0
+     }
+    },
+    "paragraphs": {
+     "87": "FIG. 5 shows topic-based message routing. As indicated, a topic might be defined as a token-based string, such as T1.T2.T3.T4, where T1, T2, T3 and T4 are strings of variable lengths. As can be seen, incoming messages with particular topic notations 400 are selectively routed to communications channels 404, and the routing determination is made based on a routing table 402. The mapping of the topic subscription to the channel defines the route and is used to propagate messages throughout the publish/subscribe network. The superset of all these routes, or mapping between subscriptions and channels, defines the routing table. The routing table is also referred to as the subscription table. The subscription table for routing via string-based topics can be structured in a number of ways, but is preferably configured for optimizing its size as well as the routing lookup speed. In one implementation, the subscription table may be defined as a dynamic hash map structure, and in another implementation the subscription table may be arranged in a tree structure as shown in the diagram of FIG. 5"
+    },
+    "element_text": "when a transmission path with the dummy topic corresponding to the publisher being the start point and the dummy topic corresponding to any one subscriber being the end point is found, transmitting the message or identification information corresponding to the message on the found transmission path",
+    "reference": "US20060149840A1"
+   }
+  }
+ ]
+}

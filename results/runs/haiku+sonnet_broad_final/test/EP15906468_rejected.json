@@ -1,0 +1,1122 @@
+{
+ "case": "EP15906468",
+ "claim": "rejected",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   85,
+   9,
+   72,
+   61,
+   83,
+   97,
+   35,
+   70
+  ],
+  "1[a]": [
+   56,
+   70,
+   61,
+   54,
+   67,
+   36,
+   82,
+   86
+  ],
+  "1[b]": [
+   93,
+   79,
+   47,
+   58,
+   71,
+   36,
+   69,
+   81
+  ],
+  "1[c]": [
+   71,
+   99,
+   40,
+   86,
+   6,
+   38,
+   65,
+   97
+  ],
+  "1[d]": [
+   90,
+   85,
+   56,
+   80,
+   61,
+   7,
+   91,
+   36
+  ],
+  "1[e]": [
+   80,
+   82,
+   89,
+   81,
+   70,
+   79,
+   88,
+   61
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP15906468",
+  "claim": "rejected",
+  "reference": "US20150181453A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.013734640000000001,
+   "latency_ms": 48079,
+   "input_tokens": 26251,
+   "output_tokens": 11905,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 discloses the preamble, the DCI-indicated PUCCH resource, and the subframe-set mapping, but not the separate licensed-carrier and unlicensed-carrier feedback determination (1[b]), the judgment of whether M is more than 0 (1[c]), or the conditional transmission of combined feedback bits on PUCCH resources (1[d]), so the claim is not anticipated.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 9,
+      "quote": "generating, by the UE, a fast CSI feedback report based on the measured reference signal, and transmitting, by the UE, the fast CSI feedback report to the serving base station.",
+      "start": 275,
+      "end": 451
+     }
+    ],
+    "analysis": "D1 describes a method of wireless communication in which a UE generates and transmits a fast CSI feedback report, which is the feedback information of the preamble. The preamble is therefore the same kind of method.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 90,
+      "quote": "Moreover, for the UEs reporting fast CSI feedback, the PUCCH/PUSCH resource can be semi-statically or dynamically indicated.",
+      "start": 397,
+      "end": 521
+     },
+     {
+      "paragraph": 86,
+      "quote": "signaling embedded into a common group control signal, such as the downlink control indicator (DCI), may be introduced in which a UE monitors one or more bits in the control signal to determine whether to report a fast CSI feedback report in a subframe or not.",
+      "start": 200,
+      "end": 460
+     }
+    ],
+    "analysis": "D1 has the base station signal, through DCI, a PUCCH resource that a UE uses for fast CSI feedback, which maps to the first signaling indicating K PUCCH resources. A single indicated resource is a positive-integer K under the broad reading.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 49,
+      "quote": "In the carrier aggregation mode, data and control may be communicated in LTE (e.g., bidirectional links 210, 220, and 230) while data may be communicated in LTE/LTE-A with unlicensed spectrum (e.g., bidirectional links 215 and 225).",
+      "start": 0,
+      "end": 232
+     },
+     {
+      "paragraph": 92,
+      "quote": "CSI reporting for at least the corresponding DL CC and possibly for other DL CCs may be piggybacked on the PUSCH transmission",
+      "start": 86,
+      "end": 211
+     }
+    ],
+    "analysis": "D1 describes receiving data on aggregated licensed and unlicensed carriers and CSI reporting per downlink component carrier. It does not describe determining separate N-bit feedback for the licensed carrier and M-bit feedback for the unlicensed carrier within a first downlink subframe set, so that element is read into the passages.",
+    "missing": "separate N-bit licensed-carrier and M-bit unlicensed-carrier feedback determined per carrier within the first downlink subframe set"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 86,
+      "quote": "a UE monitors one or more bits in the control signal to determine whether to report a fast CSI feedback report in a subframe or not.",
+      "start": 328,
+      "end": 460
+     },
+     {
+      "paragraph": 91,
+      "quote": "UEs preparing UL transmissions perform CCA checks for each of the UL CCs on which transmissions may occur.",
+      "start": 54,
+      "end": 160
+     }
+    ],
+    "analysis": "D1 has a UE making a yes-or-no decision about whether to report fast CSI in a subframe, and per-carrier CCA checks before UL transmission. Neither is a judgment of whether the unlicensed-carrier feedback count M is greater than zero.",
+    "missing": "judging whether the unlicensed-carrier feedback count M is greater than zero"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 85,
+      "quote": "multiple PUCCH channels to be used depending on the payload size of CSI feedback report.",
+      "start": 106,
+      "end": 194
+     },
+     {
+      "paragraph": 90,
+      "quote": "For example, in the group common DCI, there may be multiple indices for multiple UEs, and these indices can be used to derive the PUCCH/PUSCH resource.",
+      "start": 522,
+      "end": 673
+     }
+    ],
+    "analysis": "D1 selects among multiple PUCCH channels according to payload size and derives PUCCH resources from DCI indices, which partly matches choosing L of K resources and a DCI-determined second resource. It does not describe sending licensed and unlicensed feedback bits together, or splitting them across PUCCH resources, conditioned on M being greater than zero.",
+    "missing": "conditioned on M > 0, sending licensed and unlicensed feedback bits on L of K PUCCH resources, or N bits on a DCI-determined resource and M bits on L resources"
+   },
+   {
+    "element": "1[e]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 82,
+      "quote": "the UE associated with uplink transmission frame 1401 would transmit the fast CSI feedback report, based on the measurement of the reference signal transmitted by the base station in symbols 0 and 1 of downlink subframe 0, in the designated uplink symbol 5.",
+      "start": 576,
+      "end": 833
+     }
+    ],
+    "analysis": "D1 ties the feedback transmitted in an uplink subframe to the downlink subframe whose reference signal it measures, so the subframe set corresponding to the uplink subframe is downlink subframe 0. A set consisting of that corresponding subframe satisfies 'comprises all' under the broad reading.",
+    "missing": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 6,
+    "rows": 6
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "generating, by the UE, a fast CSI feedback report based on the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     275,
+     451
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Moreover, for the UEs reporting fast CSI feedback, the PUCCH/PUSCH resource can...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     397,
+     521
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "signaling embedded into a common group control signal, such as the downlink...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     200,
+     460
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the carrier aggregation mode, data and control may be communicated in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     232
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "CSI reporting for at least the corresponding DL CC and possibly for...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     86,
+     211
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a UE monitors one or more bits in the control signal to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     328,
+     460
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "UEs preparing UL transmissions perform CCA checks for each of the UL...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     54,
+     160
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "multiple PUCCH channels to be used depending on the payload size of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     106,
+     194
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, in the group common DCI, there may be multiple indices...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     522,
+     673
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the UE associated with uplink transmission frame 1401 would transmit the fast...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     576,
+     833
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "generating, by the UE, a fast CSI feedback report based on the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Moreover, for the UEs reporting fast CSI feedback, the PUCCH/PUSCH resource can...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     90
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "signaling embedded into a common group control signal, such as the downlink...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     86
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the carrier aggregation mode, data and control may be communicated in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     49
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "CSI reporting for at least the corresponding DL CC and possibly for...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     92
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a UE monitors one or more bits in the control signal to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     86
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "UEs preparing UL transmissions perform CCA checks for each of the UL...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     91
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "multiple PUCCH channels to be used depending on the payload size of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     85
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, in the group common DCI, there may be multiple indices...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     90
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the UE associated with uplink transmission frame 1401 would transmit the fast...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     82
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "generating, by the UE, a fast CSI feedback report based on the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     275,
+     451
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Moreover, for the UEs reporting fast CSI feedback, the PUCCH/PUSCH resource can...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     397,
+     521
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "signaling embedded into a common group control signal, such as the downlink...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     200,
+     460
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the carrier aggregation mode, data and control may be communicated in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     232
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "CSI reporting for at least the corresponding DL CC and possibly for...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     86,
+     211
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a UE monitors one or more bits in the control signal to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     328,
+     460
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "UEs preparing UL transmissions perform CCA checks for each of the UL...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     54,
+     160
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "multiple PUCCH channels to be used depending on the payload size of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     106,
+     194
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "For example, in the group common DCI, there may be multiple indices...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     522,
+     673
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the UE associated with uplink transmission frame 1401 would transmit the fast...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     576,
+     833
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 3,
+    "suggested": 3,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 10
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "generating, by the UE, a fast CSI feedback report based on the measured reference signal, ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "A method for transmitting feedback information",
+      "found": true,
+      "quote": "transmitting, by the UE, the fast CSI feedback report to the serving base station",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Moreover, for the UEs reporting fast CSI feedback, the PUCCH/PUSCH resource can be semi-st",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "terminal equipment receiving a first signaling transmitted by a base station",
+      "found": true,
+      "quote": "signaling embedded into a common group control signal, such as the downlink control indicator (DCI)",
+      "grounded": true
+     },
+     {
+      "part": "signaling indicates K (one or more) first PUCCH resources",
+      "found": true,
+      "quote": "the PUCCH/PUSCH resource can be semi-statically or dynamically indicated",
+      "grounded": true
+     },
+     {
+      "part": "K is a positive integer",
+      "found": true,
+      "quote": "these indices can be used to derive the PUCCH/PUSCH resource",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the carrier aggregation mode, data and control may be communicated in LTE (e.g., bidire",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "per-carrier N-bit/M-bit feedback determination for licensed vs unlicensed; downlink subframe set",
+    "parts": [
+     {
+      "part": "receiving data on aggregated licensed and unlicensed carriers",
+      "found": true,
+      "quote": "data may be communicated in LTE/LTE-A with unlicensed spectrum",
+      "grounded": true
+     },
+     {
+      "part": "in a first downlink subframe set",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "determining N-bit feedback for the licensed carrier and M-bit feedback for the unlicensed carrier (M, N >= 0, not both 0)",
+      "found": false,
+      "quote": "CSI reporting for at least the corresponding DL CC and possibly for other DL CCs may be piggybacked on the PUSCH transmission",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a UE monitors one or more bits in the control signal to determine whether to report a fast",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "judging whether M > 0; D1 only has the UE deciding whether to report fast CSI in a subframe",
+    "parts": [
+     {
+      "part": "terminal equipment judging whether M (unlicensed-carrier feedback bits) is more than 0",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "multiple PUCCH channels to be used depending on the payload size of CSI feedback report.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "M>0 condition; combined licensed/unlicensed feedback on L of K resources; second PUCCH resource determined by licensed-carrier scheduling DCI",
+    "parts": [
+     {
+      "part": "when M > 0, transmitting M-bit and N-bit feedback on L of the K first PUCCH resources in a first uplink subframe",
+      "found": false,
+      "quote": "multiple PUCCH channels to be used depending on the payload size of CSI feedback report",
+      "grounded": true
+     },
+     {
+      "part": "alternatively, N-bit feedback on at least one second PUCCH resource determined according to DCI scheduling data on the licensed carrier",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "L is a positive integer less than or equal to K",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The cited passage only suggests set of all downlink subframes corresponding to the uplink subframe; D1 only links one DL subframe to one UL subframe.",
+   "evidence": "the UE associated with uplink transmission frame 1401 would transmit the fast CSI feedback",
+   "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "suggested",
+    "missing": "set of all downlink subframes corresponding to the uplink subframe; D1 only links one DL subframe to one UL subframe",
+    "parts": [
+     {
+      "part": "first downlink subframe set comprises all downlink subframes corresponding to the first uplink subframe used for the feedback",
+      "found": false,
+      "quote": "based on the measurement of the reference signal transmitted by the base station in symbols 0 and 1 of downlink subframe 0",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "A method for transmitting feedback information",
+     "found": true,
+     "quote": "transmitting, by the UE, the fast CSI feedback report to the serving base station",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "terminal equipment receiving a first signaling transmitted by a base station",
+     "found": true,
+     "quote": "signaling embedded into a common group control signal, such as the downlink control indicator (DCI)",
+     "grounded": true
+    },
+    {
+     "part": "signaling indicates K (one or more) first PUCCH resources",
+     "found": true,
+     "quote": "the PUCCH/PUSCH resource can be semi-statically or dynamically indicated",
+     "grounded": true
+    },
+    {
+     "part": "K is a positive integer",
+     "found": true,
+     "quote": "these indices can be used to derive the PUCCH/PUSCH resource",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "per-carrier N-bit/M-bit feedback determination for licensed vs unlicensed; downlink subframe set",
+   "parts": [
+    {
+     "part": "receiving data on aggregated licensed and unlicensed carriers",
+     "found": true,
+     "quote": "data may be communicated in LTE/LTE-A with unlicensed spectrum",
+     "grounded": true
+    },
+    {
+     "part": "in a first downlink subframe set",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "determining N-bit feedback for the licensed carrier and M-bit feedback for the unlicensed carrier (M, N >= 0, not both 0)",
+     "found": false,
+     "quote": "CSI reporting for at least the corresponding DL CC and possibly for other DL CCs may be piggybacked on the PUSCH transmission",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "judging whether M > 0; D1 only has the UE deciding whether to report fast CSI in a subframe",
+   "parts": [
+    {
+     "part": "terminal equipment judging whether M (unlicensed-carrier feedback bits) is more than 0",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "suggested",
+   "missing": "M>0 condition; combined licensed/unlicensed feedback on L of K resources; second PUCCH resource determined by licensed-carrier scheduling DCI",
+   "parts": [
+    {
+     "part": "when M > 0, transmitting M-bit and N-bit feedback on L of the K first PUCCH resources in a first uplink subframe",
+     "found": false,
+     "quote": "multiple PUCCH channels to be used depending on the payload size of CSI feedback report",
+     "grounded": true
+    },
+    {
+     "part": "alternatively, N-bit feedback on at least one second PUCCH resource determined according to DCI scheduling data on the licensed carrier",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "L is a positive integer less than or equal to K",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "suggested",
+   "missing": "set of all downlink subframes corresponding to the uplink subframe; D1 only links one DL subframe to one UL subframe",
+   "parts": [
+    {
+     "part": "first downlink subframe set comprises all downlink subframes corresponding to the first uplink subframe used for the feedback",
+     "found": false,
+     "quote": "based on the measurement of the reference signal transmitted by the base station in symbols 0 and 1 of downlink subframe 0",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "suggested",
+   "1[c]": "not_disclosed",
+   "1[d]": "suggested",
+   "1[e]": "suggested"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 26251,
+   "output_tokens": 11905,
+   "cost_usd": 0.013734640000000001,
+   "latency_ms": 48079,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 4880,
+   "output_tokens": 2824,
+   "cost_usd": 0.0455639,
+   "latency_ms": 23107,
+   "cached": false
+  }
+ }
+}

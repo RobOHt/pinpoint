@@ -1,0 +1,1645 @@
+{
+ "case": "EP19190122",
+ "claim": "granted",
+ "config": "opus+opus/broad",
+ "candidates": {
+  "1[pre]": [
+   44,
+   5,
+   14,
+   38,
+   55,
+   29,
+   48,
+   6
+  ],
+  "1[a]": [
+   43,
+   37,
+   49,
+   53,
+   52,
+   47,
+   34,
+   36
+  ],
+  "1[b]": [
+   47,
+   48,
+   50,
+   52,
+   44,
+   54,
+   6,
+   35
+  ],
+  "1[c]": [
+   47,
+   44,
+   29,
+   48,
+   50,
+   54,
+   56,
+   52
+  ],
+  "1[d]": [
+   49,
+   47,
+   37,
+   43,
+   52,
+   53,
+   50,
+   44
+  ],
+  "1[e]": [
+   43,
+   53,
+   37,
+   36,
+   52,
+   42,
+   7,
+   6
+  ],
+  "1[f]": [
+   47,
+   49,
+   35,
+   51,
+   29,
+   44,
+   56,
+   43
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP19190122",
+  "claim": "granted",
+  "reference": "US20100250921A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-opus-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.1737377,
+   "latency_ms": 45071,
+   "input_tokens": 10616,
+   "output_tokens": 4790,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Claim 1 is not anticipated by D1: elements 1[d], 1[e] and 1[f] are not disclosed, because D1 never re-sends the first challenge together with a new second challenge after the cookie is returned, never describes a composite response to two challenges, and does not describe a challenge function that yields a device fingerprint.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 5,
+      "quote": "Embodiments of the present invention provide systems and methods for managed authorization of a login request of a remote device.",
+      "start": 0,
+      "end": 129
+     },
+     {
+      "paragraph": 44,
+      "quote": "Subsequent communications mat be via a secure channel using AES-CTR mode as an encryption mechanism to secure communications between the authentication server 102 and firmware of the remote device 108.",
+      "start": 478,
+      "end": 679
+     },
+     {
+      "paragraph": 42,
+      "quote": "As illustrated, various challenges and responses are exchanged between the remote device 108 and the authentication server 102 via the computing device 106.",
+      "start": 124,
+      "end": 280
+     }
+    ],
+    "analysis": "D1 describes a method in which a client (remote device 108 with its control panel) and a server (authentication server 102) exchange challenges and responses over a secure channel. This is the same kind of method for maintaining a secure client-server relationship, with steps performed at the client.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 47,
+      "quote": "The second challenge is then sent back to the control panel in sequence 506.",
+      "start": 850,
+      "end": 926
+     },
+     {
+      "paragraph": 50,
+      "quote": "Subsequently, the remote device 108 takes the MAC of the symmetrically encrypted device challenge and sends it to the control panel in sequence 510.",
+      "start": 154,
+      "end": 302
+     },
+     {
+      "paragraph": 50,
+      "quote": "The control panel then passes the MAC of the symmetrically encrypted device challenge along with the session cookie through to the authentication server 102 in sequence 512.",
+      "start": 303,
+      "end": 476
+     }
+    ],
+    "analysis": "The client receives a challenge from the server: D1's second challenge, which contains the server-generated device challenge. The client then determines a response (the MAC of the symmetrically encrypted device challenge) and provides it to the server.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 47,
+      "quote": "In some embodiments, the authentication server 102 may also return a session cookie with the second challenge.",
+      "start": 927,
+      "end": 1037
+     },
+     {
+      "paragraph": 47,
+      "quote": "The session cookie is a HTTP cookie used for tracking a session between the control panel and the authentication server 102.",
+      "start": 1038,
+      "end": 1162
+     }
+    ],
+    "analysis": "The server issues a session cookie to the client control panel. The cookie tracks the session between client and server, so it is associated with the secure relationship and shared with the server.",
+    "missing": ""
+   },
+   {
+    "element": "1[c]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 50,
+      "quote": "The control panel then passes the MAC of the symmetrically encrypted device challenge along with the session cookie through to the authentication server 102 in sequence 512.",
+      "start": 303,
+      "end": 476
+     },
+     {
+      "paragraph": 47,
+      "quote": "The session cookie is a HTTP cookie used for tracking a session between the control panel and the authentication server 102.",
+      "start": 1038,
+      "end": 1162
+     }
+    ],
+    "analysis": "The client receives the session cookie in sequence 506 and returns it in a later sequence (512). This necessarily implies that the client stored the cookie in the meantime, and it did so to keep tracking the session, i.e. to maintain the relationship.",
+    "missing": ""
+   },
+   {
+    "element": "1[d]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 50,
+      "quote": "The control panel then passes the MAC of the symmetrically encrypted device challenge along with the session cookie through to the authentication server 102 in sequence 512.",
+      "start": 303,
+      "end": 476
+     },
+     {
+      "paragraph": 52,
+      "quote": "In exemplary embodiments, the instruction module 310 concatenates this server response with the server challenge that was originally received from the remote device 108 to generate a concatenation that will be returned to control panel in sequence 514 along with the session cookie.",
+      "start": 501,
+      "end": 783
+     }
+    ],
+    "analysis": "D1 discloses a later interaction in which the client provides the cookie to the server. The server then returns a concatenation of a server response with the client-originated server challenge. That concatenation is neither the earlier server challenge re-sent nor a new second challenge.",
+    "missing": "re-sent first challenge plus new second challenge"
+   },
+   {
+    "element": "1[e]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 53,
+      "quote": "The remote device 108 receives the concatenation and verifies the MAC.",
+      "start": 0,
+      "end": 70
+     },
+     {
+      "paragraph": 53,
+      "quote": "The server challenge may then be verified, and the server response may be initiated.",
+      "start": 162,
+      "end": 246
+     }
+    ],
+    "analysis": "After the cookie exchange, the client only verifies the concatenation it received and executes the server response. It does not determine two responses or send the server a composite response from which both can be derived.",
+    "missing": "composite response to two challenges"
+   },
+   {
+    "element": "1[f]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 49,
+      "quote": "Because each remote device 108 comprises a login private key specific to each remote device 108, the remote device 108 will be able to perform a private key decryption and login to get the shared secret and verify the server challenge.",
+      "start": 605,
+      "end": 840
+     },
+     {
+      "paragraph": 51,
+      "quote": "In exemplary embodiments, the verification module 308 will verify the MAC key, decrypt the symmetrically encrypted device challenge, and verify the device challenge.",
+      "start": 69,
+      "end": 234
+     }
+    ],
+    "analysis": "Only the specific device can answer D1's device challenge, because answering it requires a device-specific private key; the response therefore authenticates that device. D1 does not describe a challenge function that produces a fingerprint of the client device, and it does not describe such a function for each of two challenges.",
+    "missing": "challenge function producing device fingerprint"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 7,
+    "rows": 7
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Embodiments of the present invention provide systems and methods for managed authorization...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     129
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Subsequent communications mat be via a secure channel using AES-CTR mode as...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     478,
+     679
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As illustrated, various challenges and responses are exchanged between the remote device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     124,
+     280
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The second challenge is then sent back to the control panel in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     850,
+     926
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Subsequently, the remote device 108 takes the MAC of the symmetrically encrypted...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     154,
+     302
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     303,
+     476
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, the authentication server 102 may also return a session...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     927,
+     1037
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The session cookie is a HTTP cookie used for tracking a session...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1038,
+     1162
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     303,
+     476
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The session cookie is a HTTP cookie used for tracking a session...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1038,
+     1162
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     303,
+     476
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-12",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In exemplary embodiments, the instruction module 310 concatenates this server response with...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     501,
+     783
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-13",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The remote device 108 receives the concatenation and verifies the MAC.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     70
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-14",
+   "check": "quote",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The server challenge may then be verified, and the server response may...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     162,
+     246
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-15",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Because each remote device 108 comprises a login private key specific to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     605,
+     840
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-16",
+   "check": "quote",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In exemplary embodiments, the verification module 308 will verify the MAC key,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     69,
+     234
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Embodiments of the present invention provide systems and methods for managed authorization...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Subsequent communications mat be via a secure channel using AES-CTR mode as...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     44
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As illustrated, various challenges and responses are exchanged between the remote device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     42
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The second challenge is then sent back to the control panel in...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     47
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Subsequently, the remote device 108 takes the MAC of the symmetrically encrypted...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     50
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     50
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, the authentication server 102 may also return a session...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     47
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The session cookie is a HTTP cookie used for tracking a session...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     47
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     50
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The session cookie is a HTTP cookie used for tracking a session...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     47
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     50
+    ]
+   }
+  },
+  {
+   "id": "L-12",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In exemplary embodiments, the instruction module 310 concatenates this server response with...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     52
+    ]
+   }
+  },
+  {
+   "id": "L-13",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The remote device 108 receives the concatenation and verifies the MAC.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     53
+    ]
+   }
+  },
+  {
+   "id": "L-14",
+   "check": "locator",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The server challenge may then be verified, and the server response may...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     53
+    ]
+   }
+  },
+  {
+   "id": "L-15",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Because each remote device 108 comprises a login private key specific to...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     49
+    ]
+   }
+  },
+  {
+   "id": "L-16",
+   "check": "locator",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In exemplary embodiments, the verification module 308 will verify the MAC key,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     51
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Embodiments of the present invention provide systems and methods for managed authorization...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     129
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Subsequent communications mat be via a secure channel using AES-CTR mode as...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     478,
+     679
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "As illustrated, various challenges and responses are exchanged between the remote device...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     124,
+     280
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The second challenge is then sent back to the control panel in...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     850,
+     926
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Subsequently, the remote device 108 takes the MAC of the symmetrically encrypted...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     154,
+     302
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     303,
+     476
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, the authentication server 102 may also return a session...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     927,
+     1037
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The session cookie is a HTTP cookie used for tracking a session...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1038,
+     1162
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     303,
+     476
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The session cookie is a HTTP cookie used for tracking a session...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1038,
+     1162
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     303,
+     476
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-12",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In exemplary embodiments, the instruction module 310 concatenates this server response with...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     501,
+     783
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-13",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The remote device 108 receives the concatenation and verifies the MAC.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     70
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-14",
+   "check": "anchor",
+   "element": "1[e]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The server challenge may then be verified, and the server response may...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     162,
+     246
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-15",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Because each remote device 108 comprises a login private key specific to...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     605,
+     840
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-16",
+   "check": "anchor",
+   "element": "1[f]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In exemplary embodiments, the verification module 308 will verify the MAC key,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     69,
+     234
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 4,
+    "suggested": 2,
+    "not_disclosed": 1
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The same quote is cited for 1[a], 1[c] and 1[d].",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device...",
+   "fix": "Cite a passage that discloses 1[d] itself.",
+   "details": {
+    "kind": "reused_across_elements",
+    "first": {
+     "element": "1[a]",
+     "citation": 2
+    },
+    "uses": [
+     {
+      "element": "1[a]",
+      "citation": 2
+     },
+     {
+      "element": "1[c]",
+      "citation": 0
+     },
+     {
+      "element": "1[d]",
+      "citation": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Embodiments of the present invention provide systems and methods for managed authorization",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "method of maintaining a secure relationship",
+      "found": true,
+      "quote": "Subsequent communications mat be via a secure channel using AES-CTR mode as an encryption mechanism to secure communications",
+      "grounded": true
+     },
+     {
+      "part": "between a client device and a server",
+      "found": true,
+      "quote": "between the authentication server 102 and firmware of the remote device 108",
+      "grounded": true
+     },
+     {
+      "part": "performed at the client device",
+      "found": true,
+      "quote": "This first call to the authentication server 102 may be initiated by the remote device 108 over an HTTPS connection",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The second challenge is then sent back to the control panel in sequence 506.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "receiving a first challenge from the server",
+      "found": true,
+      "quote": "The second challenge is then sent back to the control panel in sequence 506.",
+      "grounded": true
+     },
+     {
+      "part": "determining a first response to the first challenge",
+      "found": true,
+      "quote": "the remote device 108 takes the MAC of the symmetrically encrypted device challenge",
+      "grounded": true
+     },
+     {
+      "part": "providing the first response",
+      "found": true,
+      "quote": "passes the MAC of the symmetrically encrypted device challenge along with the session cookie through to the authentication server 102",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In some embodiments, the authentication server 102 may also return a session cookie with t",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "establishing a cookie",
+      "found": true,
+      "quote": "the authentication server 102 may also return a session cookie with the second challenge",
+      "grounded": true
+     },
+     {
+      "part": "cookie associated with the secure relationship",
+      "found": true,
+      "quote": "The session cookie is a HTTP cookie used for tracking a session between the control panel and the authentication server 102.",
+      "grounded": true
+     },
+     {
+      "part": "cookie shared with the server",
+      "found": true,
+      "quote": "the authentication server 102 may also return a session cookie",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device challenge alon",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "storing the cookie (inherent: received in sequence 506, later sent back in 512)",
+      "found": true,
+      "quote": "passes the MAC of the symmetrically encrypted device challenge along with the session cookie through to the authentication server 102",
+      "grounded": true
+     },
+     {
+      "part": "to maintain the secure relationship",
+      "found": true,
+      "quote": "HTTP cookie used for tracking a session between the control panel and the authentication server 102",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The control panel then passes the MAC of the symmetrically encrypted device challenge alon",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "re-sent first challenge; second challenge (server returns a response/instruction plus the echoed server challenge, not new challenges)",
+    "parts": [
+     {
+      "part": "subsequent interaction with the server",
+      "found": true,
+      "quote": "will be returned to control panel in sequence 514 along with the session cookie",
+      "grounded": true
+     },
+     {
+      "part": "providing the cookie to the server",
+      "found": true,
+      "quote": "along with the session cookie through to the authentication server 102 in sequence 512",
+      "grounded": true
+     },
+     {
+      "part": "receiving the (same) first challenge again from the server",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "receiving a second challenge from the server",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-6",
+   "check": "support",
+   "element": "1[e]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The remote device 108 receives the concatenation and verifies the MAC.",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "first and second responses; composite response sent to server",
+    "parts": [
+     {
+      "part": "determining the first response again",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "determining a second response to the second challenge",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "providing a composite response from which both responses are derivable by the server",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-7",
+   "check": "support",
+   "element": "1[f]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Because each remote device 108 comprises a login private key specific to each remote devic",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "fingerprint of the client device (only a device-specific key used for decryption is described; the response is a MAC from a server-generated shared secret)",
+    "parts": [
+     {
+      "part": "each challenge uses a challenge function",
+      "found": true,
+      "quote": "the remote device 108 will be able to perform a private key decryption and login to get the shared secret and verify the server challenge",
+      "grounded": true
+     },
+     {
+      "part": "function adapted to provide a fingerprint of the client device",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "method of maintaining a secure relationship",
+     "found": true,
+     "quote": "Subsequent communications mat be via a secure channel using AES-CTR mode as an encryption mechanism to secure communications",
+     "grounded": true
+    },
+    {
+     "part": "between a client device and a server",
+     "found": true,
+     "quote": "between the authentication server 102 and firmware of the remote device 108",
+     "grounded": true
+    },
+    {
+     "part": "performed at the client device",
+     "found": true,
+     "quote": "This first call to the authentication server 102 may be initiated by the remote device 108 over an HTTPS connection",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "receiving a first challenge from the server",
+     "found": true,
+     "quote": "The second challenge is then sent back to the control panel in sequence 506.",
+     "grounded": true
+    },
+    {
+     "part": "determining a first response to the first challenge",
+     "found": true,
+     "quote": "the remote device 108 takes the MAC of the symmetrically encrypted device challenge",
+     "grounded": true
+    },
+    {
+     "part": "providing the first response",
+     "found": true,
+     "quote": "passes the MAC of the symmetrically encrypted device challenge along with the session cookie through to the authentication server 102",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "establishing a cookie",
+     "found": true,
+     "quote": "the authentication server 102 may also return a session cookie with the second challenge",
+     "grounded": true
+    },
+    {
+     "part": "cookie associated with the secure relationship",
+     "found": true,
+     "quote": "The session cookie is a HTTP cookie used for tracking a session between the control panel and the authentication server 102.",
+     "grounded": true
+    },
+    {
+     "part": "cookie shared with the server",
+     "found": true,
+     "quote": "the authentication server 102 may also return a session cookie",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "storing the cookie (inherent: received in sequence 506, later sent back in 512)",
+     "found": true,
+     "quote": "passes the MAC of the symmetrically encrypted device challenge along with the session cookie through to the authentication server 102",
+     "grounded": true
+    },
+    {
+     "part": "to maintain the secure relationship",
+     "found": true,
+     "quote": "HTTP cookie used for tracking a session between the control panel and the authentication server 102",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "re-sent first challenge; second challenge (server returns a response/instruction plus the echoed server challenge, not new challenges)",
+   "parts": [
+    {
+     "part": "subsequent interaction with the server",
+     "found": true,
+     "quote": "will be returned to control panel in sequence 514 along with the session cookie",
+     "grounded": true
+    },
+    {
+     "part": "providing the cookie to the server",
+     "found": true,
+     "quote": "along with the session cookie through to the authentication server 102 in sequence 512",
+     "grounded": true
+    },
+    {
+     "part": "receiving the (same) first challenge again from the server",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "receiving a second challenge from the server",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[e]": {
+   "verdict": "not_disclosed",
+   "missing": "first and second responses; composite response sent to server",
+   "parts": [
+    {
+     "part": "determining the first response again",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "determining a second response to the second challenge",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "providing a composite response from which both responses are derivable by the server",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[f]": {
+   "verdict": "suggested",
+   "missing": "fingerprint of the client device (only a device-specific key used for decryption is described; the response is a MAC from a server-generated shared secret)",
+   "parts": [
+    {
+     "part": "each challenge uses a challenge function",
+     "found": true,
+     "quote": "the remote device 108 will be able to perform a private key decryption and login to get the shared secret and verify the server challenge",
+     "grounded": true
+    },
+    {
+     "part": "function adapted to provide a fingerprint of the client device",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "disclosed",
+   "1[c]": "disclosed",
+   "1[d]": "not_disclosed",
+   "1[e]": "not_disclosed",
+   "1[f]": "suggested"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 10616,
+   "output_tokens": 4790,
+   "cost_usd": 0.1737377,
+   "latency_ms": 45071,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 4913,
+   "output_tokens": 3627,
+   "cost_usd": 0.10665239999999998,
+   "latency_ms": 33164,
+   "cached": false
+  }
+ }
+}

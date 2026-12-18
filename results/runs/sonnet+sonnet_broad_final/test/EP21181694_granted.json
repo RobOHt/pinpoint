@@ -1,0 +1,961 @@
+{
+ "case": "EP21181694",
+ "claim": "granted",
+ "config": "sonnet+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   110,
+   3,
+   58,
+   115,
+   77,
+   61,
+   92,
+   82
+  ],
+  "1[a]": [
+   69,
+   71,
+   64,
+   112,
+   24,
+   34,
+   93,
+   59
+  ],
+  "1[b]": [
+   69,
+   13,
+   21,
+   55,
+   75,
+   71,
+   61,
+   6
+  ],
+  "1[c]": [
+   99,
+   98,
+   14,
+   71,
+   37,
+   86,
+   84,
+   13
+  ],
+  "1[d]": [
+   92,
+   115,
+   3,
+   94,
+   77,
+   61,
+   19,
+   29
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP21181694",
+  "claim": "granted",
+  "reference": "US20200177387A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-sonnet-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.1290384,
+   "latency_ms": 18747,
+   "input_tokens": 26049,
+   "output_tokens": 2629,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "D1 does not anticipate claim 1: elements 1[c] (determining whether the message type is a block synchronization message) and 1[d] (forwarding a packet of a block synchronization message before all packets are received) are not disclosed, and 1[a] and 1[b] are only suggested.",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 61,
+      "quote": "The relay is middleware connected between the first blockchain and the second blockchain, and the relay can be in a plurality of forms.",
+      "start": 462,
+      "end": 597
+     },
+     {
+      "paragraph": 82,
+      "quote": "In the method, the relay is a forwarding end between the first blockchain and the second blockchain, that is, the relay does not perform data verification, is only used for data forwarding, and is not responsible for data authenticity and integrity.",
+      "start": 128,
+      "end": 377
+     }
+    ],
+    "analysis": "D1 describes a method performed by a relay that forwards messages between blockchains, which is a message transmission method applied to a relay in a blockchain relay network.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 86,
+      "quote": "After the relay obtains the first data and the first location information, for example, when the first data is a receipt for invoking the first smart contract, the relay identifies a specific log from the receipt by using the account of the first smart contract or a predetermined topic of the log, and obtains the authenticable message from a data field of the specific log.",
+      "start": 0,
+      "end": 375
+     },
+     {
+      "paragraph": 79,
+      "quote": "Step S702: Obtain the first data and first location information from the first blockchain, where the first location information indicates a location of the first data in the first blockchain.",
+      "start": 0,
+      "end": 191
+     }
+    ],
+    "analysis": "The relay receives or obtains the message (first data) and its location information from the first blockchain. D1 does not describe the message being split into a plurality of packets that each record a partial message content.",
+    "missing": "plurality of message packets each recording partial message content"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 86,
+      "quote": "the relay identifies a specific log from the receipt by using the account of the first smart contract or a predetermined topic of the log, and obtains the authenticable message from a data field of the specific log.",
+      "start": 160,
+      "end": 375
+     },
+     {
+      "paragraph": 71,
+      "quote": "The type is any one of a message type, a remote procedure call type, a publish/subscribe type, etc.",
+      "start": 408,
+      "end": 507
+     }
+    ],
+    "analysis": "The relay reads the outer log and its topic and the layered protocol fields to identify and obtain the message, and the type field indicates a usage-scenario type. D1 does not parse a received packet to obtain encapsulation information that indicates a blockchain message type located behind it.",
+    "missing": "parsing of a message packet to obtain encapsulation information indicating the blockchain message type"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 71,
+      "quote": "The type is any one of a message type, a remote procedure call type, a publish/subscribe type, etc.",
+      "start": 408,
+      "end": 507
+     }
+    ],
+    "analysis": "The closest passage lists usage-scenario types (message, remote procedure call, publish/subscribe). D1 does not determine whether a message is a block synchronization message.",
+    "missing": "determination of whether the blockchain message type is a block synchronization message"
+   },
+   {
+    "element": "1[d]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 86,
+      "quote": "Therefore, after obtaining the first data and the first location information, the relay performs data sending based on the second blockchain identifier",
+      "start": 862,
+      "end": 1013
+     }
+    ],
+    "analysis": "The relay sends the obtained data onward by addressing the receiving blockchain. D1 does not condition forwarding on a block synchronization type, and does not forward a packet before all packets of the message are received.",
+    "missing": "forwarding of a packet of a block synchronization message without waiting for all message packets"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 5,
+    "rows": 5
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The relay is middleware connected between the first blockchain and the second...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     462,
+     597
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the method, the relay is a forwarding end between the first...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     128,
+     377
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After the relay obtains the first data and the first location information,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     375
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Step S702: Obtain the first data and first location information from the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     191
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the relay identifies a specific log from the receipt by using the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     160,
+     375
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     408,
+     507
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     408,
+     507
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Therefore, after obtaining the first data and the first location information, the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     862,
+     1013
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The relay is middleware connected between the first blockchain and the second...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     61
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the method, the relay is a forwarding end between the first...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     82
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After the relay obtains the first data and the first location information,...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     86
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Step S702: Obtain the first data and first location information from the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     79
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the relay identifies a specific log from the receipt by using the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     86
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     71
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     71
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Therefore, after obtaining the first data and the first location information, the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     86
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The relay is middleware connected between the first blockchain and the second...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     462,
+     597
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In the method, the relay is a forwarding end between the first...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     128,
+     377
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After the relay obtains the first data and the first location information,...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     375
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Step S702: Obtain the first data and first location information from the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     191
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the relay identifies a specific log from the receipt by using the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     160,
+     375
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     408,
+     507
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     408,
+     507
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Therefore, after obtaining the first data and the first location information, the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     862,
+     1013
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 1,
+    "suggested": 2,
+    "not_disclosed": 2
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "warn",
+   "certainty": "Review",
+   "issue": "The same quote is cited for 1[b] and 1[c].",
+   "evidence": "The type is any one of a message type, a remote procedure...",
+   "fix": "Cite a passage that discloses 1[c] itself.",
+   "details": {
+    "kind": "reused_across_elements",
+    "first": {
+     "element": "1[b]",
+     "citation": 1
+    }
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The relay is middleware connected between the first blockchain and the second blockchain, ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "message transmission method applied to a relay node",
+      "found": true,
+      "quote": "The method is performed by the relay, and method steps performed by the relay vary with a specific implementation of the relay.",
+      "grounded": true
+     },
+     {
+      "part": "in a blockchain relay communication network",
+      "found": true,
+      "quote": "the relay is a forwarding end between the first blockchain and the second blockchain",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "After the relay obtains the first data and the first location information, for example, wh",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "plurality of message packets each carrying partial message content",
+    "parts": [
+     {
+      "part": "receiving message packets corresponding to a message to be transmitted",
+      "found": true,
+      "quote": "Obtain the first data and first location information from the first blockchain",
+      "grounded": true
+     },
+     {
+      "part": "plurality of packets, each recording a partial message content of the message",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "the relay identifies a specific log from the receipt by using the account of the first sma",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "suggested",
+    "missing": "parsing of an individual packet among a plurality of packets; type field is a usage scenario type, and position 'behind' the encapsulation info is not described",
+    "parts": [
+     {
+      "part": "parsing a received message packet among the plurality",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "obtaining encapsulation information of the message",
+      "found": true,
+      "quote": "the “second blockchain identifier” in the authenticable message is an identifier of a blockchain that is to receive the authenticable message",
+      "grounded": true
+     },
+     {
+      "part": "encapsulation information indicates a type of blockchain message located behind it",
+      "found": true,
+      "quote": "a type field used to indicate a usage scenario type of the authenticable message",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The type is any one of a message type, a remote procedure call type, a publish/subscribe t",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "block synchronization message type and determining whether the type is such",
+    "parts": [
+     {
+      "part": "determining the type of the blockchain message",
+      "found": true,
+      "quote": "a type field used to indicate a usage scenario type of the authenticable message",
+      "grounded": true
+     },
+     {
+      "part": "type being a block synchronization message",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-5",
+   "check": "support",
+   "element": "1[d]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Therefore, after obtaining the first data and the first location information, the relay pe",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "block synchronization condition; forwarding a packet before all packets are received",
+    "parts": [
+     {
+      "part": "forwarding to a target blockchain node or relay node",
+      "found": true,
+      "quote": "the first data and the first location information can be sent to the second blockchain",
+      "grounded": true
+     },
+     {
+      "part": "conditional on encapsulation information indicating a block synchronization message",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "forwarding the received packet without receiving all packets of the message",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "message transmission method applied to a relay node",
+     "found": true,
+     "quote": "The method is performed by the relay, and method steps performed by the relay vary with a specific implementation of the relay.",
+     "grounded": true
+    },
+    {
+     "part": "in a blockchain relay communication network",
+     "found": true,
+     "quote": "the relay is a forwarding end between the first blockchain and the second blockchain",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "plurality of message packets each carrying partial message content",
+   "parts": [
+    {
+     "part": "receiving message packets corresponding to a message to be transmitted",
+     "found": true,
+     "quote": "Obtain the first data and first location information from the first blockchain",
+     "grounded": true
+    },
+    {
+     "part": "plurality of packets, each recording a partial message content of the message",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "suggested",
+   "missing": "parsing of an individual packet among a plurality of packets; type field is a usage scenario type, and position 'behind' the encapsulation info is not described",
+   "parts": [
+    {
+     "part": "parsing a received message packet among the plurality",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "obtaining encapsulation information of the message",
+     "found": true,
+     "quote": "the “second blockchain identifier” in the authenticable message is an identifier of a blockchain that is to receive the authenticable message",
+     "grounded": true
+    },
+    {
+     "part": "encapsulation information indicates a type of blockchain message located behind it",
+     "found": true,
+     "quote": "a type field used to indicate a usage scenario type of the authenticable message",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "block synchronization message type and determining whether the type is such",
+   "parts": [
+    {
+     "part": "determining the type of the blockchain message",
+     "found": true,
+     "quote": "a type field used to indicate a usage scenario type of the authenticable message",
+     "grounded": true
+    },
+    {
+     "part": "type being a block synchronization message",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[d]": {
+   "verdict": "not_disclosed",
+   "missing": "block synchronization condition; forwarding a packet before all packets are received",
+   "parts": [
+    {
+     "part": "forwarding to a target blockchain node or relay node",
+     "found": true,
+     "quote": "the first data and the first location information can be sent to the second blockchain",
+     "grounded": true
+    },
+    {
+     "part": "conditional on encapsulation information indicating a block synchronization message",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "forwarding the received packet without receiving all packets of the message",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "suggested",
+   "1[c]": "not_disclosed",
+   "1[d]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 26049,
+   "output_tokens": 2629,
+   "cost_usd": 0.1290384,
+   "latency_ms": 18747,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 4013,
+   "output_tokens": 831,
+   "cost_usd": 0.022052300000000004,
+   "latency_ms": 9205,
+   "cached": false
+  }
+ }
+}

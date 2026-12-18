@@ -1,0 +1,2314 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP17802002",
+ "title": "IDENTITY VERIFICATION METHOD AND APPARATUS",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20060059569A1",
+  "cited_as": "US 2006/059569 A1",
+  "title": "Application and device user verification from an operating system-based authentication service",
+  "url": "https://patents.google.com/patent/US20060059569A1/en"
+ },
+ "document": {
+  "pub": "US20060059569A1",
+  "title": "Application and device user verification from an operating system-based authentication service",
+  "source_url": "https://patents.google.com/patent/US20060059569A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "The present invention generally relates to verification of user identity to utilize software applications and computing devices. More particularly, the present invention relates to requesting verification of user identity to use functionality of a given application or device from an operating system-based authentication service."
+   },
+   {
+    "n": 2,
+    "text": "Owners and operators of many software applications and computing devices often require user verification before a user is allowed to access certain software functionality or utilize certain computing devices. For example, a corporate owner/operator of an electronic mail system may require user verification for accessing electronic mail items that may contain sensitive information. For another example, a company may distribute mobile computing devices, such as personal digital assistants (PDA), to employees to allow employees to access and utilize company data. The company may desire user verification to allow a user to start up the device to prevent unauthorized access to company data in the event the device is lost, stolen or inadvertently given to an unauthorized user."
+   },
+   {
+    "n": 3,
+    "text": "According to prior methods and systems, each software application has been responsible for authenticating users to verify authorized access. Unfortunately, such application-based authentication results in varying and inconsistent user experience across different applications. Indeed, according to prior methods and systems a given a user often is required to utilize a different authentication procedure or user interface for each software application he/she uses."
+   },
+   {
+    "n": 4,
+    "text": "It is with respect to these and other considerations that the present invention has been made."
+   },
+   {
+    "n": 5,
+    "text": "Embodiments of the present invention solve the above and other problems by providing an operating system-based user authentication service that operates independently of a computing device or software application requiring verification of a user's identity to operate the device or utilize functionality of the software application. According to aspects of the invention, a given software application for providing functionality to a user or for allowing a user to operate a desired computing device calls an operating system-based authentication service for verifying the user's identity to use the software application functionality or to operate the desired computing device. If the user's identity is verified by the authentication service, the application is notified, and the user is allowed to operate the device or utilize the desired application functionality."
+   },
+   {
+    "n": 6,
+    "text": "According to one aspect of the invention, a given software application may be populated with VerifyUser API calls at any point in the application's functionality at which user identity verification may be required. For example, a VerifyUser API call may be populated into an electronic contacts application code such that the call will be initiated upon a user's attempt to open a private contacts folder. When selection of a given application's functionality initiates the VerifyUser API call, the call is passed to the local authentication sub-system operated by the operating system of the user's computing device. The local authentication sub-system queries a verification policies database to determine whether the authentication event associated with the particular VerifyUser API call requires user identity verification. If the access/utilization policies set for this authentication event do not require additional user identity verification, the local authentication sub-system returns a value to the application to notify the application that no user identity verification is required. Thus, the user may continue with the desired action."
+   },
+   {
+    "n": 7,
+    "text": "If a determination is made from the verification policies database that user identity verification is required for the authentication event associated with the VerifyUser API call passed from the application, the VerifyUser API call is passed from the local authentication sub-system to a local authentication plug-in responsible for user identity verification for the associated authentication event. The local authentication plug-in launches a user interface to request credentials from the user. After the user enters his/her credentials, the local authentication plug-in checks the credentials to determine whether the user is authorized to utilize the desired software functionality or to operate the desired computing device."
+   },
+   {
+    "n": 8,
+    "text": "If the user's identity is verified to use the desired application functionality or to utilize the desired computing device, the local authentication plug-in returns an authorization value to the local authentication sub-system. The local authentication sub-system returns the authorization value to the application to notify the application that the user is properly identified to utilize the desired application functionality or to utilize the desired computing device."
+   },
+   {
+    "n": 9,
+    "text": "These and other features and advantages, which characterize the present invention, will be apparent from a reading of the following detailed description and a review of the associated drawings. It is to be understood that both the foregoing general description and the following detailed description are exemplary and explanatory only and are not restrictive of the invention as claimed."
+   },
+   {
+    "n": 10,
+    "text": "FIG. 1 is a block diagram showing the architecture of a personal computing device that provides an illustrative operating environment for embodiments of the present invention."
+   },
+   {
+    "n": 11,
+    "text": "FIG. 2 is a block diagram illustrating interaction between an application and an operating system-based authentication service according to embodiments of the present invention."
+   },
+   {
+    "n": 12,
+    "text": "FIG. 3 is a simplified block diagram illustrating example user interfaces for obtaining user identity verification credentials according to embodiments of the present invention."
+   },
+   {
+    "n": 13,
+    "text": "FIG. 4 is a flow diagram showing an illustrative routine for utilizing an operating system-based authentication service for verifying a user's authorization to utilize desired application functionality or to utilize a desired computing device according to embodiments of the present invention."
+   },
+   {
+    "n": 14,
+    "text": "As briefly described above, embodiments of the present invention are directed to methods and systems for providing an operating system-based user authentication/verification service that operates independently of a computing device or software application requiring verification of a user's identity to operate the device or to utilize functionality of the software application. In the following detailed description, references are made to the accompanying drawings that form a part hereof and in which are shown by way of illustrations specific embodiments or examples. These embodiments may be combined, other embodiments may be utilized, and structural changes may be made without departing from the spirit or scope of the present invention. The following detailed description is therefore not to be taken in a limiting sense and the scope of the present invention is defined by the appended claims and their equivalents."
+   },
+   {
+    "n": 15,
+    "text": "Referring now to the drawings, in which like numerals represent like elements through the several figures, aspects of the present invention and an exemplary operating environment will be described. FIG. 1 and the following discussion are intended to provide a brief, general description of a suitable computing environment in which the invention may be implemented. While the invention will be described in the general context of program modules that execute in conjunction with an application program that runs on an operating system on a personal computer, those skilled in the art will recognize that the invention may also be implemented in combination with other program modules."
+   },
+   {
+    "n": 16,
+    "text": "Generally, program modules include routines, programs, components, data structures, and other types of structures that perform particular tasks or implement particular abstract data types. As should be appreciated, program modules, including computer-executable instructions, for implementing the functionality of the present invention may be stored and distributed according to a variety of computer-readable media including, compact disks, floppy disks, integrated memory storage devices and the like. Likewise the program modules for implementing the functionality of the present invention may be distributed from one computing system to another computing system via distributed computing environments, such as the Internet and intranets."
+   },
+   {
+    "n": 17,
+    "text": "Those skilled in the art will appreciate that the invention may be practiced with other computer system configurations, including hand-held devices, multiprocessor systems, microprocessor-based or programmable consumer electronics, minicomputers, mainframe computers, and the like. The invention may also be practiced in distributed computing environments where tasks are performed by remote processing devices that are linked through a communications network. In a distributed computing environment, program modules may be located in both local and remote memory storage devices."
+   },
+   {
+    "n": 18,
+    "text": "Turning now to FIG. 1, an illustrative computer architecture for a personal computing device 2 for practicing the various embodiments of the invention will be described. The computer architecture shown in FIG. 1 is illustrative of the computer architecture of a conventional personal computer, a mobile computing device, a personal digital assistant and/or telephony device. The computer architecture shown in FIG. 1 includes a central processing unit 4 (“CPU”), a system memory 6, including a random access memory 8 (“RAM”) and a read-only memory (“ROM”) 10, and a system bus 12 that couples the memory to the CPU 4. A basic input/output system containing the basic routines that help to transfer information between elements within the computer, such as during startup, is stored in the ROM 10. The personal computer 2 further includes a mass storage device 14 for storing an operating system 16, application programs, such as the application program 105, and data."
+   },
+   {
+    "n": 19,
+    "text": "The mass storage device 14 is connected to the CPU 4 through a mass storage controller (not shown) connected to the bus 12. The mass storage device 14 and its associated computer-readable media, provide non-volatile storage for the personal computer 2. Although the description of computer-readable media contained herein refers to a mass storage device, such as a hard disk or CD-ROM drive, it should be appreciated by those skilled in the art that computer-readable media can be any available media that can be accessed by the personal computer 2."
+   },
+   {
+    "n": 20,
+    "text": "By way of example, and not limitation, computer-readable media may comprise computer storage media and communication media. Computer storage media includes volatile and non-volatile, removable and non-removable media implemented in any method or technology for storage of information such as computer-readable instructions, data structures, program modules or other data. Computer storage media includes, but is not limited to, RAM, ROM, EPROM, EEPROM, flash memory or other solid state memory technology, CD-ROM, DVD, or other optical storage, magnetic cassettes, magnetic tape, magnetic disk storage or other magnetic storage devices, or any other medium which can be used to store the desired information and which can be accessed by the computer."
+   },
+   {
+    "n": 21,
+    "text": "According to various embodiments of the invention, the personal computer 2 may operate in a networked environment using logical connections to remote computers through a TCP/IP network 18, such as the Internet. The personal computer 2 may connect to the TCP/IP network 18 through a network interface unit 20 connected to the bus 12. It should be appreciated that the network interface unit 20 may also be utilized to connect to other types of networks and remote computer systems. The personal computer 2 may also include an input/output controller 22 for receiving and processing input from a number of devices, including a keyboard or mouse (not shown). Similarly, an input/output controller 22 may provide output to a display screen, a printer, or other type of output device."
+   },
+   {
+    "n": 22,
+    "text": "As mentioned briefly above, a number of program modules and data files may be stored in the mass storage device 14 and RAM 8 of the personal computing device 2, including an operating system 16 suitable for controlling the operation of personal computing device, such as the WINDOWS CE operating systems from Microsoft Corporation of Redmond, Wash. As will be described below with respect to FIG. 2, a local authentication sub-system 215 and a local authentication plug-in 225 are shown being functionally related to the operating system 16 for providing the operating system-based authentication service of the present invention."
+   },
+   {
+    "n": 23,
+    "text": "The mass storage device 14 and RAM 8 may also store one or more application programs. In particular, the mass storage device 14 and RAM 8 may store an application program 105. The application program 105 may comprise a word processing application program, a spreadsheet application, a contact application, and the like. Other applications illustrated in FIG. 1 and applicable to embodiments of the present invention include the electronic mail application 206, the contacts application 207, and the Internet browser application 208. The applications illustrated in FIG. 1 are for purposes of example only, and as will be appreciated, embodiments of the present invention are applicable to any software application including functionality the use of which user identity verification may be required."
+   },
+   {
+    "n": 24,
+    "text": "FIG. 2 is a block diagram illustrating interaction between an application and an operating system-based authentication service according to embodiments of the present invention. An application 205 is representative of any software application in use by a user on a stationary or mobile computing device such as the computing device 2 illustrated above with respect to FIG. 1. The application 205 is also representative of a software application utilized by a computing device for starting up the computing device such as an operating system 16 responsible for initiating start up of a computing device. For example, the application 205 may be a word processing application, an electronic mail application, a calendaring/contacts application, an Internet browser application, a desktop publishing application, an operating system application, and the like."
+   },
+   {
+    "n": 25,
+    "text": "According to embodiments of the present invention, developers of the application 205 may insert into the coding of the application 205 application programming interface (API) calls at any position in the coding of the application at which verification of a user's identity to utilize a given functionality of the application may be required. According to one embodiment, the API call is a VerifyUser( ) call that is utilized to call an operating system-based authentication service 210, described below, to verify a user's identity to utilize the desired application functionality. For example, the developer of a contacts application 207 may insert the API call into the coding of the contacts application 207 for requiring verification of a user's permission to open private contacts folders. For another example, a developer of an Internet browser application 208 may insert the API call into the coding of the Internet browser application 207 to require user verification prior to allowing a user to access the Internet."
+   },
+   {
+    "n": 26,
+    "text": "An API call also may be inserted into the coding of an operating system application 16 to require user verification prior to allowing a user to start up a computing device. For example, a mobile device such as a personal digital assistant (PDA) or a mobile telephone device may be distributed to employees of a company, agency or other institution. The company may be concerned that the device may fall into the hands of an unauthorized user allowing the unauthorized user to access sensitive company information. In order to verify a user's access to functionality of software applications operated on the mobile device or to verify the user's authorization to start up the device, API calls according to embodiments of the present invention may be utilized by the applications including the operating system of the mobile device to require user verification at any time the user initiates certain functionalities of applications operated on the mobile computing device or when the user attempts to start up the mobile computing device."
+   },
+   {
+    "n": 27,
+    "text": "As should be appreciated, developers of applications 205 and operating system applications 16 may insert the VerifyUser( ) calls into the coding of the applications such that any or all user actions may require verification. As will be described below, the VerifyUser( ) call is passed to the operating system-based authentication service 210, and a parameter of the API call identifies an authentication event associated with the desired user action. For example, if the user is attempting to open a private contacts folder, a VerifyUser( ) call may be passed to the operating system-based authentication service 210 such as VerifyUser(AV_OPEN CONTACTS_PRIVATE), where the AV_OPEN CONTACTS_PRIVATE parameter of the API call identifies an authentication event associated with opening a private contacts folder."
+   },
+   {
+    "n": 28,
+    "text": "Referring still to FIG. 2, the operating system-based authentication service 210 is comprised of a local authentication sub-system (LASS) 215, a verification policies database 220, at least one local authentication plug-in (LAP) 225 and an LAP user interface 230. The components of the operating system-based authentication service 210 are operated by the operating system 16 of the local computing device 2, and accordingly, individual applications 205 are not required to operate their own authentication methods because all authentication requests are sent to and performed by the operating system-based authentication service described herein."
+   },
+   {
+    "n": 29,
+    "text": "When a user action with respect to the application 205 or operating system 16 implicates a VerifyUser( ) call where for example the developer of the application 205 requires user identity verification prior to allowing initiation or performance of the desired user action, the VerifyUser( ) call is passed to the local authentication sub-system (LASS) 215 along with a parameter identifying an authentication event associated with the desired action. For example, as set forth above, if the user attempts to open a private contacts folder, a VerifyUser( ) call with a parameter identifying an authentication event associated with opening the private contacts folder may be sent to the LASS 215. According to embodiments of the present invention, the LASS 215 uses the authentication event parameter received from the application to query the verification policies database 220 to determine whether the user has permission to initiate or perform the desired action."
+   },
+   {
+    "n": 30,
+    "text": "According to embodiments of the present invention, the verification policies database 220 includes policies set by the owner/operator of-the application 205 or local computing device 2 that dictate which functionality of the application 205, operating system 16 or local computing device 2 may be utilized by the user with or without user identity verification. For example, the owner/operator of a contacts application 207 may authorize a given user to open certain private contacts folders without user identity verification, but the policies set by the owner/operator may dictate that a given user may not operate certain other private contacts folders without user identity verification. As should be understood, the owner/operator of a given application 205 or operating system 16 may set policies in the verification policies database 220 associated with any or all functionality associated with the application 205 or operating system 16. That is, a VerifyUser( ) call may be implemented for any functionality available under any application where an owner/operator of a given application may desire user identity verification."
+   },
+   {
+    "n": 31,
+    "text": "If the verification policies associated with a given authentication event passed to the LASS 215 with the VerifyUser( ) call require that the user must provide authentication credentials before being allowed to utilize the associated functionality, the LASS 215 passes the VerifyUser( ) API call and the identified authentication event parameter to the local authentication plug-in (LAP) 225. The LAP 225 launches a user interface 230 to the user to request authentication credentials from the user. Once the LAP 225 receives authentication credentials from the user, the LAP 225 compares the received credentials with credentials for the user maintained at a suitable storage location for maintaining credentials associated with the user. If the user supplies appropriate credentials, the LAP 225 passes a user verified value, such as “TRUE,” to the LASS 215, and the LASS 215 notifies the application 205 that the user may continue with the desired or selected action."
+   },
+   {
+    "n": 32,
+    "text": "In addition, the local authentication sub-system (LASS) 215 may be utilized to authenticate a user based on other use parameters. For example, a verification policy for a given application functionality may require that a user must be authenticated after every ten uses of the functionality. For another example, a verification policy may require that a user must be authenticated based on time of use, for example, every 24 hours. Accordingly, when such authentication parameters are associated with a given authentication event, the LASS 215 may track the use of an associated functionality and require authentication at an appropriate time or in an appropriate sequence. For example, if authentication is required after every ten uses of a given functionality, each time a VerifyUser( ) call is received by the LASS for such an authentication event, the LASS 215 may determine whether authentication is now required based on the number of uses, the time of use, and the like for the associated application functionality."
+   },
+   {
+    "n": 33,
+    "text": "According to embodiments of the present invention, the local authentication plug-in 225 is representative of a plurality of software modules that may be utilized by the operating system-based authentication service 210 for authenticating users according to different authentication methods. For example, one local authentication plug-in 225 may be utilized for passing a simple user interface to the user for requesting a password, user ID, personal identification number, and the like. Another local authentication plug-in 225 may be utilized in association with a fingerprint scanner whereby a user may be required to place his index finger, for example, onto a fingerprint scanner. Other types of local authentication plug-ins may be associated with access card readers, retinal scanners, voice readers, and the like. Accordingly, if an owner/operator of a given software application 205 requires users of the application to authenticate using a fingerprint scanner, for example, a local authentication plug-in 225 for use in association with a fingerprint scanner will be utilized."
+   },
+   {
+    "n": 34,
+    "text": "FIG. 3 is a simplified block diagram illustrating example user interfaces for obtaining user identity verification credentials according to embodiments of the present invention. As set for the above, depending upon the type of local authentication plug-in 225 utilized by the operating system-based authentication service 210, a plurality of different LAP user interfaces may be presented to the user to request user identity verification credentials. Referring to FIG. 3, one example user interface that may be presented to a user includes the user interface 300 having a user name field 305 and a password field 310. Once the local authentication plug-in 225 determines that authentication credentials are required from the user, the user interface 300 may be presented to the user to allow the user to enter a user name and password to submit to the LAP 225 for authentication. If the LAP 225 utilizes a fingerprint scanner, for example, a user interface 320 may be presented to the user to alert the user to scan the user's fingerprint. Another example user interface 330 is illustrated whereby the LAP 225 requires the user to swipe an access card. As should be appreciated, other methods may be used for requesting user credentials. For example, instead of a user interface 230, 300, 320, 330, the LAP 225 may cause an audible credentials request to be presented to a user over a speaker device associated with the user's computing device 2."
+   },
+   {
+    "n": 35,
+    "text": "Having described an exemplary environment and system architecture for embodiments of the present invention with reference to FIGS. 1-3 above, FIG. 4 is a flow diagram showing an illustrative routine for utilizing an operating system-based authentication service for verifying a user's authorization to utilize desired application functionality or to utilize a desired computing device according to embodiments of the present invention. The routine 400 begins at start block 405 and proceeds to block 410 where a user attempts to open an application 205, attempts a given application action, or attempts to start up or otherwise utilize a computing device. For purposes of example, consider that a VerifyUser( ) call has been populated by the developer of the application utilized by the user which is implicated by the application action attempted by the user at block 410."
+   },
+   {
+    "n": 36,
+    "text": "At block 415, the VerifyUser( ) call with an authentication event parameter associated with the action being attempted by the user is passed to the local authentication sub-system 215 of the operating system-based authentication service 210. For example, if the user is attempting to open an electronic mail message containing sensitive information, a VerifyUser( ) call may be implicated such as VerifyUser(AE_OPEN EMAIL ENTRY). At block 420, the LASS 215 receives the VerifyUser( ) call and queries the verification policies database 220 to determine whether any verification policies have been set for the authentication event identified by the parameter passed with the VerifyUser( ) call. At decision block 425, a determination is made as to whether user verification for the identified authentication event is required. If a determination is made is that user verification is not required, for example where the owner/operator of the application in use by the user has set a policy in the verification policies database that allows the user to open electronic mail entries without user verification, the routine proceeds to block 430. At block 430, the LASS 215 returns a user verified value (for example, a value of “TRUE”) to the application 205 to notify the application 205 that the user may utilize the selected functionality. The routine then proceeds back to block 410 where the user may use/perform the desired action and may attempt additional or different application actions or different uses of the computing device."
+   },
+   {
+    "n": 37,
+    "text": "If user identity verification is required for the authentication event associated with the user's action, the routine proceeds to block 435, and the VerifyUser( ) call along with the parameter associated with the authentication event is forwarded to the LAP 225. The LAP 225 launches an LAP user interface 230 to request user credentials. As set forth above, depending upon the type of LAP 225 implicated by the authentication event associated with the user action in question, one of a plurality of different user interfaces may be presented to the user at block 440. For example, the LAP 225 may present a basic user interface 300 illustrated in FIG. 3 requiring the user to enter a user name and password. If the LAP 225 is associated with a fingerprint scanner, the LAP 225 may present a UI 320 asking the user to scan the user's fingerprint."
+   },
+   {
+    "n": 38,
+    "text": "At block 445, the user enters credentials as required by the user interface presented to the user. At block 450, the LAP 225 checks the credentials entered by the user. For example, if the user enters a user name and password, the LAP 225 may check the user name and password against a database of user names and passwords to determine whether the user has presented authentic credentials. If the LAP 225 is associated with a fingerprint scanner, the fingerprint entered by the user may be compared against a database of user fingerprints to determine whether the fingerprint entered by the user properly authenticates this user for access to the desired application functionality."
+   },
+   {
+    "n": 39,
+    "text": "At block 455, if the user has entered appropriate authentication credentials, the LAP 225 may return to the LASS 215 a user verified value such as “TRUE” to notify the LASS 215 that the user has been properly authenticated and may proceed with the desired action. On the other hand, if the credentials provided by the user are not correct, the LAP 225 may return a user not verified value such as “FALSE” to the LASS 225 to notify the LASS 225 that the user may not continue with the desired application action. At block 460, the LASS 225 may update the verification policies stored in the verification policies database 220, if required. For example, if the verified use of a given action is based on a set number of uses, for example verification after every ten uses, the verification policies may be updated to increment the number of verified uses that have been authenticated by the user."
+   },
+   {
+    "n": 40,
+    "text": "At block 465, the LASS 215 returns the user verification value, for example “true” or “false,” to the application 205 that initiated the VerifyUser( ) call. At block 470, the application 205 responds to the returned value. For example, if a return value associated with a verified user is returned to the application, the application may allow the user to utilize the desired or selected functionality without further delay. On the other hand, if a value is returned to the application indicating that the user is not verified, the application may present an error message to the user notifying the user that the desired or selected functionality may not be utilized or accessed by the user. For example, if the user is attempting to open an electronic mail message associated with sensitive information, and the user is not verified, an error message may be presented to the user notifying the user that the user may not open the electronic mail message selected by the user."
+   },
+   {
+    "n": 41,
+    "text": "As described herein, methods and systems of the present invention provide an operating system-based user authentication service that operates independently of a computing device or software application requiring verification of a user's identity to operate the device or utilize functionality of the software application. Because the authentication service operates independently of a given computing device or software application, individual software applications are not required to provide individual authentication services which may create varying and/or inconsistent user experiences across different applications and computing devices. It will be apparent to those skilled in the art that various modifications or variations may be made in the present invention without departing from the scope or spirit of the invention. Other embodiments of the invention will be apparent to those skilled in the art from consideration of the specification and practice of the invention described herein."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. An identity verification method, comprising:\nsuspending a target service program when it is detected that the target service program is running; and\ncalling an identity verification program to perform identity verification, so as to obtain an identity verification result, wherein the identity verification program and the target service program are independent of each other.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "An identity verification method, comprising",
+     "start": 3,
+     "end": 46,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "suspending a target service program when it is detected that the target service program is running",
+     "start": 48,
+     "end": 146,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "calling an identity verification program to perform identity verification, so as to obtain an identity verification result, wherein the identity verification program and the target service program are independent of each other",
+     "start": 152,
+     "end": 378,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       35
+      ],
+      "quotes": [
+       "APP is suspended from step 410 to step 470"
+      ],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       35
+      ],
+      "quotes": [
+       "when it is detected that the target service program is running (paragraph[35])"
+      ],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       36
+      ],
+      "quotes": [
+       "calling an identity verification program to perform identity verification... (paragraph[36])"
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A method for identity verification, the method comprising:\ndetecting, by a control program, a target service program that runs a target process, wherein the target process is used to process a service interface, wherein detecting comprises detecting a call interface of a target function to learn that the target service program is running the target process;\nsuspending the target service program when it is detected that the target service program is running the target process; and\ncalling an identity verification program to perform identity verification, to obtain an identity verification result, wherein the identity verification program and the target service program are independent of each other.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A method for identity verification, the method comprising",
+     "start": 3,
+     "end": 60,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "detecting, by a control program, a target service program that runs a target process, wherein the target process is used to process a service interface, wherein detecting comprises detecting a call interface of a target function to learn that the target service program is running the target process",
+     "start": 62,
+     "end": 361,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "suspending the target service program when it is detected that the target service program is running the target process",
+     "start": 363,
+     "end": 482,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "calling an identity verification program to perform identity verification, to obtain an identity verification result, wherein the identity verification program and the target service program are independent of each other",
+     "start": 488,
+     "end": 708,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[a]": {
+     "status": "changed",
+     "added_words": [
+      "call",
+      "compris",
+      "control",
+      "funct",
+      "interface",
+      "learn",
+      "proces",
+      "runs",
+      "used"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[a]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       35
+      ],
+      "quotes": [
+       "APP is suspended from step 410 to step 470"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[b]": {
+      "paragraphs": [
+       35
+      ],
+      "quotes": [
+       "when it is detected that the target service program is running (paragraph[35])"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     },
+     "1[c]": {
+      "paragraphs": [
+       36
+      ],
+      "quotes": [
+       "calling an identity verification program to perform identity verification... (paragraph[36])"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[b]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17802002",
+   "claim": "rejected",
+   "reference": "US20060059569A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.0598187,
+    "latency_ms": 16258,
+    "input_tokens": 10823,
+    "output_tokens": 1935,
+    "contract_repairs": []
+   },
+   "read": "anticipated",
+   "summary": "D1's OS-based authentication service, called by an application before a user action may proceed, discloses every element of claim 1, so the claim is anticipated.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 1,
+       "quote": "The present invention generally relates to verification of user identity to utilize software applications and computing devices.",
+       "start": 0,
+       "end": 128
+      }
+     ],
+     "analysis": "D1 describes a method of verifying user identity for software applications and devices, which is the same kind of method as the claimed identity verification method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "where for example the developer of the application 205 requires user identity verification prior to allowing initiation or performance of the desired user action",
+       "start": 110,
+       "end": 271
+      },
+      {
+       "paragraph": 31,
+       "quote": "the LASS 215 notifies the application 205 that the user may continue with the desired or selected action.",
+       "start": 865,
+       "end": 970
+      }
+     ],
+     "analysis": "When the running application reaches a VerifyUser call, which is the detection, its functionality is held until verification completes and the application is told the user 'may continue'. Holding the application at that point reads on suspending the target service program.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 5,
+       "quote": "calls an operating system-based authentication service for verifying the user's identity to use the software application functionality or to operate the desired computing device",
+       "start": 500,
+       "end": 677
+      },
+      {
+       "paragraph": 5,
+       "quote": "operating system-based user authentication service that operates independently of a computing device or software application requiring verification of a user's identity to operate the device or utilize functionality of the software application",
+       "start": 88,
+       "end": 331
+      },
+      {
+       "paragraph": 8,
+       "quote": "If the user's identity is verified to use the desired application functionality or to utilize the desired computing device, the local authentication plug-in returns an authorization value to the local authentication sub-system.",
+       "start": 0,
+       "end": 227
+      }
+     ],
+     "analysis": "The application calls the OS-based authentication service (the identity verification program) to verify the user. The service operates independently of the application (the target service program) and returns an authorization value, which is the identity verification result.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17802002",
+   "claim": "granted",
+   "reference": "US20060059569A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.06525470000000001,
+    "latency_ms": 15339,
+    "input_tokens": 11010,
+    "output_tokens": 2398,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 does not anticipate claim 1 because element 1[b], suspending the target service program when it is detected running the target process, is only suggested by D1's withholding of functionality until verification.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 14,
+       "quote": "embodiments of the present invention are directed to methods and systems for providing an operating system-based user authentication/verification service",
+       "start": 28,
+       "end": 181
+      }
+     ],
+     "analysis": "D1 describes a method and system for verifying user identity, the same kind of method as the claimed identity verification method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 29,
+       "quote": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS) 215 along with a parameter identifying an authentication event associated with the desired action.",
+       "start": 273,
+       "end": 450
+      },
+      {
+       "paragraph": 36,
+       "quote": "the LASS 215 receives the VerifyUser( ) call and queries the verification policies database 220",
+       "start": 444,
+       "end": 539
+      }
+     ],
+     "analysis": "The operating-system authentication sub-system (control program) receives the VerifyUser API call (call interface of a target function) issued by the application (target service program) when the user attempts an action such as opening a private contacts folder (target process handling a service interface). Receiving that call tells the sub-system that the application is running that process.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 5,
+       "quote": "If the user's identity is verified by the authentication service, the application is notified, and the user is allowed to operate the device or utilize the desired application functionality.",
+       "start": 679,
+       "end": 869
+      },
+      {
+       "paragraph": 40,
+       "quote": "if a return value associated with a verified user is returned to the application, the application may allow the user to utilize the desired or selected functionality without further delay.",
+       "start": 236,
+       "end": 424
+      }
+     ],
+     "analysis": "D1 withholds the desired functionality until the authentication service returns a verified value, which resembles holding the application. D1 never states that the application program itself is suspended or paused while verification runs.",
+     "missing": "Suspending the target service program (not just withholding functionality) upon detection"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 31,
+       "quote": "the LASS 215 passes the VerifyUser( ) API call and the identified authentication event parameter to the local authentication plug-in (LAP) 225.",
+       "start": 249,
+       "end": 392
+      },
+      {
+       "paragraph": 31,
+       "quote": "the LAP 225 passes a user verified value, such as “TRUE,” to the LASS 215",
+       "start": 786,
+       "end": 859
+      },
+      {
+       "paragraph": 5,
+       "quote": "operating system-based user authentication service that operates independently of a computing device or software application requiring verification of a user's identity",
+       "start": 88,
+       "end": 256
+      }
+     ],
+     "analysis": "The authentication plug-in (identity verification program) is called, checks credentials and returns a verified value (identity verification result). The service operates independently of the requesting application, so the two programs are independent of each other.",
+     "missing": ""
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP17802002",
+   "claim": "granted",
+   "reference": "US20060059569A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.06525470000000001,
+    "latency_ms": 15339,
+    "input_tokens": 11010,
+    "output_tokens": 2398,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[a]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 14,
+       "quote": "embodiments of the present invention are directed to methods and systems for providing an operating system-based user authentication/verification service",
+       "start": 28,
+       "end": 181
+      }
+     ],
+     "analysis": "D1 describes a method and system for verifying user identity, the same kind of method as the claimed identity verification method.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 15,
+       "quote": "While the invention will be described in the general context of program modules that execute in conjunction with an application program that runs on an operating system on a personal computer, those skilled in the art will recognize that the invention may also be implemented in combination with other program modules.",
+       "start": 366,
+       "end": 684
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 5,
+       "quote": "If the user's identity is verified by the authentication service, the application is notified, and the user is allowed to operate the device or utilize the desired application functionality.",
+       "start": 679,
+       "end": 869
+      },
+      {
+       "paragraph": 40,
+       "quote": "if a return value associated with a verified user is returned to the application, the application may allow the user to utilize the desired or selected functionality without further delay.",
+       "start": 236,
+       "end": 424
+      }
+     ],
+     "analysis": "D1 withholds the desired functionality until the authentication service returns a verified value, which resembles holding the application. D1 never states that the application program itself is suspended or paused while verification runs.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 31,
+       "quote": "the LASS 215 passes the VerifyUser( ) API call and the identified authentication event parameter to the local authentication plug-in (LAP) 225.",
+       "start": 249,
+       "end": 392
+      },
+      {
+       "paragraph": 31,
+       "quote": "the LAP 225 passes a user verified value, such as “TRUE,” to the LASS 215",
+       "start": 786,
+       "end": 859
+      },
+      {
+       "paragraph": 5,
+       "quote": "operating system-based user authentication service that operates independently of a computing device or software application requiring verification of a user's identity",
+       "start": 88,
+       "end": 256
+      }
+     ],
+     "analysis": "The authentication plug-in (identity verification program) is called, checks credentials and returns a verified value (identity verification result). The service operates independently of the requesting application, so the two programs are independent of each other.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 3,
+     "rows": 3
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention generally relates to verification of user identity to utilize...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      128
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "where for example the developer of the application 205 requires user identity...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      110,
+      271
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 notifies the application 205 that the user may continue...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      865,
+      970
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "calls an operating system-based authentication service for verifying the user's identity to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      500,
+      677
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      88,
+      331
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified to use the desired application functionality...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      227
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention generally relates to verification of user identity to utilize...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      1
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "where for example the developer of the application 205 requires user identity...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 notifies the application 205 that the user may continue...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      31
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "calls an operating system-based authentication service for verifying the user's identity to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified to use the desired application functionality...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      8
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention generally relates to verification of user identity to utilize...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      128
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "where for example the developer of the application 205 requires user identity...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      110,
+      271
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 notifies the application 205 that the user may continue...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      865,
+      970
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "calls an operating system-based authentication service for verifying the user's identity to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      500,
+      677
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      88,
+      331
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified to use the desired application functionality...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      227
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 3,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 6
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The present invention generally relates to verification of user identity to utilize softwa",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "An identity verification method",
+       "found": true,
+       "quote": "The present invention generally relates to verification of user identity to utilize software applications and computing devices.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests Explicit suspension of the program, and detection that it is running. D1 only gates a user action until verification succeeds, and the application itself initiates the call..",
+    "evidence": "where for example the developer of the application 205 requires user identity verification",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "Explicit suspension of the program, and detection that it is running. D1 only gates a user action until verification succeeds, and the application itself initiates the call.",
+     "parts": [
+      {
+       "part": "suspending a target service program (holding it until verification completes)",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "when it is detected that the target service program is running",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "calls an operating system-based authentication service for verifying the user's identity t",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "calling an identity verification program",
+       "found": true,
+       "quote": "a given software application ... calls an operating system-based authentication service for verifying the user's identity",
+       "grounded": false
+      },
+      {
+       "part": "to perform identity verification and obtain an identity verification result",
+       "found": true,
+       "quote": "the local authentication plug-in returns an authorization value to the local authentication sub-system.",
+       "grounded": true
+      },
+      {
+       "part": "the identity verification program and target service program are independent of each other",
+       "found": true,
+       "quote": "operating system-based user authentication service that operates independently of a computing device or software application requiring verification",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "embodiments of the present invention are directed to methods and systems for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      28,
+      181
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS)...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      273,
+      450
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 receives the VerifyUser( ) call and queries the verification...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      444,
+      539
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified by the authentication service, the application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      679,
+      869
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a return value associated with a verified user is returned to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      236,
+      424
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      249,
+      392
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LAP 225 passes a user verified value, such as “TRUE,” to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      786,
+      859
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      88,
+      256
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "embodiments of the present invention are directed to methods and systems for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS)...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      29
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 receives the VerifyUser( ) call and queries the verification...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      36
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified by the authentication service, the application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a return value associated with a verified user is returned to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      40
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      31
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LAP 225 passes a user verified value, such as “TRUE,” to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      31
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "embodiments of the present invention are directed to methods and systems for...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      28,
+      181
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS)...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      273,
+      450
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 receives the VerifyUser( ) call and queries the verification...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      444,
+      539
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified by the authentication service, the application...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      679,
+      869
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a return value associated with a verified user is returned to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      236,
+      424
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      249,
+      392
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LAP 225 passes a user verified value, such as “TRUE,” to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      786,
+      859
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      88,
+      256
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 3,
+     "suggested": 1,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "embodiments of the present invention are directed to methods and systems for providing an ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A method for identity verification",
+       "found": true,
+       "quote": "methods and systems for providing an operating system-based user authentication/verification service that operates independently of a computing device or software application",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests target process processing a service interface is not explicitly described; it is only inferable from the application's user action.",
+    "evidence": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS) 215 along w",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "target process processing a service interface is not explicitly described; it is only inferable from the application's user action",
+     "parts": [
+      {
+       "part": "detecting, by a control program, a target service program that runs a target process",
+       "found": true,
+       "quote": "When a user action with respect to the application 205 or operating system 16 implicates a VerifyUser( ) call",
+       "grounded": true
+      },
+      {
+       "part": "target process is used to process a service interface",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "detecting a call interface of a target function to learn that the target service program is running the target process",
+       "found": true,
+       "quote": "the VerifyUser( ) call is passed to the local authentication sub-system (LASS) 215 along with a parameter identifying an authentication event",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified by the authentication service, the application is notif",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "suspending the target service program; D1 only says the application receives a result and then allows or denies the functionality, and does not describe halting the application",
+     "parts": [
+      {
+       "part": "suspending the target service program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "when it is detected that the target service program is running the target process",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified authentication event par",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "calling an identity verification program to perform identity verification",
+       "found": true,
+       "quote": "calls an operating system-based authentication service for verifying the user's identity",
+       "grounded": true
+      },
+      {
+       "part": "to obtain an identity verification result",
+       "found": true,
+       "quote": "the LAP 225 passes a user verified value, such as “TRUE,” to the LASS 215",
+       "grounded": true
+      },
+      {
+       "part": "identity verification program and target service program are independent of each other",
+       "found": true,
+       "quote": "operating system-based user authentication service that operates independently of a computing device or software application",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 4,
+     "rows": 4
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "embodiments of the present invention are directed to methods and systems for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      28,
+      181
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "While the invention will be described in the general context of program...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      366,
+      684
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified by the authentication service, the application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      679,
+      869
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a return value associated with a verified user is returned to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      236,
+      424
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      249,
+      392
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LAP 225 passes a user verified value, such as “TRUE,” to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      786,
+      859
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      88,
+      256
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "embodiments of the present invention are directed to methods and systems for...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      14
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "While the invention will be described in the general context of program...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      15
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified by the authentication service, the application...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a return value associated with a verified user is returned to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      40
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      31
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LAP 225 passes a user verified value, such as “TRUE,” to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      31
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      5
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "embodiments of the present invention are directed to methods and systems for...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      28,
+      181
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "While the invention will be described in the general context of program...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      366,
+      684
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the user's identity is verified by the authentication service, the application...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      679,
+      869
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "if a return value associated with a verified user is returned to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      236,
+      424
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      249,
+      392
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LAP 225 passes a user verified value, such as “TRUE,” to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      786,
+      859
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 2,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "operating system-based user authentication service that operates independently of a computing device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      88,
+      256
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 4,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 7
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "embodiments of the present invention are directed to methods and systems for providing an ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A method for identity verification",
+       "found": true,
+       "quote": "methods and systems for providing an operating system-based user authentication/verification service",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose Cited paragraph is generic environment boilerplate; no detection by a control program, no target process, no detecting a call interface of a target function.",
+    "evidence": "While the invention will be described in the general context of program modules that execu",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Cited paragraph is generic environment boilerplate; no detection by a control program, no target process, no detecting a call interface of a target function",
+     "parts": [
+      {
+       "part": "detecting, by a control program, a target service program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "target service program runs a target process used to process a service interface",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "detecting a call interface of a target function to learn that the target service program is running the target process",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose No suspending of the application; the application is only notified of the result and allowed or denied afterwards. No detection trigger..",
+    "evidence": "If the user's identity is verified by the authentication service, the application is notif",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "No suspending of the application; the application is only notified of the result and allowed or denied afterwards. No detection trigger.",
+     "parts": [
+      {
+       "part": "suspending the target service program",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "when it is detected that the target service program is running the target process",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the LASS 215 passes the VerifyUser( ) API call and the identified authentication event par",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "calling an identity verification program to perform identity verification",
+       "found": true,
+       "quote": "calls an operating system-based authentication service for verifying the user's identity",
+       "grounded": true
+      },
+      {
+       "part": "to obtain an identity verification result",
+       "found": true,
+       "quote": "the LAP 225 passes a user verified value, such as “TRUE,” to the LASS 215",
+       "grounded": true
+      },
+      {
+       "part": "identity verification program and target service program are independent of each other",
+       "found": true,
+       "quote": "operating system-based user authentication service that operates independently of a computing device or software application",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "suggested",
+    "1[b]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "suggested",
+    "1[b]": "not_disclosed",
+    "1[c]": "disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

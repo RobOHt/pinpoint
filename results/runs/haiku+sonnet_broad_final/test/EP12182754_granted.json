@@ -1,0 +1,926 @@
+{
+ "case": "EP12182754",
+ "claim": "granted",
+ "config": "haiku+sonnet/broad",
+ "candidates": {
+  "1[pre]": [
+   33,
+   34,
+   36,
+   37,
+   62,
+   35,
+   38,
+   8
+  ],
+  "1[a]": [
+   32,
+   21,
+   3,
+   7,
+   31,
+   33,
+   36,
+   37
+  ],
+  "1[b]": [
+   35,
+   38,
+   32,
+   37,
+   34,
+   33,
+   36,
+   7
+  ],
+  "1[c]": [
+   65,
+   3,
+   91,
+   74,
+   31,
+   62,
+   57,
+   61
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP12182754",
+  "claim": "granted",
+  "reference": "US20110269465A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-haiku-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.01021934,
+   "latency_ms": 53569,
+   "input_tokens": 21390,
+   "output_tokens": 8108,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Not anticipated: the preamble and the X2 direct-handover step (1[c]) are covered, but D1 has no authorization ticket provided by the terminal (1[a]) and no decrypt-and-verify validity check against an MME-generated ticket (1[b]).",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 33,
+      "quote": "In accordance with an aspect of the present invention, a method for handover of a User Entity (UE) by a source Base Station (BS) is provided.",
+      "start": 0,
+      "end": 141
+     },
+     {
+      "paragraph": 9,
+      "quote": "Each eNB 101 is connected with each other through an X2 interface.",
+      "start": 164,
+      "end": 230
+     }
+    ],
+    "analysis": "D1 describes a method for handover of a UE from a source BS to a target BS over an X2 interface, with the MME reached over S1 as the core network entity. The subscriber-only limitation is not mirrored in D1, which accepts non-subscribed members (see [0096]), but under rule 4 the preamble requires only the same kind of method.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 69,
+      "quote": "The method for obtaining the CSG ID and access mode of the target cell from the UE 501 includes obtaining the CSG ID and access mode from an Automatic Neighbor Relation (ANR), or from a measurement report sent for the purpose of handover.",
+      "start": 0,
+      "end": 238
+     },
+     {
+      "paragraph": 93,
+      "quote": "The handover request message may include the CSG ID of the target cell, and may further include a member indication for indicating whether the UE 601 is a subscribed or non-subscribed member of the target cell.",
+      "start": 84,
+      "end": 294
+     }
+    ],
+    "analysis": "D1 has the terminal supply information (a CSG ID and access mode in a measurement report) that the handover depends on, which is a partial analogue of a terminal-provided credential. D1 never describes this item as a ticket, and the membership indication is determined by the MME rather than provided by the terminal.",
+    "missing": "a terminal-provided authorization ticket; D1 supplies only a CSG ID, access mode and membership indication"
+   },
+   {
+    "element": "1[b]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 75,
+      "quote": "The target BS 503 compares the CSG ID of the target cell included in the handover request message with the CSG ID broadcast by the target cell to determine whether the two CSG IDs are the same.",
+      "start": 230,
+      "end": 423
+     },
+     {
+      "paragraph": 104,
+      "quote": "In step 615, the MME 605 determines whether the UE 601 is a subscribed or non-subscribed member only when the target cell is a hybrid cell.",
+      "start": 118,
+      "end": 257
+     }
+    ],
+    "analysis": "D1 has a target-side validity check on a handover-request identifier, and an MME-side determination of whether the UE is a subscriber. Neither involves decrypting anything with an MME-provided key or verifying that the MME generated the item, so the cryptographic validation in the element must be assumed.",
+    "missing": "decryption with an MME-provided key and verification of MME generation; D1 only compares CSG IDs"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 28,
+      "quote": "However, handover preparation and data forwarding in prior X2 handover process are not necessary to be performed through the MME.",
+      "start": 0,
+      "end": 129
+     },
+     {
+      "paragraph": 65,
+      "quote": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+      "start": 441,
+      "end": 506
+     }
+    ],
+    "analysis": "D1 performs the handover directly between source and target BSs over X2 without MME involvement in preparation, and it proceeds only after the target's CSG ID check passes. That gating condition is a CSG or cell-type test, not the validity of an authorization ticket.",
+    "missing": "the condition that the authorization ticket is valid; D1 gates X2 handover on CSG membership or cell type"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In accordance with an aspect of the present invention, a method for...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     141
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Each eNB 101 is connected with each other through an X2 interface.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     164,
+     230
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The method for obtaining the CSG ID and access mode of the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     238
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The handover request message may include the CSG ID of the target...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     84,
+     294
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The target BS 503 compares the CSG ID of the target cell...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     230,
+     423
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In step 615, the MME 605 determines whether the UE 601 is...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     118,
+     257
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, handover preparation and data forwarding in prior X2 handover process are...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     129
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     441,
+     506
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In accordance with an aspect of the present invention, a method for...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     33
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Each eNB 101 is connected with each other through an X2 interface.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The method for obtaining the CSG ID and access mode of the...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     69
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The handover request message may include the CSG ID of the target...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     93
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The target BS 503 compares the CSG ID of the target cell...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     75
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In step 615, the MME 605 determines whether the UE 601 is...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     104
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, handover preparation and data forwarding in prior X2 handover process are...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     28
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     65
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In accordance with an aspect of the present invention, a method for...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     141
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Each eNB 101 is connected with each other through an X2 interface.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     164,
+     230
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The method for obtaining the CSG ID and access mode of the...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     238
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The handover request message may include the CSG ID of the target...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     84,
+     294
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The target BS 503 compares the CSG ID of the target cell...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     230,
+     423
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In step 615, the MME 605 determines whether the UE 601 is...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     118,
+     257
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, handover preparation and data forwarding in prior X2 handover process are...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     129
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "If so, the X2 handover is performed, i.e., step 509 is performed.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     441,
+     506
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 1,
+    "suggested": 3,
+    "not_disclosed": 0
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 8
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "fail",
+   "certainty": "Probable",
+   "issue": "The cited passage does not disclose MME managing subscriptions and authorizing handover access only for subscribers.",
+   "evidence": "In accordance with an aspect of the present invention, a method for handover of a User Ent",
+   "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "MME managing subscriptions and authorizing handover access only for subscribers",
+    "parts": [
+     {
+      "part": "Method for handover of a mobile terminal from source base station to target base station",
+      "found": true,
+      "quote": "a method for handover of a User Entity (UE) by a source Base Station (BS) is provided",
+      "grounded": true
+     },
+     {
+      "part": "Source and target base stations directly communicate via first respective communication interfaces",
+      "found": true,
+      "quote": "if there is X2 interface between the source BS and the target BS",
+      "grounded": true
+     },
+     {
+      "part": "Source and target base stations communicate via second respective interfaces with a core network entity",
+      "found": true,
+      "quote": "Each eNB 101 is directly connected with MME 104 in a Core Network (CN) through an S1 interface.",
+      "grounded": true
+     },
+     {
+      "part": "Core network entity is a mobility management entity",
+      "found": true,
+      "quote": "Each eNB 101 is directly connected with MME 104 in a Core Network (CN) through an S1 interface.",
+      "grounded": true
+     },
+     {
+      "part": "MME manages subscriptions to services of at least the target base station and authorizes access to the services via handover to only subscribers",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The method for obtaining the CSG ID and access mode of the target cell from the UE 501 inc",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "authorization ticket and its provision by the mobile terminal; D1 only has CSG ID and member indication",
+    "parts": [
+     {
+      "part": "Obtaining an authorization ticket",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "Ticket provided by the mobile terminal",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The target BS 503 compares the CSG ID of the target cell included in the handover request ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "ticket validity check, decryption with MME-provided key, verification of MME origin, ticket as indication of prior MME access control",
+    "parts": [
+     {
+      "part": "Checking whether the authorization ticket provided by the mobile terminal is valid",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "Decrypting the ticket with a decryption key provided by the MME that generated it",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "Verifying the ticket was generated by the MME that provided the decryption key",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "Valid ticket indicates MME already performed access control for the handover toward the target base station",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "However, handover preparation and data forwarding in prior X2 handover process are not nec",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "condition that the authorization ticket is valid; D1 conditions X2 handover on open cell or same CSG instead",
+    "parts": [
+     {
+      "part": "Performing the handover directly via the first communication interfaces (X2)",
+      "found": true,
+      "quote": "the source BS 502 determines that an X2 handover procedure is adopted",
+      "grounded": true
+     },
+     {
+      "part": "Performed when the obtained authorization ticket is valid",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "not_disclosed",
+   "missing": "MME managing subscriptions and authorizing handover access only for subscribers",
+   "parts": [
+    {
+     "part": "Method for handover of a mobile terminal from source base station to target base station",
+     "found": true,
+     "quote": "a method for handover of a User Entity (UE) by a source Base Station (BS) is provided",
+     "grounded": true
+    },
+    {
+     "part": "Source and target base stations directly communicate via first respective communication interfaces",
+     "found": true,
+     "quote": "if there is X2 interface between the source BS and the target BS",
+     "grounded": true
+    },
+    {
+     "part": "Source and target base stations communicate via second respective interfaces with a core network entity",
+     "found": true,
+     "quote": "Each eNB 101 is directly connected with MME 104 in a Core Network (CN) through an S1 interface.",
+     "grounded": true
+    },
+    {
+     "part": "Core network entity is a mobility management entity",
+     "found": true,
+     "quote": "Each eNB 101 is directly connected with MME 104 in a Core Network (CN) through an S1 interface.",
+     "grounded": true
+    },
+    {
+     "part": "MME manages subscriptions to services of at least the target base station and authorizes access to the services via handover to only subscribers",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "not_disclosed",
+   "missing": "authorization ticket and its provision by the mobile terminal; D1 only has CSG ID and member indication",
+   "parts": [
+    {
+     "part": "Obtaining an authorization ticket",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "Ticket provided by the mobile terminal",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "ticket validity check, decryption with MME-provided key, verification of MME origin, ticket as indication of prior MME access control",
+   "parts": [
+    {
+     "part": "Checking whether the authorization ticket provided by the mobile terminal is valid",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "Decrypting the ticket with a decryption key provided by the MME that generated it",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "Verifying the ticket was generated by the MME that provided the decryption key",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "Valid ticket indicates MME already performed access control for the handover toward the target base station",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "condition that the authorization ticket is valid; D1 conditions X2 handover on open cell or same CSG instead",
+   "parts": [
+    {
+     "part": "Performing the handover directly via the first communication interfaces (X2)",
+     "found": true,
+     "quote": "the source BS 502 determines that an X2 handover procedure is adopted",
+     "grounded": true
+    },
+    {
+     "part": "Performed when the obtained authorization ticket is valid",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "not_disclosed",
+   "1[a]": "not_disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 21390,
+   "output_tokens": 8108,
+   "cost_usd": 0.01021934,
+   "latency_ms": 53569,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 3790,
+   "output_tokens": 953,
+   "cost_usd": 0.0223113,
+   "latency_ms": 25142,
+   "cached": false
+  }
+ }
+}

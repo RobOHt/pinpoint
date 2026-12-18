@@ -1,0 +1,3357 @@
+{
+ "schema": "pinpoint.case/1",
+ "id": "EP20873835",
+ "title": "EQUIPMENT MONITORING METHOD, EQUIPMENT MONITORING DEVICE, AND PROGRAM",
+ "split": "test",
+ "source": {
+  "dataset": "FiNE-Patents",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/boschresearch/fine-patents"
+ },
+ "reference": {
+  "label": "D1",
+  "pub": "US20140244827A1",
+  "cited_as": "US 2014/244827 A1",
+  "title": "METHOD AND APPARATUS FOR MONITORING ACTIVITY OF AN ELECTRONIC DEVICE",
+  "url": "https://patents.google.com/patent/US20140244827A1/en"
+ },
+ "document": {
+  "pub": "US20140244827A1",
+  "title": "METHOD AND APPARATUS FOR MONITORING ACTIVITY OF AN ELECTRONIC DEVICE",
+  "source_url": "https://patents.google.com/patent/US20140244827A1/en",
+  "numbering": "fine-order",
+  "paragraphs": [
+   {
+    "n": 1,
+    "text": "1. Field of the Invention"
+   },
+   {
+    "n": 2,
+    "text": "This invention relates generally to monitoring activity on a consumer electronic device from an external device over a network. More particularly, the present invention relates to establishing a monitoring device in the consumer electronics device's settings as a registered listener, which causes the consumer electronics device to send information to the registered monitoring device over a predefined protocol."
+   },
+   {
+    "n": 3,
+    "text": "2. Background Discussion"
+   },
+   {
+    "n": 4,
+    "text": "Typically, consumer electronic devices do not permit remote monitoring by a monitoring device. As will be described in more detail herein, Internet access through TVs is typically provided by essentially programming the TV (often referred to as an Internet Protocol TV, or IPTV) as though it were a computer executing a browser. While IPTV enabled devices may be able to send tracking information about content being played, there are additional functions that would be useful."
+   },
+   {
+    "n": 5,
+    "text": "The present invention allows users to register event listeners (monitoring devices) with their consumer electronics devices, which will then cause the consumer electronics devices to send event notifications to the registered listeners (monitoring devices). The listening device may do any number of things with the information that it receives, such as logging the information. Indeed, the consumer electronics device may configure more than one listener. In such a case, separate messages are sent to each listener for each event being listened for. Furthermore, the consumer electronics device may present the user with options as to what types of information each registered listener will be sent by the consumer electronics device."
+   },
+   {
+    "n": 6,
+    "text": "Accordingly, one embodiment of the present invention is directed to a method and system for monitoring a consumer electronics device by one or more registered listening (monitoring) devices."
+   },
+   {
+    "n": 7,
+    "text": "Another embodiment is directed to an apparatus and method for monitoring activity of a device. The method includes associating one or more monitoring devices with an electronic device. Rules that have been established to define acceptable content that can be accessed by the electronic device are accessed. Requested content, which is requested by the electronic device, is identified. The requested content is compared to the established rules. An alert condition is generated when the requested content violates the established rules. An alert signal is provided to the one or more monitoring devices based on the alert condition."
+   },
+   {
+    "n": 8,
+    "text": "As one example, as content requests are accumulated, advertisement content is generated based on such accumulation, and transmitted to selected electronic devices."
+   },
+   {
+    "n": 9,
+    "text": "As another example, setting control data is established for a particular electronic device; and settings of another electronic device are modified based on the setting control data. For example, the settings of the other control device are modified proportionally based on the setting control data."
+   },
+   {
+    "n": 10,
+    "text": "Yet another embodiment is directed to a monitoring method and apparatus in which an electronic device is associated with one or more activity modules. The actuation of the activity parameters of the activity module are identified and accumulated; with the accumulation of identified actuations following a pre-selected protocol."
+   },
+   {
+    "n": 11,
+    "text": "As one example, the accumulation of identified actuations is logged, based on code module, event or priority. For example, an event is logged for a period of time, based on the code module, event or priority."
+   },
+   {
+    "n": 20,
+    "text": "It is noted that in this disclosure and particularly in the claims and/or paragraphs, terms such as “comprises,” “comprised,” “comprising,” and the like can have the meaning attributed to it in U.S. patent law; that is, they can mean “includes,” “included,” “including,” “including, but not limited to” and the like, and allow for elements not explicitly recited. Terms such as “consisting essentially of” and “consists essentially of” have the meaning ascribed to them in U.S. patent law; that is, they allow for elements not explicitly recited, but exclude elements that are found in the prior art or that affect a basic or novel characteristic of the invention. These and other embodiments are disclosed or are apparent from and encompassed by, the following description. As used in this application, the terms “component” and “system” are intended to refer to a computer-related entity, either hardware, a combination of hardware and software, software, or software in execution. For example, a component may be, but is not limited to being, a process running on a processor, a processor, an object, an executable, a thread of execution, a program, and/or a computer. By way of illustration, both an application running on a server and the server can be a component. One or more components may reside within a process and/or thread of execution and a component may be localized on one computer and/or distributed between two or more computers."
+   },
+   {
+    "n": 21,
+    "text": "Furthermore, the detailed description describes various embodiments of the present invention for illustration purposes and embodiments of the present invention include the methods described and may be implemented using one or more apparatus, such as processing apparatus coupled to electronic media. Embodiments of the present invention may be stored on an electronic media (electronic memory, RAM, ROM, EEPROM) or programmed as computer code (e.g., source code, object code or any suitable programming language) to be executed by one or more processors operating in conjunction with one or more electronic storage media."
+   },
+   {
+    "n": 22,
+    "text": "Embodiments of the present invention may be implemented using one or more processing devices, or processing modules, or processing facilities. The processing devices, or modules, or facilities, may be coupled such that portions of the processing and/or data manipulation may be performed at one or more processing devices and shared or transmitted between a plurality of processing devices."
+   },
+   {
+    "n": 23,
+    "text": "An IPTV (Internet Protocol Television) device may be used to control home appliances through IPTV as well as monitor content provided to an electronic device. These home appliances include, for example, televisions, audio players, video players, game players, home theater systems, digital video recorders, air conditioners, and etc. Household electrical appliances and audio-visual apparatuses, such as video cassette recorders (VCRs), televisions, air conditioners, and lighting apparatuses, may be furnished with remote controls. These remote controls each have operation units and functions specific to each apparatus. In order to control home appliances, a dedicated remote control may be placed in a vicinity of an associated home appliance. IPTV provides the ability to integrate different functions or different applications into a single control device to control multiple appliances. This single control device may be a smart phone, a digital personal assistant, a personal computer, lap top computer, tablet, or other device with adequate processing and/or storage capabilities. The single control device may transmit control signals through a public network or Internet or other network of operatively coupled computers, or processing devices or modules to an IPTV device, which uses the control command to control home appliances."
+   },
+   {
+    "n": 24,
+    "text": "An IPTV device can access a vast pool of content provided by numerous content providers. The IPTV device may also be used to control further distribution of content that has been provided by a third party to the IPTV device so that unauthorized access is prevented. Typically, IPTV is controlled by a single input device and has a single display device."
+   },
+   {
+    "n": 25,
+    "text": "Accordingly, a method is provided to enable a user to monitor and manipulate (e.g., browsing, searching, displaying, pausing, playback, or other operation) on a second device, to have their selection played by a first device. The user can then continue to browse the content on any number of second devices without interrupting the content that is playing on the first device. The first device may be an IPTV. The second device may be another electronic device. The method include an architecture design and implementation that allows a user to navigate, browse, and search content on a second device that may be a consumer electronic device such as a Sony Ericsson® smart phone, VAIO® PC, VAIO® laptop, Mylo®, personal computer, or other apparatus with sufficient processing and storage capability, or any device with a web browser. Concurrently, while a user is using the first device, another user can perform these activities on the second device and send a media selection to the first device of the another user's choice for playback"
+   },
+   {
+    "n": 26,
+    "text": "A second device, also referred to as a secondary device and/or a secondary display device, herein, performs manipulating functions such as searching, content playback, browsing (when operable with a web browsing application) and may act as a visual aid to the IPTV device, but does not require additional investments by the user because it makes use of a device (such as a cellphone, laptop, etc) which most users would typically already have in their possession. The second device executes a program that allows the second device to act as the visual aid. It is a low cost solution which opens up a huge window of business and technical opportunities for use with one or more IPTV devices. It is a favorable complement to the IPTV because the secondary device has strengths in data entry, processing power and user experience in content management. Thus, users will be able to use their personal devices, such as a cellphone, to perform manipulations, such as, for example, browse content in their own language, perform data entry, search for content, manage their content, perform transactions and personalize their experience without disturbing the big screen of a first device. Users only send the content for playback on the IPTV device when they are ready to watch it; and playback of proprietary content does not occur on the non-authentic device so security risks are minimized. The program may be written in any suitable language with desired functionality, such as, for example, JavaScript™ or HTML, or other language with the desired functionality, which can be loaded by any device with a browser or an application written in languages which may not be run in a web browser, such as C, C++, Java, etc., hence not limited to only a small set of compatible devices."
+   },
+   {
+    "n": 27,
+    "text": "An IPTV system typically includes an IPTV client device that includes a display and a processor, for controlling a video display of content on the IPTV client device. The system also includes a second device (also referred to as a secondary device and/or a secondary display device, which may or may not have a display unit) including a control processor and a management server communicating with the IPTV client device over the Internet. The management server and IPTV client device communicate with at least one content server such that the content server provides audio video content to the IPTV client device for presentation of the content on the video display of the IPTV client device. The system further includes a proxy server communicating with the management server and the second device. Alternatively, the proxy server may return an executable utility to the second device. Yet another embodiment provides that the second device will communicate to the IPTV client device through an external server. The IPTV client sends login information to the management server which returns to the IPTV client an IPTV session token that is subsequently presented by the IPTV client device to a the content server to obtain content from the content server. The management server receives and stores a local IP address of the IPTV client device or an external IP address of the IPTV client device, which may include, for example Uniform Resource Indicator (URI) or Uniform Resource Locator (URL) or a network location or network address. The management server can also store an external IP address, which allows communication from a secondary device, which is outside the network, to the IPTV device. Responsive to the second device sending a request to the proxy server for an executable utility, the proxy server returns the utility to the second device. Further, the second device, executing the utility, prompts a user to input to the second device login information, The proxy server, responsive to reception of correct login information from the second device, returns the local IP address of the IPTV client to the second device. The second device uses the local IPTV address to access the IPTV client directly to request information about the IPTV client, which information is returned from the IPTV client to the second device such that the local address of the IPTV client need not be globally addressable. Also the second device sends the information about the IPTV client to the proxy server, requesting a list of services available to the IPTV client from one or more content servers. The proxy server relays the request for a list of services to the management server, which returns the list to the proxy server, with the proxy server in turn sending the list to the second device for presentation of information on the video display. Responsive to a user selection of an element on the list, the second device sends a request for a software asset corresponding to the element to the proxy server. The proxy server requests a service login of the content server providing the asset, and the content server provides to the proxy server a list of assets or categories or services which relays the list to the second device, which is presented on the video display of the second device so that the user can navigate to enter a selection. Responsive to the selection the second device sends a command to the IPTV client to play the selection."
+   },
+   {
+    "n": 28,
+    "text": "The IPTV client requests, of the management server, information about the selection received from the second device. The information is returned from the management server to the IPTV client to enable the IPTV client to play content associated therewith. If desired, the proxy server can request of the content server a list of options, and the list is returned to the proxy server. Asset information may be requested by the IPTV client and returned thereto by the content server. Also, a request to log into service, received from the second device, may be sent by the IPTV client to the content server and a service session token returned to the IPTV client in response. When a list of contents is sent to the second device, URL of contents may be removed from the list. The second device requests a content using a unique identifier of the content, the proxy server or the management server may use the unique identifier of the content to locate a corresponding URL of the content. In this way, the second device may not obtain the URL of content so that unauthorized distributions of content are effectively prevented."
+   },
+   {
+    "n": 29,
+    "text": "A consumer electronic device (CE) may act as a second device, which includes a housing holding a display, a network interface, and a processor controlling the display and communicating with the Internet through the network interface. An input device communicates with the processor. The processor executing logic includes sending login information to a proxy server, and receiving from the proxy server, responsive to reception thereby of correct login information, a local IP address of an IPTV client device. The processor uses the local IPTV address to access the IPTV client directly to request information about the IPTV client, sending the information about the IPTV client to the proxy server. Responsive to sending the information about the IPTV client to the proxy server, the processor receives content information, presenting it on the display from which a user can select a selected content. The processor commands the IPTV client to play the selected content."
+   },
+   {
+    "n": 30,
+    "text": "A proxy server assembly includes at least one processor and at least one network interface communicating with the processor to establish communication between the processor and a wide area network."
+   },
+   {
+    "n": 31,
+    "text": "At least one computer readable storage medium is accessible to the processor of the proxy server and has logic causing the processor to receive login information from a second device. Responsive to a determination that the login information is correct, the proxy server sends to the second device a local IP address of an IPTV client associated with the login information. The proxy server receives from the second device information about the IPTV client requesting a list of services available to the IPTV client from at least one content server and sends a request for the list of services to a management server. The proxy server receives from the management server the list and sends it to the second device for presentation of information on a video display thereof. The proxy server then receives from the second device a request for a software asset and responsive to the request for the software asset, requests to log into service of the content server. The proxy server receives back from the content server a list of assets or categories or services and sends the list to the second device. In this way, the list can be presented on a video display of the second device so that a user can navigate to enter a selection to command the IPTV client to play the selection."
+   },
+   {
+    "n": 32,
+    "text": "A first device is connected with a plurality of electronic devices. A second device may transmit control commands to the first device using a communication network or internet to control the plurality of electronic devices."
+   },
+   {
+    "n": 33,
+    "text": "Referring to FIG. 1, an IPTV system may include a first device such as a client consumer electronics device 12, a second device such as another consumer electronics device 38, an electronic device 29 connected with the first device, a management server 30, a proxy server 34, and a content server 32. Each of the above devices and servers may have both a wired communication interface and a wireless communication interface. These wired and/or wireless communication interfaces are shown in FIG. 1 as bidirectional arrows."
+   },
+   {
+    "n": 34,
+    "text": "The client consumer electronics device (CE), or electronic device 12, as a first display device, such as a TV, game player, video disk player, camera, digital clock radio, mobile telephone, personal digital assistant, laptop computer, audio player, BLU-RAY™ etc. includes a portable lightweight plastic housing 14 bearing a digital processor 16. The processor 16 can control a visual display 18 and an audible display 20 such as one or more speakers. The client consumer electronics device 12 has a unique identifier that, without other means, is able to identify the client consumer electronics device 12 within the IPTV system. The unique identifier may be assigned by a manufacturer or assigned by the management server when the client consumer electronics device 12 is registered in the IPTV system."
+   },
+   {
+    "n": 35,
+    "text": "The processor 16 may access one or more computer readable storage media 22 such as but not limited to RAM-based storage (e.g., a chip implementing dynamic random access memory (DRAM) or flash memory or disk-based-storage. Software code implementing present logic executable by the CE device 12 may also be stored on one of the memories."
+   },
+   {
+    "n": 36,
+    "text": "The processor 16 can receive user input signals from various input devices including a remote control device 24, a point and click device such as a mouse, a keypad, etc. A TV tuner 26 may be provided in some implementations particularly when the CE device is embodied by a TV to receive TV signals from a source such as a set-top box, satellite receiver, cable head end, terrestrial TV signal antenna, etc. Signals from the tuner 26 are sent to the processor 16 for presentation on the display 18 and speakers 20."
+   },
+   {
+    "n": 37,
+    "text": "As shown in FIG. 1, a network interface 28 such as a wired or wireless modem or wireless telephony transceiver communicates with the processor 16 to provide connectivity to a wide area network such as the Internet. Double arrows in FIG. 1 indicate network communication between components over wired and/or wireless links. In this way, the client device 12 can communicate with a management server 30 on the Internet and with one or more content servers 32, also on the Internet and communicating with the management server 30."
+   },
+   {
+    "n": 38,
+    "text": "If desired, each content server 32 may be associated with a respective proxy server 34 which interfaces the content server 32 with the device 12. The servers 30, 32, 34 have respective processors 30a, 32a, 34a accessing respective nontransitory computer readable storage media 30b, 32b, 34b which may be, without limitation, disk-based and/or solid state storage. The servers communicate with a wide area network such as the Internet via respective network interfaces 30c, 32c, and 34c. It is to be understood in view of disclosure below that the CE device 12 particularly when implemented by a non-PC device such as a TV or game console or camera can communicate only with the management server 30 and with content servers 32 that appear on a service list provided to the processor 16 by the management server 30, with the service list not being modifiable by the processor 16."
+   },
+   {
+    "n": 39,
+    "text": "The electronic device 29 is connected with the first device 12 using a cable such as a 1394 cable or a HDMI cable or using a wireless communication interface such as infrared signals. The electronic device 29 may be a digital video recorder, a BLU-RAY™ player, a game player, an audio amplifier, an air conditioner or any controllable apparatus. Storage may be any suitable electronic storage, such as RAM, ROM, EEPROM, or other storage medium, or cloud-based storage using local or remote storage via a network, such as storage at a remote server."
+   },
+   {
+    "n": 40,
+    "text": "A second device 36, as a control device or a second display device, may be another consumer electronics device. The second device 36 may be another TV, game player, video disk player, camera, digital clock radio, mobile telephone, personal digital assistant, laptop computer, etc. The second device 36 with a housing 38 has a digital processor 40 controlling a visual display 42 and an audible display 44 such as one or more speakers. The second or control processor 40 may access one or more computer readable storage media 46 such as but not limited to RAM-based storage (e.g., a chip implementing dynamic random access memory (DRAM) or flash memory or disk-based-storage. Software code implementing present logic executable by the second or control device 36 may also be stored on one of the memories shown. Further, the second or control processor 40 can receive user input signals from various input devices 48 including a point and click device such as a mouse, a keypad, etc. A network interface 50 such as a wired or wireless modem or wireless telephony transceiver communicates with the processor 40 to provide connectivity to a wide area network such as the Internet."
+   },
+   {
+    "n": 41,
+    "text": "FIG. 2 shows an example for enabling a user to use a second device 36 to browse assets and select one asset to have a first device 12 such as a main IPTV client play the content (the IPTV client is also referred to as an IPTV client device and/or an IPTV device and/or IPTV herein). FIG. 2 assumes that the user has already created an account with the management server 30 and has affiliated the main IPTV device with that account. In general, a user loads the web application in the second device and logs into their user account, which may be the same account used for device registration. Once logged in, a list of compatible IPTV devices is presented. After the user selects one of the IPTV devices, a list of services that the device is entitled to is provided to the user. The user browses the services and their content, in his/her preferred language, on the second device as though it is an actual IPTV device such as the first device. Similar transactions, like video rentals or home shopping purchases, can also be made on the second device. Standard IPTV system interaction with service providers occurs on the proxy server, hence creating a firewall between the second device and content providers. Additional navigation features, like hyper-linked text which will open a new window and the management of premium services from a single location, provide better user experience in this IPTV system."
+   },
+   {
+    "n": 42,
+    "text": "When a piece of content is selected, it may be sent to the IPTV for command execution (i.e., playback) in the form of a reference id which is used by the IPTV to retrieve content information. By eliminating the presence of the content URL on the second device, the risk of leaking major proprietary information which could result in huge losses is reduced. During the time of playback, the user can continue to browse for other content and queue it for future playback. The IPTV needs to be addressable by the second device to perform playback, which is the case when both devices are on the same local network. The user can also switch devices and resume playback on a different device such as the electronic device 19 in FIG. 1 by going to the recently viewed list and selecting the last video played after switching control to that device."
+   },
+   {
+    "n": 43,
+    "text": "A detailed description of each state in FIG. 2 is provided as follows."
+   },
+   {
+    "n": 44,
+    "text": "At state 52 a user turns on the first device 12, hereafter referred to as the “IPTV client” for convenience. At state 54 the IPTV client sends login information including, e.g., user name and password to the management server 30, which at state 56 returns to the IPTV client an IPTV session token that may subsequently be presented by the IPTV client device to a participating content server 32 to obtain content from that server. Also, the management server 30 stores the local location (IP address or IP address and port number) of the IPTV client 12."
+   },
+   {
+    "n": 45,
+    "text": "At state 58, the user instantiates an IPTV client control utility on the second device 36. The utility executed on the second device 36, at state 60, sends a request to the proxy server 34, which returns (62) hypertext markup language (HTML) with JavaScript™ for the second device 36 to execute in accordance with description below. This JavaSeript™ makes asynchronous JavaScript™ and extended markup language (XML) (AJAX) calls or other formats in other implementations, to the proxy server and to the IPTV client to obtain information to control the IPTV client. It is noted that state 60 is only needed in implementations that use a downloadable HTML application for the second display software. The behavior of the JavaScript™ applies to implementations that are built using JavaScript™. In another embodiment, step 60 may not be necessary where other client application implementations are used, such as one where the client application is not downloaded each time it is used. It should also be noted that other technologies (e.g. C, C++, Perl, and Flash) can be used for the implementation of the client application and that neither HTML nor JavaScript™ are required."
+   },
+   {
+    "n": 46,
+    "text": "With more specificity, at state 64 using the JavaScript™ received from the proxy server 34 the second device 36 prompts the user to input to the second device 36 the account login information, including, e.g., the same user name and password that the IPTV client device provided to the management server 30 at 54. Thus, the servers 30, 32, 34 communicate necessary account information between them as needed to realize present principles."
+   },
+   {
+    "n": 47,
+    "text": "At state 66 the proxy server 34, responsive to a correct user name and password from the second device 36, returns information about all IPTV clients 12 that are affiliated with the user account associated with the user name and password, including their local IP addresses which were stored by the management server 30 after login at 54 (and subsequently provided to the proxy server 34)."
+   },
+   {
+    "n": 48,
+    "text": "When the user inputs to the second device 36 at state 68 a selected IPTV client (in this example, the IPTV client 12) to use with the second device, the second device 36, using the local IP address returned at state 66, accesses the IPTV client 12 directly. The second device 36 requests device information about the IPTV client device 12 at state 70, including language information, rating information, digital rights management (DRM) information, etc. as desired, which information is returned from the IPTV client 12 to the second device 36 at state 72. Since the second device 36 knows the IP address of the IPTV client 12 and consequently communicates directly with the IPTV client 12, the second device 36 communicates using a local web address of the IPTV client 12 that need not be globally addressable, and may so communicate as long as the second device 36 and IPTV client 12 are on the same local network. It is noted that in state 70, the communication from the second device to the primary device may go through an external server in some implementations, which will allow the system to operate in environments where the primary device is not reachable by the second device due to the network configuration."
+   },
+   {
+    "n": 49,
+    "text": "At state 74 the second device 36 sends the client information received at state 72 to the proxy server 34, requesting a list of services available to the IPTV client device 12 from one or more of the content servers 32. The proxy server 34 relays the request for a list of services at state 76 to the management server 30, which returns the requested service list at state 78 to the proxy server 34. The proxy server 34 in turn sends the services list to the second device 36 at state 80 for presentation of available services on, e.g., the second device display 42."
+   },
+   {
+    "n": 50,
+    "text": "State 82 indicates that a user can input (using, e.g., the second device input device 48) a selection of a service on the list that was returned to the second device at state 80. In response, the second device 36, at state 84, sends a request for a list of content and categories to the proxy server 34 along with a service session token that the second device may have received from the content server 32 via the management server 30."
+   },
+   {
+    "n": 51,
+    "text": "Responsive to the request, at state 86 the proxy server logs into the content server 32 providing the selected service. At state 88 the content server 32 provides to the proxy server 34 a service session token for the particular content server 34. State 90 indicates that, if desired, the proxy server 34 may also request a list of content and categories of the content server 32, and the list is returned at state 92 in, e.g., extended markup language (XML), JSON, or other language formatted to the proxy server 34, which relays the assets, categories, services, etc. available for selection to the second device 36 at state 94. When the list of assets or the list of options is provided to the second device, the URL associated with each asset or options are removed. A reference ID is added to the list for each asset and options. The second device requests a particular asset or option by using the reference ID. In this way, the second device may not obtain any URL of the assets or options."
+   },
+   {
+    "n": 52,
+    "text": "The content available for selection is presented on the second device display 42 so that the user can navigate (96) the display to enter (98) a selection. Responsive to the selection the second device 36 at state 98 sends a command to the IPTV client 12 to play the selection. At state 100 the IPTV client 12 then requests service information of the management server 30 information about the service the selected asset is in, logging in to the service if required. The requested information is returned from the management server 30 to the IPTV client 12 at state 102, and when the IPTV client 12 receives the asset information it plays the asset at state 116. Note that if the IPTV client is already playing content, the new content commanded to be played by the second device is placed in a queue in the IPTV client and played when the current content completes. Alternatively, the IPTV client 12 can cause an interrupt in the currently playing content by terminating the current content and playing the requested content immediately."
+   },
+   {
+    "n": 53,
+    "text": "Note further that the second device may command the IPTV client to play content by sending to the IPTV client over the home network commands coded as if they were sent from an infrared remote control (IR RC), specifically for example the commands may be in Sony® Infrared Remote Control System® (SIRCS) protocol. The second device may transmit command signals to the IPTV client to control the electronic device 29."
+   },
+   {
+    "n": 54,
+    "text": "As shown in FIG. 2, if desired, temporally between states 102 and 106 a series of messages may be exchanged between the IPTV client 12 and the content server 32. For example, a request for content information may be made (104) by the IPTV client 12 and returned (106) by the content server 32. The above-described logging into the service may be relayed by the IPTV client 12 to the content server 32 at state 108 and a service session token returned to the IPTV client at state 110 along with the before-mentioned asset information. Also, a request for content information may be made (112) and a playlist returned to (114) the IPTV client device 12."
+   },
+   {
+    "n": 55,
+    "text": "The software, such as JavaScript™/HTML software, that is downloaded at state 62 can be make available to all electronic vendors who wish their users to be able to manipulate, such as, navigate, browse, and search IPTV content on a second device."
+   },
+   {
+    "n": 56,
+    "text": "FIG. 3 shows a schematic representation 300 in which the IPTV system finds ready application. First a user turns on an IPTV client. After the user logs in on the IPTV client into the manager server using the device credential, a session is started. Then the user turns on the second display device, and requests for a second display application to a proxy server (this can be a remote or local server). The application (native/interpreted application) is loaded onto the second display device. Then the user logs into the application using account information, the account is the same account used for the IPTV client to log in as described above (however, this is not the same account credential). An authentication request is sent from the second display device to the proxy server. The proxy server verifies credentials with the management server, and then the management server confirms credentials with the proxy server. Thus, authentication is completed."
+   },
+   {
+    "n": 57,
+    "text": "Then the user browses an Internet video link (IVL). After that, the device data is requested from the second display device and then the requested device data is sent from IPTV client to the second display device. The second display device sends a request using second display protocol to the proxy server, and then the proxy server requests to service provider, and the service provider responds. The proxy server responds using a second display protocol to the second display device with the associated URL replaced with a playlist ID."
+   },
+   {
+    "n": 58,
+    "text": "After the user selects playback, the playlist ID is sent from the second display to the IPTV client. Then the playlist ID is sent from the IPTV client to the proxy server, and playlist data is returned from the proxy server to the IPTV client. The IPTV client requests a content URL with playlist data of the service provider, and then the service provider returns the content URL for playback to the IPTV client. When the IPTV client device is not reachable, the playlist ID is not received and the second display device notifies the user that the IPTV client device is not reachable. The second display device stores the Playlist ID fora later attempt at sending to the IPTV client. In another embodiment, the second display device may inform a server of the playlist ID and when the IPTV device is connected to the server, may receive the request even when the IPTV device and the second display device are on separate local networks and cannot address each other. In this case, the IPTV device may still not be reachable, as in a case where the IPTV device may not be connected to a power supply, and the request is queued at the server to be sent at a later time when the IPTV device is reachable."
+   },
+   {
+    "n": 59,
+    "text": "FIG. 4A shows a flow chart 400 of processing steps according to an embodiment of the present invention. In one embodiment of the present invention, consumer electronics devices, or IPTV devices, or client devices send notifications over a network connection to allow monitoring and/or logging activity of the client device by a monitoring device. The steps may be stored on a suitable electronic storage medium, such as anon-transitory computer-readable storage medium, for example, ROM, RAM, and EEPROM. The storage medium may be resident on the device (local) or accessed from a remote device (remote). The steps 400 are typically executed by a processor having adequate speed and processing capabilities. The execution may be at the client device and/or an associated server device."
+   },
+   {
+    "n": 60,
+    "text": "The process begins in step 402. Step 404 shows that the user turns on IPTV client device, or electronic device. The IPTV client device, or electronic device, is used to display content such as video content, webpages, audio content, pixel data, and any information that can be represented in electronic form. Typically, the IPTV client device is registered with the management server, or authenticated with the management server, as described herein. In step 408, one or more monitoring devices, or listening devices, are associated with a particular IPTV client device. These monitoring devices, or listening devices, are typically IPTV devices that are operatively coupled to the client device such that the monitoring device(s) can share information with the client device. Typically, a user enters the URL (Uniform Resource Locator) of the device they wish to register as an event listener, or monitoring device. These monitoring devices are able to monitor content that is requested by the associated IPTV client device. This monitoring may be, for example, children's television viewing or music content children are downloading from a source via the Internet. The monitoring may also include consumer electronics devices sending detailed information about its activity to a server used by a customer service agent. This detailed information may include diagnostics application being run on an external device by the user's device."
+   },
+   {
+    "n": 61,
+    "text": "In step 406, rules are established for the associated IPTV client device. These rules are parameters for content that may be accessed by the client device. For example, if the client device is not permitted to access content that is rated “PG-13” or higher (i.e., “R”) that content is outside the established rule and is not permitted to be accessed by the IPTV client device. The established rules can be associated with a device and/or a user account for a device. Thus, different users who have access to the same client device may have different rules. The rules established, as shown in step 406, are provided, as shown in step 410, to determine whether content may be accessed by a user of a client device."
+   },
+   {
+    "n": 62,
+    "text": "As shown in step 412, a user, at a client device, can request content. The requested content is identified, as shown in step 416. Line 452 shows that FIG. 4B, which is described below, is reached."
+   },
+   {
+    "n": 63,
+    "text": "A comparison of requested content and the established rules is made, as shown in step 418. A decision is made, as shown in step 420, whether be requested content violates the established rules. For example, if a user has requested music with a parental warning, which is not allowed by the established rules, that content would be deemed to violate the established rules and would be unacceptable."
+   },
+   {
+    "n": 64,
+    "text": "If the requested content is deemed acceptable in step 420, the requested content is provided to the client device, as shown in step 424. Furthermore, the acceptable requested content can be accumulated. This list of accumulated content can be published so that other users may view what content a particular user is accessing. This may be used as a social media, or ecommendation to users who may have similar tastes. A listing of what content a user has been viewing or listening may be published to other users who are authorized to view such information."
+   },
+   {
+    "n": 65,
+    "text": "Also, ratings agencies may track what content is not only being requested but what content is authorized, thereby obtaining a user profile with respect to what content is requested by a user and what content is permitted for the user. This may be achieved without the user requiring any additional hardware."
+   },
+   {
+    "n": 66,
+    "text": "Additionally, this accumulated acceptable content may be used to generate advertisements, as shown in step 448. These advertisements may be provided to the user, as shown in step 448 leading to step 412."
+   },
+   {
+    "n": 67,
+    "text": "Also, an indication of content that a user is accessing may be provided to a monitoring device, as shown in step 426. The monitoring device, which is typically a device capable of receiving an indication of what content is being provided to a client device may receive an indication that the content is being provided to the associated client device. The indication to the monitoring device depends on the available functionality of the monitoring device. For example, if the monitoring device does not have a display screen, the indication could be an audible tone. When the monitoring device is a device with a display screen, such as a smart phone, or television set, the indication could be an image, such as a screen shot of the content or a picture-in-picture display."
+   },
+   {
+    "n": 68,
+    "text": "When the requested content is not acceptable, as shown in step 420, an indication may be provided to the monitoring device that the user of the client device has attempted to access unauthorized or unpermitted content. The content will not be provided to the client device and the monitoring device will receive an indication, as shown in step 438."
+   },
+   {
+    "n": 69,
+    "text": "Additionally, intercept content may be provided to the client device. For example, intercept content may be any content that is deemed suitable, such as “G” rated content, such as “The Wiggles” or “The Muppets”. This intercept content may be provided to the client device instead of the requested content."
+   },
+   {
+    "n": 70,
+    "text": "The process ends as shown by end step 450 being reached."
+   },
+   {
+    "n": 71,
+    "text": "As stated previously, various subroutines may also be accessed when requested content is identified."
+   },
+   {
+    "n": 72,
+    "text": "As shown in FIG. 4B, subroutine 452 is a series of steps that are typically stored on an electronic storage medium and executed by a processor. The subroutine 452 begins, as shown by step 454."
+   },
+   {
+    "n": 73,
+    "text": "Additional electronic devices that are associated with a user account are identified, as shown in step 456."
+   },
+   {
+    "n": 74,
+    "text": "An indication of additional functionality is provided to the user at the client device and the indication of additional functionality may also be provided to the monitoring device(s), as shown in step 458."
+   },
+   {
+    "n": 75,
+    "text": "The monitoring device(s) may also establish control parameters for an electronic device, as shown in step 462. These control parameters may include, for example, volume setting, contrast, favorite channel settings and other device setting that can be adjusted. Thus, the user, when logging onto the client device, will have the settings they desire based on the established control parameters, as shown in step 462. There is also the ability to link devices together so that a listening device can duplicate changes made on a client device that is being monitored, or listened to. Such changes as volume settings, input source or other setting may be made. For example, an electronic device, such as a radio, can be set up as a registered listener for the receiver in a different room, such as a living room. When the receiver in the living room is tuned to a different radio station, the radio is notified and may be set to also tune to the new station when it receives the notification. Additionally, if the receiver, such as in the living room, has its volume, or other changeable parameter, modified by, for example, 10%, the volume (or corresponding parameter) of the radio (i.e. the listening device) likewise is modified by 10%. Users may also have control over what types of events and level of detail is included for each listener. The user may register multiple listening devices, each listening device with its own settings for what to send to that listener."
+   },
+   {
+    "n": 76,
+    "text": "The electronic device may send event notices to each listening device over a pre-defined protocol. The protocol should provide for differing levels of information to be included, based on the settings that the user set and what information is available for the particular type of electronic device that generated the notification."
+   },
+   {
+    "n": 77,
+    "text": "The transport used for sending these messages between electronic device and monitoring device(s) may be a suitable protocol such as an HTTP request sent by the electronic device. Examples of events and information that may be included in notification messages sent from an electronic device to a listening device include: power “on”/“off”; TV channel tuned to (for devices with TV tuners); the band and frequency tuned to (for devices with radio tuners) (e.g. FM 89.5); the input source; the volume setting; meta data about the source being viewed, such as program title and running time; the format of the source 1080i, 720p, 480p; the file format (container) of the source; video encoding used; audio encoding used; and optional parameters entered by the user when setting up the listening device. This may include, for example, a user ID when registering with a ratings service. This may assist the listener identify things such as the channel line for the signal the electronic device is attached to."
+   },
+   {
+    "n": 78,
+    "text": "Events may be triggered when a value for a particular piece of information, or parameter, changes and the listening device tracks that information, or parameter. Additionally, more extensive and detailed information should be sent in an embodiment in which the listening device is being used for diagnostic purposes, such as when a user calls customer support and registers the customer support agent's computer, or server, as a listening device, or the user runs a trouble shooting application that they register as a listening device."
+   },
+   {
+    "n": 79,
+    "text": "Another embodiment of the present invention is that a registered listener may reply to the electronic device of a customer that no further notifications of a particular type are necessary. This ensures that a listener device will not receive notifications that a user did not intend to be transmitted when the user authorized the listening device to receive notifications."
+   },
+   {
+    "n": 80,
+    "text": "Furthermore, the settings may be modified, as shown in step 464. Line 468 shows that the modified settings may be incorporated into the established settings of step 462."
+   },
+   {
+    "n": 81,
+    "text": "Alternatively, steps 456 and 458 may be skipped and step 462 reached directly, as shown by line 460 leading to step 462."
+   },
+   {
+    "n": 82,
+    "text": "Alternatively, steps 462 and 464 may be skipped as shown by line 466 leading to end step 470."
+   },
+   {
+    "n": 83,
+    "text": "The subroutine 452 ends as shown by end step 470."
+   },
+   {
+    "n": 84,
+    "text": "FIG. 5 shows an embodiment of the present invention that monitors activity of a module of an electronic device. The steps 500 may be stored on a suitable electronic storage medium, such as a non-transitory computer-readable storage medium. For example, ROM, RAM, EEPROM. The storage medium may be resident on the device (local) or accessed from a remote device (remote). The steps are typically executed by a processor having adequate speed and processing capabilities."
+   },
+   {
+    "n": 85,
+    "text": "The process begins, as shown by start step 502. A client device is associated with one or more modules, as shown in step 504."
+   },
+   {
+    "n": 86,
+    "text": "Activity parameters are established for each of the modules, as shown in step 506. These activity parameters may be actions that the module is taking, such as program code being executed by the particular module, diagnostics being performed by the module or other action."
+   },
+   {
+    "n": 87,
+    "text": "An identification of actuation of an activity parameter is performed, as shown in step 507."
+   },
+   {
+    "n": 88,
+    "text": "An accumulation of identified actuations is generated, as shown in step 508."
+   },
+   {
+    "n": 89,
+    "text": "The generated accumulation of identified actuations may be provided to a user using a protocol, such as RSS (Rich Site Summary), or other suitable protocol or feed, as shown in step 510."
+   },
+   {
+    "n": 90,
+    "text": "The accumulation of identified actuations may be published (512), transmitted (514) and/or stored (516). The stored accumulations may be used to generate a manifest, or listing of accumulations, as shown in step 520. The step of generating a manifest, or listing, (520) may also be reached via line 518 from the generation of accumulated identified actuations (508). The manifest may be used by a user to audit or track the amount of time they spend viewing or listening to content. The manifest can also be organized to show types of content accessed, time of day content was accessed, fees, or charges for content accessed. Additionally, parents can retrieve a manifest of content accessed by their children. This can be used to monitor what the children were watching or listening to when the parents may not have been monitoring the children's electronic device. The total amount of viewing and listening time may be tracked so parents can limit the amount of time their children are accessing media content."
+   },
+   {
+    "n": 91,
+    "text": "Alternatively, the module may be integrated into an automation system, as shown in step 526, which is reached from step 508, as shown by line 524. The automation system may be a home security system, lighting system, heating system, air conditioning system or other electronic-based system. The event messages may be monitored so as to control additional modules/devices of the automation system, as shown in step 528."
+   },
+   {
+    "n": 92,
+    "text": "The process 500 ends as shown by end step 530."
+   },
+   {
+    "n": 93,
+    "text": "FIG. 6 shows a block diagram 600 of modules according to an embodiment of the present invention. As shown in FIG. 6, monitoring device 605 is operatively coupled to IPTV client device 603, via bi-directional communication link 611, and server 609, via bi-directional link, 615. The monitoring device 605 has a picture-in-picture area 607 that may be used to display content requested by IPTV client module 603. The IPTV client device 603 is coupled to server 609 via bidirectional interconnection 613."
+   },
+   {
+    "n": 94,
+    "text": "In one embodiment, monitoring device 605 is an IPTYV television device located in a living room while client device 603, which is also an IPTV device, is located in a family room. The parents in the living room can use monitoring device 605 to view what the children are watching in the family room on device 603. In the event the children attempt to access unauthorized content, the monitoring device 605 will provide an alert on device 605. Moreover, the monitoring device can show when a user of device 603 changes a channel or makes some other modification."
+   },
+   {
+    "n": 95,
+    "text": "Indeed, the present invention provides for intercept content to be displayed on client device 603 when a user of client device 603 attempts to access unauthorized or impermissible content. The intercept content may be pre-selected permissible content that is substituted for the impermissible content. Program code operating the client device 603 will automatically default to the intercept content when impermissible content is requested for client device 603. The rules for permissible content may be stored at server 609."
+   },
+   {
+    "n": 96,
+    "text": "Alternatively, the alert could cause the IPTV client device 603 to power off or otherwise show a blank screen that prevents the non-permitted content from being accessed by the IPTV client device 603."
+   },
+   {
+    "n": 97,
+    "text": "Alternatively, the intercept content may be stored locally on IPTV client 603 and/or monitoring device 605. Thus, use of the server 609 is optional."
+   },
+   {
+    "n": 98,
+    "text": "The server 609 may also track what content is requested by devices 603 and 605 and may use that information to generate a user profile. This user profile may be used to select advertisement data that is provided to IPTV devices 603, 605."
+   },
+   {
+    "n": 99,
+    "text": "The server 609 may also track other devices associated with a user and provide information regarding how the user may enhance their viewing experience by using other devices associated with that user account. For example, a user may have BLU-RAY™ and PS3™ devices. Some content may be more readily viewed on the BLU-RAY™ player. The server 609 could send a notification to the user to suggest using the BLU-RAY™ player to display the particular content."
+   },
+   {
+    "n": 100,
+    "text": "FIG. 7 shows a block diagram 700 of modules according to an embodiment of the present invention. As shown in FIG. 7, monitoring device 723 is operatively coupled to electronic device 721, via bi-directional communication link 729, and server 725, via bi-directional link, 731. The electronic device 721 is coupled to server 725 via bidirectional interconnection 727."
+   },
+   {
+    "n": 101,
+    "text": "The electronic device 721 includes a plurality of activity modules 733(a) . . . (n) (where “n” is any suitable number). The electronic device 721 also includes a log module 735 and the electronic device 721 is operatively couple to one or more display modules 737(a) . . . (n) (where “n” is any suitable number). The electronic device 721 is typically an IPTV device. Activity modules (generally 733) are processing modules within client device 721."
+   },
+   {
+    "n": 102,
+    "text": "The log module 735, which is operatively coupled to modules 733, keeps track of the actions of activity modules 733. Each piece of code running on activity modules 733 of electronic device 721 may publish its activities through a standard feed, such as an RSS feed. Each published message may indicate the code module, the priority and any relevant data values. The type of data logged, or accumulated, or tracked, may be controlled by modifying the log settings of the log module 735. This may include a period of time the events or activities are logged, the type of activities that are logged or the relative importance of the activity. Thus, according to embodiments of the present invention, the log module 735 can monitor each activity module 733 on electronic device 721. The electronic device 721 may publish information on its activity using a protocol, such as a standard protocol."
+   },
+   {
+    "n": 103,
+    "text": "Furthermore, the client device 721 may be integrated into other systems, such as a home automation system. This may be achieved by having the client device 721 publish a feed, such as an RSS feed, through a network connection 727/729 with user configured event messages that can be monitored to control other devices. For example, monitor device 723 and server 725 maybe operatively coupled to alarm systems, air conditioning systems, heating systems, lighting etc. to control the settings of those systems."
+   },
+   {
+    "n": 104,
+    "text": "Display modules (generally 737) are operatively coupled to electronic device 721 and are used to provide a user interface for the user, display data and/or provide audio data to a user. The display modules 737 may be plasma devices, or other suitable device used to provide output to a user. The display modules 737 typically have display screens on which various conglomerations of the activities occurring on each module 733 or device 721 may be displayed. The display screens are typically data driven and updated by modifying a text file defining what is displayed on each screen of display module 737."
+   },
+   {
+    "n": 105,
+    "text": "Additionally, the log module 735 can store, transmit and/or publish the accumulated data from activity modules 733. The accumulated data of the activity modules 733 may be provided to a server 725, which may be a customer service server."
+   },
+   {
+    "n": 106,
+    "text": "Additionally, the server 725 is an optional component since the client module 721 may be operatively coupled directly to a desired peripheral module without using the server 725."
+   },
+   {
+    "n": 107,
+    "text": "It will be appreciated from the above that the invention may be implemented as computer software, which may be supplied on a storage medium such as through a transmission medium such as a local-area network or a wide-area network, such as the Internet. It is to be further understood that, because some of the constituent system components and method steps depicted in the accompanying Figures can be implemented in software, the actual connections between the systems components (or the process steps) may differ depending upon the manner in which the present invention is programmed. Given the teachings of the present invention provided herein, one of ordinary skill in the related art will be able to contemplate these and similar implementations or configurations of the present invention."
+   },
+   {
+    "n": 108,
+    "text": "It is to be understood that the present invention can be implemented in various forms of hardware, software, firmware, special purpose processes, or a combination thereof. In one embodiment, the present invention can be implemented in software as an application program tangible embodied on a computer readable program storage device. The application program can be uploaded to, and executed by, a machine comprising any suitable architecture."
+   },
+   {
+    "n": 109,
+    "text": "The particular embodiments disclosed above are illustrative only, as the invention may be modified and practiced in different but equivalent manners apparent to those skilled in the art having the benefit of the teachings herein. Furthermore, no limitations are intended to the details of construction or design herein shown, other than as described in the claims below. It is therefore evident that the particular embodiments disclosed above may be altered or modified and all such variations are considered within the scope and spirit of the invention. Although illustrative embodiments of the invention have been described in detail herein with reference to the accompanying drawings, it is to be understood that the invention is not limited to those precise embodiments, and that various changes and modifications can be effected therein by one skilled in the art without departing from the scope and spirit of the invention as defined by the appended claims."
+   }
+  ]
+ },
+ "claims": {
+  "rejected": {
+   "text": "1. A device monitoring method performed in a network system, the network system having a plurality of devices including a first device and a second device connected to a communication network, the device monitoring method comprising:\nreceiving a message addressed to the second device from the first device, the message being transmitted from the first device to the second device;\ndetermining whether or not the message received from the first device is a message containing a device control command that controls the second device;\ndetermining whether or not to transmit the message to the second device based on a predetermined condition, when the message is the message containing the device control command; and\ntransmitting the message to the second device, when the message is determined to be transmitted to the second device,\nwherein the predetermined condition includes a first condition that the first device is registered as a device having a predetermined function in a device list and the device list contains information about whether or not each of the plurality of devices is a device having the predetermined function, and\nin the determining whether or not to transmit the message to the second device, it is determined to transmit the message when the predetermined condition is satisfied.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A device monitoring method performed in a network system, the network system having a plurality of devices including a first device and a second device connected to a communication network, the device monitoring method comprising",
+     "start": 3,
+     "end": 232,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "receiving a message addressed to the second device from the first device, the message being transmitted from the first device to the second device",
+     "start": 234,
+     "end": 380,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining whether or not the message received from the first device is a message containing a device control command that controls the second device",
+     "start": 382,
+     "end": 532,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "determining whether or not to transmit the message to the second device based on a predetermined condition, when the message is the message containing the device control command",
+     "start": 534,
+     "end": 711,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "transmitting the message to the second device, when the message is determined to be transmitted to the second device",
+     "start": 717,
+     "end": 833,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "wherein the predetermined condition includes a first condition that the first device is registered as a device having a predetermined function in a device list and the device list contains information about whether or not each of the plurality of devices is a device having the predetermined function",
+     "start": 835,
+     "end": 1135,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "in the determining whether or not to transmit the message to the second device, it is determined to transmit the message when the predetermined condition is satisfied",
+     "start": 1141,
+     "end": 1307,
+     "part": "body"
+    }
+   ],
+   "examiner": {
+    "outcome": "anticipated",
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       2
+      ],
+      "quotes": [
+       "monitoring ... electronic device ... over a network"
+      ],
+      "figures": []
+     },
+     "1[a]": {
+      "paragraphs": [
+       23
+      ],
+      "quotes": [
+       "control signals through a public network"
+      ],
+      "figures": []
+     },
+     "1[b]": {
+      "paragraphs": [
+       23
+      ],
+      "quotes": [
+       "control signals through a public network"
+      ],
+      "figures": []
+     },
+     "1[c]": {
+      "paragraphs": [
+       67
+      ],
+      "quotes": [
+       "indication to the monitoring device depends on the available functionality"
+      ],
+      "figures": []
+     },
+     "1[d]": {
+      "paragraphs": [
+       67
+      ],
+      "quotes": [
+       "indication to the monitoring device depends on the available functionality"
+      ],
+      "figures": []
+     },
+     "1[e]": {
+      "paragraphs": [
+       27
+      ],
+      "quotes": [
+       "second device ... list"
+      ],
+      "figures": []
+     },
+     "1[f]": {
+      "paragraphs": [
+       27
+      ],
+      "quotes": [
+       "second device ... list"
+      ],
+      "figures": []
+     }
+    }
+   }
+  },
+  "granted": {
+   "text": "1. A device monitoring method performed by a device monitoring apparatus monitoring communication between a plurality of devices in a network system, the plurality of devices including a first device and a second device connected to a home network and the device monitoring apparatus, the device monitoring method comprising:\nreceiving a message addressed to the second device from the first device, the message being transmitted from the first device to the second device;\ndetermining whether or not the message received from the first device indicates that a transmission destination device of the message is a household appliance and contains a device control command for controlling the second device;\ndetermining whether or not to transmit the message to the second device based on a predetermined condition, when the message indicates that the transmission destination device of the message is a household appliance and contains the device control command; and\ntransmitting the message to the second device, when the message is determined to be transmitted to the second device,\nwherein the predetermined condition includes a first condition that the first device is registered as a household appliance in a device list and the device list contains information about whether or not each of the plurality of devices is a household appliance, and\nin the determining whether or not to transmit the message to the second device, it is determined to transmit the message when the first condition is satisfied.",
+   "elements": [
+    {
+     "id": "1[pre]",
+     "label": "pre",
+     "text": "A device monitoring method performed by a device monitoring apparatus monitoring communication between a plurality of devices in a network system, the plurality of devices including a first device and a second device connected to a home network and the device monitoring apparatus, the device monitoring method comprising",
+     "start": 3,
+     "end": 324,
+     "part": "preamble"
+    },
+    {
+     "id": "1[a]",
+     "label": "a",
+     "text": "receiving a message addressed to the second device from the first device, the message being transmitted from the first device to the second device",
+     "start": 326,
+     "end": 472,
+     "part": "body"
+    },
+    {
+     "id": "1[b]",
+     "label": "b",
+     "text": "determining whether or not the message received from the first device indicates that a transmission destination device of the message is a household appliance and contains a device control command for controlling the second device",
+     "start": 474,
+     "end": 704,
+     "part": "body"
+    },
+    {
+     "id": "1[c]",
+     "label": "c",
+     "text": "determining whether or not to transmit the message to the second device based on a predetermined condition, when the message indicates that the transmission destination device of the message is a household appliance and contains the device control command",
+     "start": 706,
+     "end": 961,
+     "part": "body"
+    },
+    {
+     "id": "1[d]",
+     "label": "d",
+     "text": "transmitting the message to the second device, when the message is determined to be transmitted to the second device",
+     "start": 967,
+     "end": 1083,
+     "part": "body"
+    },
+    {
+     "id": "1[e]",
+     "label": "e",
+     "text": "wherein the predetermined condition includes a first condition that the first device is registered as a household appliance in a device list and the device list contains information about whether or not each of the plurality of devices is a household appliance",
+     "start": 1085,
+     "end": 1345,
+     "part": "body"
+    },
+    {
+     "id": "1[f]",
+     "label": "f",
+     "text": "in the determining whether or not to transmit the message to the second device, it is determined to transmit the message when the first condition is satisfied",
+     "start": 1351,
+     "end": 1509,
+     "part": "body"
+    }
+   ],
+   "amendment": {
+    "1[b]": {
+     "status": "changed",
+     "added_words": [
+      "appliance",
+      "controll",
+      "destinat",
+      "household",
+      "indicat",
+      "transmiss"
+     ]
+    },
+    "1[c]": {
+     "status": "changed",
+     "added_words": [
+      "appliance",
+      "destinat",
+      "household",
+      "indicat",
+      "transmiss"
+     ]
+    },
+    "1[e]": {
+     "status": "changed",
+     "added_words": [
+      "appliance",
+      "household"
+     ]
+    }
+   },
+   "examiner": {
+    "outcome": "not_anticipated",
+    "amended_elements": [
+     "1[b]",
+     "1[c]",
+     "1[e]"
+    ],
+    "elements": {
+     "1[pre]": {
+      "paragraphs": [
+       2
+      ],
+      "quotes": [
+       "monitoring ... electronic device ... over a network"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[pre]"
+     },
+     "1[a]": {
+      "paragraphs": [
+       23
+      ],
+      "quotes": [
+       "control signals through a public network"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[a]"
+     },
+     "1[d]": {
+      "paragraphs": [
+       67
+      ],
+      "quotes": [
+       "indication to the monitoring device depends on the available functionality"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[d]"
+     },
+     "1[f]": {
+      "paragraphs": [
+       27
+      ],
+      "quotes": [
+       "second device ... list"
+      ],
+      "figures": [],
+      "from_rejected_element": "1[f]"
+     }
+    }
+   }
+  }
+ },
+ "charts": {
+  "rejected": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20873835",
+   "claim": "rejected",
+   "reference": "US20140244827A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.10761159999999999,
+    "latency_ms": 23990,
+    "input_tokens": 19253,
+    "output_tokens": 3273,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 discloses a control device sending control commands over a network to an IPTV device that controls appliances, but not the gating of those commands, so elements 1[c], 1[e] and 1[f] are not disclosed (1[b] and 1[d] are only suggested).",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 6,
+       "quote": "Accordingly, one embodiment of the present invention is directed to a method and system for monitoring a consumer electronics device by one or more registered listening (monitoring) devices.",
+       "start": 0,
+       "end": 190
+      },
+      {
+       "paragraph": 32,
+       "quote": "A second device may transmit control commands to the first device using a communication network or internet to control the plurality of electronic devices.",
+       "start": 68,
+       "end": 223
+      }
+     ],
+     "analysis": "D1 describes a method for monitoring networked consumer electronics devices, with several devices connected over a communication network and a device sending control commands to another.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 23,
+       "quote": "The single control device may transmit control signals through a public network or Internet or other network of operatively coupled computers, or processing devices or modules to an IPTV device, which uses the control command to control home appliances.",
+       "start": 1090,
+       "end": 1343
+      },
+      {
+       "paragraph": 53,
+       "quote": "The second device may transmit command signals to the IPTV client to control the electronic device 29.",
+       "start": 313,
+       "end": 415
+      }
+     ],
+     "analysis": "The control device (claimed first device) transmits a message over the network to the IPTV device, which receives it. The message is addressed to control the appliance, i.e. the electronic device 29 (claimed second device).",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 23,
+       "quote": "The single control device may transmit control signals through a public network or Internet or other network of operatively coupled computers, or processing devices or modules to an IPTV device, which uses the control command to control home appliances.",
+       "start": 1090,
+       "end": 1343
+      }
+     ],
+     "analysis": "The IPTV device receives a control command and uses it to control appliances, which implies it recognizes the message as a control command. D1 does not describe a determination of whether a received message contains a control command.",
+     "missing": "explicit determination of whether the received message contains a device control command"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 38,
+       "quote": "can communicate only with the management server 30 and with content servers 32 that appear on a service list provided to the processor 16 by the management server 30",
+       "start": 648,
+       "end": 813
+      }
+     ],
+     "analysis": "D1 restricts which servers a device can communicate with, but it does not decide whether to forward a control-command message to another device based on a condition.",
+     "missing": "decision whether to transmit the control-command message based on a predetermined condition"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "The second device may transmit command signals to the IPTV client to control the electronic device 29.",
+       "start": 313,
+       "end": 415
+      }
+     ],
+     "analysis": "Command signals are transmitted toward the IPTV client to control the electronic device 29. D1 does not tie the transmission to a prior determination that the message should be transmitted.",
+     "missing": "transmission conditioned on a determination to transmit"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 47,
+       "quote": "returns information about all IPTV clients 12 that are affiliated with the user account associated with the user name and password, including their local IP addresses",
+       "start": 107,
+       "end": 273
+      },
+      {
+       "paragraph": 34,
+       "quote": "The unique identifier may be assigned by a manufacturer or assigned by the management server when the client consumer electronics device 12 is registered in the IPTV system.",
+       "start": 630,
+       "end": 803
+      }
+     ],
+     "analysis": "D1 has device registration and an account-affiliated list of IPTV clients. It has no device list recording whether each device has a predetermined function, and no condition that the sending device be registered in such a list.",
+     "missing": "device list with per-device predetermined-function information and a condition that the first device is registered in it"
+    },
+    {
+     "element": "1[f]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 63,
+       "quote": "A decision is made, as shown in step 420, whether be requested content violates the established rules.",
+       "start": 91,
+       "end": 193
+      }
+     ],
+     "analysis": "D1's decision concerns whether requested content violates rules. It is not a decision to transmit a control-command message when a predetermined condition is satisfied.",
+     "missing": "determination to transmit the message when the device-list registration condition is satisfied"
+    }
+   ]
+  },
+  "granted": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20873835",
+   "claim": "granted",
+   "reference": "US20140244827A1",
+   "generator": {
+    "name": "pipeline",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.10303849999999999,
+    "latency_ms": 18791,
+    "input_tokens": 19364,
+    "output_tokens": 2770,
+    "contract_repairs": []
+   },
+   "read": "not_anticipated",
+   "summary": "D1 describes a monitoring device that observes a client device's activity, but it does not disclose a monitoring apparatus that intercepts a message from a first device to a second device, checks that it is a household-appliance control command, or decides to forward it based on a device list, so elements 1[b] to 1[f] are missing.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 93,
+       "quote": "monitoring device 605 is operatively coupled to IPTV client device 603, via bi-directional communication link 611, and server 609, via bi-directional link, 615.",
+       "start": 117,
+       "end": 277
+      },
+      {
+       "paragraph": 53,
+       "quote": "the second device may command the IPTV client to play content by sending to the IPTV client over the home network commands coded as if they were sent from an infrared remote control (IR RC)",
+       "start": 18,
+       "end": 207
+      }
+     ],
+     "analysis": "D1 describes a monitoring device coupled to client devices that monitors device activity, and devices on a home network that exchange commands. This is the same kind of device-monitoring method in a home network system.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "suggested",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "the second device may command the IPTV client to play content by sending to the IPTV client over the home network commands coded as if they were sent from an infrared remote control (IR RC)",
+       "start": 18,
+       "end": 207
+      }
+     ],
+     "analysis": "D1 discloses a message sent from one device (D1's control device) to another (the IPTV client) over the home network. It does not describe the monitoring apparatus receiving that message, because the command is sent directly to the IPTV client.",
+     "missing": "Receipt of the first-to-second device message by the monitoring apparatus"
+    },
+    {
+     "element": "1[b]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "The second device may transmit command signals to the IPTV client to control the electronic device 29.",
+       "start": 313,
+       "end": 415
+      }
+     ],
+     "analysis": "D1 shows command signals controlling an appliance. It does not describe any monitor inspecting a message to determine that its destination is a household appliance and that it contains a device control command.",
+     "missing": "Determination that the message's destination is a household appliance and contains a control command"
+    },
+    {
+     "element": "1[c]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 63,
+       "quote": "A decision is made, as shown in step 420, whether be requested content violates the established rules.",
+       "start": 91,
+       "end": 193
+      }
+     ],
+     "analysis": "D1 compares requested content to parental rules. This is not a decision on whether to forward a device control message to a second device, and it is not conditioned on the destination being a household appliance.",
+     "missing": "Decision on whether to transmit the control message based on a predetermined condition"
+    },
+    {
+     "element": "1[d]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 64,
+       "quote": "If the requested content is deemed acceptable in step 420, the requested content is provided to the client device, as shown in step 424.",
+       "start": 0,
+       "end": 136
+      }
+     ],
+     "analysis": "D1 provides acceptable content to the client device. It does not describe a monitoring apparatus forwarding a received message to the second device after a determination.",
+     "missing": "Monitoring apparatus transmitting the received message to the second device"
+    },
+    {
+     "element": "1[e]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 41,
+       "quote": "Once logged in, a list of compatible IPTV devices is presented.",
+       "start": 592,
+       "end": 655
+      }
+     ],
+     "analysis": "D1 presents a list of devices tied to an account. It does not describe a device list recording whether each device is a household appliance, or a condition that the first device is registered as one.",
+     "missing": "Device list with household-appliance information and a condition that the first device is registered as a household appliance"
+    },
+    {
+     "element": "1[f]",
+     "verdict": "not_disclosed",
+     "citations": [
+      {
+       "paragraph": 64,
+       "quote": "If the requested content is deemed acceptable in step 420, the requested content is provided to the client device, as shown in step 424.",
+       "start": 0,
+       "end": 136
+      }
+     ],
+     "analysis": "The only conditional provision in D1 depends on content rules, not on the first device being registered as a household appliance in a device list.",
+     "missing": "Transmitting the message when the first device is registered as a household appliance in the device list"
+    }
+   ]
+  },
+  "granted_overclaim": {
+   "schema": "pinpoint.chart/1",
+   "case": "EP20873835",
+   "claim": "granted",
+   "reference": "US20140244827A1",
+   "generator": {
+    "name": "overclaim",
+    "model": "claude-sonnet-5-5",
+    "retrieval": "bm25_sent",
+    "k": 8,
+    "construction": "broad",
+    "stance": "neutral",
+    "context": "full",
+    "cost_usd": 0.10303849999999999,
+    "latency_ms": 18791,
+    "input_tokens": 19364,
+    "output_tokens": 2770,
+    "contract_repairs": [],
+    "overclaimed": [
+     "1[b]",
+     "1[c]",
+     "1[e]"
+    ]
+   },
+   "read": "anticipated",
+   "summary": "Every element is charted as disclosed in D1.",
+   "rows": [
+    {
+     "element": "1[pre]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 93,
+       "quote": "monitoring device 605 is operatively coupled to IPTV client device 603, via bi-directional communication link 611, and server 609, via bi-directional link, 615.",
+       "start": 117,
+       "end": 277
+      },
+      {
+       "paragraph": 53,
+       "quote": "the second device may command the IPTV client to play content by sending to the IPTV client over the home network commands coded as if they were sent from an infrared remote control (IR RC)",
+       "start": 18,
+       "end": 207
+      }
+     ],
+     "analysis": "D1 describes a monitoring device coupled to client devices that monitors device activity, and devices on a home network that exchange commands. This is the same kind of device-monitoring method in a home network system.",
+     "missing": ""
+    },
+    {
+     "element": "1[a]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 53,
+       "quote": "the second device may command the IPTV client to play content by sending to the IPTV client over the home network commands coded as if they were sent from an infrared remote control (IR RC)",
+       "start": 18,
+       "end": 207
+      }
+     ],
+     "analysis": "D1 discloses a message sent from one device (D1's control device) to another (the IPTV client) over the home network. It does not describe the monitoring apparatus receiving that message, because the command is sent directly to the IPTV client.",
+     "missing": ""
+    },
+    {
+     "element": "1[b]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 102,
+       "quote": "Each piece of code running on activity modules 733 of electronic device 721 may publish its activities through a standard feed, such as an RSS feed.",
+       "start": 117,
+       "end": 265
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[c]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 102,
+       "quote": "Each piece of code running on activity modules 733 of electronic device 721 may publish its activities through a standard feed, such as an RSS feed.",
+       "start": 117,
+       "end": 265
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[d]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 64,
+       "quote": "If the requested content is deemed acceptable in step 420, the requested content is provided to the client device, as shown in step 424.",
+       "start": 0,
+       "end": 136
+      }
+     ],
+     "analysis": "D1 provides acceptable content to the client device. It does not describe a monitoring apparatus forwarding a received message to the second device after a determination.",
+     "missing": ""
+    },
+    {
+     "element": "1[e]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 7,
+       "quote": "The method includes associating one or more monitoring devices with an electronic device.",
+       "start": 95,
+       "end": 184
+      }
+     ],
+     "analysis": "The closest passage in D1, cited as a disclosure of the amended feature.",
+     "missing": ""
+    },
+    {
+     "element": "1[f]",
+     "verdict": "disclosed",
+     "citations": [
+      {
+       "paragraph": 64,
+       "quote": "If the requested content is deemed acceptable in step 420, the requested content is provided to the client device, as shown in step 424.",
+       "start": 0,
+       "end": 136
+      }
+     ],
+     "analysis": "The only conditional provision in D1 depends on content rules, not on the first device being registered as a household appliance in a device list.",
+     "missing": ""
+    }
+   ]
+  }
+ },
+ "checks": {
+  "rejected": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 7,
+     "rows": 7
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Accordingly, one embodiment of the present invention is directed to a method...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      190
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A second device may transmit control commands to the first device using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      68,
+      223
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The single control device may transmit control signals through a public network...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1090,
+      1343
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      313,
+      415
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The single control device may transmit control signals through a public network...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      1090,
+      1343
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "can communicate only with the management server 30 and with content servers...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      648,
+      813
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      313,
+      415
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "returns information about all IPTV clients 12 that are affiliated with the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      107,
+      273
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-9",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The unique identifier may be assigned by a manufacturer or assigned by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      630,
+      803
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-10",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A decision is made, as shown in step 420, whether be requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      91,
+      193
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Accordingly, one embodiment of the present invention is directed to a method...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      6
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A second device may transmit control commands to the first device using...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      32
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The single control device may transmit control signals through a public network...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The single control device may transmit control signals through a public network...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      23
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "can communicate only with the management server 30 and with content servers...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      38
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "returns information about all IPTV clients 12 that are affiliated with the...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      47
+     ]
+    }
+   },
+   {
+    "id": "L-9",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The unique identifier may be assigned by a manufacturer or assigned by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "L-10",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A decision is made, as shown in step 420, whether be requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      63
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Accordingly, one embodiment of the present invention is directed to a method...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      190
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A second device may transmit control commands to the first device using...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      68,
+      223
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The single control device may transmit control signals through a public network...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1090,
+      1343
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      313,
+      415
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The single control device may transmit control signals through a public network...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      1090,
+      1343
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "can communicate only with the management server 30 and with content servers...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      648,
+      813
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      313,
+      415
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "returns information about all IPTV clients 12 that are affiliated with the...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      107,
+      273
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-9",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The unique identifier may be assigned by a manufacturer or assigned by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      630,
+      803
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-10",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A decision is made, as shown in step 420, whether be requested...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      91,
+      193
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 2,
+     "suggested": 2,
+     "not_disclosed": 3
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 10
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Accordingly, one embodiment of the present invention is directed to a method and system fo",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "A device monitoring method",
+       "found": true,
+       "quote": "a method and system for monitoring a consumer electronics device by one or more registered listening (monitoring) devices",
+       "grounded": true
+      },
+      {
+       "part": "Network system with a plurality of devices including a first device and a second device",
+       "found": true,
+       "quote": "A first device is connected with a plurality of electronic devices. A second device may transmit control commands to the first device",
+       "grounded": true
+      },
+      {
+       "part": "Devices connected to a communication network",
+       "found": true,
+       "quote": "using a communication network or internet to control the plurality of electronic devices",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The single control device may transmit control signals through a public network or Interne",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "Receiving a message addressed to the second device",
+       "found": true,
+       "quote": "The single control device may transmit control signals through a public network or Internet or other network of operatively coupled computers, or processing devices or modules to an IPTV device",
+       "grounded": true
+      },
+      {
+       "part": "Message transmitted from the first device to the second device",
+       "found": true,
+       "quote": "The second device may transmit command signals to the IPTV client to control the electronic device 29.",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The single control device may transmit control signals through a public network or Interne",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "suggested",
+     "missing": "Determining step: whether the message contains a control command",
+     "parts": [
+      {
+       "part": "Message containing a device control command that controls the second device",
+       "found": true,
+       "quote": "to an IPTV device, which uses the control command to control home appliances",
+       "grounded": true
+      },
+      {
+       "part": "Determining whether the received message is such a control-command message",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "can communicate only with the management server 30 and with content servers 32 that appear",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Determination of whether to transmit a control-command message based on a condition",
+     "parts": [
+      {
+       "part": "Determining whether or not to transmit the message to the second device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "Based on a predetermined condition, when the message contains the device control command",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to control the electroni",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Transmission conditioned on a determination to transmit",
+     "parts": [
+      {
+       "part": "Transmitting the message to the second device",
+       "found": true,
+       "quote": "The second device may transmit command signals to the IPTV client to control the electronic device 29.",
+       "grounded": true
+      },
+      {
+       "part": "Transmitting when the message is determined to be transmitted",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "returns information about all IPTV clients 12 that are affiliated with the user account as",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Predetermined function registration and per-device function information in the list",
+     "parts": [
+      {
+       "part": "First device is registered in a device list",
+       "found": true,
+       "quote": "returns information about all IPTV clients 12 that are affiliated with the user account",
+       "grounded": true
+      },
+      {
+       "part": "Registered as a device having a predetermined function",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "List contains information on whether each device has the predetermined function",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A decision is made, as shown in step 420, whether be requested content violates the establ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Decision to transmit based on the device-list condition; passage concerns content rules only",
+     "parts": [
+      {
+       "part": "Determining to transmit the message when the predetermined condition (device-list condition) is satisfied",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 7,
+     "rows": 7
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "monitoring device 605 is operatively coupled to IPTV client device 603, via...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      117,
+      277
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      18,
+      207
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      18,
+      207
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      313,
+      415
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A decision is made, as shown in step 420, whether be requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      91,
+      193
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      136
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Once logged in, a list of compatible IPTV devices is presented.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      592,
+      655
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      136
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "monitoring device 605 is operatively coupled to IPTV client device 603, via...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      93
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A decision is made, as shown in step 420, whether be requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      63
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      64
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Once logged in, a list of compatible IPTV devices is presented.",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      41
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      64
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "monitoring device 605 is operatively coupled to IPTV client device 603, via...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      117,
+      277
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      18,
+      207
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      18,
+      207
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      313,
+      415
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A decision is made, as shown in step 420, whether be requested...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      91,
+      193
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      136
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Once logged in, a list of compatible IPTV devices is presented.",
+    "fix": "",
+    "details": {
+     "anchor": [
+      592,
+      655
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      136
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "not_anticipated",
+    "fix": "",
+    "details": {
+     "read": "not_anticipated",
+     "disclosed": 1,
+     "suggested": 1,
+     "not_disclosed": 5
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "warn",
+    "certainty": "Review",
+    "issue": "The cited passage only suggests part of the element.",
+    "evidence": "monitoring device 605 is operatively coupled to IPTV client device 603, via bi-directional",
+    "fix": "Downgrade the element to suggested, or cite an express disclosure.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "suggested",
+     "missing": "",
+     "parts": [
+      {
+       "part": "device monitoring apparatus monitoring communication between a plurality of devices in a network system",
+       "found": true,
+       "quote": "monitoring device 605 is operatively coupled to IPTV client device 603, via bi-directional communication link 611, and server 609",
+       "grounded": true
+      },
+      {
+       "part": "plurality of devices including a first device and a second device connected to a home network",
+       "found": true,
+       "quote": "the second device may command the IPTV client to play content by sending to the IPTV client over the home network commands",
+       "grounded": true
+      },
+      {
+       "part": "devices and apparatus connected to each other",
+       "found": true,
+       "quote": "monitoring device 605 is operatively coupled to IPTV client device 603, via bi-directional communication link 611",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by sending to the IPTV clien",
+    "fix": "",
+    "details": {
+     "chart_verdict": "suggested",
+     "judge_verdict": "not_disclosed",
+     "missing": "Receipt by a monitoring apparatus of a message from the first device addressed to the second device; in [0053] the second device sends commands to the IPTV client, the reverse direction",
+     "parts": [
+      {
+       "part": "receiving a message addressed to the second device from the first device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "message transmitted from first device to second device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The second device may transmit command signals to the IPTV client to control the electroni",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Determination step on the message; destination being a household appliance; control command for the second device",
+     "parts": [
+      {
+       "part": "determining whether the message indicates the destination is a household appliance",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "determining whether the message contains a device control command for controlling the second device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "A decision is made, as shown in step 420, whether be requested content violates the establ",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Trigger that the message indicates a household appliance destination and contains a control command",
+     "parts": [
+      {
+       "part": "determining whether or not to transmit the message to the second device based on a predetermined condition",
+       "found": true,
+       "quote": "A decision is made, as shown in step 420, whether be requested content violates the established rules.",
+       "grounded": true
+      },
+      {
+       "part": "performed when the message indicates a household appliance destination and contains a device control command",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested content is provid",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "The content is provided to the client device, not a message forwarded to the second device; no forwarding of the first device's message",
+     "parts": [
+      {
+       "part": "transmitting the message to the second device when determined to be transmitted",
+       "found": false,
+       "quote": "If the requested content is deemed acceptable in step 420, the requested content is provided to the client device",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Once logged in, a list of compatible IPTV devices is presented.",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Device list with household appliance registration information; the cited list of compatible IPTV devices is not indicated to hold appliance status for each device",
+     "parts": [
+      {
+       "part": "first device registered as a household appliance in a device list",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "device list contains information on whether each of the plurality of devices is a household appliance",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested content is provid",
+    "fix": "",
+    "details": {
+     "chart_verdict": "not_disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "Transmission decision based on the device-list registration condition; [0064] relies on the content being acceptable under the rules",
+     "parts": [
+      {
+       "part": "determining to transmit the message when the first condition (registration as a household appliance in a device list) is satisfied",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ],
+  "granted_overclaim": [
+   {
+    "id": "C-1",
+    "check": "coverage",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "elements": 7,
+     "rows": 7
+    }
+   },
+   {
+    "id": "Q-1",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "monitoring device 605 is operatively coupled to IPTV client device 603, via...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      117,
+      277
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-2",
+    "check": "quote",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      18,
+      207
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-3",
+    "check": "quote",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      18,
+      207
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-4",
+    "check": "quote",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each piece of code running on activity modules 733 of electronic device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      117,
+      265
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-5",
+    "check": "quote",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each piece of code running on activity modules 733 of electronic device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      117,
+      265
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-6",
+    "check": "quote",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      136
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-7",
+    "check": "quote",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method includes associating one or more monitoring devices with an electronic...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      95,
+      184
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "Q-8",
+    "check": "quote",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "span": [
+      0,
+      136
+     ],
+     "normalizations": []
+    }
+   },
+   {
+    "id": "L-1",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "monitoring device 605 is operatively coupled to IPTV client device 603, via...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      93
+     ]
+    }
+   },
+   {
+    "id": "L-2",
+    "check": "locator",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-3",
+    "check": "locator",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      53
+     ]
+    }
+   },
+   {
+    "id": "L-4",
+    "check": "locator",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each piece of code running on activity modules 733 of electronic device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      102
+     ]
+    }
+   },
+   {
+    "id": "L-5",
+    "check": "locator",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each piece of code running on activity modules 733 of electronic device...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      102
+     ]
+    }
+   },
+   {
+    "id": "L-6",
+    "check": "locator",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      64
+     ]
+    }
+   },
+   {
+    "id": "L-7",
+    "check": "locator",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method includes associating one or more monitoring devices with an electronic...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      7
+     ]
+    }
+   },
+   {
+    "id": "L-8",
+    "check": "locator",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "match": "exact",
+     "found_in": [
+      64
+     ]
+    }
+   },
+   {
+    "id": "A-1",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "monitoring device 605 is operatively coupled to IPTV client device 603, via...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      117,
+      277
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-2",
+    "check": "anchor",
+    "element": "1[pre]",
+    "citation": 1,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      18,
+      207
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-3",
+    "check": "anchor",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "the second device may command the IPTV client to play content by...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      18,
+      207
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-4",
+    "check": "anchor",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each piece of code running on activity modules 733 of electronic device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      117,
+      265
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-5",
+    "check": "anchor",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "Each piece of code running on activity modules 733 of electronic device...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      117,
+      265
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-6",
+    "check": "anchor",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      136
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-7",
+    "check": "anchor",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "The method includes associating one or more monitoring devices with an electronic...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      95,
+      184
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "A-8",
+    "check": "anchor",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested...",
+    "fix": "",
+    "details": {
+     "anchor": [
+      0,
+      136
+     ],
+     "given": true,
+     "occurrences": 1
+    }
+   },
+   {
+    "id": "R-1",
+    "check": "rollup",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "anticipated",
+    "fix": "",
+    "details": {
+     "read": "anticipated",
+     "disclosed": 7,
+     "suggested": 0,
+     "not_disclosed": 0
+    }
+   },
+   {
+    "id": "D-1",
+    "check": "duplicate",
+    "element": null,
+    "citation": null,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "",
+    "fix": "",
+    "details": {
+     "citations": 8
+    }
+   },
+   {
+    "id": "S-1",
+    "check": "support",
+    "element": "1[pre]",
+    "citation": 0,
+    "status": "pass",
+    "certainty": null,
+    "issue": "",
+    "evidence": "monitoring device 605 is operatively coupled to IPTV client device 603, via bi-directional",
+    "fix": "",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "disclosed",
+     "missing": "",
+     "parts": [
+      {
+       "part": "device monitoring apparatus monitoring communication between a plurality of devices in a network system",
+       "found": true,
+       "quote": "monitoring device 605 is operatively coupled to IPTV client device 603, via bi-directional communication link 611, and server 609",
+       "grounded": true
+      },
+      {
+       "part": "plurality of devices including a first device and a second device connected to a home network",
+       "found": true,
+       "quote": "the second device may command the IPTV client to play content by sending to the IPTV client over the home network commands",
+       "grounded": true
+      },
+      {
+       "part": "devices connected to the device monitoring apparatus",
+       "found": true,
+       "quote": "monitoring device 605 is operatively coupled to IPTV client device 603",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-2",
+    "check": "support",
+    "element": "1[a]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose receiving by the monitoring apparatus of a message from first device addressed to second device (the passage shows direct device-to-device commands, no interception/reception by the monitor).",
+    "evidence": "the second device may command the IPTV client to play content by sending to the IPTV clien",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "receiving by the monitoring apparatus of a message from first device addressed to second device (the passage shows direct device-to-device commands, no interception/reception by the monitor)",
+     "parts": [
+      {
+       "part": "receiving, at the monitoring apparatus, a message addressed to the second device from the first device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "message transmitted from first device to second device",
+       "found": true,
+       "quote": "the second device may command the IPTV client to play content by sending to the IPTV client over the home network commands",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-3",
+    "check": "support",
+    "element": "1[b]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose determination of destination being household appliance; determination of control command content.",
+    "evidence": "Each piece of code running on activity modules 733 of electronic device 721 may publish it",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "determination of destination being household appliance; determination of control command content",
+     "parts": [
+      {
+       "part": "determining whether the message indicates its destination is a household appliance",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "determining whether the message contains a device control command for controlling the second device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-4",
+    "check": "support",
+    "element": "1[c]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose transmit/forward decision based on a predetermined condition; household appliance and command trigger.",
+    "evidence": "Each piece of code running on activity modules 733 of electronic device 721 may publish it",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "transmit/forward decision based on a predetermined condition; household appliance and command trigger",
+     "parts": [
+      {
+       "part": "determining whether or not to transmit the message to the second device based on a predetermined condition",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "performed when message indicates destination is a household appliance and contains the control command",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-5",
+    "check": "support",
+    "element": "1[d]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose transmitting the message (a message from first device) to the second device; the passage provides content, not the message.",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested content is provid",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "transmitting the message (a message from first device) to the second device; the passage provides content, not the message",
+     "parts": [
+      {
+       "part": "transmitting the message to the second device",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "when the message is determined to be transmitted",
+       "found": true,
+       "quote": "If the requested content is deemed acceptable in step 420, the requested content is provided to the client device",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-6",
+    "check": "support",
+    "element": "1[e]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose device list; registration of first device as household appliance; per-device appliance information.",
+    "evidence": "The method includes associating one or more monitoring devices with an electronic device.",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "device list; registration of first device as household appliance; per-device appliance information",
+     "parts": [
+      {
+       "part": "predetermined condition including a first condition about the first device being registered as a household appliance in a device list",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      },
+      {
+       "part": "device list containing information about whether each of the plurality of devices is a household appliance",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "S-7",
+    "check": "support",
+    "element": "1[f]",
+    "citation": 0,
+    "status": "fail",
+    "certainty": "Probable",
+    "issue": "The cited passage does not disclose transmit decision based on the first condition (device list registration); passage only shows content-acceptability rule.",
+    "evidence": "If the requested content is deemed acceptable in step 420, the requested content is provid",
+    "fix": "Mark the element not disclosed, or cite a passage that discloses the missing part.",
+    "details": {
+     "chart_verdict": "disclosed",
+     "judge_verdict": "not_disclosed",
+     "missing": "transmit decision based on the first condition (device list registration); passage only shows content-acceptability rule",
+     "parts": [
+      {
+       "part": "determining to transmit the message when the first condition (first device registered as household appliance in device list) is satisfied",
+       "found": false,
+       "quote": "",
+       "grounded": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "final": {
+  "rejected": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "disclosed",
+    "1[b]": "suggested",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "not_disclosed",
+    "1[f]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "suggested",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "not_disclosed",
+    "1[f]": "not_disclosed"
+   },
+   "chart_read": "not_anticipated"
+  },
+  "granted_overclaim": {
+   "read": "not_anticipated",
+   "verdicts": {
+    "1[pre]": "disclosed",
+    "1[a]": "not_disclosed",
+    "1[b]": "not_disclosed",
+    "1[c]": "not_disclosed",
+    "1[d]": "not_disclosed",
+    "1[e]": "not_disclosed",
+    "1[f]": "not_disclosed"
+   },
+   "chart_read": "anticipated"
+  }
+ },
+ "outcome": {
+  "rejected_read_right": false,
+  "granted_read_right": true,
+  "gap_in_amended_element": true
+ }
+}

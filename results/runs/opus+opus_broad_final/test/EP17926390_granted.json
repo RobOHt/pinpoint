@@ -1,0 +1,1109 @@
+{
+ "case": "EP17926390",
+ "claim": "granted",
+ "config": "opus+opus/broad",
+ "candidates": {
+  "1[pre]": [
+   27,
+   31,
+   24,
+   101,
+   2,
+   7,
+   26,
+   3
+  ],
+  "1[a]": [
+   24,
+   27,
+   2,
+   31,
+   26,
+   7,
+   28,
+   53
+  ],
+  "1[b]": [
+   68,
+   53,
+   118,
+   106,
+   60,
+   111,
+   112,
+   65
+  ],
+  "1[c]": [
+   27,
+   2,
+   24,
+   31,
+   26,
+   6,
+   7,
+   28
+  ]
+ },
+ "chart": {
+  "schema": "pinpoint.chart/1",
+  "case": "EP17926390",
+  "claim": "granted",
+  "reference": "US20170208019A1",
+  "generator": {
+   "name": "pipeline",
+   "model": "claude-opus-5-5",
+   "retrieval": "bm25_sent",
+   "k": 8,
+   "construction": "broad",
+   "stance": "neutral",
+   "context": "full",
+   "cost_usd": 0.2229304,
+   "latency_ms": 32976,
+   "input_tokens": 19682,
+   "output_tokens": 3578,
+   "contract_repairs": []
+  },
+  "read": "not_anticipated",
+  "summary": "Not anticipated: D1 measures per-slice resource utilization and moves resources from low-use slices to new or extended ones, but it never computes a difference between two slices' utilization values (1[b]) or reallocates because such a difference exceeds a threshold (1[c]).",
+  "rows": [
+   {
+    "element": "1[pre]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 24,
+      "quote": "The slice is a virtual network or service network that is logically created on a network infrastructure by virtually dividing link and node resources of a network device and coupling the divided resources, and resources in the slices are isolated from one another and do not interfere with one another.",
+      "start": 233,
+      "end": 535
+     },
+     {
+      "paragraph": 27,
+      "quote": "Specifically, the system 1 is a virtualized mobile communication network.",
+      "start": 209,
+      "end": 282
+     },
+     {
+      "paragraph": 105,
+      "quote": "A management method, which is a process executed in the system 1 according to this embodiment, is described hereinafter with reference to the sequence chart of FIG. 11.",
+      "start": 0,
+      "end": 168
+     }
+    ],
+    "analysis": "D1 describes a management method executed in a virtualized mobile communication network. Several slices are created by dividing the shared link and node resources of the network infrastructure. The method runs on server devices (BSS/OSS, NFVO), which are network devices.",
+    "missing": ""
+   },
+   {
+    "element": "1[a]",
+    "verdict": "disclosed",
+    "citations": [
+     {
+      "paragraph": 55,
+      "quote": "To be specific, the CPU utilization rate is the ratio of a CPU core and a clock frequency used in a slice to the allocated CPU core and clock frequency.",
+      "start": 736,
+      "end": 888
+     },
+     {
+      "paragraph": 36,
+      "quote": "Then, the NFVO 30 makes a request to install software for implementing a function required for the service to the VNFM 40.",
+      "start": 177,
+      "end": 299
+     },
+     {
+      "paragraph": 96,
+      "quote": "The monitoring unit 54 reflects a result of monitoring on the resource utilization rate.",
+      "start": 457,
+      "end": 545
+     }
+    ],
+    "analysis": "D1 monitors and records a utilization rate for each slice in the slice utilization status table, so it determines this value for a first and a second slice. Read broadly, a slice's utilization rate is a utility value showing how much of the shared system resources the services on that slice demand. Each slice hosts the network functions (installed software) required for its services.",
+    "missing": ""
+   },
+   {
+    "element": "1[b]",
+    "verdict": "not_disclosed",
+    "citations": [
+     {
+      "paragraph": 71,
+      "quote": "Note that the resource change determination unit 14 may determine a target slice for reduction by comparing the highest utilization rate among the plurality of types of utilization rates described above with the threshold",
+      "start": 482,
+      "end": 703
+     },
+     {
+      "paragraph": 68,
+      "quote": "a difference value between the amount of resources required for creation of a new slice or extension of an existing slice and the excess resources",
+      "start": 1063,
+      "end": 1209
+     }
+    ],
+    "analysis": "D1 compares each slice's utilization rate separately against a prestored threshold. The only difference value it computes is between the resources a new slice requires and the unallocated excess resources. Neither of these is a difference between the utilization values of two slices.",
+    "missing": "difference between two slices' utility values"
+   },
+   {
+    "element": "1[c]",
+    "verdict": "suggested",
+    "citations": [
+     {
+      "paragraph": 9,
+      "quote": "In this case, even when resources for creation of a new slice or extension of an existing slice are insufficient, it is possible to create a new slice or extend an existing slice by reducing the amount of resources of an existing slice.",
+      "start": 402,
+      "end": 638
+     },
+     {
+      "paragraph": 71,
+      "quote": "it refers to the slice utilization status table and determines a slice where at least one utilization rate of the memory utilization rate, the CPU utilization rate, the storage utilization rate and the bandwidth utilization rate is lower than a prestored threshold (e.g., the utilization rate is 20% or less) as a target slice for reduction",
+      "start": 140,
+      "end": 480
+     },
+     {
+      "paragraph": 109,
+      "quote": "The resource request unit 35 of the NFVO 30 reduces the resources of the determined slice.",
+      "start": 546,
+      "end": 636
+     }
+    ],
+    "analysis": "D1 reallocates shared resources among slices: it reduces a low-use slice to make room for creating or extending another slice. The trigger, however, is insufficient resources combined with a single slice's utilization falling below a threshold. It is not an inter-slice utility difference exceeding a threshold.",
+    "missing": "triggering by difference exceeding threshold"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C-1",
+   "check": "coverage",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "elements": 4,
+    "rows": 4
+   }
+  },
+  {
+   "id": "Q-1",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slice is a virtual network or service network that is logically...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     233,
+     535
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-2",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Specifically, the system 1 is a virtualized mobile communication network.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     209,
+     282
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-3",
+   "check": "quote",
+   "element": "1[pre]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A management method, which is a process executed in the system 1...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     0,
+     168
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-4",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To be specific, the CPU utilization rate is the ratio of a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     736,
+     888
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-5",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Then, the NFVO 30 makes a request to install software for implementing...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     177,
+     299
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-6",
+   "check": "quote",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The monitoring unit 54 reflects a result of monitoring on the resource...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     457,
+     545
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-7",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Note that the resource change determination unit 14 may determine a target...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     482,
+     703
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-8",
+   "check": "quote",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a difference value between the amount of resources required for creation of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     1063,
+     1209
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-9",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this case, even when resources for creation of a new slice...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     402,
+     638
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-10",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "it refers to the slice utilization status table and determines a slice...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     140,
+     480
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "Q-11",
+   "check": "quote",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The resource request unit 35 of the NFVO 30 reduces the resources...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "span": [
+     546,
+     636
+    ],
+    "normalizations": []
+   }
+  },
+  {
+   "id": "L-1",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slice is a virtual network or service network that is logically...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     24
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Specifically, the system 1 is a virtualized mobile communication network.",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     27
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "check": "locator",
+   "element": "1[pre]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A management method, which is a process executed in the system 1...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     105
+    ]
+   }
+  },
+  {
+   "id": "L-4",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To be specific, the CPU utilization rate is the ratio of a...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     55
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Then, the NFVO 30 makes a request to install software for implementing...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     36
+    ]
+   }
+  },
+  {
+   "id": "L-6",
+   "check": "locator",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The monitoring unit 54 reflects a result of monitoring on the resource...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     96
+    ]
+   }
+  },
+  {
+   "id": "L-7",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Note that the resource change determination unit 14 may determine a target...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     71
+    ]
+   }
+  },
+  {
+   "id": "L-8",
+   "check": "locator",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a difference value between the amount of resources required for creation of...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     68
+    ]
+   }
+  },
+  {
+   "id": "L-9",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this case, even when resources for creation of a new slice...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "L-10",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "it refers to the slice utilization status table and determines a slice...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     71
+    ]
+   }
+  },
+  {
+   "id": "L-11",
+   "check": "locator",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The resource request unit 35 of the NFVO 30 reduces the resources...",
+   "fix": "",
+   "details": {
+    "match": "exact",
+    "found_in": [
+     109
+    ]
+   }
+  },
+  {
+   "id": "A-1",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slice is a virtual network or service network that is logically...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     233,
+     535
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-2",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Specifically, the system 1 is a virtualized mobile communication network.",
+   "fix": "",
+   "details": {
+    "anchor": [
+     209,
+     282
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-3",
+   "check": "anchor",
+   "element": "1[pre]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "A management method, which is a process executed in the system 1...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     0,
+     168
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-4",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To be specific, the CPU utilization rate is the ratio of a...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     736,
+     888
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-5",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Then, the NFVO 30 makes a request to install software for implementing...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     177,
+     299
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-6",
+   "check": "anchor",
+   "element": "1[a]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The monitoring unit 54 reflects a result of monitoring on the resource...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     457,
+     545
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-7",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Note that the resource change determination unit 14 may determine a target...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     482,
+     703
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-8",
+   "check": "anchor",
+   "element": "1[b]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "a difference value between the amount of resources required for creation of...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     1063,
+     1209
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-9",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this case, even when resources for creation of a new slice...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     402,
+     638
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-10",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 1,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "it refers to the slice utilization status table and determines a slice...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     140,
+     480
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "A-11",
+   "check": "anchor",
+   "element": "1[c]",
+   "citation": 2,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The resource request unit 35 of the NFVO 30 reduces the resources...",
+   "fix": "",
+   "details": {
+    "anchor": [
+     546,
+     636
+    ],
+    "given": true,
+    "occurrences": 1
+   }
+  },
+  {
+   "id": "R-1",
+   "check": "rollup",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "not_anticipated",
+   "fix": "",
+   "details": {
+    "read": "not_anticipated",
+    "disclosed": 2,
+    "suggested": 1,
+    "not_disclosed": 1
+   }
+  },
+  {
+   "id": "D-1",
+   "check": "duplicate",
+   "element": null,
+   "citation": null,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "",
+   "fix": "",
+   "details": {
+    "citations": 11
+   }
+  },
+  {
+   "id": "S-1",
+   "check": "support",
+   "element": "1[pre]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "The slice is a virtual network or service network that is logically created on a network i",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "a method",
+      "found": true,
+      "quote": "A management method, which is a process executed in the system 1 according to this embodiment",
+      "grounded": true
+     },
+     {
+      "part": "implemented at a network device",
+      "found": true,
+      "quote": "a system 1 (slice management system) that includes a BSS/OSS 10 and an NFVO 30",
+      "grounded": true
+     },
+     {
+      "part": "in a communication network",
+      "found": true,
+      "quote": "the system 1 is a virtualized mobile communication network",
+      "grounded": true
+     },
+     {
+      "part": "the network comprising a plurality of network slices",
+      "found": true,
+      "quote": "resources in the slices are isolated from one another and do not interfere with one another",
+      "grounded": true
+     },
+     {
+      "part": "the slices share system resources of the communication network",
+      "found": true,
+      "quote": "logically created on a network infrastructure by virtually dividing link and node resources of a network device and coupling the divided resources",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-2",
+   "check": "support",
+   "element": "1[a]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "To be specific, the CPU utilization rate is the ratio of a CPU core and a clock frequency ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "disclosed",
+    "judge_verdict": "disclosed",
+    "missing": "",
+    "parts": [
+     {
+      "part": "determining a utility value of a network slice",
+      "found": true,
+      "quote": "The monitoring unit 54 reflects a result of monitoring on the resource utilization rate.",
+      "grounded": true
+     },
+     {
+      "part": "first utility value of a first slice and second utility value of a second slice",
+      "found": true,
+      "quote": "The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate",
+      "grounded": true
+     },
+     {
+      "part": "a network slice corresponding to a set of network functions for a set of services",
+      "found": true,
+      "quote": "the NFVO 30 makes a request to install software for implementing a function required for the service to the VNFM 40",
+      "grounded": true
+     },
+     {
+      "part": "utility value indicating a level of demand for system resources by the services of the slice",
+      "found": true,
+      "quote": "the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-3",
+   "check": "support",
+   "element": "1[b]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "Note that the resource change determination unit 14 may determine a target slice for reduc",
+   "fix": "",
+   "details": {
+    "chart_verdict": "not_disclosed",
+    "judge_verdict": "not_disclosed",
+    "missing": "difference between two slices' utility values",
+    "parts": [
+     {
+      "part": "determining a difference between the first slice's utility value and the second slice's utility value",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S-4",
+   "check": "support",
+   "element": "1[c]",
+   "citation": 0,
+   "status": "pass",
+   "certainty": null,
+   "issue": "",
+   "evidence": "In this case, even when resources for creation of a new slice or extension of an existing ",
+   "fix": "",
+   "details": {
+    "chart_verdict": "suggested",
+    "judge_verdict": "not_disclosed",
+    "missing": "trigger on inter-slice difference exceeding threshold",
+    "parts": [
+     {
+      "part": "a threshold utility value",
+      "found": true,
+      "quote": "lower than a prestored threshold (e.g., the utilization rate is 20% or less)",
+      "grounded": true
+     },
+     {
+      "part": "in response to the difference (between slices' utility values) exceeding the threshold",
+      "found": false,
+      "quote": "",
+      "grounded": true
+     },
+     {
+      "part": "updating system resources by reallocating the system resources for the plurality of network slices",
+      "found": true,
+      "quote": "it is possible to create a new slice or extend an existing slice by reducing the amount of resources of an existing slice",
+      "grounded": true
+     }
+    ]
+   }
+  }
+ ],
+ "judge": {
+  "1[pre]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "a method",
+     "found": true,
+     "quote": "A management method, which is a process executed in the system 1 according to this embodiment",
+     "grounded": true
+    },
+    {
+     "part": "implemented at a network device",
+     "found": true,
+     "quote": "a system 1 (slice management system) that includes a BSS/OSS 10 and an NFVO 30",
+     "grounded": true
+    },
+    {
+     "part": "in a communication network",
+     "found": true,
+     "quote": "the system 1 is a virtualized mobile communication network",
+     "grounded": true
+    },
+    {
+     "part": "the network comprising a plurality of network slices",
+     "found": true,
+     "quote": "resources in the slices are isolated from one another and do not interfere with one another",
+     "grounded": true
+    },
+    {
+     "part": "the slices share system resources of the communication network",
+     "found": true,
+     "quote": "logically created on a network infrastructure by virtually dividing link and node resources of a network device and coupling the divided resources",
+     "grounded": true
+    }
+   ]
+  },
+  "1[a]": {
+   "verdict": "disclosed",
+   "missing": "",
+   "parts": [
+    {
+     "part": "determining a utility value of a network slice",
+     "found": true,
+     "quote": "The monitoring unit 54 reflects a result of monitoring on the resource utilization rate.",
+     "grounded": true
+    },
+    {
+     "part": "first utility value of a first slice and second utility value of a second slice",
+     "found": true,
+     "quote": "The slice utilization status table has a slice ID, a hardware ID, resources, a memory utilization rate, a CPU utilization rate",
+     "grounded": true
+    },
+    {
+     "part": "a network slice corresponding to a set of network functions for a set of services",
+     "found": true,
+     "quote": "the NFVO 30 makes a request to install software for implementing a function required for the service to the VNFM 40",
+     "grounded": true
+    },
+    {
+     "part": "utility value indicating a level of demand for system resources by the services of the slice",
+     "found": true,
+     "quote": "the memory utilization rate means the ratio of a memory region that is used in a slice to the allocated memory region",
+     "grounded": true
+    }
+   ]
+  },
+  "1[b]": {
+   "verdict": "not_disclosed",
+   "missing": "difference between two slices' utility values",
+   "parts": [
+    {
+     "part": "determining a difference between the first slice's utility value and the second slice's utility value",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    }
+   ]
+  },
+  "1[c]": {
+   "verdict": "not_disclosed",
+   "missing": "trigger on inter-slice difference exceeding threshold",
+   "parts": [
+    {
+     "part": "a threshold utility value",
+     "found": true,
+     "quote": "lower than a prestored threshold (e.g., the utilization rate is 20% or less)",
+     "grounded": true
+    },
+    {
+     "part": "in response to the difference (between slices' utility values) exceeding the threshold",
+     "found": false,
+     "quote": "",
+     "grounded": true
+    },
+    {
+     "part": "updating system resources by reallocating the system resources for the plurality of network slices",
+     "found": true,
+     "quote": "it is possible to create a new slice or extend an existing slice by reducing the amount of resources of an existing slice",
+     "grounded": true
+    }
+   ]
+  }
+ },
+ "final": {
+  "read": "not_anticipated",
+  "verdicts": {
+   "1[pre]": "disclosed",
+   "1[a]": "disclosed",
+   "1[b]": "not_disclosed",
+   "1[c]": "not_disclosed"
+  }
+ },
+ "problems": {
+  "writer": [],
+  "judge": []
+ },
+ "usage": {
+  "writer": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 19682,
+   "output_tokens": 3578,
+   "cost_usd": 0.2229304,
+   "latency_ms": 32976,
+   "cached": false
+  },
+  "judge": {
+   "provider": "claude-cli",
+   "model": "claude-opus-5-5",
+   "input_tokens": 4753,
+   "output_tokens": 1846,
+   "cost_usd": 0.06985800000000002,
+   "latency_ms": 17522,
+   "cached": false
+  }
+ }
+}
