@@ -116,7 +116,8 @@ A model reranking the hybrid top 20 helped where the web trained cross encoder h
 - `pytest` runs the Python suites: the claim parser, amendment alignment, retrieval, the chart and judge contracts (including a model that answers twice in one reply), and the verifier on 40+ shared fixtures.
 - The TypeScript verifier that runs in the browser is held to the same fixtures (`node --experimental-strip-types --test web/src/verify/verify.test.ts`), so the site and the pipeline give identical results.
 - `npm test` in `web/` runs the site's component tests.
-- Every page was driven in a real browser on the live site at desktop and phone widths, including Try it with a pasted chart. Screenshots are in [docs/uat](docs/uat).
+- Every page was driven in a real browser on the live site at desktop and phone widths, including the overclaimed chart, a citation's support parts and Try it with a chart that has two planted faults. The walkthrough and screenshots are in [docs/uat](docs/uat).
+- The site's headless suite checks 15 views at two widths for console errors, failed requests, overflow and accessibility, and a parity test confirms the browser verifier reproduces every exported check result (81 of 81 cases).
 
 ## Run it locally
 
